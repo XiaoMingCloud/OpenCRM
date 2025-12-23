@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://www.72crm.com/mybatis-3.5.3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.liujiaming.bi.mapper.BiMapper">
     <select id="queryProductSell" resultType="com.liujiaming.bi.entity.VO.ProductStatisticsVO">
         SELECT
@@ -16,9 +16,9 @@
         LEFT JOIN wk_crm_product_category as d on c.category_id=d.category_id
         WHERE DATE_FORMAT(a.order_date,#{sqlDateFormat}) between #{beginTime} and #{finalTime}
         and a.owner_user_id in
-        <for collection="userIds" item="item">
+        <foreach collection="userIds" item="item">
             #{item}
-        </for>
+        </foreach>
         GROUP BY b.product_id
         limit ${page},${limit}
     </select>
@@ -34,9 +34,9 @@
         JOIN wk_crm_contract_product AS b ON a.contract_id = b.contract_id
         WHERE DATE_FORMAT(a.order_date,#{sqlDateFormat}) between #{beginTime} and #{finalTime}
         and a.owner_user_id in
-        <for collection="userIds" item="item">
+        <foreach collection="userIds" item="item">
             #{item}
-        </for>
+        </foreach>
         GROUP BY b.product_id
         ) as a
     </select>

@@ -10,8 +10,6 @@
         <relativePath/>
     </parent>
     <artifactId>springboot_admin</artifactId>
-
-
     <dependencies>
         <!--web依赖包-->
         <dependency>
@@ -49,4 +47,16 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <!-- 可选：显式指定主类（若未自动检测到） -->
+                <configuration>
+                    <mainClass>com.liujiaming.admin.SpringbootAdminApplication</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://www.72crm.com/mybatis-3.5.3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.liujiaming.crm.mapper.CallRecordMapper">
     <select id="queryRecord" resultType="com.liujiaming.crm.entity.PO.CallRecord">
         select * from wk_call_record  where number = #{number}
@@ -28,9 +28,9 @@
         cr.owner_user_id = hu.user_id
         )
         WHERE owner_user_id in
-        <for collection="userIds" item="item">
+        <foreach collection="userIds" item="item">
             #{item}
-        </for>
+        </foreach>
         and (DATE_FORMAT(cr.create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
         <if test = "talkTime != null and talkTime != ''">
             and talk_time ${talkTimeCondition} #{talkTime}
@@ -113,9 +113,9 @@
         FROM
         `wk_call_record`
         WHERE owner_user_id in
-        <for collection="userIds" item="item">
+        <foreach collection="userIds" item="item">
             #{item}
-        </for>
+        </foreach>
         and DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime}
         GROUP BY owner_user_id
     </select>

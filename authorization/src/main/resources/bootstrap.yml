@@ -16,6 +16,7 @@ spring:
       discovery:
         enabled: true
         server-addr: 100.75.29.25:8848
+        ip: ${SERVICE_IP}
     sentinel:
       filter:
         enabled: false  #禁用 Sentinel 的过滤器功能

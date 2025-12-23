@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://www.72crm.com/mybatis-3.5.3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.liujiaming.oa.mapper.OaLogMapper">
     <select id="queryList" resultType="com.alibaba.fastjson.JSONObject">
         select
@@ -29,9 +29,9 @@
         <choose>
             <when test="data.by==1">
                 and a.create_user_id in
-                <for collection="data.userIds" index="i" item="id" open="(" separator="," close=")">
+                <foreach collection="data.userIds" index="i" item="id" open="(" separator="," close=")">
                     #{id}
-                </for>
+                </foreach>
             </when>
             <when test="data.by==2">
                 and FIND_IN_SET(#{data.send_user_ids},a.send_user_ids)
@@ -353,9 +353,9 @@
         <choose>
             <when test="by==1">
                 and a.create_user_id in
-                <for collection="userIds" index="i" item="id" open="(" separator="," close=")">
+                <foreach collection="userIds" index="i" item="id" open="(" separator="," close=")">
                     #{id}
-                </for>
+                </foreach>
             </when>
             <when test="by==2">
                 and FIND_IN_SET(#{send_user_ids},a.send_user_ids)

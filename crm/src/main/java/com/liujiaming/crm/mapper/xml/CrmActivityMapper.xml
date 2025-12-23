@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://www.72crm.com/mybatis-3.5.3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.liujiaming.crm.mapper.CrmActivityMapper">
 <!--    预选sql片段-->
     <sql id="baseQuery">
@@ -341,9 +341,9 @@
         end) as 'crmTypeName'
         from wk_crm_activity as a
         where a.create_user_id in
-        <for collection="data.userIds" item="item">
+        <foreach collection="data.userIds" item="item">
             #{item}
-        </for>
+        </foreach>
         and a.status = 1
         <choose>
             <when test="data.queryType == 1">

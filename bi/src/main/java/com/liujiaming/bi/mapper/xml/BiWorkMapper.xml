@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://www.72crm.com/mybatis-3.5.3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.liujiaming.bi.mapper.BiWorkMapper">
     <select id="logStatistics" resultType="com.alibaba.fastjson.JSONObject">
         SELECT b.realname,b.username,b.img,b.user_id,
@@ -25,13 +25,13 @@
         LEFT JOIN wk_oa_examine AS b ON a.user_id = b.create_user_id
         and (DATE_FORMAT(b.create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
         where a.user_id in
-        <for collection="userIds" item="item">
+        <foreach collection="userIds" item="item">
             #{item}
-        </for>
+        </foreach>
         and b.category_id in
-        <for collection="categorys" item="item">
+        <foreach collection="categorys" item="item">
             #{item.examineId}
-        </for>
+        </foreach>
         and b.examine_status = 1
         GROUP BY a.user_id
     </select>
