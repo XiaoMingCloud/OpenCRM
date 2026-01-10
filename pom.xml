@@ -3,10 +3,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.liujiaming</groupId>
-    <artifactId>opencrm</artifactId>
+    <artifactId>wkcrm</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>opencrm</name>
+
+    <name>wkcrm</name>
     <description>OpenCRM</description>
     <modules>
         <module>core</module>
@@ -36,6 +37,8 @@
         <lombok.version>1.18.10</lombok.version>
         <core.version>1.1.3</core.version>
     </properties>
+
+
 
     <dependencyManagement>
         <dependencies>

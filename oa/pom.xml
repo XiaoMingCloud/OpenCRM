@@ -5,12 +5,12 @@
 	<packaging>jar</packaging>
 	<parent>
 		<groupId>com.liujiaming</groupId>
-		<artifactId>opencrm</artifactId>
+		<artifactId>wkcrm</artifactId>
 		<version>0.0.1-SNAPSHOT</version>
 
 	</parent>
 
-	<artifactId>open_oa</artifactId>
+	<artifactId>wk_oa</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>oa</name>
 	<description>办公管理</description>
