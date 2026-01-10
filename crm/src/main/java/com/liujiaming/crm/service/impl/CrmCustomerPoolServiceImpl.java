@@ -573,9 +573,9 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
                 .list();
         if (!UserUtil.isAdmin()) {
             list.removeIf(pool -> {
-                boolean isAdmin = StrUtil.splitTrim(pool.getAdminUserId(), Const.SEPARATOR).contains(user.getUserId().toString());
-                boolean isMember = StrUtil.splitTrim(pool.getMemberUserId(), Const.SEPARATOR).contains(user.getUserId().toString());
-                boolean isDept = StrUtil.splitTrim(pool.getMemberDeptId(), Const.SEPARATOR).contains(user.getDeptId().toString());
+                boolean isAdmin = StrUtil.splitTrim(pool.getAdminUserId(), Const.SEPARATOR).contains(Objects.toString(user.getUserId(),null)  );
+                boolean isMember = StrUtil.splitTrim(pool.getMemberUserId(), Const.SEPARATOR).contains(Objects.toString(user.getUserId(),null)  );
+                boolean isDept = StrUtil.splitTrim(pool.getMemberDeptId(), Const.SEPARATOR).contains(Objects.toString(user.getDeptId(),null));
                 return !isAdmin && !isMember && !isDept;
             });
         }
