@@ -151,7 +151,7 @@
         </choose>
         and c.owner_user_id = #{userId}
         and a.receivables_plan_id not in
-        <foreach collection="ids" item="item">
+        <foreach collection="ids" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
     </select>

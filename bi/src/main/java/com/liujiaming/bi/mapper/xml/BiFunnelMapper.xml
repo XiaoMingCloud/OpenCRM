@@ -10,7 +10,7 @@
         LEFT JOIN wk_crm_business_status as ccbs ON ccbs.status_id = ccb.status_id and ccb.status = 1
         where ccbs.type_id = #{typeId} and ccb.is_end = 0
         and  ccb.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime}
@@ -38,7 +38,7 @@
             status = 1
             AND (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
             AND owner_user_id IN
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             ) t
@@ -86,7 +86,7 @@
             WHERE
                 (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
                 AND owner_user_id IN
-                <foreach collection="userIds" item="item">
+                <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                     #{item}
                 </foreach>
                 AND STATUS = 1
@@ -107,7 +107,7 @@
                 (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
                 AND is_end = 1
                 AND owner_user_id IN
-                <foreach collection="userIds" item="item">
+                <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                     #{item}
                 </foreach>
                 AND STATUS = 1
@@ -128,7 +128,7 @@
                 (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
                 AND is_end = 1
                 AND owner_user_id IN
-                <foreach collection="userIds" item="item">
+                <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                     #{item}
                 </foreach>
                 AND STATUS = 1
@@ -153,7 +153,7 @@
         left join wk_crm_business_status e on e.status_id = a.status_id
         left join wk_crm_business_type f on f.type_id = a.type_id
         where a.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and date_format(a.create_time,#{sqlDateFormat}) = #{time} and a.status = 1

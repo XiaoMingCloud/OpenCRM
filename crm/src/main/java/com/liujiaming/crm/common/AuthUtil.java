@@ -198,6 +198,7 @@ public class AuthUtil {
      */
     public static List<Long> filterUserIdList(CrmTypeEnum crmTypeEnum, CrmAuthEnum crmAuthEnum,List<Long> allUserIdList) {
         List<Long> authUserList = queryAuthUserList(crmTypeEnum, crmAuthEnum);
+        if (authUserList==null) return new ArrayList<>();
         authUserList.retainAll(allUserIdList);
         return authUserList;
     }

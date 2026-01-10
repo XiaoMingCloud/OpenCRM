@@ -8,7 +8,7 @@
             sum(deal_status) as dealCustomer
             FROM wk_crm_customer as ccc
             where left(ccc.address,INSTR(ccc.address, ',') - 1) like concat('%','${x}','%') and ccc.owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             and DATE_FORMAT(ccc.create_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -23,7 +23,7 @@
         LEFT JOIN wk_crm_customer_data as b on a.batch_id=b.batch_id
         and b.`name`= (select field_name from wk_crm_field where label = 2 and field_name = 'industry')
         where a.status !=3 and   a.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         <choose>
@@ -72,7 +72,7 @@
         LEFT JOIN wk_crm_customer_data as b on a.batch_id=b.batch_id
         and b.`name`= (select field_name from wk_crm_field where label = 2 and field_name = 'level')
         where a.status !=3 and  a.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         <choose>
@@ -121,7 +121,7 @@
         LEFT JOIN wk_crm_customer_data as b on a.batch_id=b.batch_id
         and b.`name`= (select field_name from wk_crm_field where label = 2 and field_name = 'source')
         where a.status !=3 and  a.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         <choose>
@@ -171,7 +171,7 @@
         WHERE
         d.check_status = 1
         and d.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         <choose>
@@ -219,7 +219,7 @@
         left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status in (1,10)
         and  cct.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(order_date,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -234,7 +234,7 @@
         left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status in (1,10)
         and  cct.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(return_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -249,7 +249,7 @@
         left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status != 7
         and  cct.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(order_date,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -265,7 +265,7 @@
         left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status = 1
         and  cct.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(order_date,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -281,7 +281,7 @@
         left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE cct.status != 3 and
         cct.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(cct.create_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -295,7 +295,7 @@
         LEFT JOIN wk_admin_user as cau on cau.user_id = cct.create_user_id
         left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE cct.create_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(cct.create_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -346,7 +346,7 @@
         left JOIN wk_admin_user cau on cau.user_id = v.create_user_id
         inner JOIN wk_admin_dept cad ON cad.dept_id = cau.dept_id
         WHERE cau.user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         GROUP BY cau.user_id
@@ -362,7 +362,7 @@
         WHERE if(ccr.activity_type = 2,c.status != 3,1=1)
         and ccr.type = 1  and
         ccr.create_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(ccr.create_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -379,7 +379,7 @@
         left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE a.type = 3 and
         coe.create_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and coe.examine_status = 1
@@ -393,7 +393,7 @@
         FROM
         (select sum(money) as money, owner_user_id from wk_crm_contract where check_status in ('1','10')
         and  owner_user_id in
-        <foreach collection="data.userIds" item="item">
+        <foreach collection="data.userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(order_date,'${data.sqlDateFormat}') between #{data.beginTime} and #{data.finalTime} group by owner_user_id) as cct
@@ -402,7 +402,7 @@
         left join ( select sum(x.achievement) as achievement,x.user_id from (
         <foreach collection="monthMap" item="x" separator="union all" >
             select ${x.month} as achievement,obj_id as user_id from wk_crm_achievement where obj_id in
-            <foreach collection="data.userIds" item="item">
+            <foreach collection="data.userIds" item="item"  open="(" close=")" separator=",">
                 #{item}
             </foreach>
             and year = #{x.year} and type = 3 and status = 1
@@ -414,28 +414,62 @@
     </select>
 
     <select id="receivablesRanKing1" resultType="com.alibaba.fastjson.JSONObject">
-        SELECT IFNULL(SUM(cct.money), 0) as money,(TRUNCATE ( IFNULL((IFNULL(SUM(cct.money), 0)/SUM(achievement)),0)*100 ,2)) as rate,
-        cau.realname,cau.user_id,cau.img,cad.name as structureName
+        SELECT
+        IFNULL(SUM(cct.money), 0) AS money,
+        TRUNCATE(
+        IFNULL(
+        (IFNULL(SUM(cct.money), 0) / IFNULL(SUM(y.achievement), 0)) * 100,
+        0
+        ),
+        2
+        ) AS rate,
+        cau.realname,
+        cau.user_id,
+        cau.img,
+        cad.name AS structureName
         FROM
-        (select sum(money) as money, owner_user_id from wk_crm_receivables where check_status in ('1','10')
-        and  owner_user_id in
-        <foreach collection="data.userIds" item="item">
+        (
+        SELECT
+        SUM(money) AS money,
+        owner_user_id
+        FROM wk_crm_receivables
+        WHERE check_status IN ('1', '10')
+        AND owner_user_id IN
+        <foreach collection="data.userIds" item="item" open="(" separator="," close=")">
             #{item}
         </foreach>
-        and DATE_FORMAT(return_time,'${data.sqlDateFormat}') between #{data.beginTime} and #{data.finalTime} group by owner_user_id) as cct
-        LEFT JOIN wk_admin_user as cau on cau.user_id = cct.owner_user_id
-        left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
-        left join ( select sum(x.achievement) as achievement,x.user_id from (
-        <foreach collection="monthMap" item="x" separator="union all" >
-            select ${x.month} as achievement,obj_id as user_id from wk_crm_achievement where obj_id in
-            <foreach collection="data.userIds" item="item">
+        AND DATE_FORMAT(return_time, '${data.sqlDateFormat}')
+        BETWEEN #{data.beginTime} AND #{data.finalTime}
+        GROUP BY owner_user_id
+        ) cct
+        LEFT JOIN wk_admin_user cau
+        ON cau.user_id = cct.owner_user_id
+        LEFT JOIN wk_admin_dept cad
+        ON cad.dept_id = cau.dept_id
+        LEFT JOIN (
+        SELECT
+        SUM(t.achievement) AS achievement,
+        t.user_id
+        FROM (
+        <foreach collection="monthMap" item="x" separator="union all">
+            SELECT
+            ${x.month} AS achievement,
+            obj_id AS user_id
+            FROM wk_crm_achievement
+            WHERE obj_id IN
+            <foreach collection="data.userIds" item="item" open="(" separator="," close=")">
                 #{item}
             </foreach>
-            and year = #{x.year} and type = 3 and status = 2
+            AND year = #{x.year}
+            AND type = 3
+            AND status = 2
         </foreach>
-        ) as x group by user_id) as y ON y.user_id = cct.owner_user_id
-        where 1=1
+        ) t
+        GROUP BY t.user_id
+        ) y
+        ON y.user_id = cct.owner_user_id
         GROUP BY cct.owner_user_id
         ORDER BY money DESC
     </select>
+
 </mapper>

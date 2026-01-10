@@ -9,7 +9,8 @@ public enum SystemCodeEnum implements ResultCode {
     //系统响应成功
     SYSTEM_OK(0, "success"),
     //未捕获的错误
-    SYSTEM_ERROR(500, "网络错误，请稍候再试"),
+    //todo 待完善
+    SYSTEM_ERROR(500, "为网络错误"),
 
     SYSTEM_NOT_LOGIN(302, "请先登录！"),
     //拒绝访问

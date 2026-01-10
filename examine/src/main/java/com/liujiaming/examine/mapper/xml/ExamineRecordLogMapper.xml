@@ -24,7 +24,7 @@
                 </if>
                 AND (
                     t.examine_user_id = #{userId} OR t.examine_role_id IN
-                    <foreach collection="roleIds" item="item">
+                    <foreach collection="roleIds" item="item"  open="(" close=")" separator=",">
                         #{item}
                     </foreach>
                 )
@@ -71,7 +71,7 @@
             </if>
             AND (
             t.examine_user_id = #{userId} OR t.examine_role_id IN
-                <foreach collection="roleIds" item="item">
+                <foreach collection="roleIds" item="item"  open="(" close=")" separator=",">
                     #{item}
                 </foreach>
             )

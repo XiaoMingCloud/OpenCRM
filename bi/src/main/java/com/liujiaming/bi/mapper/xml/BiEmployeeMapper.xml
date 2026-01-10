@@ -23,12 +23,12 @@
             (select count(contract_id)
             from wk_crm_contract
             where DATE_FORMAt(order_date,'%Y%m') = ${x-100} and check_status = 1  and owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>) as lastYear
             from wk_crm_contract
             where DATE_FORMAT(order_date,'%Y%m') = ${x} and check_status in (1,10) and owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
         </foreach>
@@ -49,18 +49,18 @@
                 </otherwise>
             </choose>
             and check_status in (1,10) and owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>) as lastMonth,
             (select IFNULL(SUM(money),0)
             from wk_crm_contract
             where DATE_FORMAt(order_date,'%Y%m') = ${x-100} and check_status in (1,10) and owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>) as lastYear
             from wk_crm_contract
             where DATE_FORMAT(order_date,'%Y%m') = ${x} and check_status in (1,10) and owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
         </foreach>
@@ -81,18 +81,18 @@
                 </otherwise>
             </choose>
             and check_status in (1,10) and owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>) as lastMonth,
             (select IFNULL(SUM(money),0)
             from wk_crm_receivables
             where DATE_FORMAt(return_time,'%Y%m') = ${x-100} and check_status in (1,10)  and owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>) as lastYear
             from wk_crm_receivables
             where DATE_FORMAT(return_time,'%Y%m') = ${x} and check_status in (1,10) and owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
         </foreach>
@@ -110,7 +110,7 @@
             from wk_crm_contract as a
             where DATE_FORMAT(a.order_date,#{sqlDateFormat} between #{beginTime} and #{finalTime})
             and a.check_status = 1 and a.owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             ) as x GROUP BY x.type
@@ -127,7 +127,7 @@
         where DATE_FORMAT(a.order_date,#{sqlDateFormat}) between #{beginTime} and #{finalTime} and a.check_status = 1
         <if test="userIds.size()>0">
             and a.owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
         </if>
@@ -139,14 +139,14 @@
             (
             SELECT IFNULL(sum(b.invoice_money),0) FROM wk_crm_invoice as b WHERE b.check_status in (1,10) and b.real_invoice_date BETWEEN #{startTime} and #{endTime}
             and b.owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
              ) as invoiceMoney,
             (
             SELECT IFNULL(sum(c.money),0) FROM wk_crm_receivables as c WHERE c.check_status in (1,10) and c.return_time BETWEEN #{startTime} and #{endTime}
             and c.owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             ) as receivablesMoney
@@ -163,7 +163,7 @@
         LEFT JOIN wk_crm_receivables as b on a.contract_id = b.contract_id and b.check_status in (1,10)
         WHERE a.check_status in (1,10) and a.real_invoice_date BETWEEN #{startTime} and #{endTime}
         and a.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         ) as invoice,(
@@ -175,7 +175,7 @@
         LEFT JOIN wk_crm_invoice as b on a.contract_id = b.contract_id
         WHERE a.check_status in (1,10) and a.return_time BETWEEN #{startTime} and #{endTime}
         and a.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         ) as receivables

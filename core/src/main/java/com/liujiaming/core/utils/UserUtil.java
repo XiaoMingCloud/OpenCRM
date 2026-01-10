@@ -123,11 +123,33 @@ public class UserUtil {
     /**
      * 判断是不是超级管理员
      * @return
-     */
+     */public static boolean isAdmin() {
 
-    public static boolean isAdmin() {
         UserInfo userInfo = getUser();
-        return userInfo.getUserId().equals(userInfo.getSuperUserId()) || userInfo.getRoles().contains(userInfo.getSuperRoleId());
+
+
+        if (Objects.equals(userInfo,null)){
+
+        }
+
+        if (userInfo == null) {
+            return false;
+        }
+
+        boolean isSuperUser = false;
+        boolean hasSuperRole = false;
+
+        // 判断 userId
+        if (userInfo.getUserId() != null && userInfo.getSuperUserId() != null) {
+            isSuperUser = userInfo.getUserId().equals(userInfo.getSuperUserId());
+        }
+
+        // 判断角色
+        if (userInfo.getRoles() != null && userInfo.getSuperRoleId() != null) {
+            hasSuperRole = userInfo.getRoles().contains(userInfo.getSuperRoleId());
+        }
+
+        return isSuperUser || hasSuperRole;
     }
 
     /**

@@ -341,7 +341,7 @@
         end) as 'crmTypeName'
         from wk_crm_activity as a
         where a.create_user_id in
-        <foreach collection="data.userIds" item="item">
+        <foreach collection="data.userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and a.status = 1

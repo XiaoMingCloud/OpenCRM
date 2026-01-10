@@ -28,7 +28,7 @@
         cr.owner_user_id = hu.user_id
         )
         WHERE owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and (DATE_FORMAT(cr.create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
@@ -113,7 +113,7 @@
         FROM
         `wk_call_record`
         WHERE owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime}

@@ -42,63 +42,106 @@
     <select id="customerRecordStats" resultType="com.alibaba.fastjson.JSONObject">
         <foreach collection="timeList" item="x" separator="union all">
             select '${x}' as type,
-            IFNULL((select count(1)
+            IFNULL((
+            select count(1)
             from wk_crm_activity a
             left join wk_crm_customer c on a.activity_type_id = c.customer_id
-            where if(a.activity_type = 2,c.status != 3,1=1) and DATE_FORMAT(a.create_time,'${sqlDateFormat}') = ${x} and a.type = 1 and a.create_user_id in
-            <foreach collection="userIds" item="item">
+            where if(a.activity_type = 2, c.status != 3, 1 = 1)
+            and DATE_FORMAT(a.create_time,'${sqlDateFormat}') = ${x}
+            and a.type = 1
+            and a.create_user_id in
+            <foreach collection="userIds"
+                     item="item"
+                     open="("
+                     close=")"
+                     separator=",">
                 #{item}
             </foreach>
-            ),0) as recordCount,
-            (SELECT count(v.customer_id) from (SELECT a.activity_type_id as customer_id
+            ), 0) as recordCount,
+
+            (
+            SELECT count(v.customer_id)
+            FROM (
+            SELECT a.activity_type_id as customer_id
             FROM wk_crm_activity a
             left join wk_crm_customer c on a.activity_type_id = c.customer_id
-            WHERE c.status != 3 and a.activity_type = 2
-            AND a.type = 1
-            AND DATE_FORMAT(a.create_time, '${sqlDateFormat}') = ${x}
-            AND a.create_user_id in
-            <foreach collection="userIds" item="item">
+            WHERE c.status != 3
+            and a.activity_type = 2
+            and a.type = 1
+            and DATE_FORMAT(a.create_time, '${sqlDateFormat}') = ${x}
+            and a.create_user_id in
+            <foreach collection="userIds"
+                     item="item"
+                     open="("
+                     close=")"
+                     separator=",">
                 #{item}
             </foreach>
+
             union
+
             SELECT a.customer_id
             FROM wk_crm_leads a
-            LEFT JOIN wk_crm_activity b ON a.leads_id = b.activity_type_id
+            LEFT JOIN wk_crm_activity b
+            ON a.leads_id = b.activity_type_id
             AND activity_type = 1
             AND type = 1
             left join wk_crm_customer c on b.activity_type_id = c.customer_id
-            WHERE c.status != 3 and DATE_FORMAT(b.create_time, '${sqlDateFormat}') = ${x}
-            AND b.create_user_id in
-            <foreach collection="userIds" item="item">
+            WHERE c.status != 3
+            and DATE_FORMAT(b.create_time, '${sqlDateFormat}') = ${x}
+            and b.create_user_id in
+            <foreach collection="userIds"
+                     item="item"
+                     open="("
+                     close=")"
+                     separator=",">
                 #{item}
             </foreach>
+
             union
+
             SELECT a.customer_id
             FROM wk_crm_contacts a
-            LEFT JOIN wk_crm_activity b ON a.contacts_id = b.activity_type_id
+            LEFT JOIN wk_crm_activity b
+            ON a.contacts_id = b.activity_type_id
             AND activity_type = 3
             AND type = 1
             left join wk_crm_customer c on b.activity_type_id = c.customer_id
-            WHERE c.status != 3 and DATE_FORMAT(b.create_time, '${sqlDateFormat}') = ${x}
-            AND b.create_user_id in
-            <foreach collection="userIds" item="item">
+            WHERE c.status != 3
+            and DATE_FORMAT(b.create_time, '${sqlDateFormat}') = ${x}
+            and b.create_user_id in
+            <foreach collection="userIds"
+                     item="item"
+                     open="("
+                     close=")"
+                     separator=",">
                 #{item}
             </foreach>
+
             union
+
             SELECT a.customer_id
             FROM wk_crm_business a
-            LEFT JOIN wk_crm_activity b ON a.business_id = b.activity_type_id
+            LEFT JOIN wk_crm_activity b
+            ON a.business_id = b.activity_type_id
             AND activity_type = 5
             AND type = 1
-            AND b.create_user_id in
-            <foreach collection="userIds" item="item">
+            left join wk_crm_customer c on b.activity_type_id = c.customer_id
+            WHERE c.status != 3
+            and DATE_FORMAT(b.create_time, '${sqlDateFormat}') = ${x}
+            and b.create_user_id in
+            <foreach collection="userIds"
+                     item="item"
+                     open="("
+                     close=")"
+                     separator=",">
                 #{item}
             </foreach>
-            left join wk_crm_customer c on b.activity_type_id = c.customer_id
-            WHERE c.status != 3 and DATE_FORMAT(b.create_time, '${sqlDateFormat}') = ${x}
-            ) as v) AS customerCount
+            ) as v
+            ) as customerCount
         </foreach>
     </select>
+
     
     <select id="customerRecordInfo" resultType="com.alibaba.fastjson.JSONObject">
         select
@@ -148,41 +191,59 @@
         </foreach>
         GROUP BY cau.user_id
     </select>
-    
+
     <select id="customerRecordCategoryStats" resultType="com.alibaba.fastjson.JSONObject">
-        select a.category,IFNULL(count(a.activity_id),0) as recordNum,
-        TRUNCATE(IFNULL(count(a.activity_id)*100/(select count(*) from wk_crm_activity a
-        left join wk_crm_customer c on a.activity_type_id = c.customer_id
-        where c.status != 3 and a.type = 1
-        and DATE_FORMAT(a.create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime}
-        and a.create_user_id in
-        <foreach collection="userIds" item="item">
-            #{item}
-        </foreach>
-        ),0),2) as proportion
+        select
+        a.category,
+        IFNULL(count(a.activity_id),0) as recordNum,
+        TRUNCATE(
+        IFNULL(
+        count(a.activity_id)*100 / (
+        select count(*)
         from wk_crm_activity a
         left join wk_crm_customer c on a.activity_type_id = c.customer_id
-        where c.status != 3 and a.type = 1 and DATE_FORMAT(a.create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime}
+        where c.status != 3
+        and a.type = 1
+        and DATE_FORMAT(a.create_time, #{sqlDateFormat}) between #{beginTime} and #{finalTime}
         and a.create_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        ), 0
+        ), 2
+        ) as proportion
+        from wk_crm_activity a
+        left join wk_crm_customer c on a.activity_type_id = c.customer_id
+        where c.status != 3
+        and a.type = 1
+        and DATE_FORMAT(a.create_time, #{sqlDateFormat}) between #{beginTime} and #{finalTime}
+        and a.create_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         group by a.category
     </select>
 
+
     <select id="customerConversionStats" resultType="com.alibaba.fastjson.JSONObject">
         SELECT
         <foreach collection="timeList" item="x" separator=",">
-            TRUNCATE (ifnull(count(DATE_FORMAT(create_time, #{sqlDateFormat} ) = '${x}' and deal_status = 1 or null),0)*100/ifnull(count(DATE_FORMAT(create_time, #{sqlDateFormat} ) = '${x}' or null),0),2) as '${x}'
+            TRUNCATE(
+            IFNULL(
+            SUM(CASE WHEN DATE_FORMAT(create_time, #{sqlDateFormat}) = #{x} AND deal_status = 1 THEN 1 ELSE 0 END)
+            * 100 /
+            NULLIF(SUM(CASE WHEN DATE_FORMAT(create_time, #{sqlDateFormat}) = #{x} THEN 1 ELSE 0 END), 0),
+            0), 2
+            ) AS #{x}
         </foreach>
-        FROM
-        wk_crm_customer
+        FROM wk_crm_customer
         WHERE owner_user_id IN
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
-        and status != 3
+        AND status != 3
     </select>
+
 
     <select id="customerConversionInfo" resultType="com.alibaba.fastjson.JSONObject">
         select a.customer_name,
@@ -199,7 +260,7 @@
         left join wk_admin_user as d on a.owner_user_id = d.user_id
         where DATE_FORMAT(a.create_time,#{sqlDateFormat}) = #{time} and b.check_status != 7
         and a.deal_status = 1 and a.owner_user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and a.status != 3
@@ -223,7 +284,7 @@
             where c.status != 3
             and DATE_FORMAT(a.create_time,'${sqlDateFormat}') = ${x}
             and a.type = 9 and a.pre_owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
         </foreach>
@@ -243,7 +304,7 @@
         and a.type = 9 and a.post_owner_user_id = a.user_id) as receiveNum
         from wk_admin_user as a left join wk_admin_dept as b on a.dept_id = b.dept_id
         where user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
     </select>
@@ -263,7 +324,7 @@
             AND (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
             AND deal_status = 1
             AND owner_user_id IN
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
         ) t
@@ -289,7 +350,7 @@
             from wk_crm_customer
             where DATE_FORMAT(create_time,'${entity.sqlDateFormat}') between #{entity.beginTime} and #{entity.finalTime}
             and deal_status = 1 and owner_user_id in
-            <foreach collection="entity.userIds" item="item">
+            <foreach collection="entity.userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             and address like '%${x}%'
@@ -305,7 +366,7 @@
             left join wk_crm_contract_product as c on b.contract_id = c.contract_id
             where DATE_FORMAT(a.create_time,'${entity.sqlDateFormat}') between #{entity.beginTime} and #{entity.finalTime}
             and a.deal_status = 1 and a.owner_user_id in
-            <foreach collection="entity.userIds" item="item">
+            <foreach collection="entity.userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             and c.product_id = ${x.id}
@@ -341,7 +402,7 @@
             left join wk_crm_return_visit_data as e on a.batch_id = e.batch_id and e.field_id = #{fieldId}
             where d.status != 3 and DATE_FORMAT(b.order_date,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
             and d.product_id = #{x.id} and a.owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             ) as z

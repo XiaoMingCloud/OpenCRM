@@ -80,7 +80,6 @@ public class OaCalendarTypeController {
         return Result.ok(calendarTypeList);
     }
 
-    //todo 没搞明白
     @PostMapping("/updateTypeUser")
     @ApiOperation("修改用户展示的日程类型")
     public Result updateTypeUser(@RequestBody UpdateTypeUserBO updateTypeUserBO) {

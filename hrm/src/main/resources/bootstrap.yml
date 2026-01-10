@@ -15,7 +15,7 @@ spring:
       discovery:
         enabled: true
         server-addr: 100.75.29.25:8848
-        ip: ${SERVICE_IP}
+        ip: ${SERVICE_IP:100.75.176.55}
     sentinel:
       filter:
         enabled: false

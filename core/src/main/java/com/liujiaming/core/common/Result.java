@@ -7,7 +7,7 @@ import java.io.Serializable;
 import java.util.Objects;
 
 /**
- * 返回数据
+ * 返回数据统一封装
  * @param <T>
  */
 
