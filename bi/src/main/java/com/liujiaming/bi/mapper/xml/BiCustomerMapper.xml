@@ -10,7 +10,7 @@
             from wk_crm_customer as a
             where DATE_FORMAT(a.create_time, #{sqlDateFormat}) between #{beginTime} and #{finalTime}
             and a.owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             and a.status != 3
@@ -50,11 +50,7 @@
             and DATE_FORMAT(a.create_time,'${sqlDateFormat}') = ${x}
             and a.type = 1
             and a.create_user_id in
-            <foreach collection="userIds"
-                     item="item"
-                     open="("
-                     close=")"
-                     separator=",">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             ), 0) as recordCount,
@@ -70,11 +66,7 @@
             and a.type = 1
             and DATE_FORMAT(a.create_time, '${sqlDateFormat}') = ${x}
             and a.create_user_id in
-            <foreach collection="userIds"
-                     item="item"
-                     open="("
-                     close=")"
-                     separator=",">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
 
@@ -90,11 +82,7 @@
             WHERE c.status != 3
             and DATE_FORMAT(b.create_time, '${sqlDateFormat}') = ${x}
             and b.create_user_id in
-            <foreach collection="userIds"
-                     item="item"
-                     open="("
-                     close=")"
-                     separator=",">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
 
@@ -110,11 +98,7 @@
             WHERE c.status != 3
             and DATE_FORMAT(b.create_time, '${sqlDateFormat}') = ${x}
             and b.create_user_id in
-            <foreach collection="userIds"
-                     item="item"
-                     open="("
-                     close=")"
-                     separator=",">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
 
@@ -130,11 +114,7 @@
             WHERE c.status != 3
             and DATE_FORMAT(b.create_time, '${sqlDateFormat}') = ${x}
             and b.create_user_id in
-            <foreach collection="userIds"
-                     item="item"
-                     open="("
-                     close=")"
-                     separator=",">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             ) as v
@@ -186,7 +166,7 @@
         ) as v
         left JOIN wk_admin_user cau on cau.user_id = v.create_user_id
         WHERE cau.user_id in
-        <foreach collection="userIds" item="item">
+        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         GROUP BY cau.user_id
@@ -230,9 +210,9 @@
         <foreach collection="timeList" item="x" separator=",">
             TRUNCATE(
             IFNULL(
-            SUM(CASE WHEN DATE_FORMAT(create_time, #{sqlDateFormat}) = #{x} AND deal_status = 1 THEN 1 ELSE 0 END)
+            SUM(CASE WHEN CAST(DATE_FORMAT(create_time, #{sqlDateFormat}) AS UNSIGNED) = #{x} AND deal_status = 1 THEN 1 ELSE 0 END)
             * 100 /
-            NULLIF(SUM(CASE WHEN DATE_FORMAT(create_time, #{sqlDateFormat}) = #{x} THEN 1 ELSE 0 END), 0),
+            NULLIF(SUM(CASE WHEN CAST(DATE_FORMAT(create_time, #{sqlDateFormat}) AS UNSIGNED) = #{x} THEN 1 ELSE 0 END), 0),
             0), 2
             ) AS #{x}
         </foreach>
@@ -243,7 +223,6 @@
         </foreach>
         AND status != 3
     </select>
-
 
     <select id="customerConversionInfo" resultType="com.alibaba.fastjson.JSONObject">
         select a.customer_name,
@@ -276,7 +255,7 @@
             where c.status != 3
             and DATE_FORMAT(a.create_time,'${sqlDateFormat}') = ${x}
             and a.type = 9 and a.post_owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>) as receiveNum
             from wk_crm_owner_record a

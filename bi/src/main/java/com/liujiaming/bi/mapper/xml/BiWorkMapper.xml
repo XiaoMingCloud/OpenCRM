@@ -17,7 +17,7 @@
     <select id="examineStatistics" resultType="com.alibaba.fastjson.JSONObject">
         SELECT
         a.user_id,a.username,a.realname,a.img
-        <foreach collection="categorys" item="item">
+        <foreach collection="categorys" item="item" open="(" close=")" separator=",">
             ,COUNT(case when b.category_id=#{item.examineId} then 1 end) as count_${item.examineId}
         </foreach>
         FROM
@@ -29,7 +29,7 @@
             #{item}
         </foreach>
         and b.category_id in
-        <foreach collection="categorys" item="item">
+        <foreach collection="categorys" item="item" open="(" close=")" separator=",">
             #{item.examineId}
         </foreach>
         and b.examine_status = 1

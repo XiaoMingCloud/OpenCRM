@@ -58,7 +58,7 @@
             status = 1
             AND (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
             AND owner_user_id IN
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             ) t

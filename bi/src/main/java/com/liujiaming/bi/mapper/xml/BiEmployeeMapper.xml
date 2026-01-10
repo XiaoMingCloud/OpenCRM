@@ -17,7 +17,7 @@
                 </otherwise>
             </choose>
             and check_status in (1,10) and owner_user_id in
-            <foreach collection="userIds" item="item">
+            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>) as lastMonth,
             (select count(contract_id)
