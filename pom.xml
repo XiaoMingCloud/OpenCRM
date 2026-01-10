@@ -21,8 +21,8 @@
         <module>job</module>
         <module>examine</module>
         <module>hrm</module>
-        <module>springboot_admin</module>
-        <module>sentinel_token-service</module>
+        <module>systemMonitor</module>
+        <module>sentinelTokenService</module>
     </modules>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

@@ -8,8 +8,8 @@
         <artifactId>opencrm</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
-    <groupId>org.example</groupId>
-    <artifactId>sentinel_token-service</artifactId>
+    <groupId>com.liujiaming</groupId>
+    <artifactId>open-sentinel_token-service</artifactId>
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
@@ -20,7 +20,6 @@
         <dependency>
             <groupId>com.alibaba.csp</groupId>
             <artifactId>sentinel-cluster-server-default</artifactId>
-
         </dependency>
     </dependencies>
 
