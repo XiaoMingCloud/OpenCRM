@@ -3,8 +3,8 @@
 <mapper namespace="com.liujiaming.hrm.mapper.HrmEmployeeContactsMapper">
 
     <select id="verifyUnique" resultType="java.lang.Integer">
-        select count(1) from wk_hrm_employee_contacts a
-        left join wk_hrm_employee b on a.employee_id = b.employee_id
+        select count(1) from xiaomingcloud_hrm_employee_contacts a
+        left join xiaomingcloud_hrm_employee b on a.employee_id = b.employee_id
         where b.is_del = 0 and ${fieldName} = #{value}
         <if test="contactsId != null">
             and a.contacts_id != #{contactsId}

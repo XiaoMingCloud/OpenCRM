@@ -24,7 +24,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_employee_certificate")
+@TableName("xiaomingcloud_hrm_employee_certificate")
 @ApiModel(value="HrmEmployeeCertificate对象", description="员工证书")
 @RangeValidated
 public class HrmEmployeeCertificate implements Serializable {

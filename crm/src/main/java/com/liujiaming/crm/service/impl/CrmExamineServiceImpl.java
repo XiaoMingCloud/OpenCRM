@@ -101,7 +101,7 @@ public class CrmExamineServiceImpl extends BaseServiceImpl<CrmExamineMapper, Crm
         crmExamine.setUpdateTime(new Date());
         if (crmExamine.getExamineId() == null) {
             //添加
-//            select * from wk_admin_examine where  category_type = ? and status = 1 order by update_time desc limit 1
+//            select * from xiaomingcloud_admin_examine where  category_type = ? and status = 1 order by update_time desc limit 1
             CrmExamine examine = lambdaQuery().eq(CrmExamine::getCategoryType, crmExamine.getCategoryType()).eq(CrmExamine::getStatus, 1)
                     .orderByDesc(CrmExamine::getUpdateTime).last("limit 1").one();
             if (examine != null) {
@@ -122,7 +122,7 @@ public class CrmExamineServiceImpl extends BaseServiceImpl<CrmExamineMapper, Crm
             crmExamine.setExamineId(null);
             crmExamine.setStatus(1);
             save(crmExamine);
-//            String name = Db.queryStr("select name from wk_admin_examine where examine_id = ?", examine.getExamineId());
+//            String name = Db.queryStr("select name from xiaomingcloud_admin_examine where examine_id = ?", examine.getExamineId());
 //            adminLogUtil.updateObjectLog(examine, adminExamine, AdminModelEnum.CRM_EXAMINE, "crmExamine", name);
         }
         if (crmExamine.getExamineType() == 1) {

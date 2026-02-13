@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_event_update_record")
+@TableName("xiaomingcloud_oa_event_update_record")
 @ApiModel(value="OaEventUpdateRecord对象", description="日程表")
 public class OaEventUpdateRecord implements Serializable {
 

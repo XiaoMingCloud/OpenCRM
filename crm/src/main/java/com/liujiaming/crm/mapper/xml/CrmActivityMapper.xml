@@ -11,49 +11,49 @@
                         a.activity_type = 2 and a.activity_type_id = #{activityTypeId}
                     </when>
                     <when test="activityType == 3">
-                        a.activity_type = 3 and a.activity_type_id in (select contacts_id from `wk_crm_contacts` where customer_id = #{activityTypeId})
+                        a.activity_type = 3 and a.activity_type_id in (select contacts_id from `xiaomingcloud_crm_contacts` where customer_id = #{activityTypeId})
                     </when>
                     <when test="activityType == 5">
-                        a.activity_type = 5 and a.activity_type_id in (select business_id from `wk_crm_business` where customer_id = #{activityTypeId})
+                        a.activity_type = 5 and a.activity_type_id in (select business_id from `xiaomingcloud_crm_business` where customer_id = #{activityTypeId})
                     </when>
                     <when test="activityType == 6">
-                        a.activity_type = 6 and a.activity_type_id in (select contract_id from `wk_crm_contract` where customer_id = #{activityTypeId}) and a.type = 2
+                        a.activity_type = 6 and a.activity_type_id in (select contract_id from `xiaomingcloud_crm_contract` where customer_id = #{activityTypeId}) and a.type = 2
                     </when>
                     <when test="activityType == 7">
-                        a.activity_type = 7 and a.activity_type_id in (select receivables_id from `wk_crm_receivables` where customer_id = #{activityTypeId}) and a.type = 2
+                        a.activity_type = 7 and a.activity_type_id in (select receivables_id from `xiaomingcloud_crm_receivables` where customer_id = #{activityTypeId}) and a.type = 2
                     </when>
                     <when test="activityType == 8">
-                        a.activity_type = 8 and a.activity_type_id in (select log_id from `wk_oa_log_relation` where find_in_set(#{activityTypeId},customer_ids))
+                        a.activity_type = 8 and a.activity_type_id in (select log_id from `xiaomingcloud_oa_log_relation` where find_in_set(#{activityTypeId},customer_ids))
                     </when>
                     <when test="activityType == 9">
-                        a.activity_type = 9 and a.activity_type_id in (select examine_id from `wk_oa_examine_relation` where find_in_set(#{activityTypeId},customer_ids))
+                        a.activity_type = 9 and a.activity_type_id in (select examine_id from `xiaomingcloud_oa_examine_relation` where find_in_set(#{activityTypeId},customer_ids))
                     </when>
                     <when test="activityType == 10">
-                        a.activity_type = 10 and a.activity_type_id in (select event_id from `wk_oa_event_relation` where find_in_set(#{activityTypeId},customer_ids))
+                        a.activity_type = 10 and a.activity_type_id in (select event_id from `xiaomingcloud_oa_event_relation` where find_in_set(#{activityTypeId},customer_ids))
                     </when>
                     <when test="activityType == 11">
-                        a.activity_type = 11 and a.activity_type_id in (select task_id from `wk_work_task_relation` where find_in_set(#{activityTypeId},customer_ids))
+                        a.activity_type = 11 and a.activity_type_id in (select task_id from `xiaomingcloud_work_task_relation` where find_in_set(#{activityTypeId},customer_ids))
                     </when>
                     <otherwise>
-<!--                        (a.activity_type = 1 and a.activity_type_id in (select leads_id from `wk_crm_leads` where customer_id = #{activityTypeId} ))-->
+<!--                        (a.activity_type = 1 and a.activity_type_id in (select leads_id from `xiaomingcloud_crm_leads` where customer_id = #{activityTypeId} ))-->
 <!--                        or-->
                         (a.activity_type = 2 and a.activity_type_id = #{activityTypeId})
                         or
-                        (a.activity_type = 3 and a.activity_type_id in (select contacts_id from `wk_crm_contacts` where customer_id = #{activityTypeId} ))
+                        (a.activity_type = 3 and a.activity_type_id in (select contacts_id from `xiaomingcloud_crm_contacts` where customer_id = #{activityTypeId} ))
                         or
-                        (a.activity_type = 5 and a.activity_type_id in (select business_id from `wk_crm_business` where customer_id = #{activityTypeId} ))
+                        (a.activity_type = 5 and a.activity_type_id in (select business_id from `xiaomingcloud_crm_business` where customer_id = #{activityTypeId} ))
                         or
-                        (a.activity_type = 6 and a.activity_type_id in (select contract_id from `wk_crm_contract` where customer_id = #{activityTypeId} ) and a.type = 2)
+                        (a.activity_type = 6 and a.activity_type_id in (select contract_id from `xiaomingcloud_crm_contract` where customer_id = #{activityTypeId} ) and a.type = 2)
                         or
-                        (a.activity_type = 7 and a.activity_type_id in (select receivables_id from `wk_crm_receivables` where customer_id = #{activityTypeId} ) and a.type = 2)
+                        (a.activity_type = 7 and a.activity_type_id in (select receivables_id from `xiaomingcloud_crm_receivables` where customer_id = #{activityTypeId} ) and a.type = 2)
                         or
-                        (a.activity_type = 8 and a.activity_type_id in (select log_id from `wk_oa_log_relation` where find_in_set(#{activityTypeId},customer_ids) ))
+                        (a.activity_type = 8 and a.activity_type_id in (select log_id from `xiaomingcloud_oa_log_relation` where find_in_set(#{activityTypeId},customer_ids) ))
                         or
-                        (a.activity_type = 9 and a.activity_type_id in (select examine_id from `wk_oa_examine_relation` where find_in_set(#{activityTypeId},customer_ids) ))
+                        (a.activity_type = 9 and a.activity_type_id in (select examine_id from `xiaomingcloud_oa_examine_relation` where find_in_set(#{activityTypeId},customer_ids) ))
                         or
-                        (a.activity_type = 10 and a.activity_type_id in (select event_id from `wk_oa_event_relation` where find_in_set(#{activityTypeId},customer_ids) ))
+                        (a.activity_type = 10 and a.activity_type_id in (select event_id from `xiaomingcloud_oa_event_relation` where find_in_set(#{activityTypeId},customer_ids) ))
                         or
-                        (a.activity_type = 11 and a.activity_type_id in (select task_id from `wk_work_task_relation` where find_in_set(#{activityTypeId},customer_ids) ))
+                        (a.activity_type = 11 and a.activity_type_id in (select task_id from `xiaomingcloud_work_task_relation` where find_in_set(#{activityTypeId},customer_ids) ))
                     </otherwise>
                 </choose>
                 )
@@ -62,35 +62,35 @@
                 and (
                 <choose>
                     <when test="activityType == 2">
-                        a.activity_type = 2 and a.activity_id in (select activity_id from `wk_crm_activity_relation` where type = 3 and type_id = #{activityTypeId} )
+                        a.activity_type = 2 and a.activity_id in (select activity_id from `xiaomingcloud_crm_activity_relation` where type = 3 and type_id = #{activityTypeId} )
                     </when>
                     <when test="activityType == 3">
                         a.activity_type = 3 and a.activity_type_id = #{activityTypeId}
                     </when>
                     <when test="activityType == 8">
-                        a.activity_type = 8 and a.activity_type_id in (select log_id from `wk_oa_log_relation` where find_in_set(#{activityTypeId},contacts_ids) )
+                        a.activity_type = 8 and a.activity_type_id in (select log_id from `xiaomingcloud_oa_log_relation` where find_in_set(#{activityTypeId},contacts_ids) )
                     </when>
                     <when test="activityType == 9">
-                        a.activity_type = 9 and a.activity_type_id in (select examine_id from `wk_oa_examine_relation` where find_in_set(#{activityTypeId},contacts_ids) )
+                        a.activity_type = 9 and a.activity_type_id in (select examine_id from `xiaomingcloud_oa_examine_relation` where find_in_set(#{activityTypeId},contacts_ids) )
                     </when>
                     <when test="activityType == 10">
-                        a.activity_type = 10 and a.activity_type_id in (select event_id from `wk_oa_event_relation` where find_in_set(#{activityTypeId},contacts_ids) )
+                        a.activity_type = 10 and a.activity_type_id in (select event_id from `xiaomingcloud_oa_event_relation` where find_in_set(#{activityTypeId},contacts_ids) )
                     </when>
                     <when test="activityType == 11">
-                        a.activity_type = 11 and a.activity_type_id in (select task_id from `wk_work_task_relation` where find_in_set(#{activityTypeId},contacts_ids) )
+                        a.activity_type = 11 and a.activity_type_id in (select task_id from `xiaomingcloud_work_task_relation` where find_in_set(#{activityTypeId},contacts_ids) )
                     </when>
                     <otherwise>
-                        (a.activity_type = 2 and a.activity_id in (select activity_id from `wk_crm_activity_relation` where type = 3 and type_id = #{activityTypeId} ))
+                        (a.activity_type = 2 and a.activity_id in (select activity_id from `xiaomingcloud_crm_activity_relation` where type = 3 and type_id = #{activityTypeId} ))
                         or
                         (a.activity_type = 3 and a.activity_type_id = #{activityTypeId})
                         or
-                        (a.activity_type = 8 and a.activity_type_id in (select log_id from `wk_oa_log_relation` where find_in_set(#{activityTypeId},contacts_ids) ))
+                        (a.activity_type = 8 and a.activity_type_id in (select log_id from `xiaomingcloud_oa_log_relation` where find_in_set(#{activityTypeId},contacts_ids) ))
                         or
-                        (a.activity_type = 9 and a.activity_type_id in (select examine_id from `wk_oa_examine_relation` where find_in_set(#{activityTypeId},contacts_ids) ))
+                        (a.activity_type = 9 and a.activity_type_id in (select examine_id from `xiaomingcloud_oa_examine_relation` where find_in_set(#{activityTypeId},contacts_ids) ))
                         or
-                        (a.activity_type = 10 and a.activity_type_id in (select event_id from `wk_oa_event_relation` where find_in_set(#{activityTypeId},contacts_ids) ))
+                        (a.activity_type = 10 and a.activity_type_id in (select event_id from `xiaomingcloud_oa_event_relation` where find_in_set(#{activityTypeId},contacts_ids) ))
                         or
-                        (a.activity_type = 11 and a.activity_type_id in (select task_id from `wk_work_task_relation` where find_in_set(#{activityTypeId},contacts_ids) ))
+                        (a.activity_type = 11 and a.activity_type_id in (select task_id from `xiaomingcloud_work_task_relation` where find_in_set(#{activityTypeId},contacts_ids) ))
                     </otherwise>
                 </choose>
                 )
@@ -99,45 +99,45 @@
                 and (
                 <choose>
                     <when test="activityType == 2">
-                        a.activity_type = 2 and a.activity_id in (select activity_id from `wk_crm_activity_relation` where type = 5 and type_id = #{activityTypeId} )
+                        a.activity_type = 2 and a.activity_id in (select activity_id from `xiaomingcloud_crm_activity_relation` where type = 5 and type_id = #{activityTypeId} )
                     </when>
                     <when test="activityType == 5">
                         a.activity_type = 5 and a.activity_type_id = #{activityTypeId}
                     </when>
                     <when test="activityType == 6">
-                        a.activity_type = 6 and a.activity_type_id in (select contract_id from `wk_crm_contract` where business_id = #{activityTypeId} ) and a.type = 2
+                        a.activity_type = 6 and a.activity_type_id in (select contract_id from `xiaomingcloud_crm_contract` where business_id = #{activityTypeId} ) and a.type = 2
                     </when>
                     <when test="activityType == 7">
-                        a.activity_type = 7 and a.activity_type_id in (select receivables_id from `wk_crm_receivables` where contract_id in (select contract_id from `wk_crm_contract` where business_id = #{activityTypeId} ) ) and a.type = 2
+                        a.activity_type = 7 and a.activity_type_id in (select receivables_id from `xiaomingcloud_crm_receivables` where contract_id in (select contract_id from `xiaomingcloud_crm_contract` where business_id = #{activityTypeId} ) ) and a.type = 2
                     </when>
                     <when test="activityType == 8">
-                        a.activity_type = 8 and a.activity_type_id in (select log_id from `wk_oa_log_relation` where find_in_set(#{activityTypeId},business_ids) )
+                        a.activity_type = 8 and a.activity_type_id in (select log_id from `xiaomingcloud_oa_log_relation` where find_in_set(#{activityTypeId},business_ids) )
                     </when>
                     <when test="activityType == 9">
-                        a.activity_type = 9 and a.activity_type_id in (select examine_id from `wk_oa_examine_relation` where find_in_set(#{activityTypeId},business_ids) )
+                        a.activity_type = 9 and a.activity_type_id in (select examine_id from `xiaomingcloud_oa_examine_relation` where find_in_set(#{activityTypeId},business_ids) )
                     </when>
                     <when test="activityType == 10">
-                        a.activity_type = 10 and a.activity_type_id in (select event_id from `wk_oa_event_relation` where find_in_set(#{activityTypeId},business_ids) )
+                        a.activity_type = 10 and a.activity_type_id in (select event_id from `xiaomingcloud_oa_event_relation` where find_in_set(#{activityTypeId},business_ids) )
                     </when>
                     <when test="activityType == 11">
-                        a.activity_type = 11 and a.activity_type_id in (select task_id from `wk_work_task_relation` where find_in_set(#{activityTypeId},business_ids) )
+                        a.activity_type = 11 and a.activity_type_id in (select task_id from `xiaomingcloud_work_task_relation` where find_in_set(#{activityTypeId},business_ids) )
                     </when>
                     <otherwise>
-                        (a.activity_type = 2 and a.activity_id in (select activity_id from `wk_crm_activity_relation` where type = 5 and type_id = #{activityTypeId} ))
+                        (a.activity_type = 2 and a.activity_id in (select activity_id from `xiaomingcloud_crm_activity_relation` where type = 5 and type_id = #{activityTypeId} ))
                         or
                         (a.activity_type = 5 and a.activity_type_id = #{activityTypeId})
                         or
-                        (a.activity_type = 6 and a.activity_type_id in (select contract_id from `wk_crm_contract` where business_id = #{activityTypeId} ) and a.type = 2 )
+                        (a.activity_type = 6 and a.activity_type_id in (select contract_id from `xiaomingcloud_crm_contract` where business_id = #{activityTypeId} ) and a.type = 2 )
                         or
-                        (a.activity_type = 7 and a.activity_type_id in (select receivables_id from `wk_crm_receivables` where contract_id in (select contract_id from `wk_crm_contract` where business_id = #{activityTypeId} ) ) and a.type = 2)
+                        (a.activity_type = 7 and a.activity_type_id in (select receivables_id from `xiaomingcloud_crm_receivables` where contract_id in (select contract_id from `xiaomingcloud_crm_contract` where business_id = #{activityTypeId} ) ) and a.type = 2)
                         or
-                        (a.activity_type = 8 and a.activity_type_id in (select log_id from `wk_oa_log_relation` where find_in_set(#{activityTypeId},business_ids) ))
+                        (a.activity_type = 8 and a.activity_type_id in (select log_id from `xiaomingcloud_oa_log_relation` where find_in_set(#{activityTypeId},business_ids) ))
                         or
-                        (a.activity_type = 9 and a.activity_type_id in (select examine_id from `wk_oa_examine_relation` where find_in_set(#{activityTypeId},business_ids) ))
+                        (a.activity_type = 9 and a.activity_type_id in (select examine_id from `xiaomingcloud_oa_examine_relation` where find_in_set(#{activityTypeId},business_ids) ))
                         or
-                        (a.activity_type = 10 and a.activity_type_id in (select event_id from `wk_oa_event_relation` where find_in_set(#{activityTypeId},business_ids) ))
+                        (a.activity_type = 10 and a.activity_type_id in (select event_id from `xiaomingcloud_oa_event_relation` where find_in_set(#{activityTypeId},business_ids) ))
                         or
-                        (a.activity_type = 11 and a.activity_type_id in (select task_id from `wk_work_task_relation` where find_in_set(#{activityTypeId},business_ids) ))
+                        (a.activity_type = 11 and a.activity_type_id in (select task_id from `xiaomingcloud_work_task_relation` where find_in_set(#{activityTypeId},business_ids) ))
                     </otherwise>
                 </choose>
                 )
@@ -149,32 +149,32 @@
                         a.activity_type = 6 and a.activity_type_id = #{activityTypeId}
                     </when>
                     <when test="activityType == 7">
-                        a.activity_type = 7 and a.activity_type_id in (select receivables_id from `wk_crm_receivables` where contract_id  = #{activityTypeId} ) and a.type = 2
+                        a.activity_type = 7 and a.activity_type_id in (select receivables_id from `xiaomingcloud_crm_receivables` where contract_id  = #{activityTypeId} ) and a.type = 2
                     </when>
                     <when test="activityType == 8">
-                        a.activity_type = 8 and a.activity_type_id in (select log_id from `wk_oa_log_relation` where find_in_set(#{activityTypeId},contract_ids) )
+                        a.activity_type = 8 and a.activity_type_id in (select log_id from `xiaomingcloud_oa_log_relation` where find_in_set(#{activityTypeId},contract_ids) )
                     </when>
                     <when test="activityType == 9">
-                        a.activity_type = 9 and a.activity_type_id in (select examine_id from `wk_oa_examine_relation` where find_in_set(#{activityTypeId},business_ids) )
+                        a.activity_type = 9 and a.activity_type_id in (select examine_id from `xiaomingcloud_oa_examine_relation` where find_in_set(#{activityTypeId},business_ids) )
                     </when>
                     <when test="activityType == 10">
-                        a.activity_type = 10 and a.activity_type_id in (select event_id from `wk_oa_event_relation` where find_in_set(#{activityTypeId},contract_ids) )
+                        a.activity_type = 10 and a.activity_type_id in (select event_id from `xiaomingcloud_oa_event_relation` where find_in_set(#{activityTypeId},contract_ids) )
                     </when>
                     <when test="activityType == 11">
-                        a.activity_type = 11 and a.activity_type_id in (select task_id from `wk_work_task_relation` where find_in_set(#{activityTypeId},contract_ids) )
+                        a.activity_type = 11 and a.activity_type_id in (select task_id from `xiaomingcloud_work_task_relation` where find_in_set(#{activityTypeId},contract_ids) )
                     </when>
                     <otherwise>
                         (a.activity_type = 6 and a.activity_type_id = #{activityTypeId})
                         or
-                        (a.activity_type = 7 and a.activity_type_id in (select receivables_id from `wk_crm_receivables` where contract_id  = #{activityTypeId} ) and a.type = 2)
+                        (a.activity_type = 7 and a.activity_type_id in (select receivables_id from `xiaomingcloud_crm_receivables` where contract_id  = #{activityTypeId} ) and a.type = 2)
                         or
-                        (a.activity_type = 8 and a.activity_type_id in (select log_id from `wk_oa_log_relation` where find_in_set(#{activityTypeId},contract_ids) ))
+                        (a.activity_type = 8 and a.activity_type_id in (select log_id from `xiaomingcloud_oa_log_relation` where find_in_set(#{activityTypeId},contract_ids) ))
                         or
-                        (a.activity_type = 9 and a.activity_type_id in (select examine_id from `wk_oa_examine_relation` where find_in_set(#{activityTypeId},business_ids) ))
+                        (a.activity_type = 9 and a.activity_type_id in (select examine_id from `xiaomingcloud_oa_examine_relation` where find_in_set(#{activityTypeId},business_ids) ))
                         or
-                        (a.activity_type = 10 and a.activity_type_id in (select event_id from `wk_oa_event_relation` where find_in_set(#{activityTypeId},contract_ids) ))
+                        (a.activity_type = 10 and a.activity_type_id in (select event_id from `xiaomingcloud_oa_event_relation` where find_in_set(#{activityTypeId},contract_ids) ))
                         or
-                        (a.activity_type = 11 and a.activity_type_id in (select task_id from `wk_work_task_relation` where find_in_set(#{activityTypeId},contract_ids) ))
+                        (a.activity_type = 11 and a.activity_type_id in (select task_id from `xiaomingcloud_work_task_relation` where find_in_set(#{activityTypeId},contract_ids) ))
                     </otherwise>
                 </choose>
                 )
@@ -185,14 +185,14 @@
         </choose>
     </sql>
     <select id="getCrmActivityPageList" resultType="com.liujiaming.crm.entity.PO.CrmActivity">
-        select a.*,(case a.activity_type when 1 then (select leads_name from `wk_crm_leads` where leads_id = a.activity_type_id)
-        when 2 then (select customer_name from `wk_crm_customer` where customer_id = a.activity_type_id)
-        when 3 then (select name from `wk_crm_contacts` where contacts_id = a.activity_type_id)
-        when 5 then (select business_name from `wk_crm_business` where business_id = a.activity_type_id)
-        when 6 then (select name from `wk_crm_contract` where contract_id = a.activity_type_id)
-        when 7 then (select number from `wk_crm_receivables` where receivables_id = a.activity_type_id)
+        select a.*,(case a.activity_type when 1 then (select leads_name from `xiaomingcloud_crm_leads` where leads_id = a.activity_type_id)
+        when 2 then (select customer_name from `xiaomingcloud_crm_customer` where customer_id = a.activity_type_id)
+        when 3 then (select name from `xiaomingcloud_crm_contacts` where contacts_id = a.activity_type_id)
+        when 5 then (select business_name from `xiaomingcloud_crm_business` where business_id = a.activity_type_id)
+        when 6 then (select name from `xiaomingcloud_crm_contract` where contract_id = a.activity_type_id)
+        when 7 then (select number from `xiaomingcloud_crm_receivables` where receivables_id = a.activity_type_id)
         end ) as activityTypeName
-        from `wk_crm_activity` as a
+        from `xiaomingcloud_crm_activity` as a
         where  date_format(a.create_time,'%Y-%m-%d') = #{time} and a.status = 1
         <if test="startDate!=null and endDate != null">
             and date_format(a.create_time,'%Y-%m-%d') between #{startDate} and #{endDate}
@@ -207,7 +207,7 @@
         order by a.create_time desc
     </select>
     <select id="getActivityCountByTime" resultType="java.lang.String">
-        SELECT date_format(create_time,'%Y-%m-%d') FROM wk_crm_activity as a where a.status = 1
+        SELECT date_format(create_time,'%Y-%m-%d') FROM xiaomingcloud_crm_activity as a where a.status = 1
         <include refid="baseQuery"/>
         <if test="intervalDay != null">
             and TO_DAYS(now()) - TO_DAYS(a.create_time) &lt; #{intervalDay}
@@ -225,26 +225,26 @@
     </select>
     <select id="queryActivityById" resultType="com.liujiaming.crm.entity.PO.CrmActivity">
         select a.*,(case a.activity_type
-        when 2 then (select customer_name from `wk_crm_customer` where customer_id = a.activity_type_id)
-        when 1 then (select leads_name from `wk_crm_leads` where leads_id = a.activity_type_id)
-        when 5 then (select business_name from `wk_crm_business` where business_id = a.activity_type_id)
-        when 6 then (select name from `wk_crm_contract` where contract_id = a.activity_type_id)
-        when 3 then (select name from `wk_crm_contacts` where contacts_id = a.activity_type_id)
+        when 2 then (select customer_name from `xiaomingcloud_crm_customer` where customer_id = a.activity_type_id)
+        when 1 then (select leads_name from `xiaomingcloud_crm_leads` where leads_id = a.activity_type_id)
+        when 5 then (select business_name from `xiaomingcloud_crm_business` where business_id = a.activity_type_id)
+        when 6 then (select name from `xiaomingcloud_crm_contract` where contract_id = a.activity_type_id)
+        when 3 then (select name from `xiaomingcloud_crm_contacts` where contacts_id = a.activity_type_id)
         end) as 'crmTypeName'
-        from wk_crm_activity as a 
+        from xiaomingcloud_crm_activity as a
         where activity_id = #{activityId}
     </select>
     <select id="queryRecordList" resultType="com.liujiaming.crm.entity.PO.CrmActivity">
         select a.activity_id,a.type,a.create_time,a.content,a.category,a.next_time,a.batch_id,a.business_ids,a.contacts_ids,a.activity_type,a.activity_type_id,a.status,
         a.lng,a.lat,a.address,a.create_user_id,
         (case a.activity_type
-        when 2 then (select customer_name from `wk_crm_customer` where customer_id = a.activity_type_id )
-        when 1 then (select leads_name from `wk_crm_leads` where leads_id = a.activity_type_id )
-        when 5 then (select business_name from `wk_crm_business` where business_id = a.activity_type_id )
-        when 6 then (select name from `wk_crm_contract` where contract_id = a.activity_type_id )
-        when 3 then (select name from `wk_crm_contacts` where contacts_id = a.activity_type_id )
+        when 2 then (select customer_name from `xiaomingcloud_crm_customer` where customer_id = a.activity_type_id )
+        when 1 then (select leads_name from `xiaomingcloud_crm_leads` where leads_id = a.activity_type_id )
+        when 5 then (select business_name from `xiaomingcloud_crm_business` where business_id = a.activity_type_id )
+        when 6 then (select name from `xiaomingcloud_crm_contract` where contract_id = a.activity_type_id )
+        when 3 then (select name from `xiaomingcloud_crm_contacts` where contacts_id = a.activity_type_id )
         end) as 'crmTypeName'
-        from wk_crm_activity as a
+        from xiaomingcloud_crm_activity as a
         where a.create_user_id in
         <foreach collection="data.userIds" index="index" item="id" close=")" open="(" separator=",">
             #{id}
@@ -306,8 +306,8 @@
     </select>
     <select id="queryOutworkStats" resultType="com.alibaba.fastjson.JSONObject">
         select b.user_id,b.realname,b.img,count(1) as count
-        from wk_crm_activity as a inner join
-        wk_admin_user as b on a.create_user_id = b.user_id
+        from xiaomingcloud_crm_activity as a inner join
+        xiaomingcloud_admin_user as b on a.create_user_id = b.user_id
         where a.type = 4
         and b.user_id in
         <foreach collection="userIds" item="userId" index="index" separator="," close=")" open="(">
@@ -317,9 +317,9 @@
     </select>
     <select id="queryOutworkList" resultType="com.liujiaming.crm.entity.PO.CrmActivity">
         select b.user_id,b.realname,b.img as userImg,a.activity_id,a.create_time,a.address,a.content,a.activity_type,a.status,a.batch_id,c.customer_id,c.customer_name
-        from wk_crm_activity as a
-        left join wk_admin_user as b on a.create_user_id = b.user_id
-        left join wk_crm_customer as c on a.activity_type_id = c.customer_id
+        from xiaomingcloud_crm_activity as a
+        left join xiaomingcloud_admin_user as b on a.create_user_id = b.user_id
+        left join xiaomingcloud_crm_customer as c on a.activity_type_id = c.customer_id
         where a.type = 4 and a.create_user_id = #{userId}
         <if test="startTime!=null and startTime!=''">
             and a.create_time between #{startTime} and #{endTime}
@@ -329,17 +329,17 @@
     <select id="exportRecordList" resultType="java.util.HashMap">
         select a.activity_id,a.type,a.create_time,a.content,a.category,a.next_time,a.batch_id,a.business_ids,a.contacts_ids,a.activity_type,a.activity_type_id,a.status,
         a.lng,a.lat,a.address,a.create_user_id,
-        (select GROUP_CONCAT(name) from `wk_crm_contacts` where contacts_id in (a.contacts_ids)) as contacts_names,
-        (select GROUP_CONCAT(business_name) from `wk_crm_business` where business_id in (a.business_ids)) as business_names,
-        (select realname from `wk_admin_user` where user_id = a.create_user_id) as create_user_name,
+        (select GROUP_CONCAT(name) from `xiaomingcloud_crm_contacts` where contacts_id in (a.contacts_ids)) as contacts_names,
+        (select GROUP_CONCAT(business_name) from `xiaomingcloud_crm_business` where business_id in (a.business_ids)) as business_names,
+        (select realname from `xiaomingcloud_admin_user` where user_id = a.create_user_id) as create_user_name,
         (case a.activity_type
-        when 2 then (select customer_name from `wk_crm_customer` where customer_id = a.activity_type_id)
-        when 1 then (select leads_name from `wk_crm_leads` where leads_id = a.activity_type_id)
-        when 5 then (select business_name from `wk_crm_business` where business_id = a.activity_type_id)
-        when 6 then (select num from `wk_crm_contract` where contract_id = a.activity_type_id)
-        when 3 then (select name from `wk_crm_contacts` where contacts_id = a.activity_type_id)
+        when 2 then (select customer_name from `xiaomingcloud_crm_customer` where customer_id = a.activity_type_id)
+        when 1 then (select leads_name from `xiaomingcloud_crm_leads` where leads_id = a.activity_type_id)
+        when 5 then (select business_name from `xiaomingcloud_crm_business` where business_id = a.activity_type_id)
+        when 6 then (select num from `xiaomingcloud_crm_contract` where contract_id = a.activity_type_id)
+        when 3 then (select name from `xiaomingcloud_crm_contacts` where contacts_id = a.activity_type_id)
         end) as 'crmTypeName'
-        from wk_crm_activity as a
+        from xiaomingcloud_crm_activity as a
         where a.create_user_id in
         <foreach collection="data.userIds" item="item"  open="(" close=")" separator=",">
             #{item}

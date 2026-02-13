@@ -3,7 +3,7 @@
 <mapper namespace="com.liujiaming.crm.mapper.CrmBusinessTypeMapper">
 
     <select id="queryBusinessStatusOptions" resultType="com.liujiaming.crm.entity.PO.CrmBusinessType">
-        select * from wk_crm_business_type where status = 1
+        select * from xiaomingcloud_crm_business_type where status = 1
         <if test="isAdmin == false">
             and (find_in_set(#{deptId},dept_ids) or dept_ids = '' or dept_ids is null)
         </if>

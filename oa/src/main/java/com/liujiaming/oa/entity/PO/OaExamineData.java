@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_examine_data")
+@TableName("xiaomingcloud_oa_examine_data")
 @ApiModel(value="OaExamineData对象", description="oa审批自定义字段存值表")
 public class OaExamineData implements Serializable {
 

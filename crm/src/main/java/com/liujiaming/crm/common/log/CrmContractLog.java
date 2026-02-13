@@ -65,7 +65,7 @@ public class CrmContractLog {
     public Content update(CrmContractSaveBO crmModel) {
         CrmContract crmContract = BeanUtil.copyProperties(crmModel.getEntity(), CrmContract.class);
         String batchId = StrUtil.isNotEmpty(crmContract.getBatchId()) ? crmContract.getBatchId() : IdUtil.simpleUUID();
-        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_contract_data"));
+        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_contract_data"));
         crmContractDataService.saveData(crmModel.getField(), batchId);
         CrmContract contract = crmContractService.getById(crmContract.getContractId());
         return sysLogUtil.updateRecord(BeanUtil.beanToMap(contract), BeanUtil.beanToMap(crmContract), CrmTypeEnum.CONTRACT, crmContract.getName());

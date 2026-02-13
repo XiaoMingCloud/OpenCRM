@@ -22,7 +22,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_log_rule")
+@TableName("xiaomingcloud_oa_log_rule")
 @ApiModel(value="OaLogRule对象", description="")
 public class OaLogRule implements Serializable {
 

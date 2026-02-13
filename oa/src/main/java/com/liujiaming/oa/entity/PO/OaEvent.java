@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_event")
+@TableName("xiaomingcloud_oa_event")
 @ApiModel(value="OaEvent对象", description="日程表")
 public class OaEvent implements Serializable {
 

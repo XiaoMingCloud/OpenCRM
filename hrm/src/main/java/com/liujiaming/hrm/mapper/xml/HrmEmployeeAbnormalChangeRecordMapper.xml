@@ -3,7 +3,7 @@
 <mapper namespace="com.liujiaming.hrm.mapper.HrmEmployeeAbnormalChangeRecordMapper">
 
     <select id="queryListByDate" resultType="com.liujiaming.hrm.entity.PO.HrmEmployeeAbnormalChangeRecord">
-        select * from wk_hrm_employee_abnormal_change_record
+        select * from xiaomingcloud_hrm_employee_abnormal_change_record
         where change_time between #{startTime} and #{endTime}
         and type = #{type}
         <choose>
@@ -20,8 +20,8 @@
         group by employee_id having max(create_time)
     </select>
     <select id="queryListByDate1" resultType="com.liujiaming.hrm.entity.PO.HrmEmployeeAbnormalChangeRecord">
-        select a.* from wk_hrm_employee_abnormal_change_record a
-        left join wk_hrm_employee b on a.employee_id = b.employee_id
+        select a.* from xiaomingcloud_hrm_employee_abnormal_change_record a
+        left join xiaomingcloud_hrm_employee b on a.employee_id = b.employee_id
          where year(a.change_time) = #{year} and month(a.change_time) = #{month} and a.type = #{type} and b.is_del = 0
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">

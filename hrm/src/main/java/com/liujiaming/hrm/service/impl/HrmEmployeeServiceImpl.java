@@ -556,7 +556,7 @@ public class HrmEmployeeServiceImpl extends BaseServiceImpl<HrmEmployeeMapper, H
                     field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(), field.getFieldValue(), value.toString()));
                     return BeanUtil.copyProperties(field, HrmEmployeeData.class);
                 }).collect(Collectors.toList());
-        Dict kv = Dict.create().set("key","employee_id").set("param","label_group").set("labelGroup",LabelGroupEnum.PERSONAL.getValue()).set("value", employeeId).set("dataTableName", "wk_hrm_employee_data");
+        Dict kv = Dict.create().set("key","employee_id").set("param","label_group").set("labelGroup",LabelGroupEnum.PERSONAL.getValue()).set("value", employeeId).set("dataTableName", "xiaomingcloud_hrm_employee_data");
         List<HrmModelFiledVO> oldFieldList = ApplicationContextHolder.getBean(IHrmActionRecordService.class).queryFieldValue(kv);
         employeeFieldService.saveEmployeeField(hrmEmployeeData, LabelGroupEnum.PERSONAL, employeeId);
         if (employee.getDateOfBirth() == null) {
@@ -614,7 +614,7 @@ public class HrmEmployeeServiceImpl extends BaseServiceImpl<HrmEmployeeMapper, H
                     field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(),field.getFieldValue(),value.toString()));
                     return BeanUtil.copyProperties(field, HrmEmployeeData.class);
                 }).collect(Collectors.toList());
-        Dict set = Dict.create().set("key", "employee_id").set("value", employeeId).set("param","label_group").set("labelGroup",LabelGroupEnum.CONTACT_PERSON.getValue()).set("dataTableName", "wk_hrm_employee_data");
+        Dict set = Dict.create().set("key", "employee_id").set("value", employeeId).set("param","label_group").set("labelGroup",LabelGroupEnum.CONTACT_PERSON.getValue()).set("dataTableName", "xiaomingcloud_hrm_employee_data");
         List<HrmModelFiledVO> oldFieldList = ApplicationContextHolder.getBean(IHrmActionRecordService.class).queryFieldValue(set);
         employeeFieldService.saveEmployeeField(hrmEmployeeData, LabelGroupEnum.CONTACT_PERSON, employeeId);
         //固定字段操作记录保存
@@ -740,7 +740,7 @@ public class HrmEmployeeServiceImpl extends BaseServiceImpl<HrmEmployeeMapper, H
                         field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(),field.getFieldValue(),value.toString()));
                         return BeanUtil.copyProperties(field, HrmEmployeeContactsData.class);
                     }).collect(Collectors.toList());
-            Dict set =  Dict.create().set("key","contacts_id").set("value", contactsId).set("param","label_group").set("labelGroup",LabelGroupEnum.CONTACT_PERSON.getValue()).set("dataTableName", "wk_hrm_employee_contacts_data");
+            Dict set =  Dict.create().set("key","contacts_id").set("value", contactsId).set("param","label_group").set("labelGroup",LabelGroupEnum.CONTACT_PERSON.getValue()).set("dataTableName", "xiaomingcloud_hrm_employee_contacts_data");
             List<HrmModelFiledVO> oldFieldList = ApplicationContextHolder.getBean(IHrmActionRecordService.class).queryFieldValue(set);
             employeeFieldService.saveEmployeeContactsField(hrmEmployeeContactsData, LabelGroupEnum.CONTACT_PERSON, employeeContacts.getContactsId());
             //非固定字段操作记录保存

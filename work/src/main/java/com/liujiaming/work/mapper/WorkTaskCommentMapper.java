@@ -16,7 +16,7 @@ import org.apache.ibatis.annotations.Select;
  */
 public interface WorkTaskCommentMapper extends BaseMapper<WorkTaskComment> {
 
-    @Select("SELECT * FROM `wk_oa_log` where log_id = #{logId}")
+    @Select("SELECT * FROM `xiaomingcloud_oa_log` where log_id = #{logId}")
     public JSONObject queryOaLog(@Param("logId") Integer logId);
 
 }

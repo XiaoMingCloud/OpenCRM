@@ -11,10 +11,10 @@
         remarks,
         create_time,
         create_user_id
-        from wk_hrm_salary_slip a
+        from xiaomingcloud_hrm_salary_slip a
         join (
         SELECT max(id) as id
-        FROM wk_hrm_salary_slip
+        FROM xiaomingcloud_hrm_salary_slip
         where employee_id = #{employeeId}
         <if test="data.startTime != null and data.endTime != null">
             and concat(`year`, '-', `month`) between #{data.startTime} and #{data.endTime}

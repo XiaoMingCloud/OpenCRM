@@ -24,7 +24,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_contacts_business")
+@TableName("xiaomingcloud_crm_contacts_business")
 @ApiModel(value="CrmContactsBusiness对象", description="商机联系人关联表")
 public class CrmContactsBusiness implements Serializable {
 

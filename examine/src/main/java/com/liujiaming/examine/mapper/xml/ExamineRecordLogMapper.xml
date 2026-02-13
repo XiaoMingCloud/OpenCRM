@@ -3,12 +3,12 @@
 <mapper namespace="com.liujiaming.examine.mapper.ExamineRecordLogMapper">
 
     <select id="selectRecordLogListByUser" resultType="com.liujiaming.examine.entity.PO.ExamineRecord">
-        SELECT r.type_id, MAX(r.create_time) as create_time FROM  `wk_examine_record` r WHERE r.record_id IN (
+        SELECT r.type_id, MAX(r.create_time) as create_time FROM  `xiaomingcloud_examine_record` r WHERE r.record_id IN (
             SELECT
                 t.record_id
             FROM
-                `wk_examine_record_log` t
-                JOIN wk_examine_record a ON t.record_id = a.record_id
+                `xiaomingcloud_examine_record_log` t
+                JOIN xiaomingcloud_examine_record a ON t.record_id = a.record_id
             WHERE
                 a.label = #{data.label}
                 AND t.examine_status != 8
@@ -32,7 +32,7 @@
                 t.record_id
         )
         <if test="data.categoryId != null">
-            AND r.examine_id in (SELECT examine_id FROM wk_examine WHERE examine_init_id=#{data.categoryId})
+            AND r.examine_id in (SELECT examine_id FROM xiaomingcloud_examine WHERE examine_init_id=#{data.categoryId})
         </if>
         GROUP BY
             r.type_id
@@ -50,12 +50,12 @@
     </select>
 
     <select id="selectRecordTypeIdListByUser" resultType="java.lang.Integer">
-        SELECT DISTINCT r.type_id , r.create_time, r.update_time  FROM  `wk_examine_record` r WHERE r.record_id IN (
+        SELECT DISTINCT r.type_id , r.create_time, r.update_time  FROM  `xiaomingcloud_examine_record` r WHERE r.record_id IN (
             SELECT
                 t.record_id
             FROM
-                `wk_examine_record_log` t
-            JOIN wk_examine_record a ON t.record_id = a.record_id
+                `xiaomingcloud_examine_record_log` t
+            JOIN xiaomingcloud_examine_record a ON t.record_id = a.record_id
             WHERE
             a.label = #{data.label}
             AND t.examine_status != 8
@@ -79,7 +79,7 @@
                 t.record_id
         )
         <if test="data.categoryId != null">
-            AND r.examine_id in (SELECT examine_id FROM wk_examine WHERE examine_init_id=#{data.categoryId})
+            AND r.examine_id in (SELECT examine_id FROM xiaomingcloud_examine WHERE examine_init_id=#{data.categoryId})
         </if>
         <choose>
             <when test="data.status == 1">

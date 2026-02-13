@@ -381,7 +381,7 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
         }
         Integer receivedStatus = getReceivedStatus(crmContract.getCheckStatus());
         String batchId = StrUtil.isNotEmpty(crmReceivablesPlan.getBatchId()) ? crmReceivablesPlan.getBatchId() : IdUtil.simpleUUID();
-        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_receivables_plan_data"));
+        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_receivables_plan_data"));
         receivablesPlanDataService.saveData(crmModel.getField(), batchId);
         if (null == crmReceivablesPlan.getReceivablesPlanId()) {
             crmReceivablesPlan.setCreateTime(DateUtil.date());

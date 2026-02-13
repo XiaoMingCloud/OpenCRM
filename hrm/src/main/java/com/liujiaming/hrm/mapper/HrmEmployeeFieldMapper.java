@@ -23,7 +23,7 @@ public interface HrmEmployeeFieldMapper extends BaseMapper<HrmEmployeeField> {
      * 查询表头展示id
      * @return
      */
-    @Select("select field_id from `wk_hrm_employee_field` where is_head_field = 1 order by label_group,sorting")
+    @Select("select field_id from `xiaomingcloud_hrm_employee_field` where is_head_field = 1 order by label_group,sorting")
     List<Integer> queryHeadFieldId();
 
     List<EmployeeHeadFieldVO> queryListHeads(Long userId);

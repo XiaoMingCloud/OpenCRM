@@ -23,7 +23,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_business_type")
+@TableName("xiaomingcloud_crm_business_type")
 @ApiModel(value="CrmBusinessType对象", description="商机状态组类别")
 public class CrmBusinessType implements Serializable {
 

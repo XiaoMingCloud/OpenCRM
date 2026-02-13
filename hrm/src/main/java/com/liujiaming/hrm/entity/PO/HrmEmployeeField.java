@@ -26,7 +26,7 @@ import java.util.Map;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_employee_field")
+@TableName("xiaomingcloud_hrm_employee_field")
 @ApiModel(value = "HrmEmployeeField对象", description = "自定义字段表")
 public class HrmEmployeeField implements Serializable {
 

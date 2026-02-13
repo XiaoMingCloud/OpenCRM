@@ -24,7 +24,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_customer_setting")
+@TableName("xiaomingcloud_crm_customer_setting")
 @ApiModel(value="CrmCustomerSetting对象", description="员工拥有以及锁定客户数限制")
 public class CrmCustomerSetting implements Serializable {
 

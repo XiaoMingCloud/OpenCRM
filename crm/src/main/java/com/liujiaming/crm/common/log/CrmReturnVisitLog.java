@@ -42,7 +42,7 @@ public class CrmReturnVisitLog {
     public Content update(@RequestBody CrmBusinessSaveBO crmModel) {
         CrmReturnVisit crmReturnVisit = BeanUtil.copyProperties(crmModel.getEntity(), CrmReturnVisit.class);
         String batchId = crmReturnVisit.getBatchId();
-        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_return_visit_data"));
+        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_return_visit_data"));
         return sysLogUtil.updateRecord(BeanUtil.beanToMap(crmReturnVisitService.getById(crmReturnVisit.getVisitId())), BeanUtil.beanToMap(crmReturnVisit), CrmTypeEnum.RETURN_VISIT, crmReturnVisit.getVisitNumber());
     }
 

@@ -23,7 +23,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_examine_condition_data")
+@TableName("xiaomingcloud_examine_condition_data")
 @ApiModel(value="ExamineConditionData对象", description="审批条件扩展字段表")
 public class ExamineConditionData implements Serializable {
 

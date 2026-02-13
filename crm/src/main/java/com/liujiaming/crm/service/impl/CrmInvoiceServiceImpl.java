@@ -337,7 +337,7 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
     public void addOrUpdate(CrmContractSaveBO crmModel, boolean isExcel) {
         CrmInvoice crmInvoice = BeanUtil.copyProperties(crmModel.getEntity(), CrmInvoice.class);
         String batchId = StrUtil.isNotEmpty(crmInvoice.getBatchId()) ? crmInvoice.getBatchId() : IdUtil.simpleUUID();
-        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_invoice_data"));
+        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_invoice_data"));
         crmInvoiceDataService.saveData(crmModel.getField(), batchId);
         if (crmInvoice.getInvoiceId() != null) {
             CrmInvoice oldInvoice = getById(crmInvoice.getInvoiceId());

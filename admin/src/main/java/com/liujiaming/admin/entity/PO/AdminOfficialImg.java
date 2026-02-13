@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_official_img")
+@TableName("xiaomingcloud_admin_official_img")
 @ApiModel(value="AdminOfficialImg对象", description="官网图片")
 public class AdminOfficialImg implements Serializable {
 

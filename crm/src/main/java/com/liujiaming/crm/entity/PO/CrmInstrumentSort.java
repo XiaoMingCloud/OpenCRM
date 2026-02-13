@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_instrument_sort")
+@TableName("xiaomingcloud_crm_instrument_sort")
 @ApiModel(value = "CrmInstrumentSort对象", description = "仪表盘排序表")
 public class CrmInstrumentSort implements Serializable {
 

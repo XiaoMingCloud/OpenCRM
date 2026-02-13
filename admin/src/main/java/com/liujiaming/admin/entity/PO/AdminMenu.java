@@ -22,7 +22,7 @@ import java.util.Objects;
  */
 @Data
 @Accessors(chain = true)
-@TableName("wk_admin_menu")
+@TableName("xiaomingcloud_admin_menu")
 @ApiModel(value="AdminMenu对象", description="后台菜单表")
 public class AdminMenu implements Serializable {
 

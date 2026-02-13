@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_file")
+@TableName("xiaomingcloud_admin_file")
 @ApiModel(value="AdminFile对象", description="附件表")
 public class AdminFile implements Serializable {
 

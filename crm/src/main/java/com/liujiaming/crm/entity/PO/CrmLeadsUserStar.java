@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_leads_user_star")
+@TableName("xiaomingcloud_crm_leads_user_star")
 @ApiModel(value="CrmLeadsUserStar对象", description="用户线索标关注关系表 ")
 public class CrmLeadsUserStar implements Serializable {
 

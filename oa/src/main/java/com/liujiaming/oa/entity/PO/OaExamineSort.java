@@ -17,7 +17,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_examine_sort")
+@TableName("xiaomingcloud_oa_examine_sort")
 @ApiModel(value="OaExamineSort对象", description="审批类型排序表")
 public class OaExamineSort implements Serializable {
 

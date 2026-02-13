@@ -10,10 +10,10 @@
         SUM(IFNULL(b.num,0)) as num,
         SUM(IFNULL(b.subtotal,0)) as total
         FROM
-        wk_crm_contract AS a
-        JOIN wk_crm_contract_product AS b ON a.contract_id = b.contract_id
-        LEFT JOIN wk_crm_product as c on b.product_id = c.product_id
-        LEFT JOIN wk_crm_product_category as d on c.category_id=d.category_id
+        xiaomingcloud_crm_contract AS a
+        JOIN xiaomingcloud_crm_contract_product AS b ON a.contract_id = b.contract_id
+        LEFT JOIN xiaomingcloud_crm_product as c on b.product_id = c.product_id
+        LEFT JOIN xiaomingcloud_crm_product_category as d on c.category_id=d.category_id
         WHERE DATE_FORMAT(a.order_date,#{sqlDateFormat}) between #{beginTime} and #{finalTime}
         and a.owner_user_id in
         <foreach collection="userIds" item="item" open="(" close=")" separator=",">
@@ -30,8 +30,8 @@
         SUM(IFNULL(b.num,0)) as num,
         SUM(IFNULL(b.subtotal,0)) as total
         FROM
-        wk_crm_contract AS a
-        JOIN wk_crm_contract_product AS b ON a.contract_id = b.contract_id
+        xiaomingcloud_crm_contract AS a
+        JOIN xiaomingcloud_crm_contract_product AS b ON a.contract_id = b.contract_id
         WHERE DATE_FORMAT(a.order_date,#{sqlDateFormat}) between #{beginTime} and #{finalTime}
         and a.owner_user_id in
         <foreach collection="userIds" item="item" open="(" close=")" separator=",">
@@ -46,20 +46,20 @@
             IFNULL(a.${x.name}, 0) as achievement,
             b.receivables as money,
             IFNULL(ROUND(b.receivables / IFNULL(a.${x.name}, 0) * 100, 2), 0) as rate
-            from wk_crm_achievement as a,
+            from xiaomingcloud_crm_achievement as a,
             <choose>
                 <when test="type == 3">
                     <choose>
                         <when test="status == 1">
                             (select IFNULL(SUM(money), 0) as receivables
-                            from wk_crm_contract
+                            from xiaomingcloud_crm_contract
                             where owner_user_id = #{userId}
                             and DATE_FORMAT(order_date, '%Y%m') = CONCAT('${year}', '${x.value}')
                             and check_status in ('1','10')) as b
                         </when>
                         <when test="status == 2">
                             (select IFNULL(SUM(money), 0) as receivables
-                            from wk_crm_receivables
+                            from xiaomingcloud_crm_receivables
                             where owner_user_id = #{userId}
                             and DATE_FORMAT(return_time, '%Y%m') = CONCAT('${year}', '${x.value}')
                             and check_status in ('1','10'))       as b
@@ -70,8 +70,8 @@
                     <choose>
                         <when test="status == 1">
                             (select IFNULL(SUM(a.money), 0) as receivables
-                            from wk_crm_contract as a
-                            inner join wk_admin_user as b
+                            from xiaomingcloud_crm_contract as a
+                            inner join xiaomingcloud_admin_user as b
                             where a.owner_user_id = b.user_id
                             and b.dept_id = #{deptId}
                             and DATE_FORMAT(order_date, '%Y%m') = CONCAT('${year}', '${x.value}')
@@ -79,8 +79,8 @@
                         </when>
                         <when test="status == 2">
                             (select IFNULL(SUM(a.money), 0)  as receivables
-                            from wk_crm_receivables as a
-                            inner join wk_admin_user as b
+                            from xiaomingcloud_crm_receivables as a
+                            inner join xiaomingcloud_admin_user as b
                             where a.owner_user_id = b.user_id
                             and b.dept_id = #{deptId}
                             and DATE_FORMAT(return_time, '%Y%m') = CONCAT('${year}', '${x.value}')

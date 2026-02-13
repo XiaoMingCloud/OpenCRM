@@ -18,7 +18,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_marketing_field")
+@TableName("xiaomingcloud_crm_marketing_field")
 @ApiModel(value="CrmMarketingField对象", description="活动字段表")
 public class CrmMarketingField implements Serializable {
 

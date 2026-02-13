@@ -23,7 +23,7 @@ import java.math.BigDecimal;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_insurance_month_emp_project_record")
+@TableName("xiaomingcloud_hrm_insurance_month_emp_project_record")
 @ApiModel(value="HrmInsuranceMonthEmpProjectRecord对象", description="员工每月参保项目表")
 public class HrmInsuranceMonthEmpProjectRecord implements Serializable {
 

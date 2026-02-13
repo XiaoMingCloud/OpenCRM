@@ -24,7 +24,7 @@
         count(sub_type = 32 or null) AS 'subType32',
         count(sub_type = 33 or null) AS 'subType33'
       FROM
-	      wk_hrm_employee_file
+	      xiaomingcloud_hrm_employee_file
       where employee_id = #{employeeId}
     </select>
 </mapper>

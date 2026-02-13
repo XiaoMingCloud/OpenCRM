@@ -254,7 +254,7 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
     public void addOrUpdate(CrmModelSaveBO crmModel, boolean isExcel) {
         CrmProduct crmProduct = BeanUtil.copyProperties(crmModel.getEntity(), CrmProduct.class);
         String batchId = StrUtil.isNotEmpty(crmProduct.getBatchId()) ? crmProduct.getBatchId() : IdUtil.simpleUUID();
-        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_product_data"));
+        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_product_data"));
         crmProductDataService.saveData(crmModel.getField(), batchId);
         if (crmProduct.getProductId() == null) {
             crmProduct.setCreateUserId(UserUtil.getUserId());

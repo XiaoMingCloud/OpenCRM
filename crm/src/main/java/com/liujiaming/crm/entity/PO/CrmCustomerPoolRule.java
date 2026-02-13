@@ -25,7 +25,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_customer_pool_rule")
+@TableName("xiaomingcloud_crm_customer_pool_rule")
 @ApiModel(value="CrmCustomerPoolRule对象", description="公海收回规则表")
 public class CrmCustomerPoolRule implements Serializable {
 

@@ -247,7 +247,7 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
     public void addOrUpdate(CrmModelSaveBO crmModel, boolean isExcel) {
         CrmLeads crmLeads = BeanUtil.copyProperties(crmModel.getEntity(), CrmLeads.class);
         String batchId = StrUtil.isNotEmpty(crmLeads.getBatchId()) ? crmLeads.getBatchId() : IdUtil.simpleUUID();
-        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_leads_data"));
+        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_leads_data"));
         crmLeadsDataService.saveData(crmModel.getField(), batchId);
         if (StrUtil.isEmpty(crmLeads.getEmail())) {
             crmLeads.setEmail(null);

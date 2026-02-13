@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_model_sort")
+@TableName("xiaomingcloud_admin_model_sort")
 @ApiModel(value="AdminModelSort对象", description="客户管理导航栏排序表")
 public class AdminModelSort implements Serializable {
 

@@ -21,7 +21,7 @@ import java.util.Objects;
  */
 @Data
 @Accessors(chain = true)
-@TableName("wk_crm_field_sort")
+@TableName("xiaomingcloud_crm_field_sort")
 @ApiModel(value="CrmFieldSort对象", description="字段排序表")
 public class CrmFieldSort implements Serializable {
 

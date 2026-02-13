@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_examine_record_optional")
+@TableName("xiaomingcloud_examine_record_optional")
 @ApiModel(value="ExamineRecordOptional对象", description="审核自选成员选择成员表")
 public class ExamineRecordOptional implements Serializable {
 

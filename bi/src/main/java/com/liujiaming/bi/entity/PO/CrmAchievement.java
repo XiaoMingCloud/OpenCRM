@@ -25,7 +25,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_achievement")
+@TableName("xiaomingcloud_crm_achievement")
 @ApiModel(value="CrmAchievement对象", description="业绩目标")
 public class CrmAchievement implements Serializable {
 

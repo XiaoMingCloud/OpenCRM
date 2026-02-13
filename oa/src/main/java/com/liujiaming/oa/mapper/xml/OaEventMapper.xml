@@ -4,7 +4,7 @@
 
     <select id="queryList" resultType="com.liujiaming.oa.entity.PO.OaEvent">
         select a.*,b.color
-        from `wk_oa_event` a left join `wk_oa_calendar_type` b on a.type_id = b.type_id
+        from `xiaomingcloud_oa_event` a left join `xiaomingcloud_oa_calendar_type` b on a.type_id = b.type_id
         where 1 = 1
         <if test="queryEventListBO.userId != null">
             and find_in_set(#{queryEventListBO.userId},owner_user_ids)

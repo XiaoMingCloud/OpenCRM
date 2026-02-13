@@ -292,7 +292,7 @@ public class CrmReceivablesServiceImpl extends BaseServiceImpl<CrmReceivablesMap
         }
         crmReceivables.setCreateUserId(UserUtil.getUserId());
         String batchId = StrUtil.isNotEmpty(crmReceivables.getBatchId()) ? crmReceivables.getBatchId() : IdUtil.simpleUUID();
-        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_business_data"));
+        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_business_data"));
         crmReceivablesDataService.saveData(crmModel.getField(), batchId);
         ExamineRecordSaveBO examineRecordSaveBO = crmModel.getExamineFlowData();
         ExamineRecordReturnVO examineData = null;

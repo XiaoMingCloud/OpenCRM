@@ -10,9 +10,9 @@
             a.deal_status,
             a.owner_user_id
         FROM
-            wk_crm_customer AS a
+            xiaomingcloud_crm_customer AS a
             JOIN (
-	          SELECT customer_id FROM wk_crm_customer WHERE customer_id > #{startId} order by customer_id asc LIMIT 50000
+	          SELECT customer_id FROM xiaomingcloud_crm_customer WHERE customer_id > #{startId} order by customer_id asc LIMIT 50000
 	        ) as b on a.customer_id = b.customer_id
         GROUP BY
             create_date,
@@ -24,12 +24,12 @@
     </select>
 
     <select id="queryStartCustomerId" resultType="java.lang.Integer">
-        SELECT IFNULL(last_customer_id,0) as lastCustomerId FROM wk_crm_customer_stats_info ORDER BY id desc limit 1
+        SELECT IFNULL(last_customer_id,0) as lastCustomerId FROM xiaomingcloud_crm_customer_stats_info ORDER BY id desc limit 1
     </select>
 
     <select id="queryLastCustomerId" resultType="java.lang.Integer">
         SELECT customer_id FROM (
-          SELECT customer_id FROM wk_crm_customer WHERE customer_id > #{startId} order by customer_id asc LIMIT 50000
+          SELECT customer_id FROM xiaomingcloud_crm_customer WHERE customer_id > #{startId} order by customer_id asc LIMIT 50000
         ) as a order by customer_id desc limit 1
     </select>
 
@@ -48,7 +48,7 @@
     </update>
 
     <insert id="saveStatsInfo">
-        INSERT INTO `wk_crm_customer_stats_info` ( `last_customer_id`, `create_time`, `sync_num` )
+        INSERT INTO `xiaomingcloud_crm_customer_stats_info` ( `last_customer_id`, `create_time`, `sync_num` )
         VALUES (#{lastCustomerId},now(),#{num})
     </insert>
 

@@ -16,10 +16,10 @@
         ifnull(c.change_type,0) as change_type,
         date_format(c.change_data, '%Y-%m-%d') as change_data,
         sum(d.value) as total
-        from wk_hrm_employee a
-        left join wk_hrm_dept b on a.dept_id = b.dept_id
-        left join wk_hrm_salary_archives c on a.employee_id = c.employee_id
-        left join wk_hrm_salary_archives_option d on a.employee_id = d.employee_id and if(a.status != 2,d.is_pro
+        from xiaomingcloud_hrm_employee a
+        left join xiaomingcloud_hrm_dept b on a.dept_id = b.dept_id
+        left join xiaomingcloud_hrm_salary_archives c on a.employee_id = c.employee_id
+        left join xiaomingcloud_hrm_salary_archives_option d on a.employee_id = d.employee_id and if(a.status != 2,d.is_pro
         =0,d.is_pro = 1)
         where a.is_del = 0
         <choose>
@@ -83,25 +83,25 @@
              , before_total
              , after_total
              , remarks
-        from wk_hrm_salary_change_record
+        from xiaomingcloud_hrm_salary_change_record
         where employee_id = #{employeeId}
         order by create_time desc
     </select>
     <select id="queryBatchChangeOption" resultType="com.liujiaming.hrm.entity.VO.ChangeSalaryOptionVO">
         select code, name
-        from wk_hrm_salary_option
+        from xiaomingcloud_hrm_salary_option
         where parent_code = 10
     </select>
     <select id="queryFixSalaryExcelExportOption" resultType="com.liujiaming.hrm.entity.DTO.ExcelTemplateOption">
         select code, parent_code, name
-        from wk_hrm_salary_option
+        from xiaomingcloud_hrm_salary_option
         where code between 10 and 90
            or parent_code between 10 and 90
     </select>
     <select id="queryChangeSalaryExcelExportOption"
             resultType="com.liujiaming.hrm.entity.DTO.ExcelTemplateOption">
         select code, parent_code, name
-        from wk_hrm_salary_option
+        from xiaomingcloud_hrm_salary_option
         where parent_code between 10 and 90
     </select>
 </mapper>

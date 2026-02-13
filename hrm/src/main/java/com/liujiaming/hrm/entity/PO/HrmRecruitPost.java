@@ -25,7 +25,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_recruit_post")
+@TableName("xiaomingcloud_hrm_recruit_post")
 @ApiModel(value="HrmRecruitPost对象", description="招聘职位表")
 @RangeValidated(minFieldName = {"minSalary","minAge"},maxFieldName = {"maxSalary","maxAge"})
 public class HrmRecruitPost implements Serializable {

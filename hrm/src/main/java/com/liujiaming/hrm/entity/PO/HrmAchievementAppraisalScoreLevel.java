@@ -23,7 +23,7 @@ import java.math.BigDecimal;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_achievement_appraisal_score_level")
+@TableName("xiaomingcloud_hrm_achievement_appraisal_score_level")
 @ApiModel(value="HrmAchievementAppraisalScoreLevel对象", description="考评规则等级")
 public class HrmAchievementAppraisalScoreLevel implements Serializable {
 

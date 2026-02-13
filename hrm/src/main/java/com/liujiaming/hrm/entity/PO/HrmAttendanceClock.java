@@ -25,7 +25,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_attendance_clock")
+@TableName("xiaomingcloud_hrm_attendance_clock")
 @ApiModel(value="HrmAttendanceClock对象", description="打卡记录表")
 public class HrmAttendanceClock implements Serializable {
 

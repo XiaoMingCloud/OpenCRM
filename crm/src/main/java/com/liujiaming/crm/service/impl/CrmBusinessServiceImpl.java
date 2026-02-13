@@ -333,7 +333,7 @@ public class CrmBusinessServiceImpl extends BaseServiceImpl<CrmBusinessMapper, C
         CrmBusiness crmBusiness = BeanUtil.copyProperties(crmModel.getEntity(), CrmBusiness.class);
         List<CrmBusinessProduct> businessProductList = crmModel.getProduct();
         String batchId = StrUtil.isNotEmpty(crmBusiness.getBatchId()) ? crmBusiness.getBatchId() : IdUtil.simpleUUID();
-        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_business_data"));
+        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_business_data"));
         crmBusinessDataService.saveData(crmModel.getField(), batchId);
         if (crmBusiness.getBusinessId() != null) {
             CrmBusiness oldBusiness = getById(crmBusiness.getBusinessId());

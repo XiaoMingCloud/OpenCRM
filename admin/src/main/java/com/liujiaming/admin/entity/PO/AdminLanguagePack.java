@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_language_pack")
+@TableName("xiaomingcloud_admin_language_pack")
 @ApiModel(value="AdminLanguagePack对象", description="语言包表")
 public class AdminLanguagePack implements Serializable {
 

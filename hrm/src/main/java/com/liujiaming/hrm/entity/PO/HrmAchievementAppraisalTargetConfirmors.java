@@ -23,7 +23,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_achievement_appraisal_target_confirmors")
+@TableName("xiaomingcloud_hrm_achievement_appraisal_target_confirmors")
 @ApiModel(value="HrmAchievementAppraisalTargetConfirmors对象", description="考核目标确认人")
 public class HrmAchievementAppraisalTargetConfirmors implements Serializable {
 

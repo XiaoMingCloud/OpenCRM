@@ -3,9 +3,9 @@
 <mapper namespace="com.liujiaming.examine.mapper.ExamineMapper">
 
     <select id="selectPartExaminePage" resultType="com.liujiaming.examine.entity.PO.Examine">
-        select t.* from wk_examine t
+        select t.* from xiaomingcloud_examine t
             <if test="isPart and label != null and label == 0">
-                left join  wk_oa_examine_sort a
+                left join  xiaomingcloud_oa_examine_sort a
                 on t.examine_id = a.category_id and a.user_id = #{userId}
             </if>
         where

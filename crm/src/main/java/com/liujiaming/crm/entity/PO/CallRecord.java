@@ -17,7 +17,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_call_record")
+@TableName("xiaomingcloud_call_record")
 @ApiModel(value="CallRecord对象", description="通话记录表")
 public class CallRecord implements Serializable {
 

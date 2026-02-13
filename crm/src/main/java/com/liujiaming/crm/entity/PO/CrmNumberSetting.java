@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_number_setting")
+@TableName("xiaomingcloud_crm_number_setting")
 @ApiModel(value="CrmNumberSetting对象", description="系统自动生成编号设置表")
 public class CrmNumberSetting implements Serializable {
 

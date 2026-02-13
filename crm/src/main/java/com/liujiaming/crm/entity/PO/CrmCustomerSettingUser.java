@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_customer_setting_user")
+@TableName("xiaomingcloud_crm_customer_setting_user")
 @ApiModel(value="CrmCustomerSettingUser对象", description="员工拥有以及锁定客户员工关联表")
 public class CrmCustomerSettingUser implements Serializable {
 

@@ -22,7 +22,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_examine")
+@TableName("xiaomingcloud_oa_examine")
 @ApiModel(value="OaExamine对象", description="审批表")
 public class OaExamine implements Serializable {
 

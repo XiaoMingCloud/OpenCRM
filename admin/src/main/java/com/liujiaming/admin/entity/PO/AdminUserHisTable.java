@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_user_his_table")
+@TableName("xiaomingcloud_admin_user_his_table")
 @ApiModel(value="AdminUserHisTable对象", description="授权坐席")
 public class AdminUserHisTable implements Serializable {
 

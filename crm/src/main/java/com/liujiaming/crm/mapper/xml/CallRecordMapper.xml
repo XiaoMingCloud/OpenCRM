@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.liujiaming.crm.mapper.CallRecordMapper">
     <select id="queryRecord" resultType="com.liujiaming.crm.entity.PO.CallRecord">
-        select * from wk_call_record  where number = #{number}
+        select * from xiaomingcloud_call_record  where number = #{number}
         and start_time = #{startTime} and owner_user_id = #{ownerUserId} limit 1
     </select>
 
@@ -15,16 +15,16 @@
         CASE
         cr.model
         WHEN 'leads' THEN
-        ( SELECT cl.leads_name FROM wk_crm_leads cl WHERE cl.leads_id = cr.model_id )
+        ( SELECT cl.leads_name FROM xiaomingcloud_crm_leads cl WHERE cl.leads_id = cr.model_id )
         WHEN 'customer' THEN
-        ( SELECT cc.customer_name FROM wk_crm_customer cc WHERE cc.customer_id = cr.model_id )
+        ( SELECT cc.customer_name FROM xiaomingcloud_crm_customer cc WHERE cc.customer_id = cr.model_id )
         WHEN 'contacts' THEN
-        ( SELECT cl.NAME FROM wk_crm_contacts cl WHERE cl.contacts_id = cr.model_id )
+        ( SELECT cl.NAME FROM xiaomingcloud_crm_contacts cl WHERE cl.contacts_id = cr.model_id )
         END
         ) AS model_name
         FROM
-        ( wk_call_record cr LEFT JOIN wk_admin_user au ON ( cr.create_user_id = au.user_id ) )
-        LEFT JOIN wk_admin_user hu ON (
+        ( xiaomingcloud_call_record cr LEFT JOIN xiaomingcloud_admin_user au ON ( cr.create_user_id = au.user_id ) )
+        LEFT JOIN xiaomingcloud_admin_user hu ON (
         cr.owner_user_id = hu.user_id
         )
         WHERE owner_user_id in
@@ -40,9 +40,9 @@
 
     <select id="queryContactsByCustomerId" resultType="com.alibaba.fastjson.JSONObject">
         select a.contacts_id,a.name,a.mobile,a.post,a.telephone,
-        (select value from `wk_crm_contacts_data` as b where b.batch_id = a.batch_id and b.name = 'policymakers' limit 1)
+        (select value from `xiaomingcloud_crm_contacts_data` as b where b.batch_id = a.batch_id and b.name = 'policymakers' limit 1)
         as policymakers
-        from wk_crm_contacts as a where a.customer_id = #{customerId}
+        from xiaomingcloud_crm_contacts as a where a.customer_id = #{customerId}
     </select>
 
     <select id="searchFieldValueByLeadsId" resultType="com.alibaba.fastjson.JSONObject">
@@ -52,8 +52,8 @@
         afd.`value`,
         afd.batch_id
         FROM
-        ( wk_crm_field af LEFT JOIN wk_crm_leads_data afd ON ( af.field_id = afd.field_id ) )
-        LEFT JOIN wk_crm_leads cl ON ( afd.batch_id = cl.batch_id )
+        ( xiaomingcloud_crm_field af LEFT JOIN xiaomingcloud_crm_leads_data afd ON ( af.field_id = afd.field_id ) )
+        LEFT JOIN xiaomingcloud_crm_leads cl ON ( afd.batch_id = cl.batch_id )
         WHERE
         af.type = 7
         AND af.label = 1
@@ -67,8 +67,8 @@
         afd.`value`,
         afd.batch_id
         FROM
-        ( wk_crm_field af LEFT JOIN wk_crm_contacts_data afd ON ( af.field_id = afd.field_id ) )
-        LEFT JOIN wk_crm_contacts cc ON ( afd.batch_id = cc.batch_id )
+        ( xiaomingcloud_crm_field af LEFT JOIN xiaomingcloud_crm_contacts_data afd ON ( af.field_id = afd.field_id ) )
+        LEFT JOIN xiaomingcloud_crm_contacts cc ON ( afd.batch_id = cc.batch_id )
         WHERE
         af.type = 7
         AND af.label = 3
@@ -111,7 +111,7 @@
         IF
         ( sum( type = 1 ), sum( type = 1 and state = 2 ) / sum( type = 1 ), 0 ) AS `rate_answer_in`
         FROM
-        `wk_call_record`
+        `xiaomingcloud_call_record`
         WHERE owner_user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}

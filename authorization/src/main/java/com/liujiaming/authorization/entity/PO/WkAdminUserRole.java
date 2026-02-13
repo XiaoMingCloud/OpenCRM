@@ -19,7 +19,7 @@ import lombok.experimental.Accessors;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_user_role")
+@TableName("xiaomingcloud_admin_user_role")
 public class WkAdminUserRole implements Serializable {
 
     private static final long serialVersionUID = 1L;

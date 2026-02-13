@@ -936,7 +936,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
         if (StrUtil.isNotEmpty(task.getBatchId())) {
             adminFileService.delete(task.getBatchId());
         }
-//        Db.delete("delete from wk_crm_activity where type = 2 and activity_type = 11 and activity_type_id = ?",taskId);
+//        Db.delete("delete from xiaomingcloud_crm_activity where type = 2 and activity_type = 11 and activity_type_id = ?",taskId);
         removeById(taskId);
         lambdaUpdate().eq(WorkTask::getPid,taskId).remove();
 

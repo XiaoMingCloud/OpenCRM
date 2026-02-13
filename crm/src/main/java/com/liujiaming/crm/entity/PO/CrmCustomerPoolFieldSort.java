@@ -23,7 +23,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_customer_pool_field_sort")
+@TableName("xiaomingcloud_crm_customer_pool_field_sort")
 @ApiModel(value="CrmCustomerPoolFieldSort对象", description="公海列表页字段排序表")
 public class CrmCustomerPoolFieldSort implements Serializable {
 

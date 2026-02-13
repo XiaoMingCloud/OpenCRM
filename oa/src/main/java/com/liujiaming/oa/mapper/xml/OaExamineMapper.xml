@@ -6,8 +6,8 @@
         select a.*,b.examine_status,b.record_id as examine_record_id,
         b.examine_step_id ,c.title as
         categoryTitle,c.examine_type as type,c.icon
-        from wk_oa_examine a left join wk_oa_examine_record b on a.examine_id = b.examine_id left join
-        wk_oa_examine_category c on a.category_id = c.category_id
+        from xiaomingcloud_oa_examine a left join xiaomingcloud_oa_examine_record b on a.examine_id = b.examine_id left join
+        xiaomingcloud_oa_examine_category c on a.category_id = c.category_id
         where
         <choose>
             <when test="data.status == null and isAdmin == true">
@@ -42,7 +42,7 @@
         SELECT
         a.examine_user
         FROM
-        wk_oa_examine_log as a
+        xiaomingcloud_oa_examine_log as a
         WHERE a.record_id=#{record.examineRecordId} and is_recheck = 0 and
         <choose>
             <when test="record.examineStatus == 3">
@@ -59,10 +59,10 @@
     <select id="myOaExamine" resultType="com.liujiaming.oa.entity.VO.ExamineVO">
         select a.*,b.examine_status,b.record_id as examine_record_id,b.examine_step_id,c.title as
         categoryTitle,c.icon,c.examine_type as type
-        from wk_oa_examine a
-        left join wk_oa_examine_record b on a.examine_id = b.examine_id
-        left join wk_oa_examine_category c on a.category_id = c.category_id
-        left join wk_oa_examine_log d on d.record_id = b.record_id
+        from xiaomingcloud_oa_examine a
+        left join xiaomingcloud_oa_examine_record b on a.examine_id = b.examine_id
+        left join xiaomingcloud_oa_examine_category c on a.category_id = c.category_id
+        left join xiaomingcloud_oa_examine_log d on d.record_id = b.record_id
         where 1 = 1
         <if test="data.categoryId != null">
             and a.category_id = #{data.categoryId}
@@ -98,18 +98,18 @@
         </choose>
     </select>
     <select id="queryExamineById" resultType="com.liujiaming.oa.entity.VO.ExamineVO">
-        select a.*,b.title as categoryTitle,b.type,b.icon,c.examine_status  from wk_oa_examine as a
-        left join wk_oa_examine_category b on a.category_id = b.category_id
-        left join `wk_oa_examine_record` c on a.examine_id = c.examine_id where a.examine_id = #{id}
+        select a.*,b.title as categoryTitle,b.type,b.icon,c.examine_status  from xiaomingcloud_oa_examine as a
+        left join xiaomingcloud_oa_examine_category b on a.category_id = b.category_id
+        left join `xiaomingcloud_oa_examine_record` c on a.examine_id = c.examine_id where a.examine_id = #{id}
     </select>
     <select id="queryExamineRecordById" resultType="com.alibaba.fastjson.JSONObject">
-     SELECT saer.* ,sau.img,sau.realname from wk_oa_examine_record as  saer
-     LEFT JOIN wk_admin_user as sau on sau.user_id = saer.create_user
+     SELECT saer.* ,sau.img,sau.realname from xiaomingcloud_oa_examine_record as  saer
+     LEFT JOIN xiaomingcloud_admin_user as sau on sau.user_id = saer.create_user
      WHERE saer.record_id = #{recordId}
     </select>
     <select id="myInitiateExcel" resultType="com.alibaba.fastjson.JSONObject">
         select a.examine_id,a.batch_id
-            from wk_oa_examine a left join wk_oa_examine_record b on a.examine_id = b.examine_id left join wk_oa_examine_category c on a.category_id = c.category_id
+            from xiaomingcloud_oa_examine a left join xiaomingcloud_oa_examine_record b on a.examine_id = b.examine_id left join xiaomingcloud_oa_examine_category c on a.category_id = c.category_id
             where
             <choose>
                 <when test="data.checkStatus == null and isAdmin == true">
@@ -139,7 +139,7 @@
     </select>
     <select id="myOaExamineExcel" resultType="com.alibaba.fastjson.JSONObject">
         select a.examine_id,a.batch_id
-          from wk_oa_examine a  left join  wk_oa_examine_record b on a.examine_id = b.examine_id left join wk_oa_examine_category c on a.category_id = c.category_id left join wk_oa_examine_log d on d.record_id = b.record_id
+          from xiaomingcloud_oa_examine a  left join  xiaomingcloud_oa_examine_record b on a.examine_id = b.examine_id left join xiaomingcloud_oa_examine_category c on a.category_id = c.category_id left join xiaomingcloud_oa_examine_log d on d.record_id = b.record_id
             where 1 = 1
             <if test="data.categoryId != null and data.categoryId != ''">
                 and a.category_id = #{data.categoryId}
@@ -175,13 +175,13 @@
               c.contacts_ids,
               c.business_ids,
               c.contract_ids,
-              if(c.customer_ids is null,null,(select GROUP_CONCAT(customer_name SEPARATOR'】、【') from wk_crm_customer where find_in_set(customer_id,c.customer_ids))) as customer_name,
-              if(c.contacts_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from wk_crm_contacts where find_in_set(contacts_id,c.contacts_ids))) as contacts_name,
-              if(c.business_ids is null,null,(select GROUP_CONCAT(business_name SEPARATOR'】、【') from wk_crm_business where find_in_set(business_id,c.business_ids))) as business_name,
-              if(c.contract_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from wk_crm_contract where find_in_set(contract_id,c.contract_ids))) as contract_name
-          from wk_oa_examine as a left join wk_oa_examine_travel as b on a.examine_id = b.examine_id
-          left join wk_oa_examine_relation as c on a.examine_id = c.examine_id
-          left join wk_admin_user as d on a.create_user_id = d.user_id
+              if(c.customer_ids is null,null,(select GROUP_CONCAT(customer_name SEPARATOR'】、【') from xiaomingcloud_crm_customer where find_in_set(customer_id,c.customer_ids))) as customer_name,
+              if(c.contacts_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contacts where find_in_set(contacts_id,c.contacts_ids))) as contacts_name,
+              if(c.business_ids is null,null,(select GROUP_CONCAT(business_name SEPARATOR'】、【') from xiaomingcloud_crm_business where find_in_set(business_id,c.business_ids))) as business_name,
+              if(c.contract_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contract where find_in_set(contract_id,c.contract_ids))) as contract_name
+          from xiaomingcloud_oa_examine as a left join xiaomingcloud_oa_examine_travel as b on a.examine_id = b.examine_id
+          left join xiaomingcloud_oa_examine_relation as c on a.examine_id = c.examine_id
+          left join xiaomingcloud_admin_user as d on a.create_user_id = d.user_id
           where a.examine_id in
            <foreach collection="examineIdList" index="index" item="id" open="(" close=")" separator=",">
                #{id}
@@ -199,32 +199,32 @@
               c.contacts_ids,
               c.business_ids,
               c.contract_ids,
-              if(c.customer_ids is null,null,(select GROUP_CONCAT(customer_name SEPARATOR'】、【') from wk_crm_customer where find_in_set(customer_id,c.customer_ids))) as customer_name,
-              if(c.contacts_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from wk_crm_contacts where find_in_set(contacts_id,c.contacts_ids))) as contacts_name,
-              if(c.business_ids is null,null,(select GROUP_CONCAT(business_name SEPARATOR'】、【') from wk_crm_business where find_in_set(business_id,c.business_ids))) as business_name,
-              if(c.contract_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from wk_crm_contract where find_in_set(contract_id,c.contract_ids))) as contract_name
-          from wk_oa_examine as a
+              if(c.customer_ids is null,null,(select GROUP_CONCAT(customer_name SEPARATOR'】、【') from xiaomingcloud_crm_customer where find_in_set(customer_id,c.customer_ids))) as customer_name,
+              if(c.contacts_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contacts where find_in_set(contacts_id,c.contacts_ids))) as contacts_name,
+              if(c.business_ids is null,null,(select GROUP_CONCAT(business_name SEPARATOR'】、【') from xiaomingcloud_crm_business where find_in_set(business_id,c.business_ids))) as business_name,
+              if(c.contract_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contract where find_in_set(contract_id,c.contract_ids))) as contract_name
+          from xiaomingcloud_oa_examine as a
           left join (select x.batch_id
                     <foreach collection="fieldMap" item="field" index="index">
                         <choose>
                             <when test="field.type == 12">
-                                ,GROUP_CONCAT(if(name = '${field.name}',(select name from wk_admin_dept where find_in_set(dept_id,ifnull(x.vlaue,0))),null)) AS '${field.name}'
+                                ,GROUP_CONCAT(if(name = '${field.name}',(select name from xiaomingcloud_admin_dept where find_in_set(dept_id,ifnull(x.vlaue,0))),null)) AS '${field.name}'
                             </when>
                             <when test="field.type == 10">
-                                ,GROUP_CONCAT(if(name = '${field.name}',(select realname from wk_admin_user where find_in_set(user_id,ifnull(x.vlaue,0))),null)) AS '${field.name}'
+                                ,GROUP_CONCAT(if(name = '${field.name}',(select realname from xiaomingcloud_admin_user where find_in_set(user_id,ifnull(x.vlaue,0))),null)) AS '${field.name}'
                             </when>
                             <otherwise>
                                 ,max(CASE WHEN `name` = '${field.name}' THEN value END) AS '${field.name}'
                             </otherwise>
                         </choose>
                     </foreach>
-                     from wk_oa_examine_data as x where x.batch_id in
+                     from xiaomingcloud_oa_examine_data as x where x.batch_id in
                      <foreach collection="batchIds" index="index" separator="," item="batchId" open="(" close=")">
                          #{batchId}
                      </foreach>
                      ) as b on a.batch_id = b.batch_id
-          left join wk_oa_examine_relation as c on a.examine_id = c.examine_id
-          left join wk_admin_user as d on a.create_user_id = d.user_id
+          left join xiaomingcloud_oa_examine_relation as c on a.examine_id = c.examine_id
+          left join xiaomingcloud_admin_user as d on a.create_user_id = d.user_id
           where a.examine_id in
             <foreach collection="examineIdList" index="index" item="id" open="(" close=")" separator=",">
                 #{id}
@@ -243,13 +243,13 @@
           c.contacts_ids,
           c.business_ids,
           c.contract_ids,
-          if(c.customer_ids is null,null,(select GROUP_CONCAT(customer_name SEPARATOR'】、【') from wk_crm_customer where find_in_set(customer_id,c.customer_ids))) as customer_name,
-          if(c.contacts_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from wk_crm_contacts where find_in_set(contacts_id,c.contacts_ids))) as contacts_name,
-          if(c.business_ids is null,null,(select GROUP_CONCAT(business_name SEPARATOR'】、【') from wk_crm_business where find_in_set(business_id,c.business_ids))) as business_name,
-          if(c.contract_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from wk_crm_contract where find_in_set(contract_id,c.contract_ids))) as contract_name
-      from wk_oa_examine as a
-      left join wk_oa_examine_relation as c on a.examine_id = c.examine_id
-      left join wk_admin_user as d on a.create_user_id = d.user_id
+          if(c.customer_ids is null,null,(select GROUP_CONCAT(customer_name SEPARATOR'】、【') from xiaomingcloud_crm_customer where find_in_set(customer_id,c.customer_ids))) as customer_name,
+          if(c.contacts_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contacts where find_in_set(contacts_id,c.contacts_ids))) as contacts_name,
+          if(c.business_ids is null,null,(select GROUP_CONCAT(business_name SEPARATOR'】、【') from xiaomingcloud_crm_business where find_in_set(business_id,c.business_ids))) as business_name,
+          if(c.contract_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contract where find_in_set(contract_id,c.contract_ids))) as contract_name
+      from xiaomingcloud_oa_examine as a
+      left join xiaomingcloud_oa_examine_relation as c on a.examine_id = c.examine_id
+      left join xiaomingcloud_admin_user as d on a.create_user_id = d.user_id
       where a.examine_id in
         <foreach collection="examineIdList" index="index" item="id" open="(" close=")" separator=",">
             #{id}
@@ -259,7 +259,7 @@
 
 
     <select id="myInitiateOaExamine" resultType="com.liujiaming.oa.entity.VO.ExamineVO">
-        select a.* from wk_oa_examine a
+        select a.* from xiaomingcloud_oa_examine a
         where
         <choose>
             <when test="data.status == null and isAdmin == true">
@@ -270,7 +270,7 @@
             </otherwise>
         </choose>
         <if test="data.categoryId != null">
-            and a.category_id in (SELECT examine_id FROM wk_examine WHERE examine_init_id=#{data.categoryId})
+            and a.category_id in (SELECT examine_id FROM xiaomingcloud_examine WHERE examine_init_id=#{data.categoryId})
         </if>
         <if test="data.startTime != null and endTime != null">
             and a.create_time between #{data.startTime} and #{data.endTime}
@@ -289,7 +289,7 @@
     </select>
     <select id="myInitiateOaExcel" resultType="com.alibaba.fastjson.JSONObject">
         select a.examine_id,a.batch_id
-        from wk_oa_examine a
+        from xiaomingcloud_oa_examine a
         where
         <choose>
             <when test="data.checkStatus == null and isAdmin == true">
@@ -300,7 +300,7 @@
             </otherwise>
         </choose>
         <if test="data.categoryId != null and data.categoryId != ''">
-            and a.category_id in (SELECT examine_id FROM wk_examine WHERE examine_init_id=#{data.categoryId})
+            and a.category_id in (SELECT examine_id FROM xiaomingcloud_examine WHERE examine_init_id=#{data.categoryId})
         </if>
         <if test="data.checkStatus != null and data.checkStatus != ''">
             <choose>

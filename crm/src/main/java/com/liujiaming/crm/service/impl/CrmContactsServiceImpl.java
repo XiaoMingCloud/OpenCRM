@@ -188,7 +188,7 @@ public class CrmContactsServiceImpl extends BaseServiceImpl<CrmContactsMapper, C
     public void addOrUpdate(CrmContactsSaveBO crmModel, boolean isExcel) {
         CrmContacts crmContacts = BeanUtil.copyProperties(crmModel.getEntity(), CrmContacts.class);
         String batchId = StrUtil.isNotEmpty(crmContacts.getBatchId()) ? crmContacts.getBatchId() : IdUtil.simpleUUID();
-        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_contacts_data"));
+        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_contacts_data"));
         crmContactsDataService.saveData(crmModel.getField(), batchId);
         if (StrUtil.isEmpty(crmContacts.getEmail())) {
             crmContacts.setEmail(null);

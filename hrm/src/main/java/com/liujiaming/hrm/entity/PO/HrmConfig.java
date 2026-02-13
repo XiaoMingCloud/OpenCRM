@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_config")
+@TableName("xiaomingcloud_hrm_config")
 @ApiModel(value="HrmConfig对象", description="人力资源配置表")
 public class HrmConfig implements Serializable {
 

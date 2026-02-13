@@ -23,7 +23,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_contract")
+@TableName("xiaomingcloud_crm_contract")
 @ApiModel(value="CrmContract对象", description="合同表")
 public class CrmContract implements Serializable {
 

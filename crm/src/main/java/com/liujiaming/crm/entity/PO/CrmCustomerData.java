@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_customer_data")
+@TableName("xiaomingcloud_crm_customer_data")
 @ApiModel(value="CrmCustomerData对象", description="客户扩展字段数据表")
 public class CrmCustomerData implements Serializable {
 

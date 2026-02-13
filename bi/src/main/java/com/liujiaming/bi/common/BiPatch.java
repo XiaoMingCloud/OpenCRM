@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 @Slf4j
 public class BiPatch {
 
-    private static final String DEFAULT_TABLE_NAME_PREFIX = "wk_crm_customer_stats_";
+    private static final String DEFAULT_TABLE_NAME_PREFIX = "xiaomingcloud_crm_customer_stats_";
 
     /**
      * 补充字段数据

@@ -24,7 +24,7 @@ import org.springframework.beans.BeanUtils;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_user")
+@TableName("xiaomingcloud_admin_user")
 
 public class WkAdminUser implements Serializable {
 

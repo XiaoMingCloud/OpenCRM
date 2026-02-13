@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_role_menu")
+@TableName("xiaomingcloud_admin_role_menu")
 @ApiModel(value="AdminRoleMenu对象", description="角色菜单对应关系表")
 public class AdminRoleMenu implements Serializable {
 

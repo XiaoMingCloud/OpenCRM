@@ -5,16 +5,16 @@
         SELECT sccp.*,
         scp.name as product_name,
         c.name as category_name
-        FROM wk_crm_contract_product as sccp
-        JOIN wk_crm_product as scp on scp.product_id = sccp.product_id
-        join `wk_crm_product_category` as c on scp.category_id = c.category_id
+        FROM xiaomingcloud_crm_contract_product as sccp
+        JOIN xiaomingcloud_crm_product as scp on scp.product_id = sccp.product_id
+        join `xiaomingcloud_crm_product_category` as c on scp.category_id = c.category_id
         where sccp.contract_id = #{contractId}
     </select>
     <select id="queryList" resultType="com.liujiaming.crm.entity.PO.CrmContractProduct">
         select c.product_id , c.name as name,d.name as category_name,b.unit,b.price,b.sales_price,b.num,b.discount,b.subtotal
-      from wk_crm_contract as a inner join wk_crm_contract_product as b on a.contract_id = b.contract_id
-      inner join wk_crm_product as c on b.product_id = c.product_id  and a.check_status != 3
-      inner join wk_crm_product_category as d on c.category_id = d.category_id
+      from xiaomingcloud_crm_contract as a inner join xiaomingcloud_crm_contract_product as b on a.contract_id = b.contract_id
+      inner join xiaomingcloud_crm_product as c on b.product_id = c.product_id  and a.check_status != 3
+      inner join xiaomingcloud_crm_product_category as d on c.category_id = d.category_id
       where a.contract_id = #{contractId}
     </select>
 </mapper>

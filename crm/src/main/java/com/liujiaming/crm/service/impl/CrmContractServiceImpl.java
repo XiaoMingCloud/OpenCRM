@@ -334,7 +334,7 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
     public void addOrUpdate(CrmContractSaveBO crmModel) {
         CrmContract crmContract = BeanUtil.copyProperties(crmModel.getEntity(), CrmContract.class);
         String batchId = StrUtil.isNotEmpty(crmContract.getBatchId()) ? crmContract.getBatchId() : IdUtil.simpleUUID();
-        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_contract_data"));
+        actionRecordUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_contract_data"));
         crmContractDataService.saveData(crmModel.getField(), batchId);
         if (crmContract.getStartTime() != null && crmContract.getEndTime() != null && crmContract.getStartTime().compareTo(crmContract.getEndTime()) > 0) {
             throw new CrmException(CrmCodeEnum.CRM_CONTRACT_DATE_ERROR);

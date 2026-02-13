@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_salary_group")
+@TableName("xiaomingcloud_hrm_salary_group")
 @ApiModel(value="HrmSalaryGroup对象", description="薪资组")
 public class HrmSalaryGroup implements Serializable {
 

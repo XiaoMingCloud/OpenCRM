@@ -4,8 +4,8 @@
 
     <select id="queryBeforeTaxTotalSalary" resultType="java.math.BigDecimal">
         select round(ifnull(sum(b.value), 0), 2)
-        from wk_hrm_salary_month_emp_record a
-                 left join wk_hrm_salary_month_option_value b on a.s_emp_record_id = b.s_emp_record_id
+        from xiaomingcloud_hrm_salary_month_emp_record a
+                 left join xiaomingcloud_hrm_salary_month_option_value b on a.s_emp_record_id = b.s_emp_record_id
         where a.year = #{year}
           and a.month &lt; #{month}
           and employee_id = #{employeeId}
@@ -19,9 +19,9 @@
                ifnull(round(sum(if(b.code = 210101, b.value, 0)), 2), 0) as 'expectedPaySalary',
                ifnull(round(sum(if(b.code = 230101, b.value, 0)), 2), 0) as 'personalTax',
                ifnull(round(sum(if(b.code = 240101, b.value, 0)), 2), 0) as 'realPaySalary'
-        from wk_hrm_salary_month_emp_record a
-                 left join wk_hrm_salary_month_option_value b on a.s_emp_record_id = b.s_emp_record_id
-                 left join wk_hrm_employee c on a.employee_id = c.employee_id
+        from xiaomingcloud_hrm_salary_month_emp_record a
+                 left join xiaomingcloud_hrm_salary_month_option_value b on a.s_emp_record_id = b.s_emp_record_id
+                 left join xiaomingcloud_hrm_employee c on a.employee_id = c.employee_id
         where a.s_record_id = #{sRecordId}
           and c.is_del = 0;
     </select>
@@ -35,8 +35,8 @@
         a.check_status,
         a.examine_record_id,
         a.create_user_id
-        from wk_hrm_salary_month_record a
-        left join wk_hrm_salary_month_emp_record b on a.s_record_id = b.s_record_id
+        from xiaomingcloud_hrm_salary_month_record a
+        left join xiaomingcloud_hrm_salary_month_emp_record b on a.s_record_id = b.s_record_id
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">
                 and b.employee_id in
@@ -45,7 +45,7 @@
                 </foreach>
             </when>
         </choose>
-        left join wk_hrm_salary_month_option_value c on b.s_emp_record_id = c.s_emp_record_id
+        left join xiaomingcloud_hrm_salary_month_option_value c on b.s_emp_record_id = c.s_emp_record_id
         where check_status = 10
         <if test="data.year != null and data.year != ''">
             and a.year = #{data.year}
@@ -55,18 +55,18 @@
     </select>
     <select id="querySalaryOptionCount" resultType="java.util.Map">
         select round(sum(a.value), 2) as value, a.code
-        from wk_hrm_salary_month_option_value a
+        from xiaomingcloud_hrm_salary_month_option_value a
         where a.s_emp_record_id in (select b.s_emp_record_id
-                                    from wk_hrm_salary_month_emp_record b
-                                             left join wk_hrm_employee c on b.employee_id = c.employee_id
+                                    from xiaomingcloud_hrm_salary_month_emp_record b
+                                             left join xiaomingcloud_hrm_employee c on b.employee_id = c.employee_id
                                     where b.s_record_id = #{sRecordId}
                                       and c.is_del = 0)
         group by a.code
     </select>
     <select id="queryDeleteEmpRecordIds" resultType="java.lang.Integer">
         select a.s_emp_record_id
-        from wk_hrm_salary_month_emp_record a
-                 left join wk_hrm_employee b on a.employee_id = b.employee_id
+        from xiaomingcloud_hrm_salary_month_emp_record a
+                 left join xiaomingcloud_hrm_employee b on a.employee_id = b.employee_id
         where a.s_record_id = #{sRecordId}
           and b.is_del = 1;
     </select>
@@ -88,8 +88,8 @@
         a.check_status as status,
         a.examine_record_id,
         a.create_user_id
-        from wk_hrm_salary_month_record a
-        left join wk_hrm_salary_month_emp_record b on a.s_record_id = b.s_record_id
+        from xiaomingcloud_hrm_salary_month_record a
+        left join xiaomingcloud_hrm_salary_month_emp_record b on a.s_record_id = b.s_record_id
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">
                 and b.employee_id in
@@ -98,15 +98,15 @@
                 </foreach>
             </when>
         </choose>
-        left join wk_hrm_salary_month_option_value c on b.s_emp_record_id = c.s_emp_record_id
+        left join xiaomingcloud_hrm_salary_month_option_value c on b.s_emp_record_id = c.s_emp_record_id
         where a.s_record_id = #{sRecordId}
     </select>
     <select id="querySalaryByIds" resultType="java.util.Map">
         select round(sum(a.value), 2) as value, a.code
-        from wk_hrm_salary_month_option_value a
+        from xiaomingcloud_hrm_salary_month_option_value a
         where a.s_emp_record_id in (select b.s_emp_record_id
-            from wk_hrm_salary_month_emp_record b
-            left join wk_hrm_employee c on b.employee_id = c.employee_id
+            from xiaomingcloud_hrm_salary_month_emp_record b
+            left join xiaomingcloud_hrm_employee c on b.employee_id = c.employee_id
             where b.s_record_id = #{sRecordId}
           and c.is_del = 0)
         <if test="sEmpRecordIds != null and sEmpRecordIds.size > 0">

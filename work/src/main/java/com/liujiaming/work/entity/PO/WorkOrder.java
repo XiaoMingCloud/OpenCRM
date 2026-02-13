@@ -21,7 +21,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_work_order")
+@TableName("xiaomingcloud_work_order")
 @ApiModel(value="WorkOrder对象", description="项目排序表")
 public class WorkOrder implements Serializable {
 

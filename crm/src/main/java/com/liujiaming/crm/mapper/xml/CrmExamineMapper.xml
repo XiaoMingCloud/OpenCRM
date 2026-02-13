@@ -3,7 +3,7 @@
 <mapper namespace="com.liujiaming.crm.mapper.CrmExamineMapper">
 
     <select id="queryExaminePage" resultType="com.liujiaming.crm.entity.VO.CrmQueryAllExamineVO">
-        select * from wk_crm_examine where status != 2
+        select * from xiaomingcloud_crm_examine where status != 2
     </select>
     <select id="myExamine" resultType="com.alibaba.fastjson.JSONObject">
         SELECT
@@ -34,25 +34,25 @@
             c.name as catagory_cite_name
         </if>
         FROM
-        wk_crm_examine_log AS e
-        LEFT JOIN wk_crm_examine_record AS a ON e.record_id = a.record_id
-        LEFT JOIN wk_crm_examine AS b ON a.examine_id = b.examine_id
+        xiaomingcloud_crm_examine_log AS e
+        LEFT JOIN xiaomingcloud_crm_examine_record AS a ON e.record_id = a.record_id
+        LEFT JOIN xiaomingcloud_crm_examine AS b ON a.examine_id = b.examine_id
         <if test="data.categoryType == 1">
-        LEFT JOIN wk_crm_contract AS c ON c.examine_record_id = a.record_id AND b.category_type = '1'
-        LEFT JOIN wk_crm_customer as d on c.customer_id=d.customer_id
+        LEFT JOIN xiaomingcloud_crm_contract AS c ON c.examine_record_id = a.record_id AND b.category_type = '1'
+        LEFT JOIN xiaomingcloud_crm_customer as d on c.customer_id=d.customer_id
         </if>
         <if test="data.categoryType == 2">
-        LEFT JOIN wk_crm_receivables AS d ON d.examine_record_id = a.record_id AND b.category_type = '2'
-        LEFT JOIN wk_crm_contract AS c ON d.contract_id = c.contract_id
+        LEFT JOIN xiaomingcloud_crm_receivables AS d ON d.examine_record_id = a.record_id AND b.category_type = '2'
+        LEFT JOIN xiaomingcloud_crm_contract AS c ON d.contract_id = c.contract_id
         </if>
         <if test="data.categoryType == 3">
-        LEFT JOIN wk_crm_invoice AS d ON d.examine_record_id = a.record_id AND b.category_type = '3'
-        LEFT JOIN wk_crm_contract AS c ON d.contract_id = c.contract_id
+        LEFT JOIN xiaomingcloud_crm_invoice AS d ON d.examine_record_id = a.record_id AND b.category_type = '3'
+        LEFT JOIN xiaomingcloud_crm_contract AS c ON d.contract_id = c.contract_id
         </if>
         WHERE
         e.log_id IN (
         SELECT MAX(log_id)
-        FROM wk_crm_examine_log
+        FROM xiaomingcloud_crm_examine_log
         WHERE
         <choose>
             <when test="(data.status == null || data.status == '') and isAdmin == true">
@@ -87,7 +87,7 @@
         order by create_time desc
     </select>
     <select id="selectCrmExamineByUser" resultType="com.liujiaming.crm.entity.PO.CrmExamine">
-        select * from wk_crm_examine where category_type = #{categoryType}
+        select * from xiaomingcloud_crm_examine where category_type = #{categoryType}
         <if test="isAdmin == false">
             and (
             ( find_in_set(#{userId},user_ids) or find_in_set(#{deptId},dept_ids))

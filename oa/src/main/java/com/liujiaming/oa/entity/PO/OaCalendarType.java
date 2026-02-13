@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_calendar_type")
+@TableName("xiaomingcloud_oa_calendar_type")
 @ApiModel(value="OaCalendarType对象", description="日程类型")
 public class OaCalendarType implements Serializable {
 

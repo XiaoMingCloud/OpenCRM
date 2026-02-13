@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_scene_default")
+@TableName("xiaomingcloud_crm_scene_default")
 @ApiModel(value="CrmSceneDefault对象", description="场景默认关系表")
 public class CrmSceneDefault implements Serializable {
 

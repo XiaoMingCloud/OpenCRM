@@ -24,7 +24,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_examine_category")
+@TableName("xiaomingcloud_oa_examine_category")
 @ApiModel(value="OaExamineCategory对象", description="审批类型表")
 public class OaExamineCategory implements Serializable {
 

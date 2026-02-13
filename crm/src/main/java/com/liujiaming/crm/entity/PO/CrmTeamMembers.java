@@ -22,7 +22,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_team_members")
+@TableName("xiaomingcloud_crm_team_members")
 @ApiModel(value="CrmTeamMembers对象", description="crm团队成员表")
 public class CrmTeamMembers implements Serializable {
 

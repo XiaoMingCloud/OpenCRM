@@ -51,7 +51,7 @@ public interface CrmCustomerMapper extends BaseMapper<CrmCustomer> {
      * @param id id
      * @return data
      */
-    @Select("select city_name from wk_crm_area where parent_id = #{id}")
+    @Select("select city_name from xiaomingcloud_crm_area where parent_id = #{id}")
     public List<String> queryCityList(@Param("id") Integer id);
 
     public BasePage<CrmContacts> queryContacts(BasePage<CrmContacts> crmContactsBaseMapper, @Param("customerId") Integer customerId, @Param("search") String search

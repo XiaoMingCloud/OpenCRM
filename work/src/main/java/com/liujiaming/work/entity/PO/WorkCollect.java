@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_work_collect")
+@TableName("xiaomingcloud_work_collect")
 @ApiModel(value="WorkCollect对象", description="项目收藏表")
 public class WorkCollect implements Serializable {
 

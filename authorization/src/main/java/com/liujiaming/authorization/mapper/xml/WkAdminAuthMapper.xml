@@ -3,16 +3,16 @@
 <mapper namespace="com.liujiaming.authorization.mapper.WkAdminAuthMapper">
     <select id="queryAuthNamesByUserId" resultType="java.lang.String">
         SELECT DISTINCT a.auth_name
-        FROM wk_admin_user u
-                 JOIN wk_admin_user_role ur ON u.user_id = ur.user_id
-                 JOIN wk_admin_role r ON ur.role_id = r.role_id
-                 JOIN wk_admin_role_auth ra ON r.role_id = ra.role_id
-                 JOIN wk_admin_auth a ON ra.auth_id = a.id
+        FROM xiaomingcloud_admin_user u
+                 JOIN xiaomingcloud_admin_user_role ur ON u.user_id = ur.user_id
+                 JOIN xiaomingcloud_admin_role r ON ur.role_id = r.role_id
+                 JOIN xiaomingcloud_admin_role_auth ra ON r.role_id = ra.role_id
+                 JOIN xiaomingcloud_admin_auth a ON ra.auth_id = a.id
         WHERE u.user_id = #{userId}
     </select>
 
     <select id="test" resultType="java.lang.String">
-        SELECT wk_admin_auth.auth_name FROM wk_admin_auth WHERE wk_admin_auth.id = #{i}
+        SELECT xiaomingcloud_admin_auth.auth_name FROM xiaomingcloud_admin_auth WHERE xiaomingcloud_admin_auth.id = #{i}
     </select>
 
 </mapper>

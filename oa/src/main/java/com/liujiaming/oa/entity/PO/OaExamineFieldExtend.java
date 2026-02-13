@@ -23,7 +23,7 @@ import java.util.Map;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_examine_field_extend")
+@TableName("xiaomingcloud_oa_examine_field_extend")
 @ApiModel(value="OaExamineFieldExtend对象", description="OA自定义字段扩展表")
 public class OaExamineFieldExtend implements Serializable {
 

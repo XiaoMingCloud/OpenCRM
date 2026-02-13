@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_log_user_favour")
+@TableName("xiaomingcloud_oa_log_user_favour")
 @ApiModel(value="OaLogUserFavour对象", description="用户点赞日志关系表 ")
 public class OaLogUserFavour implements Serializable {
 

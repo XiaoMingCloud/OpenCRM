@@ -24,7 +24,7 @@ import java.math.BigDecimal;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_business_product")
+@TableName("xiaomingcloud_crm_business_product")
 @ApiModel(value="CrmBusinessProduct对象", description="商机产品关系表")
 public class CrmBusinessProduct implements Serializable {
 

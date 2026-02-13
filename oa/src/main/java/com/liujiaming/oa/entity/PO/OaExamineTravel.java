@@ -28,7 +28,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_examine_travel")
+@TableName("xiaomingcloud_oa_examine_travel")
 @ApiModel(value="OaExamineTravel对象", description="差旅行程表")
 public class OaExamineTravel implements Serializable {
 

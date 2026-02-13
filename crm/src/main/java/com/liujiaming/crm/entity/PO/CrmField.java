@@ -29,7 +29,7 @@ import java.util.Map;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @NoArgsConstructor
-@TableName("wk_crm_field")
+@TableName("xiaomingcloud_crm_field")
 @ApiModel(value = "CrmField对象", description = "自定义字段表")
 public class CrmField implements Serializable {
 

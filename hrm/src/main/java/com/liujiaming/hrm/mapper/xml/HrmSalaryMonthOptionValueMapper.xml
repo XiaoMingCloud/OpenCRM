@@ -3,8 +3,8 @@
 <mapper namespace="com.liujiaming.hrm.mapper.HrmSalaryMonthOptionValueMapper">
 
     <select id="querySalaryOptionValue" resultType="com.liujiaming.hrm.entity.DTO.ComputeSalaryDTO">
-        select a.id,a.code,b.parent_code,a.value,b.is_plus,b.is_tax,b.name,b.is_fixed,b.is_compute from wk_hrm_salary_month_option_value a
-        inner join wk_hrm_salary_option b on a.code = b.code
+        select a.id,a.code,b.parent_code,a.value,b.is_plus,b.is_tax,b.name,b.is_fixed,b.is_compute from xiaomingcloud_hrm_salary_month_option_value a
+        inner join xiaomingcloud_hrm_salary_option b on a.code = b.code
         where a.s_emp_record_id = #{sEmpRecordId}
     </select>
 </mapper>

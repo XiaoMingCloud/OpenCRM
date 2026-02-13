@@ -45,7 +45,7 @@ public class CrmBusinessLog {
 
     public Content update(CrmBusinessSaveBO crmModel) {
         CrmBusiness crmBusiness = BeanUtil.copyProperties(crmModel.getEntity(), CrmBusiness.class);
-        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", crmBusiness.getBatchId()).set("dataTableName", "wk_crm_business_data"));
+        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", crmBusiness.getBatchId()).set("dataTableName", "xiaomingcloud_crm_business_data"));
         return sysLogUtil.updateRecord(BeanUtil.beanToMap(crmBusinessService.getById(crmBusiness.getBusinessId())), BeanUtil.beanToMap(crmBusiness), CrmTypeEnum.BUSINESS,crmBusiness.getBusinessName());
     }
 

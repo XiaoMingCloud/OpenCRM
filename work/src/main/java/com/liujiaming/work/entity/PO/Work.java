@@ -21,7 +21,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_work")
+@TableName("xiaomingcloud_work")
 @ApiModel(value="Work对象", description="项目表")
 public class Work implements Serializable {
 

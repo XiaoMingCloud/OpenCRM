@@ -23,7 +23,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_examine_step")
+@TableName("xiaomingcloud_oa_examine_step")
 @ApiModel(value="OaExamineStep对象", description="审批步骤表")
 public class OaExamineStep implements Serializable {
 

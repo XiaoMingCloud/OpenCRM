@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_salary_month_option_value")
+@TableName("xiaomingcloud_hrm_salary_month_option_value")
 @ApiModel(value="HrmSalaryMonthOptionValue对象", description="每月员工薪资项表")
 public class HrmSalaryMonthOptionValue implements Serializable {
 

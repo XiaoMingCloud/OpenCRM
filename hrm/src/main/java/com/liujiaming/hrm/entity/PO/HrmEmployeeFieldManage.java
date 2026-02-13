@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_employee_field_manage")
+@TableName("xiaomingcloud_hrm_employee_field_manage")
 @ApiModel(value="HrmEmployeeFieldManage对象", description="自定义字段管理表")
 public class HrmEmployeeFieldManage implements Serializable {
 

@@ -23,7 +23,7 @@ import java.util.Map;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_field_extend")
+@TableName("xiaomingcloud_hrm_field_extend")
 @ApiModel(value="HrmFieldExtend对象", description="扩展自定义字段表")
 public class HrmFieldExtend implements Serializable {
 

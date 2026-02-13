@@ -3,11 +3,11 @@
 <mapper namespace="com.liujiaming.work.mapper.WorkTaskMapper">
     <select id="queryMyTaskList" resultType="com.liujiaming.work.entity.VO.TaskInfoVO">
     select a.*,b.name as work_name,d.customer_ids,d.contacts_ids,d.business_ids,d.contract_ids,
-      (select count(*) from wk_work_task_comment where type_id = a.task_id and type = 1) as commentCount,
-      (select count(*) from wk_work_task where pid = a.task_id and status = 5) as childWCCount,
-      (select count(*) from wk_work_task where pid = a.task_id) as childAllCount
-    from wk_work_task a left join wk_work b on a.work_id = b.work_id
-      left join wk_work_task_relation as d on a.task_id = d.task_id
+      (select count(*) from xiaomingcloud_work_task_comment where type_id = a.task_id and type = 1) as commentCount,
+      (select count(*) from xiaomingcloud_work_task where pid = a.task_id and status = 5) as childWCCount,
+      (select count(*) from xiaomingcloud_work_task where pid = a.task_id) as childAllCount
+    from xiaomingcloud_work_task a left join xiaomingcloud_work b on a.work_id = b.work_id
+      left join xiaomingcloud_work_task_relation as d on a.task_id = d.task_id
     where a.ishidden = 0 and a.is_top = #{isTop} and (a.status = 1 or a.status = 2 or a.status = 5) and a.is_archive = 0
     and (a.owner_user_id like concat('%,',#{userId},',%') or a.main_user_id = #{userId})
     and a.pid = 0
@@ -70,7 +70,7 @@
     </select>
     <select id="queryTaskLabel" resultType="com.liujiaming.work.entity.BO.TaskLabelBO">
     select b.task_id,a.label_id,a.name as label_name,a.color
-    from wk_work_task_label as a left join wk_work_task as b on find_in_set(a.label_id,b.label_id)
+    from xiaomingcloud_work_task_label as a left join xiaomingcloud_work_task as b on find_in_set(a.label_id,b.label_id)
     where
         b.task_id in
         <foreach collection="list" item="taskId" index="index" open="(" close=")" separator=",">
@@ -78,21 +78,21 @@
         </foreach>
     </select>
     <select id="queryTaskInfo" resultType="com.liujiaming.work.entity.VO.TaskDetailVO" parameterType="java.lang.Integer">
-        select a.*,b.name as workName from wk_work_task a left join `wk_work` b on a.work_id = b.work_id where task_id = #{taskId}
+        select a.*,b.name as workName from xiaomingcloud_work_task a left join `xiaomingcloud_work` b on a.work_id = b.work_id where task_id = #{taskId}
     </select>
     <select id="queryWorkTaskLabelList" resultType="com.liujiaming.work.entity.BO.WorkTaskLabelBO">
-        select label_id,name as label_name,color from wk_work_task_label where label_id in
+        select label_id,name as label_name,color from xiaomingcloud_work_task_label where label_id in
         <foreach collection="list" item="labelId" index="index" open="(" close=")" separator=",">
             #{labelId}
         </foreach>
     </select>
     <select id="queryTrashList" resultType="com.liujiaming.work.entity.VO.TaskInfoVO">
         select a.task_id,a.name,a.stop_time,a.priority,a.status,d.customer_ids,d.contacts_ids,d.business_ids,d.contract_ids,
-        (select count(*) from wk_work_task_comment where type_id = a.task_id and type = 1) as comment_count,
-        (select count(*) from wk_work_task where pid = a.task_id) as child_all_count,
-        (select count(*) from wk_work_task where pid = a.task_id and status = 5) as child_WC_count
-        from wk_work_task as a
-        left join wk_work_task_relation as d on a.task_id = d.task_id
+        (select count(*) from xiaomingcloud_work_task_comment where type_id = a.task_id and type = 1) as comment_count,
+        (select count(*) from xiaomingcloud_work_task where pid = a.task_id) as child_all_count,
+        (select count(*) from xiaomingcloud_work_task where pid = a.task_id and status = 5) as child_WC_count
+        from xiaomingcloud_work_task as a
+        left join xiaomingcloud_work_task_relation as d on a.task_id = d.task_id
         where pid = 0 and ishidden = 1
         <if test="userId != null">
             and (a.main_user_id = #{userId} or a.owner_user_id like concat('%,',#{userId},',%'))
@@ -104,7 +104,7 @@
           COUNT(CASE WHEN a.`status` = '5' THEN 1 ELSE null END) as stopTask,
           COUNT(*) as allTask
         FROM
-          wk_work_task as a
+          xiaomingcloud_work_task as a
         where ishidden = 0 and a.pid = 0
         <if test="data.type == null or data.type == 0">
             and (
@@ -166,10 +166,10 @@
     </select>
     <select id="getTaskList" resultType="com.liujiaming.work.entity.VO.TaskInfoVO">
         select a.*,
-        (select count(*) from wk_work_task_comment where type_id = a.task_id and type = 1) as commentCount,
-        (select count(*) from wk_work_task where pid = a.task_id and status = 5) as childWCCount,
-        (select count(*) from wk_work_task where pid = a.task_id) as childAllCount
-        from wk_work_task a
+        (select count(*) from xiaomingcloud_work_task_comment where type_id = a.task_id and type = 1) as commentCount,
+        (select count(*) from xiaomingcloud_work_task where pid = a.task_id and status = 5) as childWCCount,
+        (select count(*) from xiaomingcloud_work_task where pid = a.task_id) as childAllCount
+        from xiaomingcloud_work_task a
         where a.pid = 0 and a.ishidden = 0
         <if test="data.type == null or data.type == 0">
             and (
@@ -240,13 +240,13 @@
                      WHEN a.priority = 2 THEN '中'
                      WHEN a.priority = 3 THEN '高' END ) as priority,
                a.owner_user_id,
-               (select GROUP_CONCAT(name) from wk_work_task_label where find_in_set(label_id,a.label_id) ) as label_name,
+               (select GROUP_CONCAT(name) from xiaomingcloud_work_task_label where find_in_set(label_id,a.label_id) ) as label_name,
               d.customer_ids,
               d.contacts_ids,
               d.business_ids,
               d.contract_ids
-                from wk_work_task as a
-                    left join wk_work_task_relation as d on a.task_id = d.task_id
+                from xiaomingcloud_work_task as a
+                    left join xiaomingcloud_work_task_relation as d on a.task_id = d.task_id
                 where a.pid = 0 and a.ishidden = 0
         <if test="data.type == null or data.type == 0">
             and (
@@ -318,16 +318,16 @@
                      WHEN a.is_top = 1 THEN '今天要做'
                      WHEN a.is_top = 2 THEN '下一步要做'
                      WHEN a.is_top = 3 THEN '以后要做' END ) as is_top,
-        (select GROUP_CONCAT(name) from wk_work_task_label where find_in_set(label_id,a.label_id)) as label_name,                                                                                                                                                                                                d.customer_ids,
+        (select GROUP_CONCAT(name) from xiaomingcloud_work_task_label where find_in_set(label_id,a.label_id)) as label_name,                                                                                                                                                                                                d.customer_ids,
               d.contacts_ids,
               d.business_ids,
               d.contract_ids,
-              if(d.customer_ids is null,null,(select GROUP_CONCAT(customer_name SEPARATOR'】、【') from wk_crm_customer where find_in_set(customer_id,d.customer_ids))) as customer_name,
-              if(d.contacts_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from wk_crm_contacts where find_in_set(contacts_id,d.contacts_ids))) as contacts_name,
-              if(d.business_ids is null,null,(select GROUP_CONCAT(business_name SEPARATOR'】、【') from wk_crm_business where find_in_set(business_id,d.business_ids))) as business_name,
-              if(d.contract_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from wk_crm_contract where find_in_set(contract_id,d.contract_ids))) as contract_name
-          from wk_work_task as a
-          left join wk_work_task_relation as d on a.task_id = d.task_id
+              if(d.customer_ids is null,null,(select GROUP_CONCAT(customer_name SEPARATOR'】、【') from xiaomingcloud_crm_customer where find_in_set(customer_id,d.customer_ids))) as customer_name,
+              if(d.contacts_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contacts where find_in_set(contacts_id,d.contacts_ids))) as contacts_name,
+              if(d.business_ids is null,null,(select GROUP_CONCAT(business_name SEPARATOR'】、【') from xiaomingcloud_crm_business where find_in_set(business_id,d.business_ids))) as business_name,
+              if(d.contract_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contract where find_in_set(contract_id,d.contract_ids))) as contract_name
+          from xiaomingcloud_work_task as a
+          left join xiaomingcloud_work_task_relation as d on a.task_id = d.task_id
           where (a.owner_user_id like concat('%,',#{data.userId},',%') or a.main_user_id = #{data.userId}) and a.pid = 0
           and a.ishidden = 0 and (a.status = 1 or a.status = 2) and a.is_archive = 0
           order by a.is_top

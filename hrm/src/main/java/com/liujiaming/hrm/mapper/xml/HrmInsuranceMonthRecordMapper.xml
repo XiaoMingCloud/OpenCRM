@@ -3,8 +3,8 @@
 <mapper namespace="com.liujiaming.hrm.mapper.HrmInsuranceMonthRecordMapper">
 
     <select id="queryInsuranceEmployee" resultType="java.util.Map">
-        select a.employee_id,b.scheme_id from wk_hrm_employee a
-        left join wk_hrm_employee_social_security_info b on a.employee_id = b.employee_id
+        select a.employee_id,b.scheme_id from xiaomingcloud_hrm_employee a
+        left join xiaomingcloud_hrm_employee_social_security_info b on a.employee_id = b.employee_id
         where b.scheme_id is not null and a.is_del = 0   and  a.entry_status != 4
     </select>
     <select id="queryInsuranceRecordList" resultType="com.liujiaming.hrm.entity.VO.QueryInsuranceRecordListVO">
@@ -15,9 +15,9 @@
         sum(if(b.status = 1 and (a.status = 1 or (a.status = 0  and c.is_del = 0)),b.personal_provident_fund_amount,0)) as personal_provident_fund_amount,
         sum(if(b.status = 1 and (a.status = 1 or (a.status = 0  and c.is_del = 0)),b.corporate_insurance_amount,0)) as corporate_insurance_amount,
         sum(if(b.status = 1 and (a.status = 1 or (a.status = 0  and c.is_del = 0)),b.corporate_provident_fund_amount,0)) as corporate_provident_fund_amount
-        from wk_hrm_insurance_month_record a
-        left join wk_hrm_insurance_month_emp_record b on a.i_record_id = b.i_record_id
-        left join wk_hrm_employee c on b.employee_id = c.employee_id
+        from xiaomingcloud_hrm_insurance_month_record a
+        left join xiaomingcloud_hrm_insurance_month_emp_record b on a.i_record_id = b.i_record_id
+        left join xiaomingcloud_hrm_employee c on b.employee_id = c.employee_id
         where 1=1
         <if test="data.year != null">
             and a.year = #{data.year}
@@ -43,11 +43,11 @@
                c.name as deptName,d.city,d.scheme_name,d.scheme_id,
                a.personal_insurance_amount,a.personal_provident_fund_amount,
                a.corporate_insurance_amount,a.corporate_provident_fund_amount,b.is_del
-        from wk_hrm_insurance_month_emp_record a
-        left join wk_hrm_employee b on a.employee_id = b.employee_id
-        left join wk_hrm_dept c on b.dept_id = c.dept_id
-        left join wk_hrm_insurance_scheme d on a.scheme_id = d.scheme_id
-        left join wk_hrm_insurance_month_record e on a.i_record_id = e.i_record_id
+        from xiaomingcloud_hrm_insurance_month_emp_record a
+        left join xiaomingcloud_hrm_employee b on a.employee_id = b.employee_id
+        left join xiaomingcloud_hrm_dept c on b.dept_id = c.dept_id
+        left join xiaomingcloud_hrm_insurance_scheme d on a.scheme_id = d.scheme_id
+        left join xiaomingcloud_hrm_insurance_month_record e on a.i_record_id = e.i_record_id
         where a.i_record_id = #{data.iRecordId}  and (e.status = 1 or (e.status = 0 and b.is_del = 0))
         <if test="data.employeeName != null and data.employeeName != '' ">
             and b.employee_name like concat('%',#{data.employeeName},'%')
@@ -79,9 +79,9 @@
        sum(if(b.status = 1,b.personal_provident_fund_amount,0)) as personal_provident_fund_amount,
        sum(if(b.status = 1,b.corporate_insurance_amount,0)) as corporate_insurance_amount,
        sum(if(b.status = 1,b.corporate_provident_fund_amount,0)) as corporate_provident_fund_amount
-        from wk_hrm_insurance_month_record a
-        left join wk_hrm_insurance_month_emp_record b on a.i_record_id = b.i_record_id
-        left join wk_hrm_employee c on b.employee_id = c.employee_id
+        from xiaomingcloud_hrm_insurance_month_record a
+        left join xiaomingcloud_hrm_insurance_month_emp_record b on a.i_record_id = b.i_record_id
+        left join xiaomingcloud_hrm_employee c on b.employee_id = c.employee_id
         where a.i_record_id = #{iRecordId} and (a.status = 1 or (a.status = 0 and c.is_del = 0))
         <if test="employeeIds != null and employeeIds.size >0">
             and c.employee_id in
@@ -91,8 +91,8 @@
         </if>
     </select>
     <select id="queryDeleteEmpRecordIds" resultType="java.lang.Integer">
-        select i_emp_record_id from wk_hrm_insurance_month_emp_record a
-        left join wk_hrm_employee b on a.employee_id = b.employee_id
+        select i_emp_record_id from xiaomingcloud_hrm_insurance_month_emp_record a
+        left join xiaomingcloud_hrm_employee b on a.employee_id = b.employee_id
         where a.i_record_id = #{iRecordId} and b.is_del = 1
     </select>
 </mapper>

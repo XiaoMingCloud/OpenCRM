@@ -26,7 +26,7 @@ import java.util.Map;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_oa_examine_field")
+@TableName("xiaomingcloud_oa_examine_field")
 @ApiModel(value="OaExamineField对象", description="自定义字段表")
 public class OaExamineField implements Serializable {
 

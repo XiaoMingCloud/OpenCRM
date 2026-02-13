@@ -138,7 +138,7 @@ public class HrmEmployeePostServiceImpl extends BaseServiceImpl<HrmEmployeePostM
                     field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(),field.getFieldValue(),value.toString()));
                     return BeanUtil.copyProperties(field,HrmEmployeeData.class);
                 }).collect(Collectors.toList());
-        Dict kv = Dict.create().set("key","employee_id").set("param","label_group").set("labelGroup",LabelGroupEnum.POST.getValue()).set("value", employeeId).set("dataTableName", "wk_hrm_employee_data");
+        Dict kv = Dict.create().set("key","employee_id").set("param","label_group").set("labelGroup",LabelGroupEnum.POST.getValue()).set("value", employeeId).set("dataTableName", "xiaomingcloud_hrm_employee_data");
         List<HrmModelFiledVO> oldFieldList = ApplicationContextHolder.getBean(IHrmActionRecordService.class).queryFieldValue(kv);
         employeeFieldService.saveEmployeeField(hrmEmployeeData,LabelGroupEnum.POST,employeeId);
         if(null!=oldHrmEmployee.getEntryTime()&&!oldHrmEmployee.getEntryTime().equals(employee.getEntryTime())){

@@ -27,7 +27,7 @@ public class AuthUtil {
 
     public static boolean isCrmAuth(CrmTypeEnum crmTypeEnum, Integer id,CrmAuthEnum crmAuthEnum) {
         String conditions = crmTypeEnum.getPrimaryKey(false) + " = " + id + getCrmAuthSql(crmTypeEnum, 1,crmAuthEnum);
-        Integer integer = ApplicationContextHolder.getBean(CrmAuthMapper.class).queryAuthNum("wk_crm_" + crmTypeEnum.getTableName(), conditions);
+        Integer integer = ApplicationContextHolder.getBean(CrmAuthMapper.class).queryAuthNum("xiaomingcloud_crm_" + crmTypeEnum.getTableName(), conditions);
         return integer == 0;
     }
 
@@ -36,7 +36,7 @@ public class AuthUtil {
      */
     public static boolean isRwAuth(Integer id, CrmTypeEnum crmTypeEnum,CrmAuthEnum crmAuthEnum) {
         String conditions = crmTypeEnum.getPrimaryKey(false) + " = " + id + getCrmAuthSql(crmTypeEnum, 0,crmAuthEnum);
-        Integer integer = ApplicationContextHolder.getBean(CrmAuthMapper.class).queryAuthNum("wk_crm_" + crmTypeEnum.getTableName(), conditions);
+        Integer integer = ApplicationContextHolder.getBean(CrmAuthMapper.class).queryAuthNum("xiaomingcloud_crm_" + crmTypeEnum.getTableName(), conditions);
         return integer == 0;
     }
 
@@ -45,7 +45,7 @@ public class AuthUtil {
      */
     public static boolean isChangeOwnerUserAuth(Integer id, CrmTypeEnum crmTypeEnum,CrmAuthEnum crmAuthEnum) {
         String conditions = crmTypeEnum.getPrimaryKey(false) + " = " + id + getCrmAuthSql(crmTypeEnum, 3,crmAuthEnum);
-        Integer integer = ApplicationContextHolder.getBean(CrmAuthMapper.class).queryAuthNum("wk_crm_" + crmTypeEnum.getTableName(), conditions);
+        Integer integer = ApplicationContextHolder.getBean(CrmAuthMapper.class).queryAuthNum("xiaomingcloud_crm_" + crmTypeEnum.getTableName(), conditions);
         return integer == 0;
     }
 
@@ -124,7 +124,7 @@ public class AuthUtil {
                 if (contains && CrmAuthEnum.DELETE != crmAuthEnum && !Objects.equals(3,readOnly)) {
                     conditions.append("or {alias}").append(crmTypeEnum.getPrimaryKey(false));
                     conditions.append(" in (");
-                    conditions.append("SELECT type_id FROM wk_crm_team_members where type = '")
+                    conditions.append("SELECT type_id FROM xiaomingcloud_crm_team_members where type = '")
                             .append(crmTypeEnum.getType())
                             .append("' and user_id = '").append(UserUtil.getUserId()).append("'");
                     if(Objects.equals(0,readOnly)){

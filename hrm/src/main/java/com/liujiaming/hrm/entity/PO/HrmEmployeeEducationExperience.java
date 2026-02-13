@@ -24,7 +24,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_employee_education_experience")
+@TableName("xiaomingcloud_hrm_employee_education_experience")
 @ApiModel(value="HrmEmployeeEducationExperience对象", description="员工教育经历")
 @RangeValidated(minFieldName = "admissionTime", maxFieldName = "graduationTime",message = "入学时间大于毕业时间")
 public class HrmEmployeeEducationExperience implements Serializable {

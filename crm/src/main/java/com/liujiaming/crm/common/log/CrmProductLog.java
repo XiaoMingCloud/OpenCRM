@@ -53,7 +53,7 @@ public class CrmProductLog {
     public Content update(CrmModelSaveBO crmModel) {
         CrmProduct crmProduct = BeanUtil.copyProperties(crmModel.getEntity(), CrmProduct.class);
         String batchId = crmProduct.getBatchId();
-        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_product_data"));
+        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_product_data"));
         return sysLogUtil.updateRecord(BeanUtil.beanToMap(crmProductService.getById(crmProduct.getProductId())), BeanUtil.beanToMap(crmProduct), CrmTypeEnum.PRODUCT, crmProduct.getName());
     }
 

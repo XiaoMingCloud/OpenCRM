@@ -44,7 +44,7 @@ public class CrmReceivablesLog {
 
     public Content update(CrmContractSaveBO crmModel) {
         CrmReceivables crmReceivables = BeanUtil.copyProperties(crmModel.getEntity(), CrmReceivables.class);
-        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", crmReceivables.getBatchId()).set("dataTableName", "wk_crm_contract_data"));
+        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", crmReceivables.getBatchId()).set("dataTableName", "xiaomingcloud_crm_contract_data"));
         CrmReceivables receivables = crmReceivablesService.getById(crmReceivables.getReceivablesId());
         return sysLogUtil.updateRecord(BeanUtil.beanToMap(receivables), BeanUtil.beanToMap(crmReceivables), CrmTypeEnum.RECEIVABLES, crmReceivables.getNumber());
     }

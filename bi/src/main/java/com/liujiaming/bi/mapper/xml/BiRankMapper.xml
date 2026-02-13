@@ -6,7 +6,7 @@
             SELECT '${x}' as address,
             COUNT(1) as allCustomer,
             sum(deal_status) as dealCustomer
-            FROM wk_crm_customer as ccc
+            FROM xiaomingcloud_crm_customer as ccc
             where left(ccc.address,INSTR(ccc.address, ',') - 1) like concat('%','${x}','%') and ccc.owner_user_id in
             <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
@@ -19,9 +19,9 @@
         SELECT count(*) as allCustomer,
         sum(a.deal_status) as dealCustomer,
         (case when (IFNULL(b.`value`,'') = '') then '未知' else b.`value` end) as industry
-        FROM wk_crm_customer as a
-        LEFT JOIN wk_crm_customer_data as b on a.batch_id=b.batch_id
-        and b.`name`= (select field_name from wk_crm_field where label = 2 and field_name = 'industry')
+        FROM xiaomingcloud_crm_customer as a
+        LEFT JOIN xiaomingcloud_crm_customer_data as b on a.batch_id=b.batch_id
+        and b.`name`= (select field_name from xiaomingcloud_crm_field where label = 2 and field_name = 'industry')
         where a.status !=3 and   a.owner_user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
@@ -68,9 +68,9 @@
         SELECT count(*) as allCustomer,
         sum(a.deal_status) as dealCustomer,
         (case when (IFNULL(b.`value`,'') = '') then '未知' else b.`value` end) as level
-        FROM wk_crm_customer as a
-        LEFT JOIN wk_crm_customer_data as b on a.batch_id=b.batch_id
-        and b.`name`= (select field_name from wk_crm_field where label = 2 and field_name = 'level')
+        FROM xiaomingcloud_crm_customer as a
+        LEFT JOIN xiaomingcloud_crm_customer_data as b on a.batch_id=b.batch_id
+        and b.`name`= (select field_name from xiaomingcloud_crm_field where label = 2 and field_name = 'level')
         where a.status !=3 and  a.owner_user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
@@ -117,9 +117,9 @@
         SELECT count(*) as allCustomer,
         sum(a.deal_status) as dealCustomer,
         (case when (IFNULL(b.`value`,'') = '') then '未知' else b.`value` end) as source
-        FROM wk_crm_customer as a
-        LEFT JOIN wk_crm_customer_data as b on a.batch_id=b.batch_id
-        and b.`name`= (select field_name from wk_crm_field where label = 2 and field_name = 'source')
+        FROM xiaomingcloud_crm_customer as a
+        LEFT JOIN xiaomingcloud_crm_customer_data as b on a.batch_id=b.batch_id
+        and b.`name`= (select field_name from xiaomingcloud_crm_field where label = 2 and field_name = 'source')
         where a.status !=3 and  a.owner_user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
@@ -164,10 +164,10 @@
     </select>
     <select id="contractProductRanKing" resultType="com.alibaba.fastjson.JSONObject">
         select IFNULL(SUM(c.num), 0) AS num, a.`name` AS categoryName, b.`name` AS productName, a.category_id, b.product_id
-        from wk_crm_product_category as a
-        JOIN wk_crm_product as b ON a.category_id = b.category_id
-        JOIN wk_crm_contract_product as c ON b.product_id = c.product_id
-        JOIN wk_crm_contract as d ON c.contract_id = d.contract_id
+        from xiaomingcloud_crm_product_category as a
+        JOIN xiaomingcloud_crm_product as b ON a.category_id = b.category_id
+        JOIN xiaomingcloud_crm_contract_product as c ON b.product_id = c.product_id
+        JOIN xiaomingcloud_crm_contract as d ON c.contract_id = d.contract_id
         WHERE
         d.check_status = 1
         and d.owner_user_id in
@@ -214,9 +214,9 @@
     </select>
     <select id="contractRanKing" resultType="com.alibaba.fastjson.JSONObject">
         SELECT IFNULL(SUM(cct.money), 0) as money,cau.realname,cau.user_id,cau.img,cct.owner_user_id,cad.name as structureName
-        FROM wk_crm_contract as cct
-        LEFT JOIN wk_admin_user as cau on cau.user_id = cct.owner_user_id
-        left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
+        FROM xiaomingcloud_crm_contract as cct
+        LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.owner_user_id
+        left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status in (1,10)
         and  cct.owner_user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
@@ -229,9 +229,9 @@
     <select id="receivablesRanKing" resultType="com.alibaba.fastjson.JSONObject">
         SELECT IFNULL(SUM(cct.money), 0) as money,cau.realname,cau.user_id,cau.img,cad.name as structureName
         FROM
-        wk_crm_receivables as cct
-        LEFT JOIN wk_admin_user as cau on cau.user_id = cct.owner_user_id
-        left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
+        xiaomingcloud_crm_receivables as cct
+        LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.owner_user_id
+        left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status in (1,10)
         and  cct.owner_user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
@@ -244,9 +244,9 @@
     <select id="contractCountRanKing" resultType="com.alibaba.fastjson.JSONObject">
         SELECT count(1) as `count`,cau.realname,cau.user_id,cau.img,cct.owner_user_id,cad.name as structureName
         FROM
-        wk_crm_contract as cct
-        LEFT JOIN wk_admin_user as cau on cau.user_id = cct.owner_user_id
-        left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
+        xiaomingcloud_crm_contract as cct
+        LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.owner_user_id
+        left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status != 7
         and  cct.owner_user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
@@ -259,10 +259,10 @@
     <select id="productCountRanKing" resultType="com.alibaba.fastjson.JSONObject">
         SELECT count(1) as `count`,cau.realname,cct.owner_user_id,cad.name as structureName
         FROM
-        wk_crm_contract_product as ccp
-        LEFT JOIN wk_crm_contract as cct on ccp.contract_id = cct.contract_id
-        LEFT JOIN wk_admin_user as cau on cau.user_id = cct.owner_user_id
-        left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
+        xiaomingcloud_crm_contract_product as ccp
+        LEFT JOIN xiaomingcloud_crm_contract as cct on ccp.contract_id = cct.contract_id
+        LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.owner_user_id
+        left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status = 1
         and  cct.owner_user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
@@ -276,9 +276,9 @@
     <select id="customerCountRanKing" resultType="com.alibaba.fastjson.JSONObject">
         SELECT count(1) as `count`,cau.realname,cau.user_id,cau.img,cct.owner_user_id,cad.name as structureName
         FROM
-        wk_crm_customer as cct
-        LEFT JOIN wk_admin_user as cau on cau.user_id = cct.owner_user_id
-        left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
+        xiaomingcloud_crm_customer as cct
+        LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.owner_user_id
+        left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE cct.status != 3 and
         cct.owner_user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
@@ -291,9 +291,9 @@
     <select id="contactsCountRanKing" resultType="com.alibaba.fastjson.JSONObject">
         SELECT count(1) as `count`,cau.realname,cau.user_id,cau.img,cct.create_user_id,cad.name as structureName
         FROM
-        wk_crm_contacts as cct
-        LEFT JOIN wk_admin_user as cau on cau.user_id = cct.create_user_id
-        left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
+        xiaomingcloud_crm_contacts as cct
+        LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.create_user_id
+        left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE cct.create_user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
@@ -309,42 +309,42 @@
         cad.name AS structureName,
         count(v.customer_id) as count
         from (SELECT a.activity_type_id as customer_id,a.create_user_id
-        FROM wk_crm_activity a
-        left join wk_crm_customer c on a.activity_type_id = c.customer_id
+        FROM xiaomingcloud_crm_activity a
+        left join xiaomingcloud_crm_customer c on a.activity_type_id = c.customer_id
         WHERE c.status != 3
         AND a.activity_type = 2
         AND a.type = 1
         AND DATE_FORMAT(a.create_time, '${sqlDateFormat}') between #{beginTime} and #{finalTime}
         union
         SELECT a.customer_id,b.create_user_id
-        FROM wk_crm_leads a
-        LEFT JOIN wk_crm_activity b ON a.leads_id = b.activity_type_id
+        FROM xiaomingcloud_crm_leads a
+        LEFT JOIN xiaomingcloud_crm_activity b ON a.leads_id = b.activity_type_id
         AND activity_type = 1
         AND type = 1
-        left join wk_crm_customer c on b.activity_type_id = c.customer_id
+        left join xiaomingcloud_crm_customer c on b.activity_type_id = c.customer_id
         WHERE c.status != 3
         AND DATE_FORMAT(b.create_time, '${sqlDateFormat}') between #{beginTime} and #{finalTime}
         union
         SELECT a.customer_id,b.create_user_id
-        FROM wk_crm_contacts a
-        LEFT JOIN wk_crm_activity b ON a.contacts_id = b.activity_type_id
+        FROM xiaomingcloud_crm_contacts a
+        LEFT JOIN xiaomingcloud_crm_activity b ON a.contacts_id = b.activity_type_id
         AND activity_type = 3
         AND type = 1
-        left join wk_crm_customer c on b.activity_type_id = c.customer_id
+        left join xiaomingcloud_crm_customer c on b.activity_type_id = c.customer_id
         WHERE c.status != 3
         AND DATE_FORMAT(b.create_time, '${sqlDateFormat}') between #{beginTime} and #{finalTime}
         union
         SELECT a.customer_id,b.create_user_id
-        FROM wk_crm_business a
-        LEFT JOIN wk_crm_activity b ON a.business_id = b.activity_type_id
+        FROM xiaomingcloud_crm_business a
+        LEFT JOIN xiaomingcloud_crm_activity b ON a.business_id = b.activity_type_id
         AND activity_type = 5
         AND type = 1
-        left join wk_crm_customer c on b.activity_type_id = c.customer_id
+        left join xiaomingcloud_crm_customer c on b.activity_type_id = c.customer_id
         WHERE c.status != 3
         AND DATE_FORMAT(b.create_time, '${sqlDateFormat}') between #{beginTime} and #{finalTime}
         ) as v
-        left JOIN wk_admin_user cau on cau.user_id = v.create_user_id
-        inner JOIN wk_admin_dept cad ON cad.dept_id = cau.dept_id
+        left JOIN xiaomingcloud_admin_user cau on cau.user_id = v.create_user_id
+        inner JOIN xiaomingcloud_admin_dept cad ON cad.dept_id = cau.dept_id
         WHERE cau.user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
             #{item}
@@ -355,10 +355,10 @@
     <select id="recordCountRanKing" resultType="com.alibaba.fastjson.JSONObject">
         SELECT count(1)  as `count`,cau.realname,cau.user_id,cau.img,ccr.create_user_id,cad.name as structureName
         FROM
-        wk_crm_activity as ccr
-        LEFT JOIN wk_admin_user as cau on cau.user_id = ccr.create_user_id
-        left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
-        left join wk_crm_customer c on ccr.activity_type_id = c.customer_id
+        xiaomingcloud_crm_activity as ccr
+        LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = ccr.create_user_id
+        left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
+        left join xiaomingcloud_crm_customer c on ccr.activity_type_id = c.customer_id
         WHERE if(ccr.activity_type = 2,c.status != 3,1=1)
         and ccr.type = 1  and
         ccr.create_user_id in
@@ -372,11 +372,11 @@
     <select id="travelCountRanKing" resultType="com.alibaba.fastjson.JSONObject">
         SELECT count(1) as `count`,cau.realname,coe.create_user_id,cad.name as structureName
         FROM
-        wk_oa_examine_travel as coet
-        LEFT JOIN wk_oa_examine as coe on coe.examine_id = coet.examine_id
-        left join `wk_oa_examine_category` a on coe.category_id = a.category_id
-        LEFT JOIN wk_admin_user as cau on cau.user_id = coe.create_user_id
-        left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
+        xiaomingcloud_oa_examine_travel as coet
+        LEFT JOIN xiaomingcloud_oa_examine as coe on coe.examine_id = coet.examine_id
+        left join `xiaomingcloud_oa_examine_category` a on coe.category_id = a.category_id
+        LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = coe.create_user_id
+        left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE a.type = 3 and
         coe.create_user_id in
         <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
@@ -391,17 +391,17 @@
         SELECT IFNULL(SUM(cct.money), 0) as money,(TRUNCATE ( IFNULL((IFNULL(SUM(cct.money), 0)/SUM(achievement)),0)*100 ,2)) as rate,
         cau.realname,cau.user_id,cau.img,cct.owner_user_id,cad.name as structureName
         FROM
-        (select sum(money) as money, owner_user_id from wk_crm_contract where check_status in ('1','10')
+        (select sum(money) as money, owner_user_id from xiaomingcloud_crm_contract where check_status in ('1','10')
         and  owner_user_id in
         <foreach collection="data.userIds" item="item"  open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(order_date,'${data.sqlDateFormat}') between #{data.beginTime} and #{data.finalTime} group by owner_user_id) as cct
-        LEFT JOIN wk_admin_user as cau on cau.user_id = cct.owner_user_id
-        left join wk_admin_dept as cad on cad.dept_id = cau.dept_id
+        LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.owner_user_id
+        left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         left join ( select sum(x.achievement) as achievement,x.user_id from (
         <foreach collection="monthMap" item="x" separator="union all" >
-            select ${x.month} as achievement,obj_id as user_id from wk_crm_achievement where obj_id in
+            select ${x.month} as achievement,obj_id as user_id from xiaomingcloud_crm_achievement where obj_id in
             <foreach collection="data.userIds" item="item"  open="(" close=")" separator=",">
                 #{item}
             </foreach>
@@ -432,7 +432,7 @@
         SELECT
         SUM(money) AS money,
         owner_user_id
-        FROM wk_crm_receivables
+        FROM xiaomingcloud_crm_receivables
         WHERE check_status IN ('1', '10')
         AND owner_user_id IN
         <foreach collection="data.userIds" item="item" open="(" separator="," close=")">
@@ -442,9 +442,9 @@
         BETWEEN #{data.beginTime} AND #{data.finalTime}
         GROUP BY owner_user_id
         ) cct
-        LEFT JOIN wk_admin_user cau
+        LEFT JOIN xiaomingcloud_admin_user cau
         ON cau.user_id = cct.owner_user_id
-        LEFT JOIN wk_admin_dept cad
+        LEFT JOIN xiaomingcloud_admin_dept cad
         ON cad.dept_id = cau.dept_id
         LEFT JOIN (
         SELECT
@@ -455,7 +455,7 @@
             SELECT
             ${x.month} AS achievement,
             obj_id AS user_id
-            FROM wk_crm_achievement
+            FROM xiaomingcloud_crm_achievement
             WHERE obj_id IN
             <foreach collection="data.userIds" item="item" open="(" separator="," close=")">
                 #{item}

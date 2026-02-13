@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.liujiaming.oa.mapper.OaExamineFieldMapper">
     <delete id="deleteByChooseId">
-      DELETE FROM wk_oa_examine_field WHERE field_id not in
+      DELETE FROM xiaomingcloud_oa_examine_field WHERE field_id not in
       <foreach collection="ids" separator="," item="id" open="(" close=")" index="index">
           #{id}
       </foreach>
@@ -10,9 +10,9 @@
         and examine_category_id = #{categoryId}
     </delete>
     <delete id="deleteByFieldValue">
-    DELETE FROM wk_oa_examine_data WHERE field_id in
+    DELETE FROM xiaomingcloud_oa_examine_data WHERE field_id in
       (
-      SELECT field_id FROM wk_oa_examine_field WHERE field_id not in
+      SELECT field_id FROM xiaomingcloud_oa_examine_field WHERE field_id not in
         <foreach collection="ids" separator="," item="id" open="(" close=")" index="index">
             #{id}
         </foreach>

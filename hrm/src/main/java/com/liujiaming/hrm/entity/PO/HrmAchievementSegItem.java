@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_achievement_seg_item")
+@TableName("xiaomingcloud_hrm_achievement_seg_item")
 @ApiModel(value="HrmAchievementSegItem对象", description="子考核项内容")
 public class HrmAchievementSegItem implements Serializable {
 

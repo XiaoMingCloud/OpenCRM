@@ -25,7 +25,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_activity")
+@TableName("xiaomingcloud_crm_activity")
 @ApiModel(value="CrmActivity对象", description="crm活动表")
 public class CrmActivity implements Serializable {
 

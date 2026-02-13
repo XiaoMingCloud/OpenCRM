@@ -25,7 +25,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_achievement_employee_seg")
+@TableName("xiaomingcloud_hrm_achievement_employee_seg")
 @ApiModel(value="HrmAchievementEmployeeSeg对象", description="员工绩效考核项")
 public class HrmAchievementEmployeeSeg implements Serializable {
 

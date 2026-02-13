@@ -47,7 +47,7 @@ public class CrmCustomerLog {
     public Content update(CrmBusinessSaveBO crmModel) {
         CrmCustomer crmCustomer = BeanUtil.copyProperties(crmModel.getEntity(), CrmCustomer.class);
         String batchId = StrUtil.isNotEmpty(crmCustomer.getBatchId()) ? crmCustomer.getBatchId() : IdUtil.simpleUUID();
-        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_customer_data"));
+        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_customer_data"));
         return sysLogUtil.updateRecord(BeanUtil.beanToMap(crmCustomerService.getById(crmCustomer.getCustomerId())), BeanUtil.beanToMap(crmCustomer), CrmTypeEnum.CUSTOMER, crmCustomer.getCustomerName());
     }
 

@@ -17,7 +17,7 @@
         a.create_time,
         a.update_time,
         a.create_user_id
-        from `wk_crm_marketing` a
+        from `xiaomingcloud_crm_marketing` a
         where 1 = 1
         <if test="isAdmin != true">
             and (
@@ -49,7 +49,7 @@
     </select>
     <select id="census" resultType="com.alibaba.fastjson.JSONObject">
         select a.r_id, a.status, a.field_info,a.owner_user_id
-        from `wk_crm_marketing_info` a
+        from `xiaomingcloud_crm_marketing_info` a
         where a.marketing_id = #{marketingId}
           and a.owner_user_id in
           <foreach collection="userIds" separator="," item="userId" index="index" open="(" close=")">

@@ -6,8 +6,8 @@
         ccbs.`name`,
         ccbs.order_num,IFNULL(SUM(ccb.money),0) as money,
         ccb.type_id
-        FROM wk_crm_business as ccb
-        LEFT JOIN wk_crm_business_status as ccbs ON ccbs.status_id = ccb.status_id and ccb.status = 1
+        FROM xiaomingcloud_crm_business as ccb
+        LEFT JOIN xiaomingcloud_crm_business_status as ccbs ON ccbs.status_id = ccb.status_id and ccb.status = 1
         where ccbs.type_id = #{typeId} and ccb.is_end = 0
         and  ccb.owner_user_id in
         <foreach collection="userIds" item="item" open="(" close=")" separator=",">
@@ -33,7 +33,7 @@
                 DATE_FORMAT(create_time,#{sqlDateFormat}) AS type,
                 money
                 FROM
-                wk_crm_business
+                xiaomingcloud_crm_business
             WHERE
             status = 1
             AND (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
@@ -53,7 +53,7 @@
             SELECT
                 DATE_FORMAT(create_time,#{sqlDateFormat}) type
                 FROM
-                wk_crm_business
+                xiaomingcloud_crm_business
             WHERE
             status = 1
             AND (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
@@ -82,7 +82,7 @@
             SELECT
                 DATE_FORMAT( create_time, #{sqlDateFormat} ) AS type
             FROM
-                wk_crm_business
+                xiaomingcloud_crm_business
             WHERE
                 (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
                 AND owner_user_id IN
@@ -102,7 +102,7 @@
             SELECT
                 DATE_FORMAT( create_time, #{sqlDateFormat}) type
             FROM
-                wk_crm_business
+                xiaomingcloud_crm_business
             WHERE
                 (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
                 AND is_end = 1
@@ -123,7 +123,7 @@
             SELECT
                 DATE_FORMAT( create_time, #{sqlDateFormat}) type
             FROM
-                wk_crm_business
+                xiaomingcloud_crm_business
             WHERE
                 (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
                 AND is_end = 1
@@ -149,9 +149,9 @@
         WHEN a.is_end = 2 THEN '输单'
         WHEN a.is_end = 3 THEN '无效' END as status_name,
         a.type_id,f.name as type_name
-        FROM wk_crm_business a
-        left join wk_crm_business_status e on e.status_id = a.status_id
-        left join wk_crm_business_type f on f.type_id = a.type_id
+        FROM xiaomingcloud_crm_business a
+        left join xiaomingcloud_crm_business_status e on e.status_id = a.status_id
+        left join xiaomingcloud_crm_business_type f on f.type_id = a.type_id
         where a.owner_user_id in
         <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}

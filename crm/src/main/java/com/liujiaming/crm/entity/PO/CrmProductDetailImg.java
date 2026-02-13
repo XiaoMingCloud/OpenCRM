@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_product_detail_img")
+@TableName("xiaomingcloud_crm_product_detail_img")
 @ApiModel(value="CrmProductDetailImg对象", description="产品详情图片")
 public class CrmProductDetailImg implements Serializable {
 

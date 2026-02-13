@@ -5,8 +5,8 @@
         select a.message_id, a.title, a.content, a.label, a.type, a.type_id, a.create_user, a.recipient_user,
         a.create_time, a.is_read, a.read_time,b.realname,
         (CASE WHEN  DATE_SUB(CURDATE(), INTERVAL 7 DAY) >= date(a.create_time) THEN 0 ELSE 1 END) as valid
-        from wk_admin_message as a
-        left join wk_admin_user as b on a.create_user = b.user_id and b.is_del = 0
+        from xiaomingcloud_admin_message as a
+        left join xiaomingcloud_admin_user as b on a.create_user = b.user_id and b.is_del = 0
         where a.recipient_user = #{data.userId}
         <if test="data.isRead != null">
             and is_read=#{data.isRead}
@@ -37,6 +37,6 @@
         count(if(label = 7,1,null)) as knowledgeCount,
         count(if(label = 8,1,null)) as hrmCount,
         count(if(label = 9,1,null)) as jxcCount
-        from wk_admin_message as a where is_read = 0 and recipient_user =  #{userId}  and create_time &lt; now()
+        from xiaomingcloud_admin_message as a where is_read = 0 and recipient_user =  #{userId}  and create_time &lt; now()
     </select>
 </mapper>

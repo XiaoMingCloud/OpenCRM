@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_login_log")
+@TableName("xiaomingcloud_admin_login_log")
 @ApiModel(value="AdminLoginLog对象", description="系统登录日志表")
 public class LoginLog implements Serializable {
 

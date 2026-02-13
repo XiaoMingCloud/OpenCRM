@@ -443,11 +443,11 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
         JSONObject jsonObject;
 
         if (type == 1) {
-            jsonObject = getBaseMapper().queryInfoByRecordId(recordId, "wk_crm_contract");
+            jsonObject = getBaseMapper().queryInfoByRecordId(recordId, "xiaomingcloud_crm_contract");
         } else if (type == 2) {
-            jsonObject = getBaseMapper().queryInfoByRecordId(recordId, "wk_crm_receivables");
+            jsonObject = getBaseMapper().queryInfoByRecordId(recordId, "xiaomingcloud_crm_receivables");
         } else if (type == 3) {
-            jsonObject = getBaseMapper().queryInfoByRecordId(recordId, "wk_crm_invoice");
+            jsonObject = getBaseMapper().queryInfoByRecordId(recordId, "xiaomingcloud_crm_invoice");
         } else if (type == 4 || type == 5 || type == 6 || type == 7 || type == 8 || type == 9 || type == 10 || type == 11 || type == 12) {
             jsonObject = new JSONObject();
             jsonObject.put("ownerUserId", Long.valueOf(ownerUserId));

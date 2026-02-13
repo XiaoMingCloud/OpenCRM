@@ -26,7 +26,7 @@ import java.io.Serializable;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-@TableName("wk_admin_user_config")
+@TableName("xiaomingcloud_admin_user_config")
 @ApiModel(value="AdminUserConfig对象", description="用户配置表")
 public class AdminUserConfig implements Serializable {
 

@@ -12,7 +12,7 @@ spring:
     type: com.alibaba.druid.pool.DruidDataSource
     druid:
         driver-class-name: com.mysql.cj.jdbc.Driver
-        url: jdbc:mysql://100.75.29.25:3306/wk_crm_single?characterEncoding=utf8&useSSL=false&zeroDateTimeBehavior=convertToNull&tinyInt1isBit=false&serverTimezone=Asia/Shanghai&useAffectedRows=true
+        url: jdbc:mysql://100.75.29.25:3306/xiaomingcloud_crm_single?characterEncoding=utf8&useSSL=false&zeroDateTimeBehavior=convertToNull&tinyInt1isBit=false&serverTimezone=Asia/Shanghai&useAffectedRows=true
         username: root
         password: 123456
         initial-size: 5
@@ -23,7 +23,7 @@ spring:
         test-on-borrow: true
         test-while-idle: true
         time-between-eviction-runs-millis: 60000
-#    url: jdbc:${DATASOURCE_DBTYPE:mysql}://${DATASOURCE_HOST:100.75.29.25}:${DATASOURCE_PORT:3306}/wk_crm_single?characterEncoding=utf8&useSSL=false&zeroDateTimeBehavior=convertToNull&tinyInt1isBit=false&serverTimezone=Asia/Shanghai&useAffectedRows=true  #设置数据库连接的其他参数，例如字符编码、是否使用 SSL、时区等。
+#    url: jdbc:${DATASOURCE_DBTYPE:mysql}://${DATASOURCE_HOST:100.75.29.25}:${DATASOURCE_PORT:3306}/xiaomingcloud_crm_single?characterEncoding=utf8&useSSL=false&zeroDateTimeBehavior=convertToNull&tinyInt1isBit=false&serverTimezone=Asia/Shanghai&useAffectedRows=true  #设置数据库连接的其他参数，例如字符编码、是否使用 SSL、时区等。
 #    username: ${DATASOURCE_USERNAME:root}
 #    password: ${DATASOURCE_PASSWORD:123456}
 

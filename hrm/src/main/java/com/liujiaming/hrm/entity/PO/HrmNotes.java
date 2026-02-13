@@ -22,7 +22,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_notes")
+@TableName("xiaomingcloud_hrm_notes")
 @ApiModel(value="HrmNotes对象", description="备忘录")
 public class HrmNotes implements Serializable {
 

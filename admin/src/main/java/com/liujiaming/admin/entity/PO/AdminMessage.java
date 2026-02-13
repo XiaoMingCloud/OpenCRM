@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_message")
+@TableName("xiaomingcloud_admin_message")
 @ApiModel(value="AdminMessage对象", description="系统消息表")
 public class AdminMessage implements Serializable {
 

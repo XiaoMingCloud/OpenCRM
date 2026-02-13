@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_print_template")
+@TableName("xiaomingcloud_crm_print_template")
 @ApiModel(value="CrmPrintTemplate对象", description="打印模板表")
 public class CrmPrintTemplate implements Serializable {
 

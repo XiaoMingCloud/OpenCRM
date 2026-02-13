@@ -25,7 +25,7 @@ public class CrmInvoiceLog {
     public Content updateInvoice(CrmContractSaveBO crmModel) {
         CrmInvoice crmInvoice = BeanUtil.copyProperties(crmModel.getEntity(), CrmInvoice.class);
         String batchId = StrUtil.isNotEmpty(crmInvoice.getBatchId()) ? crmInvoice.getBatchId() : IdUtil.simpleUUID();
-        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "wk_crm_invoice_data"));
+        sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", batchId).set("dataTableName", "xiaomingcloud_crm_invoice_data"));
         return sysLogUtil.updateRecord(BeanUtil.beanToMap(crmInvoiceService.getById(crmInvoice.getInvoiceId())), BeanUtil.beanToMap(crmInvoice), CrmTypeEnum.INVOICE, crmInvoice.getInvoiceApplyNumber());
     }
 

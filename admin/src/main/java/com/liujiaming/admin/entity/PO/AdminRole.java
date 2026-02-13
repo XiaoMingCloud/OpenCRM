@@ -26,7 +26,7 @@ import java.util.Map;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_role")
+@TableName("xiaomingcloud_admin_role")
 @ApiModel(value="AdminRole对象", description="角色表")
 public class AdminRole implements Serializable {
 

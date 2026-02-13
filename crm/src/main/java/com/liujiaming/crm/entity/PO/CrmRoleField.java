@@ -25,7 +25,7 @@ import java.io.Serializable;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @NoArgsConstructor
-@TableName("wk_crm_role_field")
+@TableName("xiaomingcloud_crm_role_field")
 @ApiModel(value="CrmRoleField对象", description="角色字段授权表")
 public class CrmRoleField implements Serializable {
 

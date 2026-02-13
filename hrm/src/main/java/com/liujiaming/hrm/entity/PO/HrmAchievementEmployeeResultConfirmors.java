@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_achievement_employee_result_confirmors")
+@TableName("xiaomingcloud_hrm_achievement_employee_result_confirmors")
 @ApiModel(value="HrmAchievementEmployeeResultConfirmors对象", description="绩效结果确认表")
 public class HrmAchievementEmployeeResultConfirmors implements Serializable {
 

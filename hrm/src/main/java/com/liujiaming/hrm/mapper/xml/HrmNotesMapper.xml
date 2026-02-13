@@ -3,7 +3,7 @@
 <mapper namespace="com.liujiaming.hrm.mapper.HrmNotesMapper">
 
     <select id="queryNoteListByTime" resultType="com.liujiaming.hrm.entity.PO.HrmNotes">
-        select * from wk_hrm_notes where to_days(reminder_time) = to_days(#{time})
+        select * from xiaomingcloud_hrm_notes where to_days(reminder_time) = to_days(#{time})
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">
                 and employee_id in
@@ -17,7 +17,7 @@
         </choose>
     </select>
     <select id="queryNoteStatusList" resultType="java.lang.String">
-        select date_format(reminder_time,'%Y-%m-%d') from wk_hrm_notes where
+        select date_format(reminder_time,'%Y-%m-%d') from xiaomingcloud_hrm_notes where
         reminder_time between #{data.startTime} and #{data.endTime}
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">

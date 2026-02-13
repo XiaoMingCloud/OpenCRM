@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_work_task_label")
+@TableName("xiaomingcloud_work_task_label")
 @ApiModel(value="WorkTaskLabel对象", description="任务标签表")
 public class WorkTaskLabel implements Serializable {
 

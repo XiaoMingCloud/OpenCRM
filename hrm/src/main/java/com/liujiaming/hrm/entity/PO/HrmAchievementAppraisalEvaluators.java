@@ -24,7 +24,7 @@ import java.math.BigDecimal;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_achievement_appraisal_evaluators")
+@TableName("xiaomingcloud_hrm_achievement_appraisal_evaluators")
 @ApiModel(value="HrmAchievementAppraisalEvaluators对象", description="考核结果评定人")
 public class HrmAchievementAppraisalEvaluators implements Serializable {
 

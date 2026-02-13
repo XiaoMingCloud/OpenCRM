@@ -23,7 +23,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_employee_quit_info")
+@TableName("xiaomingcloud_hrm_employee_quit_info")
 @ApiModel(value="HrmEmployeeQuitInfo对象", description="离职信息")
 public class HrmEmployeeQuitInfo implements Serializable {
 

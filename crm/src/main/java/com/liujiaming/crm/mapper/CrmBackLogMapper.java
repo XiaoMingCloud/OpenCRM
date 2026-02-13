@@ -110,36 +110,36 @@ public interface CrmBackLogMapper {
      */
     public BasePage<CrmReceivablesPlan> remindReceivables(BasePage<CrmReceivablesPlan> parse, @Param("type") Integer type, @Param("ids") List<String> ids, @Param("userId") Long userId);
 
-    @Select("select customer_id from wk_crm_customer where to_days(next_time) = to_days(now()) and last_time < next_time and owner_user_id = #{userId} and status != 3")
+    @Select("select customer_id from xiaomingcloud_crm_customer where to_days(next_time) = to_days(now()) and last_time < next_time and owner_user_id = #{userId} and status != 3")
     public List<Integer> queryTodayCustomerId(@Param("userId") Long userId);
 
-    @Select("select leads_id from wk_crm_leads where followup = 0 and is_transform = 0  and owner_user_id = #{userId}")
+    @Select("select leads_id from xiaomingcloud_crm_leads where followup = 0 and is_transform = 0  and owner_user_id = #{userId}")
     public List<Integer> queryFollowLeadsId(@Param("userId") Long userId);
 
-    @Select("select customer_id from wk_crm_customer where is_receive = 1 and followup = 0 and status = 1 and owner_user_id = #{userId}")
+    @Select("select customer_id from xiaomingcloud_crm_customer where is_receive = 1 and followup = 0 and status = 1 and owner_user_id = #{userId}")
     public List<Integer> queryFollowCustomerId(@Param("userId") Long userId);
 
-    @Select("select type_id from wk_crm_back_log_deal where create_user_id = #{userId} and crm_type = #{type} and model = #{model} and pool_id = #{poolId}")
+    @Select("select type_id from xiaomingcloud_crm_back_log_deal where create_user_id = #{userId} and crm_type = #{type} and model = #{model} and pool_id = #{poolId}")
     public List<Integer> queryDealIdByPoolId(@Param("userId") Long userId, @Param("type") Integer type, @Param("model") Integer model, @Param("poolId") Integer poolId);
     
-    @Select("select a.receivables_plan_id from wk_crm_receivables_plan as a inner join wk_crm_customer as b on a.customer_id = b.customer_id\n" +
-            "  inner join wk_crm_contract as c on a.contract_id = c.contract_id\n" +
+    @Select("select a.receivables_plan_id from xiaomingcloud_crm_receivables_plan as a inner join xiaomingcloud_crm_customer as b on a.customer_id = b.customer_id\n" +
+            "  inner join xiaomingcloud_crm_contract as c on a.contract_id = c.contract_id\n" +
             "  where to_days(a.return_date) >= to_days(now()) and to_days(a.return_date) <= to_days(now())+a.remind and receivables_id is null and c.owner_user_id = #{userId}")
     public List<Integer> queryRemindReceivablesPlanId(@Param("userId") Long userId);
     
-    @Select("select a.contract_id from wk_crm_contract as a inner join wk_crm_customer as b on a.customer_id = b.customer_id where check_status = 1 and to_days(a.end_time) >= to_days(now()) and to_days(a.end_time) <= to_days(now()) + IFNULL(#{remindDay},0) and a.owner_user_id = #{userId}")
+    @Select("select a.contract_id from xiaomingcloud_crm_contract as a inner join xiaomingcloud_crm_customer as b on a.customer_id = b.customer_id where check_status = 1 and to_days(a.end_time) >= to_days(now()) and to_days(a.end_time) <= to_days(now()) + IFNULL(#{remindDay},0) and a.owner_user_id = #{userId}")
     public List<Integer> queryEndContractId(@Param("userId") Long userId,@Param("remindDay")Integer remindDay);
     
-    @Select("select contract_id from wk_crm_contract where check_status = 1 and owner_user_id = #{userId} and to_days(now()) - to_days(start_time) >= #{remindDay}")
+    @Select("select contract_id from xiaomingcloud_crm_contract where check_status = 1 and owner_user_id = #{userId} and to_days(now()) - to_days(start_time) >= #{remindDay}")
     public List<Integer> queryReturnVisitContractId(@Param("userId") Long userId,@Param("remindDay")Integer remindDay);
 
-    @Select("select contract_id from wk_crm_contract where check_status = 1 and owner_user_id in (${userIds}) and to_days(now()) - to_days(start_time) >= #{remindDay}")
+    @Select("select contract_id from xiaomingcloud_crm_contract where check_status = 1 and owner_user_id in (${userIds}) and to_days(now()) - to_days(start_time) >= #{remindDay}")
     public List<String> returnVisitRemind(@Param("userIds") String userIds,@Param("remindDay")String remindDay);
 
-    @Select("select leads_id from wk_crm_leads where to_days(next_time) = to_days(now()) and last_time < next_time and owner_user_id = #{userId}")
+    @Select("select leads_id from xiaomingcloud_crm_leads where to_days(next_time) = to_days(now()) and last_time < next_time and owner_user_id = #{userId}")
     List<Integer> queryTodayLeadsId(Long userId);
 
-    @Select("select business_id from wk_crm_business where to_days(next_time) = to_days(now()) and last_time < next_time and owner_user_id = #{userId} and status != 3")
+    @Select("select business_id from xiaomingcloud_crm_business where to_days(next_time) = to_days(now()) and last_time < next_time and owner_user_id = #{userId} and status != 3")
     List<Integer> queryTodayBusinessId(Long userId);
 
 

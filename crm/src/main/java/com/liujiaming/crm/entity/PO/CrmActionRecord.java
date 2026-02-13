@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_action_record")
+@TableName("xiaomingcloud_crm_action_record")
 @ApiModel(value="CrmActionRecord对象", description="字段操作记录表")
 public class CrmActionRecord implements Serializable {
 

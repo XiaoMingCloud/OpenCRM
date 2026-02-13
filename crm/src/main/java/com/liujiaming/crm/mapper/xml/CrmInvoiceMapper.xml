@@ -4,21 +4,21 @@
     <select id="queryById" resultType="com.liujiaming.crm.entity.PO.CrmInvoice">
         select a.*,b.customer_name,c.num as contract_num,c.money as contract_money,d.realname as
         owner_user_name,e.realname as create_user_name
-        from wk_crm_invoice as a
-        left join wk_crm_customer as b on a.customer_id = b.customer_id
-        left join wk_crm_contract as c on a.contract_id = c.contract_id
-        left join wk_admin_user as d on a.owner_user_id = d.user_id
-        left join wk_admin_user as e on a.create_user_id = e.user_id
+        from xiaomingcloud_crm_invoice as a
+        left join xiaomingcloud_crm_customer as b on a.customer_id = b.customer_id
+        left join xiaomingcloud_crm_contract as c on a.contract_id = c.contract_id
+        left join xiaomingcloud_admin_user as d on a.owner_user_id = d.user_id
+        left join xiaomingcloud_admin_user as e on a.create_user_id = e.user_id
         where invoice_id = #{id}
     </select>
     <select id="queryByIds" resultType="com.liujiaming.crm.common.CrmModel">
         select a.*,b.customer_name,c.num as contract_num,c.money as contract_money,d.realname as
         owner_user_name,e.realname as create_user_name
-        from wk_crm_invoice as a
-        left join wk_crm_customer as b on a.customer_id = b.customer_id
-        left join wk_crm_contract as c on a.contract_id = c.contract_id
-        left join wk_admin_user as d on a.owner_user_id = d.user_id
-        left join wk_admin_user as e on a.create_user_id = e.user_id
+        from xiaomingcloud_crm_invoice as a
+        left join xiaomingcloud_crm_customer as b on a.customer_id = b.customer_id
+        left join xiaomingcloud_crm_contract as c on a.contract_id = c.contract_id
+        left join xiaomingcloud_admin_user as d on a.owner_user_id = d.user_id
+        left join xiaomingcloud_admin_user as e on a.create_user_id = e.user_id
         where invoice_id = #{id}
     </select>
 </mapper>

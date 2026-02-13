@@ -24,7 +24,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_recruit_post_type")
+@TableName("xiaomingcloud_hrm_recruit_post_type")
 @ApiModel(value="HrmRecruitPostType对象", description="职位类型")
 public class HrmRecruitPostType implements Serializable {
 

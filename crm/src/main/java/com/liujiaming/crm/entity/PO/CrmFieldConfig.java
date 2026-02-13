@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_field_config")
+@TableName("xiaomingcloud_crm_field_config")
 @ApiModel(value="CrmFieldConfig对象", description="字段配置表")
 public class CrmFieldConfig implements Serializable {
 

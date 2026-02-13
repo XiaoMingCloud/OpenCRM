@@ -423,13 +423,13 @@ INSERT INTO `users` VALUES ('nacos','$2a$10$EuWPZHzz32dJN7jexM34MOeYirDdFAZm2kuW
 UNLOCK TABLES;
 
 --
--- Table structure for table `wk_admin_user`
+-- Table structure for table `xiaomingcloud_admin_user`
 --
 
-DROP TABLE IF EXISTS `wk_admin_user`;
+DROP TABLE IF EXISTS `xiaomingcloud_admin_user`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `wk_admin_user` (
+CREATE TABLE `xiaomingcloud_admin_user` (
   `user_id` bigint(20) DEFAULT NULL,
   `username` varchar(50) DEFAULT NULL,
   `password` varchar(64) DEFAULT NULL,
@@ -453,12 +453,12 @@ CREATE TABLE `wk_admin_user` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `wk_admin_user`
+-- Dumping data for table `xiaomingcloud_admin_user`
 --
 
-LOCK TABLES `wk_admin_user` WRITE;
-/*!40000 ALTER TABLE `wk_admin_user` DISABLE KEYS */;
-/*!40000 ALTER TABLE `wk_admin_user` ENABLE KEYS */;
+LOCK TABLES `xiaomingcloud_admin_user` WRITE;
+/*!40000 ALTER TABLE `xiaomingcloud_admin_user` DISABLE KEYS */;
+/*!40000 ALTER TABLE `xiaomingcloud_admin_user` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 

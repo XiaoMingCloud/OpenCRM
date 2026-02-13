@@ -23,7 +23,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_work_task_comment")
+@TableName("xiaomingcloud_work_task_comment")
 @ApiModel(value="WorkTaskComment对象", description="任务评论表")
 public class WorkTaskComment implements Serializable {
 

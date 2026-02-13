@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_dept")
+@TableName("xiaomingcloud_hrm_dept")
 @ApiModel(value = "HrmDept对象", description = "部门表")
 public class HrmDept implements Serializable {
 

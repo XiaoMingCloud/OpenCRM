@@ -25,7 +25,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_marketing")
+@TableName("xiaomingcloud_crm_marketing")
 @ApiModel(value="CrmMarketing对象", description="营销表")
 @RangeValidated(minFieldName = "startTime", maxFieldName = "endTime",message = "开始时间必须大于结束时间")
 public class CrmMarketing implements Serializable {

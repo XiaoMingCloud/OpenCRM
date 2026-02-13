@@ -18,7 +18,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_back_log_deal")
+@TableName("xiaomingcloud_crm_back_log_deal")
 @ApiModel(value="CrmBackLogDeal对象", description="待办事项已处理标记表")
 public class CrmBackLogDeal implements Serializable {
 

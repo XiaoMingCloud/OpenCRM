@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_employee_abnormal_change_record")
+@TableName("xiaomingcloud_hrm_employee_abnormal_change_record")
 @ApiModel(value="HrmEmployeeAbnormalChangeRecord对象", description="员工异常表动记录表（薪资列表统计需要）")
 public class HrmEmployeeAbnormalChangeRecord implements Serializable {
 

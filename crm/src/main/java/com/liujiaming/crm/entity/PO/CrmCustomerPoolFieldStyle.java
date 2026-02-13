@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_crm_customer_pool_field_style")
+@TableName("xiaomingcloud_crm_customer_pool_field_style")
 @ApiModel(value="CrmCustomerPoolFieldStyle对象", description="公海列表页字段样式表")
 public class CrmCustomerPoolFieldStyle implements Serializable {
 

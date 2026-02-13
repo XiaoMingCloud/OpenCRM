@@ -22,7 +22,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_hrm_salary_slip_template_option")
+@TableName("xiaomingcloud_hrm_salary_slip_template_option")
 @ApiModel(value="HrmSalarySlipTemplateOption对象", description="工资条模板项")
 public class HrmSalarySlipTemplateOption implements Serializable {
 

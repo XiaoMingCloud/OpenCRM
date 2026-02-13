@@ -22,7 +22,7 @@ import java.io.Serializable;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
-@TableName("wk_admin_role_auth")
+@TableName("xiaomingcloud_admin_role_auth")
 @ApiModel(value="AdminRoleAuth对象", description="角色表")
 public class AdminRoleAuth implements Serializable {
 
