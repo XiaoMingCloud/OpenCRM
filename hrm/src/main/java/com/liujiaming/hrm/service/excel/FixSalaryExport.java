@@ -27,13 +27,13 @@ public class FixSalaryExport extends ExcelImport {
 
     @Override
     public void importExcel() {
-        List<ChangeSalaryOptionVO> salaryOptions = archivesService.queryChangeSalaryExcelExportOption().stream().map(option->{
+        List<ChangeSalaryOptionVO> salaryOptions = archivesService.queryChangeSalaryExcelExportOption().stream().map(option -> {
             ChangeSalaryOptionVO changeSalaryOptionVO = new ChangeSalaryOptionVO();
             changeSalaryOptionVO.setName(option.getName());
             changeSalaryOptionVO.setCode(option.getCode());
             return changeSalaryOptionVO;
         }).collect(Collectors.toList());
-        List<ChangeSalaryOptionVO> proSalaryOptions = salaryOptions.stream().filter(option -> option.getCode() >= 10100 && option.getCode() <= 10103).map(option->{
+        List<ChangeSalaryOptionVO> proSalaryOptions = salaryOptions.stream().filter(option -> option.getCode() >= 10100 && option.getCode() <= 10103).map(option -> {
             ChangeSalaryOptionVO changeSalaryOptionVO = new ChangeSalaryOptionVO();
             changeSalaryOptionVO.setName(option.getName());
             changeSalaryOptionVO.setCode(option.getCode());
@@ -61,7 +61,7 @@ public class FixSalaryExport extends ExcelImport {
                     errorList.add(rowList);
                     return;
                 } else {
-                    Optional<HrmEmployee> employeeOpt = employeeService.lambdaQuery().select(HrmEmployee::getEmployeeId).eq(HrmEmployee::getIsDel,0).eq(HrmEmployee::getJobNumber, jobNumber).last("limit 1").oneOpt();
+                    Optional<HrmEmployee> employeeOpt = employeeService.lambdaQuery().select(HrmEmployee::getEmployeeId).eq(HrmEmployee::getIsDel, 0).eq(HrmEmployee::getJobNumber, jobNumber).last("limit 1").oneOpt();
                     if (employeeOpt.isPresent()) {
                         setFixSalaryRecordBO.setEmployeeId(employeeOpt.get().getEmployeeId());
                     } else {
@@ -75,7 +75,7 @@ public class FixSalaryExport extends ExcelImport {
                 for (int i = 0; i < proSalaryOptions.size(); i++) {
                     ChangeSalaryOptionVO changeSalaryOption = proSalaryOptions.get(i);
                     int index = i + 4;
-                    if (rowList.size()>index){
+                    if (rowList.size() > index) {
                         String value = getValue(rowList.get(index));
                         String[] split = value.split(",");
                         if (split[0].length() > 7 || (split.length == 2 && split[1].length() > 2)) {
@@ -85,7 +85,7 @@ public class FixSalaryExport extends ExcelImport {
                         }
                         changeSalaryOption.setValue(value);
                         proSum = proSum.add(new BigDecimal(value));
-                    }else {
+                    } else {
                         changeSalaryOption.setValue("0");
                         proSum = proSum.add(new BigDecimal(0));
                     }
@@ -93,7 +93,7 @@ public class FixSalaryExport extends ExcelImport {
                 for (int i = 0; i < salaryOptions.size(); i++) {
                     ChangeSalaryOptionVO changeSalaryOption = salaryOptions.get(i);
                     int index = i + 7;
-                    if (rowList.size()>index){
+                    if (rowList.size() > index) {
                         String value = getValue(rowList.get(index));
                         String[] split = value.split(",");
                         if (split[0].length() > 7 || (split.length == 2 && split[1].length() > 2)) {
@@ -103,7 +103,7 @@ public class FixSalaryExport extends ExcelImport {
                         }
                         changeSalaryOption.setValue(value);
                         sum = sum.add(new BigDecimal(value));
-                    }else {
+                    } else {
                         changeSalaryOption.setValue("0");
                         sum = sum.add(new BigDecimal(0));
                     }
@@ -112,7 +112,7 @@ public class FixSalaryExport extends ExcelImport {
                 setFixSalaryRecordBO.setProSum(proSum.toString());
                 setFixSalaryRecordBO.setSalary(salaryOptions);
                 setFixSalaryRecordBO.setSum(sum.toString());
-                if (rowList.size()>(salaryOptions.size() + 7)){
+                if (rowList.size() > (salaryOptions.size() + 7)) {
                     setFixSalaryRecordBO.setRemarks(Optional.ofNullable(rowList.get(salaryOptions.size() + 7)).map(String::valueOf).orElse("0"));
                 }
                 archivesService.setFixSalaryRecord(setFixSalaryRecordBO);

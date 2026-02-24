@@ -42,7 +42,7 @@ public class ExamineFlowServiceImpl extends BaseServiceImpl<ExamineFlowMapper, E
          */
         if (flowId == null) {
             ExamineFlow examineFlow = lambdaQuery().eq(ExamineFlow::getExamineId, examineId).ge(ExamineFlow::getSort, 0).orderByAsc(ExamineFlow::getSort).last(" limit 1").one();
-            if (examineFlow == null){
+            if (examineFlow == null) {
                 return null;
             }
             if (!ExamineTypeEnum.CONDITION.getType().equals(examineFlow.getExamineType())) {

@@ -18,19 +18,22 @@ import java.util.List;
 public interface ICrmContactsDataService extends BaseService<CrmContactsData> {
     /**
      * 设置用户数据
+     *
      * @param crmModel crmModel
      */
     public void setDataByBatchId(CrmModel crmModel);
 
     /**
      * 保存自定义字段数据
-     * @param array data
+     *
+     * @param array   data
      * @param batchId batchId
      */
     public void saveData(List<CrmModelFiledVO> array, String batchId);
 
     /**
      * 通过batchId删除数据
+     *
      * @param batchId data
      */
     public void deleteByBatchId(List<String> batchId);

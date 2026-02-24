@@ -1,7 +1,5 @@
 package com.liujiaming.crm.common;
 
-import io.swagger.annotations.ApiModelProperty;
-
 import java.util.HashMap;
 
 /**
@@ -12,13 +10,15 @@ import java.util.HashMap;
 public class CrmModel extends HashMap<String, Object> {
 
 
-
-
-    @ApiModelProperty(value = "crm类型对应这个CrmTypeEnum枚举类")
+    /**
+     * crm类型对应这个CrmTypeEnum枚举类
+     **/
     private transient Integer label;
 
 
-    @ApiModelProperty(value = "主键id")
+    /**
+     * 主键id
+     **/
     private transient Integer id;
 
 
@@ -35,6 +35,10 @@ public class CrmModel extends HashMap<String, Object> {
         return label;
     }
 
+    public void setLabel(Integer label) {
+        this.label = label;
+    }
+
     public Integer getId() {
         return id;
     }
@@ -43,16 +47,12 @@ public class CrmModel extends HashMap<String, Object> {
         this.id = id;
     }
 
-    public void setLabel(Integer label) {
-        this.label = label;
-    }
-
     public Long getOwnerUserId() {
         return (Long) get("ownerUserId");
     }
 
     public void setOwnerUserId(Long ownerUserId) {
-        put("ownerUserId",ownerUserId);
+        put("ownerUserId", ownerUserId);
     }
 
     public String getOwnerUserName() {
@@ -60,10 +60,10 @@ public class CrmModel extends HashMap<String, Object> {
     }
 
     public void setOwnerUserName(String ownerUserName) {
-        put("ownerUserName",ownerUserName);
+        put("ownerUserName", ownerUserName);
     }
 
-    public String getBatchId(){
+    public String getBatchId() {
         return (String) get("batchId");
     }
 }

@@ -3,34 +3,39 @@
 <mapper namespace="com.liujiaming.crm.mapper.CrmCustomerMapper">
     <select id="queryById" resultType="com.liujiaming.crm.common.CrmModel">
         select a.*,(if(a.owner_user_id is null,1,0)) as is_pool,
-               (select count(1) from xiaomingcloud_crm_customer_user_star where customer_id = a.customer_id and user_id = #{userId}) as star
+        (select count(1) from xiaomingcloud_crm_customer_user_star where customer_id = a.customer_id and user_id =
+        #{userId}) as star
         from `xiaomingcloud_crm_customer` as a
         where customer_id = #{id}
     </select>
 
     <select id="queryIsRoUser" resultType="java.lang.Integer">
-        select count(*) from xiaomingcloud_crm_team_members where type='2' and power='1' and type_id =#{id} and user_id = #{userId}
+        select count(*) from xiaomingcloud_crm_team_members where type='2' and power='1' and type_id =#{id} and user_id
+        = #{userId}
     </select>
 
     <select id="queryOutDays" resultType="java.lang.Integer">
         select TO_DAYS(now()) - TO_DAYS(a.create_time) as days from
         (select pre_owner_user_id,create_time from xiaomingcloud_crm_owner_record
-        where type_id = #{customerId} and type = 9 and post_owner_user_id is null order by create_time desc limit 1) as a
+        where type_id = #{customerId} and type = 9 and post_owner_user_id is null order by create_time desc limit 1) as
+        a
         where a.pre_owner_user_id = #{userId}
     </select>
 
     <select id="queryContacts" resultType="com.liujiaming.crm.entity.PO.CrmContacts">
-      select a.contacts_id,a.name,a.mobile,a.post,a.telephone,
-      (select value from `xiaomingcloud_crm_contacts_data` as b where b.batch_id = a.batch_id and b.name = 'policymakers' limit 1)
+        select a.contacts_id,a.name,a.mobile,a.post,a.telephone,
+        (select value from `xiaomingcloud_crm_contacts_data` as b where b.batch_id = a.batch_id and b.name =
+        'policymakers' limit 1)
         as policymakers
-      from xiaomingcloud_crm_contacts as a where a.customer_id = #{customerId}
-      <if test="search!=null and search!=''">
-          and a.name like CONCAT('%',#{search},'%')
-      </if>
+        from xiaomingcloud_crm_contacts as a where a.customer_id = #{customerId}
+        <if test="search!=null and search!=''">
+            and a.name like CONCAT('%',#{search},'%')
+        </if>
         ${condition}
     </select>
     <select id="queryBusiness" resultType="java.util.HashMap">
-        select a.business_id,a.business_name,ifnull(a.money,0) as money,a.is_end,a.type_id,a.status_id,b.customer_name,c.name as type_name,
+        select a.business_id,a.business_name,ifnull(a.money,0) as
+        money,a.is_end,a.type_id,a.status_id,b.customer_name,c.name as type_name,
         d.name as status_name,a.deal_date
         from xiaomingcloud_crm_business as a
         left join xiaomingcloud_crm_customer as b on a.customer_id = b.customer_id
@@ -43,9 +48,11 @@
         ${condition}
     </select>
     <select id="queryContract" resultType="java.util.HashMap">
-        select a.contract_id,a.num,a.name as contract_name,b.customer_name,a.money,a.start_time,a.end_time,a.received_money,a.unreceived_money
+        select a.contract_id,a.num,a.name as
+        contract_name,b.customer_name,a.money,a.start_time,a.end_time,a.received_money,a.unreceived_money
         <if test="checkStatus!=null">
-            ,ifnull((select sum(c.money) from `xiaomingcloud_crm_receivables` c where c.contract_id = a.contract_id and c.check_status = 1),0) as receivablesMoneyCount
+            ,ifnull((select sum(c.money) from `xiaomingcloud_crm_receivables` c where c.contract_id = a.contract_id and
+            c.check_status = 1),0) as receivablesMoneyCount
         </if>
         ,a.check_status
         from xiaomingcloud_crm_contract as a
@@ -62,12 +69,18 @@
 
     <select id="queryNum" resultType="com.liujiaming.crm.entity.VO.CrmInfoNumVO">
         select
-        (select count(*) from xiaomingcloud_crm_contacts where customer_id = #{customerId} ${contactsCon}) as contactCount,
-        (select count(*) from xiaomingcloud_crm_business where customer_id = #{customerId} and status = 1 ${businessCon}) as businessCount,
-        (select count(*) from xiaomingcloud_crm_contract where customer_id = #{customerId} and check_status != 7 ${contractCon}) as contractCount,
-        (select count(*) from xiaomingcloud_crm_return_visit where customer_id = #{customerId} ${returnVisitCon}) as returnVisitCount,
-        (select count(*) from xiaomingcloud_crm_invoice where customer_id = #{customerId} ${invoiceCon}) as invoiceCount,
-        (select count(*) from xiaomingcloud_call_record where model = 'customer' and model_id = #{customerId}) as callRecordCount,
+        (select count(*) from xiaomingcloud_crm_contacts where customer_id = #{customerId} ${contactsCon}) as
+        contactCount,
+        (select count(*) from xiaomingcloud_crm_business where customer_id = #{customerId} and status = 1
+        ${businessCon}) as businessCount,
+        (select count(*) from xiaomingcloud_crm_contract where customer_id = #{customerId} and check_status != 7
+        ${contractCon}) as contractCount,
+        (select count(*) from xiaomingcloud_crm_return_visit where customer_id = #{customerId} ${returnVisitCon}) as
+        returnVisitCount,
+        (select count(*) from xiaomingcloud_crm_invoice where customer_id = #{customerId} ${invoiceCon}) as
+        invoiceCount,
+        (select count(*) from xiaomingcloud_call_record where model = 'customer' and model_id = #{customerId}) as
+        callRecordCount,
         count(*) as receivablesCount
         from
         xiaomingcloud_crm_receivables
@@ -96,8 +109,10 @@
         union all
         select a.customer_id as id,a.customer_name as name, a.create_time, null as owner_user_id,
         9 as type,a.last_time,
-        (select GROUP_CONCAT(y.pool_name) from xiaomingcloud_crm_customer_pool_relation as x join xiaomingcloud_crm_customer_pool as y on x.pool_id = y.pool_id where x.customer_id = a.customer_id) as poolName,
-        (select GROUP_CONCAT(y.pool_id) from xiaomingcloud_crm_customer_pool_relation as x join xiaomingcloud_crm_customer_pool as y on x.pool_id = y.pool_id where x.customer_id = a.customer_id ) as poolIds,
+        (select GROUP_CONCAT(y.pool_name) from xiaomingcloud_crm_customer_pool_relation as x join
+        xiaomingcloud_crm_customer_pool as y on x.pool_id = y.pool_id where x.customer_id = a.customer_id) as poolName,
+        (select GROUP_CONCAT(y.pool_id) from xiaomingcloud_crm_customer_pool_relation as x join
+        xiaomingcloud_crm_customer_pool as y on x.pool_id = y.pool_id where x.customer_id = a.customer_id ) as poolIds,
         a.contacts_id
         from `xiaomingcloud_crm_customer` a
         where a.owner_user_id is null and a.status != 3
@@ -111,7 +126,7 @@
         select a.leads_id as id,a.leads_name as name, a.create_time,a.owner_user_id,
         1 as type,a.last_time,'' as poolName,'' as poolIds,0 as contacts_id
         from `xiaomingcloud_crm_leads` a
-        where  a.is_transform = 0
+        where a.is_transform = 0
         <if test="data.name != null">
             and a.leads_name like concat('%', #{data.name}, '%')
         </if>
@@ -121,23 +136,29 @@
         ) a limit 0,10
     </select>
     <select id="queryReceivablesPlan" resultType="com.alibaba.fastjson.JSONObject">
-        select a.receivables_plan_id,a.num,b.customer_name,c.num as contract_num,a.money,a.return_date,a.return_type,a.remind,a.remark
-        from xiaomingcloud_crm_receivables_plan as a inner join xiaomingcloud_crm_customer as b on a.customer_id = b.customer_id
+        select a.receivables_plan_id,a.num,b.customer_name,c.num as
+        contract_num,a.money,a.return_date,a.return_type,a.remind,a.remark
+        from xiaomingcloud_crm_receivables_plan as a inner join xiaomingcloud_crm_customer as b on a.customer_id =
+        b.customer_id
         inner join xiaomingcloud_crm_contract as c on a.contract_id = c.contract_id
         where b.customer_id = #{customerId} ${conditions}
     </select>
     <select id="queryReceivables" resultType="com.alibaba.fastjson.JSONObject">
-        select a.receivables_id,a.number as receivables_num,b.name as contract_name,b.money as contract_money,a.money as receivables_money,
+        select a.receivables_id,a.number as receivables_num,b.name as contract_name,b.money as contract_money,a.money as
+        receivables_money,
         a.owner_user_id,
         a.check_status,a.return_time,d.num as planNum
-        from xiaomingcloud_crm_receivables as a inner join xiaomingcloud_crm_contract as b on a.contract_id = b.contract_id
+        from xiaomingcloud_crm_receivables as a inner join xiaomingcloud_crm_contract as b on a.contract_id =
+        b.contract_id
         left join xiaomingcloud_crm_receivables_plan as d on a.receivables_plan_id = d.receivables_plan_id
         where a.customer_id = #{customerId} and a.check_status != 7 ${conditions}
     </select>
     <select id="queryReturnVisit" resultType="com.alibaba.fastjson.JSONObject">
-        select a.*,a.visit_number,a.visit_time,a.owner_user_id,c.num as contract_num,d.customer_name,e.name as contacts_name,
+        select a.*,a.visit_number,a.visit_time,a.owner_user_id,c.num as contract_num,d.customer_name,e.name as
+        contacts_name,
         <foreach collection="nameList" separator="," index="index" item="x">
-            (select value from xiaomingcloud_crm_return_visit_data  where field_id = '${x.fieldId}' and batch_id = a.batch_id limit 1) as '${x.fieldName}'
+            (select value from xiaomingcloud_crm_return_visit_data where field_id = '${x.fieldId}' and batch_id =
+            a.batch_id limit 1) as '${x.fieldName}'
         </foreach>
         from xiaomingcloud_crm_return_visit as a
         left join xiaomingcloud_crm_contract as c on a.contract_id = c.contract_id
@@ -146,7 +167,8 @@
         where a.customer_id = #{customerId} ${conditions}
     </select>
     <select id="queryInvoice" resultType="com.alibaba.fastjson.JSONObject">
-        select a.invoice_id,a.invoice_apply_number,a.invoice_money,a.invoice_date,a.real_invoice_date,a.invoice_type,a.invoice_number,
+        select
+        a.invoice_id,a.invoice_apply_number,a.invoice_money,a.invoice_date,a.real_invoice_date,a.invoice_type,a.invoice_number,
         a.logistics_number,a.telephone,a.remark,a.check_status,a.invoice_status,a.create_time,
         c.num as contract_num,c.money as contract_money, a.owner_user_id
         from xiaomingcloud_crm_invoice as a
@@ -161,14 +183,15 @@
         where a.customer_id = #{customerId}
     </select>
     <select id="queryCallRecord" resultType="com.alibaba.fastjson.JSONObject">
-        select a.call_record_id,a.number,a.create_time,a.talk_time,a.dial_time,a.state,a.type,a.file_path,a.file_name,a.owner_user_id
+        select
+        a.call_record_id,a.number,a.create_time,a.talk_time,a.dial_time,a.state,a.type,a.file_path,a.file_name,a.owner_user_id
         from xiaomingcloud_call_record as a
         where a.model = 'customer' and a.model_id = #{customerId}
     </select>
     <select id="nearbyCustomer" resultType="com.alibaba.fastjson.JSONObject">
         select
         a.customer_id,a.customer_name,a.last_time,a.location,a.detail_address,a.mobile,a.telephone,
-       a.lng,a.lat, a.owner_user_id,
+        a.lng,a.lat, a.owner_user_id,
         (IF(a.owner_user_id is null, '公海', '客户')) as model,
         ROUND(
         6378.138 * 2 * ASIN(
@@ -190,9 +213,9 @@
         )
         )
         ) * 1000
-        )                                     as distance
+        ) as distance
         from xiaomingcloud_crm_customer as a
-        where a.status != 3 and  ROUND(
+        where a.status != 3 and ROUND(
         6378.138 * 2 * ASIN(
         SQRT(
         POW(
@@ -258,18 +281,21 @@
     </select>
     <select id="forgottenCustomer" resultType="java.lang.Integer">
         select customer_id
-        from `xiaomingcloud_crm_customer`  where  deal_status = 0  and status != 3 and (to_days(now()) - ifnull(to_days(last_time),to_days(create_time)))> #{day}
+        from `xiaomingcloud_crm_customer` where deal_status = 0 and status != 3 and (to_days(now()) -
+        ifnull(to_days(last_time),to_days(create_time)))> #{day}
         AND owner_user_id in
         <foreach collection="userIds" index="index" item="id" separator="," open="(" close=")">
             #{id}
         </foreach>
         <if test="search != null and search != ''">
-            and (customer_name like concat('%',#{search},'%') or mobile like concat('%',#{search},'%') or telephone like concat('%',#{search},'%'))
+            and (customer_name like concat('%',#{search},'%') or mobile like concat('%',#{search},'%') or telephone like
+            concat('%',#{search},'%'))
         </if>
     </select>
     <select id="unContactCustomer" resultType="java.lang.Integer">
         select customer_id from xiaomingcloud_crm_customer
-        where status != 3 and to_days(last_time) &lt; to_days(next_time) and to_days(next_time) &lt; to_days(now())  AND owner_user_id in
+        where status != 3 and to_days(last_time) &lt; to_days(next_time) and to_days(next_time) &lt; to_days(now()) AND
+        owner_user_id in
         <foreach collection="userIds" index="index" item="id" separator="," open="(" close=")">
             #{id}
         </foreach>
@@ -282,8 +308,9 @@
 
     <select id="queryPoolIdsByCustomer" resultType="java.lang.String">
         select
-            (select GROUP_CONCAT(y.pool_id) from xiaomingcloud_crm_customer_pool_relation as x join xiaomingcloud_crm_customer_pool as y on x.pool_id = y.pool_id
-            where x.customer_id = a.customer_id) as poolIds
+        (select GROUP_CONCAT(y.pool_id) from xiaomingcloud_crm_customer_pool_relation as x join
+        xiaomingcloud_crm_customer_pool as y on x.pool_id = y.pool_id
+        where x.customer_id = a.customer_id) as poolIds
         from `xiaomingcloud_crm_customer` a
         where a.owner_user_id is null and a.status != 3
         and a.customer_id = #{customerId}

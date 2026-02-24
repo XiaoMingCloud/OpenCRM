@@ -1,8 +1,6 @@
 package com.liujiaming.hrm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -16,43 +14,59 @@ import java.util.Date;
  * 员工绩效结果评定表
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_hrm_achievement_employee_evaluato")
-@ApiModel(value="HrmAchievementEmployeeEvaluato对象", description="员工绩效结果评定表")
+/** HrmAchievementEmployeeEvaluato对象 **/
 public class HrmAchievementEmployeeEvaluato implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "employee_evaluato_id", type = IdType.AUTO)
     private Integer employeeEvaluatoId;
 
-    @ApiModelProperty(value = "员工端考核id")
+    /**
+     * 员工端考核id
+     **/
     private Integer employeeAppraisalId;
 
-    @ApiModelProperty(value = "绩效id")
+    /**
+     * 绩效id
+     **/
     private Integer appraisalId;
 
-    @ApiModelProperty(value = "确认人")
+    /**
+     * 确认人
+     **/
     private Integer employeeId;
 
-    @ApiModelProperty(value = "权重")
+    /**
+     * 权重
+     **/
     private BigDecimal weight;
 
-    @ApiModelProperty(value = "评分")
+    /**
+     * 评分
+     **/
     private BigDecimal score;
 
-    @ApiModelProperty(value = "考核等级")
+    /**
+     * 考核等级
+     **/
     private Integer levelId;
 
-    @ApiModelProperty(value = "评语")
+    /**
+     * 评语
+     **/
     private String evaluate;
 
-    @ApiModelProperty(value = "驳回原因")
+    /**
+     * 驳回原因
+     **/
     private String rejectReason;
 
     @TableField(fill = FieldFill.INSERT)
@@ -63,7 +77,9 @@ public class HrmAchievementEmployeeEvaluato implements Serializable {
 
     private Integer sort;
 
-    @ApiModelProperty(value = "0 待评定 1 已评定 2 驳回目标 3 驳回评定")
+    /**
+     * 0 待评定 1 已评定 2 驳回目标 3 驳回评定
+     **/
     private Integer status;
 
 

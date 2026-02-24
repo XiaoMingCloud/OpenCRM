@@ -9,6 +9,6 @@ public class CrmFieldLog {
 
     public Content saveField(CrmFieldBO crmFieldBO) {
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.parse(crmFieldBO.getLabel());
-        return new Content(crmTypeEnum.getRemarks(),"保存了自定义字段:"+crmTypeEnum.getRemarks(), BehaviorEnum.SAVE);
+        return new Content(crmTypeEnum.getRemarks(), "保存了自定义字段:" + crmTypeEnum.getRemarks(), BehaviorEnum.SAVE);
     }
 }

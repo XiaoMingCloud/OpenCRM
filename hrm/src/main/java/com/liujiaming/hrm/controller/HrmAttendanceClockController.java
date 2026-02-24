@@ -12,7 +12,6 @@ import com.liujiaming.hrm.entity.BO.QueryAttendancePageBO;
 import com.liujiaming.hrm.entity.PO.HrmAttendanceClock;
 import com.liujiaming.hrm.entity.VO.QueryAttendancePageVO;
 import com.liujiaming.hrm.service.IHrmAttendanceClockService;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,43 +40,43 @@ public class HrmAttendanceClockController {
     private IHrmAttendanceClockService attendanceClockService;
 
     @PostMapping("/add")
-    @ApiOperation("添加打卡")
-    public Result add(@RequestBody HrmAttendanceClock attendanceClock){
+    /** 添加打卡 **/
+    public Result add(@RequestBody HrmAttendanceClock attendanceClock) {
         attendanceClockService.addOrUpdate(attendanceClock);
         return Result.ok();
     }
 
     @PostMapping("/update")
-    @ApiOperation("修改打卡")
-    public Result update(@RequestBody HrmAttendanceClock attendanceClock){
+    /** 修改打卡 **/
+    public Result update(@RequestBody HrmAttendanceClock attendanceClock) {
         attendanceClockService.addOrUpdate(attendanceClock);
         return Result.ok();
     }
 
     @PostMapping("/delete/{clockId}")
-    @ApiOperation("删除打卡")
-    public Result update(@PathVariable String clockId){
+    /** 删除打卡 **/
+    public Result update(@PathVariable String clockId) {
         attendanceClockService.removeById(clockId);
         return Result.ok();
     }
 
     @PostMapping("/queryPageList")
-    @ApiOperation("查询打卡列表")
-    public Result<BasePage<QueryAttendancePageVO>> queryPageList(@RequestBody QueryAttendancePageBO attendancePageBO){
+    /** 查询打卡列表 **/
+    public Result<BasePage<QueryAttendancePageVO>> queryPageList(@RequestBody QueryAttendancePageBO attendancePageBO) {
         BasePage<QueryAttendancePageVO> page = attendanceClockService.queryPageList(attendancePageBO);
         return Result.ok(page);
     }
 
     @PostMapping("/queryMyPageList")
-    @ApiOperation("查询自己打卡列表(手机端使用)")
-    public Result<BasePage<QueryAttendancePageVO>> queryMyPageList(@RequestBody PageEntity pageEntity){
+    /** 查询自己打卡列表(手机端使用) **/
+    public Result<BasePage<QueryAttendancePageVO>> queryMyPageList(@RequestBody PageEntity pageEntity) {
         BasePage<QueryAttendancePageVO> page = attendanceClockService.queryMyPageList(pageEntity);
         return Result.ok(page);
     }
 
     @PostMapping("/excelExport")
-    @ApiOperation("导出")
-    public void excelExport(@RequestBody QueryAttendancePageBO attendancePageBO,HttpServletResponse response){
+    /** 导出 **/
+    public void excelExport(@RequestBody QueryAttendancePageBO attendancePageBO, HttpServletResponse response) {
         attendancePageBO.setPageType(0);
         List<QueryAttendancePageVO> list = attendanceClockService.queryPageList(attendancePageBO).getList();
         List<Map<String, Object>> collect = list.stream().map(clock -> {

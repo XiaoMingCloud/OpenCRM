@@ -3,54 +3,65 @@
 <mapper namespace="com.liujiaming.crm.mapper.CrmContractMapper">
     <select id="queryById" resultType="com.liujiaming.crm.common.CrmModel">
         select crt.*,ccc.customer_id,ccc.customer_name,ccb.business_name,a.name as contacts_name,
-               ( select count(1) from xiaomingcloud_crm_receivables where contract_id =  crt.contract_id ) as receivablesCount,
-               ( select IFNULL(sum(money),0) from xiaomingcloud_crm_receivables where contract_id =  crt.contract_id and check_status = 1) as receivablesMoney
+        ( select count(1) from xiaomingcloud_crm_receivables where contract_id = crt.contract_id ) as receivablesCount,
+        ( select IFNULL(sum(money),0) from xiaomingcloud_crm_receivables where contract_id = crt.contract_id and
+        check_status = 1) as receivablesMoney
         from xiaomingcloud_crm_contract as crt
-              left join xiaomingcloud_crm_customer as ccc on crt.customer_id = ccc.customer_id
-              left join xiaomingcloud_crm_business as ccb on crt.business_id = ccb.business_id
-              left join xiaomingcloud_crm_contacts as a on crt.contacts_id = a.contacts_id
+        left join xiaomingcloud_crm_customer as ccc on crt.customer_id = ccc.customer_id
+        left join xiaomingcloud_crm_business as ccb on crt.business_id = ccb.business_id
+        left join xiaomingcloud_crm_contacts as a on crt.contacts_id = a.contacts_id
         where crt.contract_id = #{id}
     </select>
     <select id="queryNum" resultType="com.liujiaming.crm.entity.VO.CrmInfoNumVO">
         select
         (select count(*) from xiaomingcloud_crm_contract_product where contract_id = #{contractId}) as productCount,
-        (select count(*) from xiaomingcloud_crm_receivables where contract_id = #{contractId} and check_status != 7 ${conditions}) as receivablesCount,
-        (select count(*) from xiaomingcloud_crm_return_visit where contract_id = #{contractId} ${returnVisitCon}) as returnVisitCount,
+        (select count(*) from xiaomingcloud_crm_receivables where contract_id = #{contractId} and check_status != 7
+        ${conditions}) as receivablesCount,
+        (select count(*) from xiaomingcloud_crm_return_visit where contract_id = #{contractId} ${returnVisitCon}) as
+        returnVisitCount,
         count(*) as invoiceCount
         from xiaomingcloud_crm_invoice where contract_id = #{contractId} ${invoiceCon}
     </select>
     <select id="queryReceivablesPlansByContractId" resultType="com.liujiaming.crm.entity.PO.CrmReceivablesPlan">
         select a.receivables_plan_id,a.num,a.money,a.return_type,date(a.return_date) as return_date
-        from xiaomingcloud_crm_receivables_plan as a left join xiaomingcloud_crm_receivables as b on a.receivables_id = b.receivables_id
+        from xiaomingcloud_crm_receivables_plan as a left join xiaomingcloud_crm_receivables as b on a.receivables_id =
+        b.receivables_id
         where b.receivables_id is null and a.contract_id = #{contractId}
     </select>
     <select id="queryReceivablesMoney" resultType="java.math.BigDecimal">
-        select IFNULL(sum(IFNULL(money,0)),0) as money from xiaomingcloud_crm_receivables where check_status in ('1','10') and contract_id = #{contractId}
+        select IFNULL(sum(IFNULL(money,0)),0) as money from xiaomingcloud_crm_receivables where check_status in
+        ('1','10') and contract_id = #{contractId}
     </select>
     <select id="queryReceivablesPlansByReceivablesId"
             resultType="com.liujiaming.crm.entity.PO.CrmReceivablesPlan">
-        select receivables_plan_id,num,money,return_type,date(return_date) as return_date from xiaomingcloud_crm_receivables_plan where receivables_id = #{receivablesId}
+        select receivables_plan_id,num,money,return_type,date(return_date) as return_date from
+        xiaomingcloud_crm_receivables_plan where receivables_id = #{receivablesId}
     </select>
     <select id="querySubtotalByContractId" resultType="com.alibaba.fastjson.JSONObject">
         select distinct ccc.discount_rate,
-        round(((select SUM(subtotal) from xiaomingcloud_crm_contract_product WHERE contract_id = ccc.contract_id)/100*(100 - ccc.discount_rate) ),2)as money
+        round(((select SUM(subtotal) from xiaomingcloud_crm_contract_product WHERE contract_id =
+        ccc.contract_id)/100*(100 - ccc.discount_rate) ),2)as money
         from xiaomingcloud_crm_contract as ccc
         where ccc.contract_id = #{contractId}
     </select>
     <select id="queryProductPageList" resultType="com.alibaba.fastjson.JSONObject">
         SELECT *,
-        (select value from `xiaomingcloud_crm_product_data` a  where a.batch_id = c.batch_id and a.name = 'unit') as unit
+        (select value from `xiaomingcloud_crm_product_data` a where a.batch_id = c.batch_id and a.name = 'unit') as unit
         from
-        (select sccp.product_id,scp.name as product_name,sccp.price,sccp.sales_price,sccp.num,sccp.discount,sccp.subtotal,c.name as category_name,scp.batch_id,scp.status
+        (select sccp.product_id,scp.name as
+        product_name,sccp.price,sccp.sales_price,sccp.num,sccp.discount,sccp.subtotal,c.name as
+        category_name,scp.batch_id,scp.status
         FROM xiaomingcloud_crm_contract_product sccp
         LEFT JOIN xiaomingcloud_crm_product as scp on scp.product_id = sccp.product_id
         left join `xiaomingcloud_crm_product_category` as c on scp.category_id = c.category_id
         where sccp.contract_id = #{contractId}) as c
     </select>
     <select id="queryReturnVisit" resultType="com.alibaba.fastjson.JSONObject">
-        select a.*,a.visit_number,a.visit_time,a.owner_user_id,c.num as contract_num,d.customer_name,e.name as contacts_name,
+        select a.*,a.visit_number,a.visit_time,a.owner_user_id,c.num as contract_num,d.customer_name,e.name as
+        contacts_name,
         <foreach collection="nameList" separator="," index="index" item="x">
-            (select value from xiaomingcloud_crm_return_visit_data  where field_id = '${x.fieldId}' and batch_id = a.batch_id limit 1) as '${x.fieldName}'
+            (select value from xiaomingcloud_crm_return_visit_data where field_id = '${x.fieldId}' and batch_id =
+            a.batch_id limit 1) as '${x.fieldName}'
         </foreach>
         from xiaomingcloud_crm_return_visit as a
         left join xiaomingcloud_crm_contract as c on a.contract_id = c.contract_id
@@ -59,19 +70,19 @@
         where a.contract_id = #{contractId}
     </select>
     <select id="endContract" resultType="java.lang.String">
-        select date_format(date_sub(end_time,interval #{data.expiringDay} day),'%Y-%m-%d')  as time
+        select date_format(date_sub(end_time,interval #{data.expiringDay} day),'%Y-%m-%d') as time
         from `xiaomingcloud_crm_contract`
         where check_status = 1 and owner_user_id = #{data.userId}
         and (to_days(end_time) - #{data.expiringDay}) between to_days(#{data.startTime}) and to_days(#{data.endTime})
         group by date_format(date_sub(end_time,interval #{data.expiringDay} day),'%Y-%m-%d')
     </select>
     <select id="receiveContract" resultType="java.lang.String">
-        select date_format(a.return_date,'%Y-%m-%d')  as time
+        select date_format(a.return_date,'%Y-%m-%d') as time
         from `xiaomingcloud_crm_receivables_plan` a
         left join `xiaomingcloud_crm_contract` c on a.contract_id = c.contract_id
         where c.check_status = 1
         and to_days(a.return_date) between to_days(#{data.startTime}) and to_days(#{data.endTime})
-        and  a.create_user_id = #{data.userId}
+        and a.create_user_id = #{data.userId}
         and a.return_date is not null
         group by date_format(a.return_date,'%Y-%m-%d')
     </select>
@@ -86,8 +97,8 @@
         from `xiaomingcloud_crm_receivables_plan` a
         left join `xiaomingcloud_crm_contract` c on a.contract_id = c.contract_id
         where c.check_status = 1
-        and to_days(a.return_date)  = to_days(#{time})
-        and  a.create_user_id = #{userId}
+        and to_days(a.return_date) = to_days(#{time})
+        and a.create_user_id = #{userId}
         and a.return_date is not null
     </select>
 </mapper>

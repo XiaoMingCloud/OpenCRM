@@ -18,9 +18,8 @@ import org.springframework.stereotype.Service;
 public class OaExamineStepServiceImpl extends BaseServiceImpl<OaExamineStepMapper, OaExamineStep> implements IOaExamineStepService {
 
 
-
     @Override
     public OaExamineStep queryExamineStepByNextExamineIdOrderByStepId(Integer categoryId, Integer examineStepId) {
-        return getBaseMapper().queryExamineStepByNextExamineIdOrderByStepId(categoryId,examineStepId);
+        return getBaseMapper().queryExamineStepByNextExamineIdOrderByStepId(categoryId, examineStepId);
     }
 }

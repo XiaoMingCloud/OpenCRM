@@ -21,8 +21,8 @@ public interface CrmMarketingMapper extends BaseMapper<CrmMarketing> {
     BasePage<CrmMarketing> queryPageList(BasePage<Object> parse, @Param("userIds") List<Long> userIds,
                                          @Param("deptIds") List<Integer> deptIds,
                                          @Param("crmType") Integer crmType,
-                                         @Param("search") String search,@Param("isAdmin") boolean isAdmin,
-                                         @Param("timeType") Integer timeType,@Param("status") Integer status);
+                                         @Param("search") String search, @Param("isAdmin") boolean isAdmin,
+                                         @Param("timeType") Integer timeType, @Param("status") Integer status);
 
-    BasePage<JSONObject> census(BasePage<Object> parse,@Param("marketingId") Integer marketingId,@Param("userIds") List<Long> userIds,@Param("status") Integer status);
+    BasePage<JSONObject> census(BasePage<Object> parse, @Param("marketingId") Integer marketingId, @Param("userIds") List<Long> userIds, @Param("status") Integer status);
 }

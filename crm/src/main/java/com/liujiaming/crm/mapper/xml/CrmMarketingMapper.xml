@@ -24,7 +24,7 @@
             <foreach collection="userIds" index="index" item="x" separator="or">
                 a.relation_user_id like concat('%,',#{x},',%')
             </foreach>
-                or
+            or
             <foreach collection="deptIds" index="index" item="x" separator="or">
                 a.relation_dept_id like concat('%,',#{x},',%')
             </foreach>
@@ -51,12 +51,12 @@
         select a.r_id, a.status, a.field_info,a.owner_user_id
         from `xiaomingcloud_crm_marketing_info` a
         where a.marketing_id = #{marketingId}
-          and a.owner_user_id in
-          <foreach collection="userIds" separator="," item="userId" index="index" open="(" close=")">
-              #{userId}
-          </foreach>
-          <if test="status != null">
-              and a.status = #{status}
-          </if>
+        and a.owner_user_id in
+        <foreach collection="userIds" separator="," item="userId" index="index" open="(" close=")">
+            #{userId}
+        </foreach>
+        <if test="status != null">
+            and a.status = #{status}
+        </if>
     </select>
 </mapper>

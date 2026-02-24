@@ -19,20 +19,15 @@ import com.liujiaming.hrm.common.EmployeeHolder;
 import com.liujiaming.hrm.common.HrmCodeEnum;
 import com.liujiaming.hrm.constant.*;
 import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.DTO.ExcelTemplateOption;
 import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.*;
-import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.VO.*;
 import com.liujiaming.hrm.mapper.HrmSalaryArchivesMapper;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.excel.ChangeSalaryExport;
 import com.liujiaming.hrm.service.excel.ExcelImport;
 import com.liujiaming.hrm.service.excel.FixSalaryExport;
 import com.liujiaming.hrm.utils.EmployeeUtil;
-import com.liujiaming.hrm.constant.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Service;
@@ -51,7 +46,7 @@ import static com.liujiaming.hrm.service.impl.HrmUploadExcelServiceImpl.UPLOAD_E
  * 薪资档案表 服务实现类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-05
  */
 @Service
@@ -91,7 +86,7 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
     @Override
     public BasePage<QuerySalaryArchivesListVO> querySalaryArchivesList(QuerySalaryArchivesListBO querySalaryArchivesListBO) {
         Collection<Integer> employeeIds = employeeUtil.queryDataAuthEmpIdByMenuId(MenuIdConstant.SALARY_MENU_ID);
-        BasePage<QuerySalaryArchivesListVO> page = salaryArchivesMapper.querySalaryArchivesList(querySalaryArchivesListBO.parse(), querySalaryArchivesListBO,employeeIds);
+        BasePage<QuerySalaryArchivesListVO> page = salaryArchivesMapper.querySalaryArchivesList(querySalaryArchivesListBO.parse(), querySalaryArchivesListBO, employeeIds);
         return page;
     }
 
@@ -153,9 +148,9 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
         salaryChangeRecord.setSalary(JSON.toJSONString(setFixSalaryRecordBO.getSalary()));
         salaryChangeRecord.setStatus(SalaryChangeRecordStatusEnum.HAS_TAKE_EFFECT.getValue());
         salaryChangeRecord.setRemarks(setFixSalaryRecordBO.getRemarks());
-        if (employee.getStatus().equals(EmployeeStatusEnum.TRY_OUT.getValue())){
+        if (employee.getStatus().equals(EmployeeStatusEnum.TRY_OUT.getValue())) {
             salaryChangeRecord.setAfterTotal(setFixSalaryRecordBO.getProSum());
-        }else {
+        } else {
             salaryChangeRecord.setAfterTotal(setFixSalaryRecordBO.getSum());
         }
         salaryChangeRecordService.saveOrUpdate(salaryChangeRecord);
@@ -212,9 +207,9 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
         fixSalaryRecordDetailVO.setChangeReason(salaryChangeRecord.getChangeReason());
         //1、没有未生效、已生效的调薪时，可编辑定薪；
         //2、存在未生效、已生效的调薪时，隐藏定薪的编辑入口，除非调薪取消或删除；
-        if (!EmployeeHolder.isHrmAdmin()){
+        if (!EmployeeHolder.isHrmAdmin()) {
             fixSalaryRecordDetailVO.setIsUpdate(false);
-        }else {
+        } else {
             boolean isUpdate = salaryChangeRecordService.lambdaQuery().eq(HrmSalaryChangeRecord::getEmployeeId, employee.getEmployeeId()).eq(HrmSalaryChangeRecord::getRecordType, SalaryChangeRecordTypeEnum.CHANGE_SALARY.getValue())
                     .ne(HrmSalaryChangeRecord::getStatus, SalaryChangeRecordStatusEnum.CANCEL.getValue()).count() > 0;
             fixSalaryRecordDetailVO.setIsUpdate(!isUpdate);
@@ -245,13 +240,13 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
         List<HrmSalaryArchivesOption> salaryArchivesOptions;
         List<ChangeSalaryOptionVO> newSalaryOptions;
         Map<Integer, String> codeValueMap;
-        if (employee.getStatus().equals(EmployeeStatusEnum.TRY_OUT.getValue())){
-            salaryArchivesOptions = salaryArchivesOptionService.lambdaQuery().eq(HrmSalaryArchivesOption::getEmployeeId,employee.getEmployeeId())
-                    .eq(HrmSalaryArchivesOption::getIsPro,1).list();
+        if (employee.getStatus().equals(EmployeeStatusEnum.TRY_OUT.getValue())) {
+            salaryArchivesOptions = salaryArchivesOptionService.lambdaQuery().eq(HrmSalaryArchivesOption::getEmployeeId, employee.getEmployeeId())
+                    .eq(HrmSalaryArchivesOption::getIsPro, 1).list();
             newSalaryOptions = setChangeSalaryRecordBO.getProSalary().getNewSalary();
-        }else {
-            salaryArchivesOptions = salaryArchivesOptionService.lambdaQuery().eq(HrmSalaryArchivesOption::getEmployeeId,employee.getEmployeeId())
-                    .eq(HrmSalaryArchivesOption::getIsPro,0).list();
+        } else {
+            salaryArchivesOptions = salaryArchivesOptionService.lambdaQuery().eq(HrmSalaryArchivesOption::getEmployeeId, employee.getEmployeeId())
+                    .eq(HrmSalaryArchivesOption::getIsPro, 0).list();
             newSalaryOptions = setChangeSalaryRecordBO.getSalary().getNewSalary();
         }
         List<Integer> newCodeList = newSalaryOptions.stream().map(ChangeSalaryOptionVO::getCode).collect(Collectors.toList());
@@ -295,11 +290,11 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
          * 未生效：可编辑，删除，取消
          * 已取消：可编辑，删除
          */
-        if (!EmployeeHolder.isHrmAdmin()){
+        if (!EmployeeHolder.isHrmAdmin()) {
             changeSalaryRecordDetailVO.setIsCancel(false);
             changeSalaryRecordDetailVO.setIsUpdate(false);
             changeSalaryRecordDetailVO.setIsDelete(false);
-        }else {
+        } else {
             if (salaryChangeRecord.getStatus().equals(SalaryChangeRecordStatusEnum.HAS_TAKE_EFFECT.getValue())) {
                 changeSalaryRecordDetailVO.setIsCancel(false);
                 changeSalaryRecordDetailVO.setIsUpdate(false);
@@ -347,11 +342,11 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
         Map<Integer, String> codeValueMap = isProMap.get(0);
         List<ChangeSalaryOptionVO> proSalary = changeSalaryOptions.stream().map(option -> {
             String value = Objects.isNull(proCodeValueMap.get(option.getCode())) ? "" : proCodeValueMap.get(option.getCode());
-            return new ChangeSalaryOptionVO(option.getName(),option.getCode(),value);
+            return new ChangeSalaryOptionVO(option.getName(), option.getCode(), value);
         }).collect(Collectors.toList());
         List<ChangeSalaryOptionVO> salary = changeSalaryOptions.stream().map(option -> {
             String value = Objects.isNull(codeValueMap.get(option.getCode())) ? "" : codeValueMap.get(option.getCode());
-            return new ChangeSalaryOptionVO(option.getName(),option.getCode(),value);
+            return new ChangeSalaryOptionVO(option.getName(), option.getCode(), value);
         }).collect(Collectors.toList());
         QueryChangeOptionValueVO data = new QueryChangeOptionValueVO();
         data.setProSalary(proSalary);
@@ -366,9 +361,9 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public Map<String,Integer> batchChangeSalaryRecord(BatchChangeSalaryRecordBO batchChangeSalaryRecordBO) {
+    public Map<String, Integer> batchChangeSalaryRecord(BatchChangeSalaryRecordBO batchChangeSalaryRecordBO) {
         List<Integer> employeeIds = new ArrayList<>(batchChangeSalaryRecordBO.getEmployeeIds());
-        if (CollUtil.isNotEmpty(batchChangeSalaryRecordBO.getDeptIds())){
+        if (CollUtil.isNotEmpty(batchChangeSalaryRecordBO.getDeptIds())) {
             employeeIds.addAll(employeeService.lambdaQuery().select(HrmEmployee::getEmployeeId).in(HrmEmployee::getDeptId, batchChangeSalaryRecordBO.getDeptIds()).list()
                     .stream().map(HrmEmployee::getEmployeeId).collect(Collectors.toList()));
         }
@@ -383,7 +378,7 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
             }
             HrmEmployee employee = employeeService.getById(employeeId);
             SetChangeSalaryRecordBO setChangeSalaryRecordBO = new SetChangeSalaryRecordBO();
-            if (employee.getStatus().equals(EmployeeStatusEnum.TRY_OUT.getValue())){
+            if (employee.getStatus().equals(EmployeeStatusEnum.TRY_OUT.getValue())) {
                 Map<Integer, String> codeValueMap = salaryArchivesOptionService.lambdaQuery().eq(HrmSalaryArchivesOption::getEmployeeId, employeeId)
                         .eq(HrmSalaryArchivesOption::getIsPro, 1).in(HrmSalaryArchivesOption::getCode, changeCodes).list()
                         .stream().collect(Collectors.toMap(HrmSalaryArchivesOption::getCode, HrmSalaryArchivesOption::getValue));
@@ -393,7 +388,7 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
                 List<ChangeSalaryOptionVO> proOldSalary = new ArrayList<>();
                 List<ChangeSalaryOptionVO> proNewSalary = new ArrayList<>();
                 for (ChangeSalaryOptionVO option : changeSalaryOptions) {
-                    ChangeSalaryOptionVO oldOption= new ChangeSalaryOptionVO();
+                    ChangeSalaryOptionVO oldOption = new ChangeSalaryOptionVO();
                     oldOption.setName(option.getName());
                     oldOption.setCode(option.getCode());
                     String oldValueStr = Optional.ofNullable(codeValueMap.get(option.getCode())).orElse("0");
@@ -401,13 +396,13 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
                     proOldSalary.add(oldOption);
                     BigDecimal oldValue = new BigDecimal(oldValueStr);
                     proBeforeSum = proBeforeSum.add(oldValue);
-                    ChangeSalaryOptionVO newOption= new ChangeSalaryOptionVO();
+                    ChangeSalaryOptionVO newOption = new ChangeSalaryOptionVO();
                     newOption.setName(option.getName());
                     newOption.setCode(option.getCode());
                     BigDecimal newValue;
-                    if (batchChangeSalaryRecordBO.getType() == 1){
-                        newValue = oldValue.add(oldValue.multiply(new BigDecimal(option.getValue()).divide(new BigDecimal(100),2,BigDecimal.ROUND_UP)));
-                    }else {
+                    if (batchChangeSalaryRecordBO.getType() == 1) {
+                        newValue = oldValue.add(oldValue.multiply(new BigDecimal(option.getValue()).divide(new BigDecimal(100), 2, BigDecimal.ROUND_UP)));
+                    } else {
                         newValue = oldValue.add(new BigDecimal(option.getValue()));
                     }
                     newOption.setValue(newValue.toString());
@@ -429,7 +424,7 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
             List<ChangeSalaryOptionVO> oldSalary = new ArrayList<>();
             List<ChangeSalaryOptionVO> newSalary = new ArrayList<>();
             for (ChangeSalaryOptionVO option : changeSalaryOptions) {
-                ChangeSalaryOptionVO oldOption= new ChangeSalaryOptionVO();
+                ChangeSalaryOptionVO oldOption = new ChangeSalaryOptionVO();
                 oldOption.setName(option.getName());
                 oldOption.setCode(option.getCode());
                 String oldValueStr = Optional.ofNullable(codeValueMap.get(option.getCode())).orElse("0");
@@ -437,13 +432,13 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
                 oldSalary.add(oldOption);
                 BigDecimal oldValue = new BigDecimal(oldValueStr);
                 beforeSum = beforeSum.add(oldValue);
-                ChangeSalaryOptionVO newOption= new ChangeSalaryOptionVO();
+                ChangeSalaryOptionVO newOption = new ChangeSalaryOptionVO();
                 newOption.setName(option.getName());
                 newOption.setCode(option.getCode());
                 BigDecimal newValue;
-                if (batchChangeSalaryRecordBO.getType() == 1){
-                    newValue = oldValue.add(oldValue.multiply(new BigDecimal(option.getValue()).divide(new BigDecimal(100),2,BigDecimal.ROUND_UP)));
-                }else {
+                if (batchChangeSalaryRecordBO.getType() == 1) {
+                    newValue = oldValue.add(oldValue.multiply(new BigDecimal(option.getValue()).divide(new BigDecimal(100), 2, BigDecimal.ROUND_UP)));
+                } else {
                     newValue = oldValue.add(new BigDecimal(option.getValue()));
                 }
                 newOption.setValue(newValue.toString());
@@ -461,13 +456,13 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
             setChangeSalaryRecordBO.setEnableDate(batchChangeSalaryRecordBO.getEnableDate());
             try {
                 setChangeSalaryRecord(setChangeSalaryRecordBO);
-            }catch (CrmException e){
-                errorNum ++;
+            } catch (CrmException e) {
+                errorNum++;
             }
         }
-        Map<String,Integer> result = new HashMap<>(2);
-        result.put("errorNum",errorNum);
-        result.put("successNum",employeeIds.size()-errorNum);
+        Map<String, Integer> result = new HashMap<>(2);
+        result.put("errorNum", errorNum);
+        result.put("successNum", employeeIds.size() - errorNum);
         return result;
     }
 
@@ -496,7 +491,7 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
         uploadExcelBO.setMessageId(messageId);
         uploadExcelBO.setUserInfo(UserUtil.getUser());
         redis.setex(AdminCacheKey.UPLOAD_EXCEL_MESSAGE_PREFIX + messageId.toString(), UPLOAD_EXCEL_EXIST_TIME, 0);
-        ExcelImport uploadService = new FixSalaryExport(uploadExcelBO,multipartFile);
+        ExcelImport uploadService = new FixSalaryExport(uploadExcelBO, multipartFile);
         hrmThreadPoolExecutor.execute(uploadService);
         return messageId;
     }
@@ -514,7 +509,7 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
         uploadExcelBO.setMessageId(messageId);
         uploadExcelBO.setUserInfo(UserUtil.getUser());
         redis.setex(AdminCacheKey.UPLOAD_EXCEL_MESSAGE_PREFIX + messageId.toString(), UPLOAD_EXCEL_EXIST_TIME, 0);
-        ExcelImport uploadService = new ChangeSalaryExport(uploadExcelBO,multipartFile);
+        ExcelImport uploadService = new ChangeSalaryExport(uploadExcelBO, multipartFile);
         hrmThreadPoolExecutor.execute(uploadService);
         return messageId;
     }
@@ -523,22 +518,22 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
     public List<HrmSalaryArchivesOption> querySalaryArchivesOption(Integer employeeId, int year, int month) {
         HrmEmployee employee = employeeService.getById(employeeId);
         HrmSalaryArchives salaryArchives = lambdaQuery().eq(HrmSalaryArchives::getEmployeeId, employeeId).one();
-        if (Objects.isNull(salaryArchives)){
+        if (Objects.isNull(salaryArchives)) {
             return new ArrayList<>();
         }
         Optional<HrmSalaryChangeRecord> salaryChangeRecordOpt = salaryChangeRecordService.lambdaQuery().eq(HrmSalaryChangeRecord::getEmployeeId, employeeId)
                 .eq(HrmSalaryChangeRecord::getRecordType, SalaryChangeRecordTypeEnum.CHANGE_SALARY.getValue())
                 .eq(HrmSalaryChangeRecord::getStatus, SalaryChangeRecordStatusEnum.NOT_TAKE_EFFECT.getValue())
                 .apply("year(enable_date) = {0} and month(enable_date) = {1}", year, month).oneOpt();
-        if (salaryChangeRecordOpt.isPresent()){
+        if (salaryChangeRecordOpt.isPresent()) {
             HrmSalaryChangeRecord salaryChangeRecord = salaryChangeRecordOpt.get();
-            if (StrUtil.isNotEmpty(salaryChangeRecord.getProSalary()) && !"null".equals(salaryChangeRecord.getProSalary())){
-                ChangeSalaryRecordVO proSalary = JSON.parseObject(salaryChangeRecord.getProSalary(),ChangeSalaryRecordVO.class);
+            if (StrUtil.isNotEmpty(salaryChangeRecord.getProSalary()) && !"null".equals(salaryChangeRecord.getProSalary())) {
+                ChangeSalaryRecordVO proSalary = JSON.parseObject(salaryChangeRecord.getProSalary(), ChangeSalaryRecordVO.class);
                 List<ChangeSalaryOptionVO> newSalary = proSalary.getNewSalary();
                 List<Integer> removeCode = newSalary.stream().map(ChangeSalaryOptionVO::getCode).collect(Collectors.toList());
-                if (CollUtil.isNotEmpty(removeCode)){
-                    salaryArchivesOptionService.lambdaUpdate().eq(HrmSalaryArchivesOption::getIsPro,1).eq(HrmSalaryArchivesOption::getEmployeeId,employeeId)
-                            .in(HrmSalaryArchivesOption::getCode,removeCode)
+                if (CollUtil.isNotEmpty(removeCode)) {
+                    salaryArchivesOptionService.lambdaUpdate().eq(HrmSalaryArchivesOption::getIsPro, 1).eq(HrmSalaryArchivesOption::getEmployeeId, employeeId)
+                            .in(HrmSalaryArchivesOption::getCode, removeCode)
                             .remove();
                 }
                 List<HrmSalaryArchivesOption> archivesOptionList = newSalary.stream().map(option -> {
@@ -552,12 +547,12 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
                 }).collect(Collectors.toList());
                 salaryArchivesOptionService.saveBatch(archivesOptionList);
             }
-            if (StrUtil.isNotEmpty(salaryChangeRecord.getSalary())){
-                ChangeSalaryRecordVO salary = JSON.parseObject(salaryChangeRecord.getSalary(),ChangeSalaryRecordVO.class);
+            if (StrUtil.isNotEmpty(salaryChangeRecord.getSalary())) {
+                ChangeSalaryRecordVO salary = JSON.parseObject(salaryChangeRecord.getSalary(), ChangeSalaryRecordVO.class);
                 List<ChangeSalaryOptionVO> newSalary = salary.getNewSalary();
                 List<Integer> removeCode = newSalary.stream().map(ChangeSalaryOptionVO::getCode).collect(Collectors.toList());
-                salaryArchivesOptionService.lambdaUpdate().eq(HrmSalaryArchivesOption::getIsPro,0).eq(HrmSalaryArchivesOption::getEmployeeId,employeeId)
-                        .in(HrmSalaryArchivesOption::getCode,removeCode)
+                salaryArchivesOptionService.lambdaUpdate().eq(HrmSalaryArchivesOption::getIsPro, 0).eq(HrmSalaryArchivesOption::getEmployeeId, employeeId)
+                        .in(HrmSalaryArchivesOption::getCode, removeCode)
                         .remove();
                 List<HrmSalaryArchivesOption> archivesOptionList = newSalary.stream().map(option -> {
                     HrmSalaryArchivesOption archivesOption = new HrmSalaryArchivesOption();
@@ -579,10 +574,10 @@ public class HrmSalaryArchivesServiceImpl extends BaseServiceImpl<HrmSalaryArchi
             updateById(salaryArchives);
         }
         List<HrmSalaryArchivesOption> salaryArchivesOptions;
-        if (employee.getStatus().equals(EmployeeStatusEnum.TRY_OUT.getValue())){
-            salaryArchivesOptions = salaryArchivesOptionService.lambdaQuery().eq(HrmSalaryArchivesOption::getEmployeeId,employeeId).eq(HrmSalaryArchivesOption::getIsPro,1).list();
-        }else {
-            salaryArchivesOptions = salaryArchivesOptionService.lambdaQuery().eq(HrmSalaryArchivesOption::getEmployeeId,employeeId).eq(HrmSalaryArchivesOption::getIsPro,0).list();
+        if (employee.getStatus().equals(EmployeeStatusEnum.TRY_OUT.getValue())) {
+            salaryArchivesOptions = salaryArchivesOptionService.lambdaQuery().eq(HrmSalaryArchivesOption::getEmployeeId, employeeId).eq(HrmSalaryArchivesOption::getIsPro, 1).list();
+        } else {
+            salaryArchivesOptions = salaryArchivesOptionService.lambdaQuery().eq(HrmSalaryArchivesOption::getEmployeeId, employeeId).eq(HrmSalaryArchivesOption::getIsPro, 0).list();
         }
         return salaryArchivesOptions;
     }

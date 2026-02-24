@@ -31,13 +31,13 @@ public class FieldServiceImpl implements FieldService {
 
     private static final String NUM_RESTRICT_REGEX = "^[\\-]?\\d+|[\\-]?\\d+\\.\\d*|[\\-]?\\d*\\.\\d+$";
 
-    private static final FieldEnum[] DEFAULT_FIELD_ENUMS = {FieldEnum.AREA,FieldEnum.AREA_POSITION,FieldEnum.CURRENT_POSITION,FieldEnum.DETAIL_TABLE};
+    private static final FieldEnum[] DEFAULT_FIELD_ENUMS = {FieldEnum.AREA, FieldEnum.AREA_POSITION, FieldEnum.CURRENT_POSITION, FieldEnum.DETAIL_TABLE};
 
     @Autowired
     private AdminService adminService;
 
     @Override
-    public Object convertValueByFormType(Object value, FieldEnum typeEnum){
+    public Object convertValueByFormType(Object value, FieldEnum typeEnum) {
         Object newValue = null;
         switch (typeEnum) {
             case USER:
@@ -76,26 +76,26 @@ public class FieldServiceImpl implements FieldService {
     }
 
 
-
     /**
      * 处理明细表格数据
-     * @date 2021/3/5 14:38
+     *
      * @param value
-     * @return java.util.List<java.util.List<com.liujiaming.core.feign.crm.entity.CrmFieldPatch>>
+     * @return java.util.List<java.util.List < com.liujiaming.core.feign.crm.entity.CrmFieldPatch>>
+     * @date 2021/3/5 14:38
      **/
     @SuppressWarnings("unchecked")
-    private List<List<CrmFieldPatch>> handleDetailTableData(Object value){
+    private List<List<CrmFieldPatch>> handleDetailTableData(Object value) {
         List<List<CrmFieldPatch>> dtDataList = new ArrayList<>();
         String dtStr = Optional.ofNullable(value).orElse("").toString();
-        List<JSONArray> jsonArrayList = JSON.parseObject(dtStr,List.class);
-        jsonArrayList.forEach(jsonArray ->{
+        List<JSONArray> jsonArrayList = JSON.parseObject(dtStr, List.class);
+        jsonArrayList.forEach(jsonArray -> {
             dtDataList.add(jsonArray.toJavaList(CrmFieldPatch.class));
         });
         for (List<CrmFieldPatch> crmFieldPatchList : dtDataList) {
             for (CrmFieldPatch crmFieldPatch : crmFieldPatchList) {
                 FieldEnum fieldEnum = FieldEnum.parse(crmFieldPatch.getType());
                 Object valueData = crmFieldPatch.getValue();
-                if (ObjectUtil.isEmpty(valueData)){
+                if (ObjectUtil.isEmpty(valueData)) {
                     continue;
                 }
                 switch (fieldEnum) {
@@ -123,10 +123,10 @@ public class FieldServiceImpl implements FieldService {
         }
         return dtDataList;
     }
-    
+
     @Override
-    public <T> List<List<T>> convertFormPositionFieldList(List<T> fieldList, Function<T,Integer> groupMapper,
-                                                          Function<T,Integer> sortMapper,Function<T,Integer> defaultSortMapper){
+    public <T> List<List<T>> convertFormPositionFieldList(List<T> fieldList, Function<T, Integer> groupMapper,
+                                                          Function<T, Integer> sortMapper, Function<T, Integer> defaultSortMapper) {
         List<List<T>> list = new ArrayList<>();
         Map<Integer, List<T>> crmFieldGroupMap = fieldList.stream().collect(Collectors.groupingBy(groupMapper));
         if (crmFieldGroupMap.size() > 0) {
@@ -166,13 +166,13 @@ public class FieldServiceImpl implements FieldService {
 
     @Override
     public boolean verifyStrForNumRestrict(String maxNumRestrict, String minNumRestrict) {
-        if (StrUtil.isNotEmpty(maxNumRestrict) || StrUtil.isNotEmpty(minNumRestrict)){
-            if (StrUtil.isNotEmpty(maxNumRestrict) && StrUtil.isEmpty(minNumRestrict)){
+        if (StrUtil.isNotEmpty(maxNumRestrict) || StrUtil.isNotEmpty(minNumRestrict)) {
+            if (StrUtil.isNotEmpty(maxNumRestrict) && StrUtil.isEmpty(minNumRestrict)) {
                 return maxNumRestrict.matches(NUM_RESTRICT_REGEX);
-            }else if (StrUtil.isEmpty(maxNumRestrict) && StrUtil.isNotEmpty(minNumRestrict)){
+            } else if (StrUtil.isEmpty(maxNumRestrict) && StrUtil.isNotEmpty(minNumRestrict)) {
                 return minNumRestrict.matches(NUM_RESTRICT_REGEX);
-            }else {
-                if (maxNumRestrict.matches(NUM_RESTRICT_REGEX) && minNumRestrict.matches(NUM_RESTRICT_REGEX)){
+            } else {
+                if (maxNumRestrict.matches(NUM_RESTRICT_REGEX) && minNumRestrict.matches(NUM_RESTRICT_REGEX)) {
                     return Double.parseDouble(maxNumRestrict) > Double.parseDouble(minNumRestrict);
                 }
                 return false;
@@ -182,9 +182,8 @@ public class FieldServiceImpl implements FieldService {
     }
 
 
-
     @Override
-    public String convertObjectValueToString(Integer type, Object value, String defaultValue){
+    public String convertObjectValueToString(Integer type, Object value, String defaultValue) {
         boolean isNeedHandle = equalsByType(type);
         if (isNeedHandle) {
             if (value instanceof JSONObject) {
@@ -192,9 +191,9 @@ public class FieldServiceImpl implements FieldService {
             }
             return !ObjectUtil.isEmpty(value) ? JSON.toJSONString(value) : "";
         }
-        if (FieldEnum.DATE_INTERVAL.getType().equals(type)){
-            if (value instanceof JSONObject){
-                value = !ObjectUtil.isEmpty(value) ? JSON.parseObject(((JSONObject)value).toJSONString(),List.class) : null;
+        if (FieldEnum.DATE_INTERVAL.getType().equals(type)) {
+            if (value instanceof JSONObject) {
+                value = !ObjectUtil.isEmpty(value) ? JSON.parseObject(((JSONObject) value).toJSONString(), List.class) : null;
             }
             return !ObjectUtil.isEmpty(value) ? StrUtil.join(Const.SEPARATOR, value) : "";
         }
@@ -203,20 +202,20 @@ public class FieldServiceImpl implements FieldService {
 
     @Override
     public boolean equalsByType(Object type) {
-        return equalsByType(type,DEFAULT_FIELD_ENUMS);
+        return equalsByType(type, DEFAULT_FIELD_ENUMS);
     }
 
     @Override
-    public boolean equalsByType(Object type, FieldEnum... fieldEnums){
-        if (type instanceof String){
+    public boolean equalsByType(Object type, FieldEnum... fieldEnums) {
+        if (type instanceof String) {
             for (FieldEnum anEnum : fieldEnums) {
-                if(anEnum.getFormType().equals(type)){
+                if (anEnum.getFormType().equals(type)) {
                     return true;
                 }
             }
-        }else {
+        } else {
             for (FieldEnum anEnum : fieldEnums) {
-                if (Objects.equals(anEnum.getType(),type)) {
+                if (Objects.equals(anEnum.getType(), type)) {
                     return true;
                 }
             }

@@ -27,12 +27,12 @@ public class WorkTaskClassServiceImpl extends BaseServiceImpl<WorkTaskClassMappe
 
     @Override
     public List<WorkTaskClass> queryClassNameByWorkId(Integer workId) {
-        return getBaseMapper().selectList(new QueryWrapper<WorkTaskClass>().select("class_id","name").eq("work_id",workId));
+        return getBaseMapper().selectList(new QueryWrapper<WorkTaskClass>().select("class_id", "name").eq("work_id", workId));
     }
 
     @Override
     public void saveWorkTaskClass(WorkTaskClass workTaskClass) {
-        Integer orderNum = query().select("max(order_num) as order_num").eq("work_id",workTaskClass.getWorkId()).oneOpt().map(WorkTaskClass::getOrderNum).orElse(0);
+        Integer orderNum = query().select("max(order_num) as order_num").eq("work_id", workTaskClass.getWorkId()).oneOpt().map(WorkTaskClass::getOrderNum).orElse(0);
         workTaskClass.setOrderNum(orderNum + 1);
         workTaskClass.setCreateUserId(UserUtil.getUserId());
         workTaskClass.setCreateTime(new Date());
@@ -41,7 +41,7 @@ public class WorkTaskClassServiceImpl extends BaseServiceImpl<WorkTaskClassMappe
 
     @Override
     public void updateWorkTaskClass(WorkTaskClass workTaskClass) {
-        Integer workId = getOne(new QueryWrapper<WorkTaskClass>().eq("class_id",workTaskClass.getClassId())).getWorkId();
+        Integer workId = getOne(new QueryWrapper<WorkTaskClass>().eq("class_id", workTaskClass.getClassId())).getWorkId();
         if (ObjectUtil.isEmpty(workId)) {
             throw new CrmException(WorkCodeEnum.WORK_EXIST_ERROR);
         }

@@ -58,11 +58,11 @@ public class CrmRoleFieldServiceImpl extends BaseServiceImpl<CrmRoleFieldMapper,
     private List<CrmRoleField> queryUserRoleField(Integer label) {
         QueryWrapper<CrmRoleField> queryWrapper = new QueryWrapper<>();
         List<Integer> roleIds = UserUtil.getUser().getRoles();
-        if(roleIds.isEmpty()){
-          //  放回不可变的空列表
+        if (roleIds.isEmpty()) {
+            //  放回不可变的空列表
             return Collections.emptyList();
         }
-        queryWrapper.select("field_id", "field_name", "max(auth_level) as auth_level", "max(mask_type) AS mask_type","field_type")
+        queryWrapper.select("field_id", "field_name", "max(auth_level) as auth_level", "max(mask_type) AS mask_type", "field_type")
                 .in("role_id", roleIds)
                 .eq("label", label)
                 .groupBy("field_name");
@@ -179,7 +179,7 @@ public class CrmRoleFieldServiceImpl extends BaseServiceImpl<CrmRoleFieldMapper,
                         roleField.setOperateType(1);
                         break;
                     }
-                    case 8:{
+                    case 8: {
                         roleField.setOperateType(1);
                         break;
                     }
@@ -256,8 +256,8 @@ public class CrmRoleFieldServiceImpl extends BaseServiceImpl<CrmRoleFieldMapper,
                 case 8: {
                     fields.add(new CrmRoleField(label, roleId, "num", "期数", 2, 2, 1));
                     fields.add(new CrmRoleField(label, roleId, "real_return_date", "实际回款时间", 2, 2, 1));
-                    fields.add(new CrmRoleField(label, roleId, "real_received_money", "实际回款金额", 2, 2, 1,6));
-                    fields.add(new CrmRoleField(label, roleId, "unreceived_money", "未收款金额", 2, 2, 1,6));
+                    fields.add(new CrmRoleField(label, roleId, "real_received_money", "实际回款金额", 2, 2, 1, 6));
+                    fields.add(new CrmRoleField(label, roleId, "unreceived_money", "未收款金额", 2, 2, 1, 6));
                     fields.add(new CrmRoleField(label, roleId, "received_status", "回款状态", 2, 2, 1));
                     break;
                 }
@@ -272,9 +272,10 @@ public class CrmRoleFieldServiceImpl extends BaseServiceImpl<CrmRoleFieldMapper,
 
     /**
      * 掩码替换值工具类
+     *
      * @param crmTypeEnum crm类型
-     * @param list 数据列表
-     * @param maskType 掩码级别 0 都不隐藏 1 列表隐藏详情不隐藏 2 都隐藏
+     * @param list        数据列表
+     * @param maskType    掩码级别 0 都不隐藏 1 列表隐藏详情不隐藏 2 都隐藏
      */
     @Override
     public void replaceMaskFieldValue(CrmTypeEnum crmTypeEnum, List<? extends Map<String, Object>> list, Integer maskType) {
@@ -282,7 +283,7 @@ public class CrmRoleFieldServiceImpl extends BaseServiceImpl<CrmRoleFieldMapper,
         if (roleFields.size() == 0 || maskType < 1 || UserUtil.isAdmin()) {
             return;
         }
-        Map<String, CrmRoleField> collect = roleFields.stream().collect(Collectors.toMap(roleField->StrUtil.toCamelCase(roleField.getFieldName()), Function.identity()));
+        Map<String, CrmRoleField> collect = roleFields.stream().collect(Collectors.toMap(roleField -> StrUtil.toCamelCase(roleField.getFieldName()), Function.identity()));
         for (Map<String, Object> map : list) {
             for (String key : collect.keySet()) {
                 if (map.containsKey(key)) {
@@ -295,7 +296,8 @@ public class CrmRoleFieldServiceImpl extends BaseServiceImpl<CrmRoleFieldMapper,
 
     /**
      * 格式化字段值
-     * @param type 字段类型
+     *
+     * @param type  字段类型
      * @param value 字段值
      * @return 格式化后的值
      */
@@ -327,9 +329,9 @@ public class CrmRoleFieldServiceImpl extends BaseServiceImpl<CrmRoleFieldMapper,
                 return StrUtil.replace(split[0], 2, split[0].length(), '*') + split[1];
             }
             case 43: {
-                if(value instanceof JSONArray && ((JSONArray) value).size()>=4) {
+                if (value instanceof JSONArray && ((JSONArray) value).size() >= 4) {
                     JSONObject jsonObject = ((JSONArray) value).getJSONObject(3);
-                    jsonObject.put("name","***");
+                    jsonObject.put("name", "***");
                 }
                 return value;
             }
@@ -346,15 +348,15 @@ public class CrmRoleFieldServiceImpl extends BaseServiceImpl<CrmRoleFieldMapper,
     @Override
     public void saveRoleField(List<CrmRoleField> fields) {
         for (CrmRoleField field : fields) {
-           if (!Objects.equals(0, field.getMaskType()) && !Arrays.asList(6, 7, 14, 43).contains(field.getType()) && !Arrays.asList(8).contains(field.getLabel())) {
+            if (!Objects.equals(0, field.getMaskType()) && !Arrays.asList(6, 7, 14, 43).contains(field.getType()) && !Arrays.asList(8).contains(field.getLabel())) {
                 field.setMaskType(0);
-            }else if (Arrays.asList(8).contains(field.getLabel())){
-               if(!"unreceived_money".equals(field.getFieldName())&&!"real_received_money".equals(field.getFieldName())&& !Objects.equals(0, field.getMaskType()) && !Arrays.asList(6, 7, 14, 43).contains(field.getType())){
-                   field.setMaskType(0);
-               }
-           }
+            } else if (Arrays.asList(8).contains(field.getLabel())) {
+                if (!"unreceived_money".equals(field.getFieldName()) && !"real_received_money".equals(field.getFieldName()) && !Objects.equals(0, field.getMaskType()) && !Arrays.asList(6, 7, 14, 43).contains(field.getType())) {
+                    field.setMaskType(0);
+                }
+            }
             //产品的标准价格，还有商机金额、合同金额不允许设置掩码
-            if(("money".equals(field.getFieldName()) && Arrays.asList(5,6).contains(field.getLabel()))  || ("price".equals(field.getFieldName()) && field.getLabel() == 4)){
+            if (("money".equals(field.getFieldName()) && Arrays.asList(5, 6).contains(field.getLabel())) || ("price".equals(field.getFieldName()) && field.getLabel() == 4)) {
                 field.setMaskType(0);
             }
         }

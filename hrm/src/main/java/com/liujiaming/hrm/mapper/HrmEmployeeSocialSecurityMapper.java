@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmEmployeeSocialSecurityInfo;
  * 员工公积金信息 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmEmployeeSocialSecurityMapper extends BaseMapper<HrmEmployeeSocialSecurityInfo> {

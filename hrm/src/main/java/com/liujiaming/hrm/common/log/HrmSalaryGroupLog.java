@@ -11,8 +11,8 @@ public class HrmSalaryGroupLog {
 
     private IHrmSalaryGroupService salaryGroupService = ApplicationContextHolder.getBean(IHrmSalaryGroupService.class);
 
-    public Content deleteSalaryGroup(@PathVariable Integer groupId){
+    public Content deleteSalaryGroup(@PathVariable Integer groupId) {
         HrmSalaryGroup salaryGroup = salaryGroupService.getById(groupId);
-        return new Content(salaryGroup.getGroupName(),"删除了薪资组:"+salaryGroup.getGroupName(), BehaviorEnum.DELETE);
+        return new Content(salaryGroup.getGroupName(), "删除了薪资组:" + salaryGroup.getGroupName(), BehaviorEnum.DELETE);
     }
 }

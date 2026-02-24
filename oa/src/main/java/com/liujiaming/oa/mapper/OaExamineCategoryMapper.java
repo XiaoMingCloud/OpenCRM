@@ -16,5 +16,5 @@ import java.util.List;
  */
 public interface OaExamineCategoryMapper extends BaseMapper<OaExamineCategory> {
 
-    List<OaExamineCategory> queryAllExamineCategoryList(@Param("isAdmin") boolean isAdmin,@Param("userId") Long userId,@Param("deptId") Integer deptId);
+    List<OaExamineCategory> queryAllExamineCategoryList(@Param("isAdmin") boolean isAdmin, @Param("userId") Long userId, @Param("deptId") Integer deptId);
 }

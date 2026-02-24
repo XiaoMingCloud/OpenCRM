@@ -23,13 +23,15 @@ public interface HrmSalaryGroupMapper extends BaseMapper<HrmSalaryGroup> {
 
     /**
      * 通过员工id查询薪资组
+     *
      * @param employeeId
      * @return
      */
-    HrmSalaryGroup queryEmployeeSalaryGroupByEmpId(@Param("employeeId")Integer employeeId);
+    HrmSalaryGroup queryEmployeeSalaryGroupByEmpId(@Param("employeeId") Integer employeeId);
 
     /**
      * 通过部门id查询薪资组
+     *
      * @param deptIds
      * @return
      */

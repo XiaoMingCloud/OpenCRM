@@ -18,6 +18,7 @@ public interface IWorkTaskLogService extends BaseService<WorkTaskLog> {
 
     /**
      * 保存任务日志
+     *
      * @param workTaskLog
      */
     public void saveWorkTaskLog(WorkTaskLog workTaskLog);

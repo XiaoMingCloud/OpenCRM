@@ -5,7 +5,7 @@ package com.liujiaming.core;
  */
 public class CoreApplication {
 
-	public static void main(String[] args) {
-		System.out.println("core");
-	}
+    public static void main(String[] args) {
+        System.out.println("core");
+    }
 }

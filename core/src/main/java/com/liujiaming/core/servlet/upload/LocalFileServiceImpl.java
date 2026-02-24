@@ -13,12 +13,29 @@ import java.net.URL;
  */
 public class LocalFileServiceImpl implements FileService {
 
-    private UploadConfig.LocalConfig config;
-
     private static final String JOIN_STR = "-";
+    private UploadConfig.LocalConfig config;
 
     LocalFileServiceImpl(UploadConfig.LocalConfig config) {
         this.config = config;
+    }
+
+    /**
+     * 从输入流中获取字节数组
+     *
+     * @param inputStream
+     * @return
+     * @throws IOException
+     */
+    public static byte[] readInputStream(InputStream inputStream) throws IOException {
+        byte[] buffer = new byte[1024];
+        int len = 0;
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        while ((len = inputStream.read(buffer)) != -1) {
+            bos.write(buffer, 0, len);
+        }
+        bos.close();
+        return bos.toByteArray();
     }
 
     /**
@@ -40,8 +57,6 @@ public class LocalFileServiceImpl implements FileService {
         }
         return entity;
     }
-
-
 
     /**
      * 删除文件
@@ -102,23 +117,5 @@ public class LocalFileServiceImpl implements FileService {
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-
-    /**
-     * 从输入流中获取字节数组
-     * @param inputStream
-     * @return
-     * @throws IOException
-     */
-    public static  byte[] readInputStream(InputStream inputStream) throws IOException {
-        byte[] buffer = new byte[1024];
-        int len = 0;
-        ByteArrayOutputStream bos = new ByteArrayOutputStream();
-        while((len = inputStream.read(buffer)) != -1) {
-            bos.write(buffer, 0, len);
-        }
-        bos.close();
-        return bos.toByteArray();
     }
 }

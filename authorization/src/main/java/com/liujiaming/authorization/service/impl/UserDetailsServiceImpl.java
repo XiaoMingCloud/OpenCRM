@@ -21,27 +21,23 @@ import java.util.List;
 @AllArgsConstructor
 public class UserDetailsServiceImpl implements UserDetailsService {
     @Autowired
-     private WkAdminUserMapper wkAdminUserMapper;  //用户表
+    private WkAdminUserMapper wkAdminUserMapper;  //用户表
 
     @Autowired
     private WkAdminAuthMapper wkAdminAuthMapper;
 
 
-
-
-
-
     @Override
     @SuppressWarnings("unchecked")
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        LambdaQueryWrapper<WkAdminUser> queryWrapper=new LambdaQueryWrapper();
-        queryWrapper.eq(WkAdminUser::getUsername,username);
+        LambdaQueryWrapper<WkAdminUser> queryWrapper = new LambdaQueryWrapper();
+        queryWrapper.eq(WkAdminUser::getUsername, username);
         WkAdminUser wkAdminUser = wkAdminUserMapper.selectOne(queryWrapper);
         Long userId = wkAdminUser.getUserId();
         List<String> list = wkAdminAuthMapper.queryAuthNamesByUserId(userId);
-        if (list.size()==0){
+        if (list.size() == 0) {
             list.add("dev");
         }
-        return new AuthorizationUser(wkAdminUser,list);
+        return new AuthorizationUser(wkAdminUser, list);
     }
 }

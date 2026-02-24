@@ -41,9 +41,9 @@ public interface BiCustomerMapper {
 
     public JSONObject querySatisfactionOptionList();
 
-    public List<JSONObject> customerSatisfactionTable(Map<String,Object> map);
+    public List<JSONObject> customerSatisfactionTable(Map<String, Object> map);
 
-    public List<JSONObject> productSatisfactionTable(Map<String,Object> map);
+    public List<JSONObject> productSatisfactionTable(Map<String, Object> map);
 
     public String queryFirstCustomerCreteTime();
 }

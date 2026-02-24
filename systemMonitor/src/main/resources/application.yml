@@ -1,8 +1,7 @@
-
 management:
   info:
-   env:
-     enabled=true
+    env:
+      enabled=true
 spring:
   security:
     user:

@@ -76,6 +76,7 @@ public class CrmFieldConfigServiceImpl extends BaseServiceImpl<CrmFieldConfigMap
 
     /**
      * 初始化成elastic数据类型
+     *
      * @param fieldType 字段类型
      * @return esType 1 keyword 2 date 3 number 4 nested 5 datetime
      */

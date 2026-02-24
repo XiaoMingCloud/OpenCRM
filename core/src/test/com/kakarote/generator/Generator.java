@@ -20,8 +20,8 @@ import java.util.Scanner;
 public class Generator {
     public static void main(String[] args) {
         System.out.println("请输入模块名称：");
-        Scanner input=new Scanner(System.in);
-        String modelName=input.next();
+        Scanner input = new Scanner(System.in);
+        String modelName = input.next();
         input.close();
         System.out.println("-------开始生成-------");
         AutoGenerator generator = new AutoGenerator();
@@ -32,7 +32,7 @@ public class Generator {
         generator.execute();
     }
 
-    private static GlobalConfig getGlobalConfig(){
+    private static GlobalConfig getGlobalConfig() {
         GlobalConfig globalConfig = new GlobalConfig();
         globalConfig.setOutputDir("D://generator/src/main/java");
         globalConfig.setAuthor("liujiaming");
@@ -44,7 +44,7 @@ public class Generator {
         return globalConfig;
     }
 
-    private static DataSourceConfig getDataSourceConfig(){
+    private static DataSourceConfig getDataSourceConfig() {
         DataSourceConfig dataSourceConfig = new DataSourceConfig();
         dataSourceConfig.setUrl("jdbc:mysql://100.75.29.25:3306/xxx?characterEncoding=utf8&useSSL=false&zeroDateTimeBehavior=convertToNull&tinyInt1isBit=false&serverTimezone=Asia/Shanghai");
         dataSourceConfig.setDriverName("com.mysql.cj.jdbc.Driver");
@@ -54,16 +54,16 @@ public class Generator {
         return dataSourceConfig;
     }
 
-    private static StrategyConfig getStrategyConfig(String modelName){
-        StrategyConfig strategyConfig=new StrategyConfig();
+    private static StrategyConfig getStrategyConfig(String modelName) {
+        StrategyConfig strategyConfig = new StrategyConfig();
         strategyConfig.setTablePrefix("wk_");
-        strategyConfig.setLikeTable(new LikeTable("wk_"+modelName, SqlLike.RIGHT));
+        strategyConfig.setLikeTable(new LikeTable("wk_" + modelName, SqlLike.RIGHT));
         strategyConfig.setRestControllerStyle(true);
         strategyConfig.setSkipView(true);
         strategyConfig.setNaming(NamingStrategy.underline_to_camel);
         strategyConfig.setColumnNaming(NamingStrategy.underline_to_camel);
         strategyConfig.setEntityLombokModel(true);
-        List<TableFill> tableFillList=new ArrayList<>();
+        List<TableFill> tableFillList = new ArrayList<>();
         tableFillList.add(new TableFill("create_time", FieldFill.INSERT));
         tableFillList.add(new TableFill("update_time", FieldFill.UPDATE));
         tableFillList.add(new TableFill("create_user_id", FieldFill.INSERT));
@@ -73,9 +73,10 @@ public class Generator {
         strategyConfig.setSuperServiceImplClass("com.liujiaming.core.servlet.BaseServiceImpl");
         return strategyConfig;
     }
-    private static PackageConfig getPackageConfig(String modelName){
-        PackageConfig packageConfig=new PackageConfig();
-        packageConfig.setParent("com.liujiaming."+modelName);
+
+    private static PackageConfig getPackageConfig(String modelName) {
+        PackageConfig packageConfig = new PackageConfig();
+        packageConfig.setParent("com.liujiaming." + modelName);
         packageConfig.setEntity("entity.PO");
         return packageConfig;
     }

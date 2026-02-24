@@ -20,9 +20,9 @@ import java.util.List;
 public interface ExamineRecordLogMapper extends BaseMapper<ExamineRecordLog> {
 
     BasePage<ExamineRecord> selectRecordLogListByUser(BasePage<Object> parse, @Param("data") ExaminePageBO examinePageBO,
-                                                        @Param("userId") Long userId, @Param("roleIds") List<Integer> roleIds);
+                                                      @Param("userId") Long userId, @Param("roleIds") List<Integer> roleIds);
 
 
     List<Integer> selectRecordTypeIdListByUser(@Param("data") ExaminePageBO examinePageBO,
-                                                      @Param("userId") Long userId, @Param("roleIds") List<Integer> roleIds);
+                                               @Param("userId") Long userId, @Param("roleIds") List<Integer> roleIds);
 }

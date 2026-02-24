@@ -27,7 +27,7 @@ public class CrmLeadsUserStarServiceImpl extends BaseServiceImpl<CrmLeadsUserSta
 
     @Override
     public List<Integer> starList(Long userId) {
-        return lambdaQuery().select(CrmLeadsUserStar::getLeadsId).eq(CrmLeadsUserStar::getUserId,userId).list().stream()
+        return lambdaQuery().select(CrmLeadsUserStar::getLeadsId).eq(CrmLeadsUserStar::getUserId, userId).list().stream()
                 .map(CrmLeadsUserStar::getLeadsId).collect(Collectors.toList());
     }
 }

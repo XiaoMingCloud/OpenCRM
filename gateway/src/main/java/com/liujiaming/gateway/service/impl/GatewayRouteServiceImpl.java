@@ -1,7 +1,6 @@
 package com.liujiaming.gateway.service.impl;
 
 
-
 import com.alibaba.fastjson.JSON;
 import com.liujiaming.core.servlet.BaseServiceImpl;
 import com.liujiaming.gateway.config.GatewayConst;
@@ -75,9 +74,9 @@ public class GatewayRouteServiceImpl extends BaseServiceImpl<GatewayRouterMapper
             routeDefinition.setUri(URI.create(router.getUri()));
             routeDefinition.setFilters(JSON.parseArray(router.getFilters(), FilterDefinition.class));
             routeDefinition.setPredicates(JSON.parseArray(router.getPredicates(), PredicateDefinition.class));
-            Map<String,Object> metadata = new HashMap<>(6,0.5f);
-            metadata.put(GatewayConst.ROUTER_INTERCEPT,router.getIntercept());
-            metadata.put(GatewayConst.ROUTER_DESC,router.getDescription());
+            Map<String, Object> metadata = new HashMap<>(6, 0.5f);
+            metadata.put(GatewayConst.ROUTER_INTERCEPT, router.getIntercept());
+            metadata.put(GatewayConst.ROUTER_DESC, router.getDescription());
             routeDefinition.setMetadata(metadata);
             ROUTES.put(routeDefinition.getId(), routeDefinition);
         });

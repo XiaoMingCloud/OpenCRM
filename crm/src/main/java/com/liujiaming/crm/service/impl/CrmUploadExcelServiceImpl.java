@@ -63,22 +63,17 @@ import java.util.stream.Collectors;
 @Slf4j
 public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
 
-    @Autowired
-    private AdminService adminService;
-
-    @Autowired
-    private Redis redis;
-
-    @Autowired
-    private ElasticsearchRestTemplate restTemplate;
-
-    private String uploadPath = ApplicationContextHolder.getBean(UploadConfig.class).getLocal().getUploadPath().get("0");
-
     /**
      * 上传excel可查询时间
      */
     protected static final int UPLOAD_EXCEL_EXIST_TIME = 7200;
-
+    @Autowired
+    private AdminService adminService;
+    @Autowired
+    private Redis redis;
+    @Autowired
+    private ElasticsearchRestTemplate restTemplate;
+    private String uploadPath = ApplicationContextHolder.getBean(UploadConfig.class).getLocal().getUploadPath().get("0");
 
     /**
      * 导入excel
@@ -148,40 +143,33 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
         protected List<CrmModelFiledVO> fixedFieldList = new ArrayList<>();
 
         protected List<CrmModelFiledVO> uniqueList = new ArrayList<>();
-
-        private UploadExcelBO uploadExcelBO;
-
-        private Map<String,Long> userCacheMap;
-
         /**
          * 导入数量
          */
         protected Integer num = -2;
-
         /**
          * 修改数量
          */
         protected Integer updateNum = 0;
-
         protected List<Integer> isNullList = new ArrayList<>();
-
         protected boolean templateErr = false;
-
         protected JSONObject kv = new JSONObject();
+        private UploadExcelBO uploadExcelBO;
+        private Map<String, Long> userCacheMap;
 
         public abstract void importExcel();
 
-        public UploadExcelBO getUploadExcelBO(){
+        public UploadExcelBO getUploadExcelBO() {
             return uploadExcelBO;
         }
 
-        private void setUploadExcelBO(UploadExcelBO uploadExcelBO){
+        private void setUploadExcelBO(UploadExcelBO uploadExcelBO) {
             this.uploadExcelBO = uploadExcelBO;
             List<Long> longs = adminService.queryUserList(1).getData();
             List<SimpleUser> simpleUsers = UserCacheUtil.getSimpleUsers(longs);
-            userCacheMap = new HashMap<>(simpleUsers.size(),1.0f);
+            userCacheMap = new HashMap<>(simpleUsers.size(), 1.0f);
             for (SimpleUser simpleUser : simpleUsers) {
-                userCacheMap.put(simpleUser.getRealname(),simpleUser.getUserId());
+                userCacheMap.put(simpleUser.getRealname(), simpleUser.getUserId());
             }
         }
 
@@ -310,14 +298,14 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                     isNullMap.put((isNull ? "*" : "") + filed.getName(), filed.getIsNull());
                 }
             });
-            nameMap.put((getUploadExcelBO().getPoolId() != null ? "":"*") + "负责人", "ownerUserName");
+            nameMap.put((getUploadExcelBO().getPoolId() != null ? "" : "*") + "负责人", "ownerUserName");
             List<String> nameList = new ArrayList<>(nameMap.keySet());
             if (nameList.size() != rowList.size() || !nameList.containsAll(rowList)) {
                 templateErr = true;
             } else {
                 for (int i = 0; i < rowList.size(); i++) {
                     kv.put(nameMap.get(rowList.get(i).toString()), i);
-                    if (Objects.equals(1,isNullMap.get(rowList.get(i).toString()))) {
+                    if (Objects.equals(1, isNullMap.get(rowList.get(i).toString()))) {
                         isNullList.add(i);
                     }
                 }
@@ -381,10 +369,10 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                     Integer columnsNum = kv.getInteger(record.getFieldName());
                     Object value = rowList.get(columnsNum);
                     if (Objects.equals(record.getType(), 4) && value instanceof Number) {
-                        Date date = org.apache.poi.ss.usermodel.DateUtil.getJavaDate(((Number)value).doubleValue());
+                        Date date = org.apache.poi.ss.usermodel.DateUtil.getJavaDate(((Number) value).doubleValue());
                         record.setValue(DateUtil.formatDate(date));
                     } else if (Objects.equals(record.getType(), 13) && value instanceof Number) {
-                        Date date = org.apache.poi.ss.usermodel.DateUtil.getJavaDate(((Number)value).doubleValue());
+                        Date date = org.apache.poi.ss.usermodel.DateUtil.getJavaDate(((Number) value).doubleValue());
                         record.setValue(DateUtil.formatDateTime(date));
                     } else {
                         record.setValue(value);
@@ -399,9 +387,9 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
          * 获取负责人id
          *
          * @param rowList 行数据
-         * @return  最终的负责人id
+         * @return 最终的负责人id
          */
-        Long getOwnerUserIdByRowList(List<Object> rowList){
+        Long getOwnerUserIdByRowList(List<Object> rowList) {
             String ownerUserName = ObjectUtil.isEmpty(rowList.get(kv.getInteger("ownerUserName"))) ? "" : rowList.get(kv.getInteger("ownerUserName")).toString();
             return userCacheMap.get(ownerUserName);
         }
@@ -443,7 +431,7 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                                 }
                             }
                             Long ownerUserId = getOwnerUserIdByRowList(rowList);
-                            if(ownerUserId == null && getUploadExcelBO().getPoolId() ==null) {
+                            if (ownerUserId == null && getUploadExcelBO().getPoolId() == null) {
                                 rowList.add(0, "负责人不存在");
                                 errorList.add(rowList);
                                 return;
@@ -496,7 +484,7 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                                 entityObject.fluentPut(fieldName, rowList.get(kv.getInteger(fieldName)));
                             });
                             entityObject.fluentPut("address", StrUtil.isNotEmpty(province) ? province + "," + city + "," + site : "")
-                                    .fluentPut("ownerUserId",ownerUserId).fluentPut("detailAddress",detailAddress);
+                                    .fluentPut("ownerUserId", ownerUserId).fluentPut("detailAddress", detailAddress);
                             if (customerList.size() == 1) {
                                 CrmCustomer customer = customerList.get(0);
                                 boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.CUSTOMER, customer.getCustomerId(), CrmAuthEnum.EDIT);
@@ -518,7 +506,7 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                                 return;
                             }
                             try {
-                                ApplicationContextHolder.getBean(ICrmCustomerService.class).addOrUpdate(object, true,getUploadExcelBO().getPoolId());
+                                ApplicationContextHolder.getBean(ICrmCustomerService.class).addOrUpdate(object, true, getUploadExcelBO().getPoolId());
                             } catch (CrmException e) {
                                 rowList.add(0, e.getMsg());
                                 errorList.add(rowList);
@@ -535,7 +523,7 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                     }
                 } else if (rowIndex == 1) {
                     queryExcelHead(rowList);
-                }else {
+                } else {
                     errorList.add(0, rowList);
                 }
             });
@@ -590,7 +578,7 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                                 isUpdate = true;
                             }
                             Long ownerUserId = getOwnerUserIdByRowList(rowList);
-                            if(ownerUserId == null) {
+                            if (ownerUserId == null) {
                                 rowList.add(0, "负责人不存在");
                                 errorList.add(rowList);
                                 return;
@@ -604,7 +592,7 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                             entityObject.fluentPut("ownerUserId", ownerUserId);
                             if (leadsList.size() == 1) {
                                 CrmLeads leads = leadsList.get(0);
-                                boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.LEADS, leads.getLeadsId(),CrmAuthEnum.EDIT);
+                                boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.LEADS, leads.getLeadsId(), CrmAuthEnum.EDIT);
                                 if (auth) {
                                     rowList.add(0, "数据无覆盖权限");
                                     errorList.add(rowList);
@@ -685,7 +673,7 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                                 }
                             }
                             Long ownerUserId = getOwnerUserIdByRowList(rowList);
-                            if(ownerUserId == null) {
+                            if (ownerUserId == null) {
                                 rowList.add(0, "负责人不存在");
                                 errorList.add(rowList);
                                 return;
@@ -720,7 +708,7 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                                     .fluentPut("ownerUserId", ownerUserId);
                             if (contactsList.size() == 1) {
                                 CrmContacts contacts = contactsList.get(0);
-                                boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.CONTACTS, contacts.getContactsId(),CrmAuthEnum.EDIT);
+                                boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.CONTACTS, contacts.getContactsId(), CrmAuthEnum.EDIT);
                                 if (auth) {
                                     rowList.add(0, "数据无覆盖权限");
                                     errorList.add(rowList);
@@ -801,7 +789,7 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                                 }
                             }
                             Long ownerUserId = getOwnerUserIdByRowList(rowList);
-                            if(ownerUserId == null) {
+                            if (ownerUserId == null) {
                                 rowList.add(0, "负责人不存在");
                                 errorList.add(rowList);
                                 return;
@@ -827,7 +815,7 @@ public class CrmUploadExcelServiceImpl implements CrmUploadExcelService {
                             JSONObject entityObject = new JSONObject();
                             if (productList.size() == 1) {
                                 CrmProduct product = productList.get(0);
-                                boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.PRODUCT, product.getProductId(),CrmAuthEnum.EDIT);
+                                boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.PRODUCT, product.getProductId(), CrmAuthEnum.EDIT);
                                 if (auth) {
                                     rowList.add(0, "数据无覆盖权限");
                                     errorList.add(rowList);

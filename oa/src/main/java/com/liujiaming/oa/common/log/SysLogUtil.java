@@ -15,11 +15,6 @@ import java.util.*;
 public class SysLogUtil {
 
 
-    @Autowired
-    private AdminService adminService;
-
-
-
     /**
      * 属性kv
      */
@@ -29,11 +24,14 @@ public class SysLogUtil {
         propertiesMap.put("log", Dict.create().set("content", "当前工作内容").set("tomorrow", "下日工作内容").set("question", "遇到的问题"));
     }
 
+    @Autowired
+    private AdminService adminService;
+
     /**
      * 更新记录
      *
-     * @param oldObj  之前对象
-     * @param newObj  新对象
+     * @param oldObj 之前对象
+     * @param newObj 新对象
      */
     public List<String> searchChange(Map<String, Object> oldObj, Map<String, Object> newObj, String type) {
         List<String> textList = new ArrayList<>();
@@ -52,7 +50,7 @@ public class SysLogUtil {
                         oldValue = Convert.toBigDecimal(oldValue, new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
                         newValue = Convert.toBigDecimal(newValue, new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
                     }
-                    if (newKey.equals(oldKey) && !Objects.equals(oldValue,newValue)) {
+                    if (newKey.equals(oldKey) && !Objects.equals(oldValue, newValue)) {
                         if (ObjectUtil.isEmpty(oldValue)) {
                             oldValue = "空";
                         }

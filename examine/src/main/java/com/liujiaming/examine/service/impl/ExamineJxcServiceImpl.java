@@ -37,7 +37,7 @@ public class ExamineJxcServiceImpl implements ExamineModuleService {
     @Override
     public List<ExamineField> queryExamineField(Integer label, Integer categoryId) {
         //进销存原有接口使用的标识不一致 部分需要转换
-        if (ListUtil.toList(5,6,7,8).contains(label)){
+        if (ListUtil.toList(5, 6, 7, 8).contains(label)) {
             label = label - 2;
         }
         List<ExamineField> examineFields = jxcExamineService.queryExamineField(label).getData();
@@ -47,7 +47,7 @@ public class ExamineJxcServiceImpl implements ExamineModuleService {
 
     @Override
     public void updateCheckStatus(Integer label, Integer typeId, Integer checkStatus) {
-        jxcExamineService.examine(label,checkStatus,typeId);
+        jxcExamineService.examine(label, checkStatus, typeId);
     }
 
     @Override
@@ -64,17 +64,17 @@ public class ExamineJxcServiceImpl implements ExamineModuleService {
     public Map<String, Object> getConditionMap(Integer label, Integer typeId, Integer recordId) {
         Map<String, Object> map = new HashMap<>(4);
         List<String> fieldList = new ArrayList<>();
-        List<ExamineFlowConditionDataVO> conditionDataVoS = examineService.previewFiledName(label,recordId,null);
-        if (conditionDataVoS != null){
+        List<ExamineFlowConditionDataVO> conditionDataVoS = examineService.previewFiledName(label, recordId, null);
+        if (conditionDataVoS != null) {
             fieldList = conditionDataVoS.stream().map(ExamineFlowConditionDataVO::getFieldName).collect(Collectors.toList());
             fieldList.removeIf(StrUtil::isEmpty);
         }
-        if (CollUtil.isEmpty(fieldList)){
+        if (CollUtil.isEmpty(fieldList)) {
             return map;
         }
         Map<String, Object> beanMap = jxcExamineService.examineFieldDataMap(label, typeId).getData();
-        fieldList.forEach(field -> map.put(field,beanMap.get(field)));
-        map.put(ExamineConst.CREATE_USER_ID,beanMap.get(ExamineConst.CREATE_USER_ID));
+        fieldList.forEach(field -> map.put(field, beanMap.get(field)));
+        map.put(ExamineConst.CREATE_USER_ID, beanMap.get(ExamineConst.CREATE_USER_ID));
         return map;
     }
 }

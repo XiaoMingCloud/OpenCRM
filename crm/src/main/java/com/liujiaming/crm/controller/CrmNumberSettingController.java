@@ -8,8 +8,6 @@ import com.liujiaming.core.common.log.SysLogHandler;
 import com.liujiaming.core.feign.admin.entity.AdminConfig;
 import com.liujiaming.crm.entity.VO.CrmNumberSettingVO;
 import com.liujiaming.crm.service.ICrmNumberSettingService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -29,7 +27,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/crmNumberSetting")
-@Api(tags = "自动编号模块")
+/** 自动编号模块 **/
 public class CrmNumberSettingController {
 
     @Autowired
@@ -38,7 +36,9 @@ public class CrmNumberSettingController {
     /**
      * 查询自动编号设置
      */
-    @ApiOperation(value = "查询自动编号设置")
+    /**
+     * 查询自动编号设置
+     **/
     @PostMapping("/queryNumberSetting")
     public Result<List<CrmNumberSettingVO>> queryNumberSetting() {
         List<CrmNumberSettingVO> settingVOS = crmNumberSettingService.queryNumberSetting();
@@ -48,16 +48,20 @@ public class CrmNumberSettingController {
     /**
      * 查询发票自动编号设置
      */
-    @ApiOperation(value = "查询发票自动编号设置")
+    /**
+     * 查询发票自动编号设置
+     **/
     @PostMapping("/queryInvoiceNumberSetting")
     public Result<AdminConfig> queryInvoiceNumberSetting() {
         AdminConfig adminConfig = crmNumberSettingService.queryInvoiceNumberSetting();
         return Result.ok(adminConfig);
     }
 
-    @ApiOperation(value = "设置发票自动编号设置")
+    /**
+     * 设置发票自动编号设置
+     **/
     @PostMapping("/setNumberSetting")
-    @SysLogHandler(applicationName = "admin",subModel = SubModelType.ADMIN_CUSTOMER_MANAGEMENT,behavior = BehaviorEnum.UPDATE,object = "修改编号规则设置",detail = "修改编号规则设置")
+    @SysLogHandler(applicationName = "admin", subModel = SubModelType.ADMIN_CUSTOMER_MANAGEMENT, behavior = BehaviorEnum.UPDATE, object = "修改编号规则设置", detail = "修改编号规则设置")
     public Result setNumberSetting(@RequestBody @Valid List<CrmNumberSettingVO> numberSettingList) {
         crmNumberSettingService.setNumberSetting(numberSettingList);
         return Result.ok();

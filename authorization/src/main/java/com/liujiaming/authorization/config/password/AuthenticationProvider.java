@@ -1,4 +1,5 @@
 package com.liujiaming.authorization.config.password;
+
 import com.liujiaming.authorization.common.AuthException;
 import com.liujiaming.authorization.common.AuthorizationCodeEnum;
 import com.liujiaming.authorization.entity.AuthorizationUser;
@@ -12,8 +13,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
 /**
- * @author z
  * 认证相关代码
  */
 public class AuthenticationProvider extends AbstractUserDetailsAuthenticationProvider {

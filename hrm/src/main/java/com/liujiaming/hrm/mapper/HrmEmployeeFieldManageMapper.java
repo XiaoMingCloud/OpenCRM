@@ -18,6 +18,7 @@ import java.util.List;
 public interface HrmEmployeeFieldManageMapper extends BaseMapper<HrmEmployeeFieldManage> {
     /**
      * 查询管理可设置员工字段列表
+     *
      * @param queryEmployFieldManageBO
      * @return
      */

@@ -1,8 +1,6 @@
 package com.liujiaming.oa.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -22,18 +20,22 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_oa_examine_data")
-@ApiModel(value="OaExamineData对象", description="oa审批自定义字段存值表")
+/** OaExamineData对象 **/
 public class OaExamineData implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    @ApiModelProperty(value = "字段id")
+    /**
+     * 字段id
+     **/
     private Integer fieldId;
 
-    @ApiModelProperty(value = "字段名称")
+    /**
+     * 字段名称
+     **/
     private String name;
 
     private String value;
@@ -42,7 +44,6 @@ public class OaExamineData implements Serializable {
     private Date createTime;
 
     private String batchId;
-
 
 
 }

@@ -22,7 +22,7 @@
     <select id="queryListByDate1" resultType="com.liujiaming.hrm.entity.PO.HrmEmployeeAbnormalChangeRecord">
         select a.* from xiaomingcloud_hrm_employee_abnormal_change_record a
         left join xiaomingcloud_hrm_employee b on a.employee_id = b.employee_id
-         where year(a.change_time) = #{year} and month(a.change_time) = #{month} and a.type = #{type} and b.is_del = 0
+        where year(a.change_time) = #{year} and month(a.change_time) = #{month} and a.type = #{type} and b.is_del = 0
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">
                 and a.employee_id in

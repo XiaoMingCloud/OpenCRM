@@ -15,6 +15,7 @@ public interface IWorkCollectService extends BaseService<WorkCollect> {
 
     /**
      * 收藏和取消收藏
+     *
      * @param workId
      */
     public void collect(Integer workId);

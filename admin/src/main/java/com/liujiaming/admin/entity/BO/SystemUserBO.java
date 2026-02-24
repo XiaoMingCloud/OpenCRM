@@ -1,6 +1,5 @@
 package com.liujiaming.admin.entity.BO;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import javax.validation.constraints.NotNull;
@@ -12,14 +11,20 @@ import java.io.Serializable;
 @Data
 public class SystemUserBO implements Serializable {
 
-    @ApiModelProperty("用户名")
+    /**
+     * 用户名
+     **/
     @NotNull
     private String username;
 
-    @ApiModelProperty("凭证")
+    /**
+     * 凭证
+     **/
     private String code;
 
-    @ApiModelProperty("密码")
+    /**
+     * 密码
+     **/
     @NotNull
     private String password;
 }

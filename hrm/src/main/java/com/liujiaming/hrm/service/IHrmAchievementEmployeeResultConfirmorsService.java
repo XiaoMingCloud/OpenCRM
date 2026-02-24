@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmAchievementEmployeeResultConfirmors;
  * 绩效结果确认表 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmAchievementEmployeeResultConfirmorsService extends BaseService<HrmAchievementEmployeeResultConfirmors> {

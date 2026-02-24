@@ -1,8 +1,6 @@
 package com.liujiaming.crm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -22,28 +20,35 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_crm_business_change")
-@ApiModel(value="CrmBusinessChange对象", description="商机阶段变化表")
+/** CrmBusinessChange对象 **/
 public class CrmBusinessChange implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "change_id", type = IdType.AUTO)
     private Integer changeId;
 
-    @ApiModelProperty(value = "商机ID")
+    /**
+     * 商机ID
+     **/
     private Integer businessId;
 
-    @ApiModelProperty(value = "阶段ID")
+    /**
+     * 阶段ID
+     **/
     private Integer statusId;
 
-    @ApiModelProperty(value = "创建时间")
+    /**
+     * 创建时间
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
-    @ApiModelProperty(value = "创建人")
+    /**
+     * 创建人
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Long createUserId;
-
 
 
 }

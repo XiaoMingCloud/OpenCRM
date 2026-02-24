@@ -37,8 +37,8 @@ import com.liujiaming.crm.common.CrmModel;
 import com.liujiaming.crm.common.ElasticUtil;
 import com.liujiaming.crm.constant.CrmAuthEnum;
 import com.liujiaming.crm.constant.CrmCodeEnum;
-import com.liujiaming.crm.constant.CrmTypeEnum;
 import com.liujiaming.crm.constant.CrmSceneEnum;
+import com.liujiaming.crm.constant.CrmTypeEnum;
 import com.liujiaming.crm.entity.BO.CrmCustomerPoolBO;
 import com.liujiaming.crm.entity.BO.CrmFieldVerifyBO;
 import com.liujiaming.crm.entity.BO.CrmModelSaveBO;
@@ -87,6 +87,7 @@ public interface CrmPageService {
 
     /**
      * 去es查询列表页
+     *
      * @param crmSearchBO 业务查询对象
      * @return data
      */
@@ -117,7 +118,7 @@ public interface CrmPageService {
                 }
             }
             if (isExcel) {
-                while (hits.length !=0 && hits.length % 10000 == 0) {
+                while (hits.length != 0 && hits.length % 10000 == 0) {
                     hits = getAllData(searchRequest, hits);
                 }
             }
@@ -127,7 +128,7 @@ public interface CrmPageService {
                 mapList.add(parseMap(sourceAsMap, voList));
             }
             BasePage<Map<String, Object>> basePage = new BasePage<>();
-            ApplicationContextHolder.getBean(ICrmRoleFieldService.class).replaceMaskFieldValue(getLabel(),mapList,1);
+            ApplicationContextHolder.getBean(ICrmRoleFieldService.class).replaceMaskFieldValue(getLabel(), mapList, 1);
             basePage.setSize(crmSearchBO.getLimit());
             basePage.setList(mapList);
             basePage.setTotal(searchResponse.getHits().getTotalHits());
@@ -226,7 +227,8 @@ public interface CrmPageService {
 
     /**
      * 查询的字段，以及排序
-     *查询构建器
+     * 查询构建器
+     *
      * @param crmSearchBO data
      * @return data
      */
@@ -374,13 +376,13 @@ public interface CrmPageService {
     }
 
     default void search(CrmSearchBO.Search search, BoolQueryBuilder queryBuilder) {
-        if(search.getSearchEnum() == CrmSearchBO.FieldSearchEnum.SCRIPT) {
+        if (search.getSearchEnum() == CrmSearchBO.FieldSearchEnum.SCRIPT) {
             if (search.getScript() != null) {
                 queryBuilder.filter(QueryBuilders.scriptQuery(search.getScript()));
             }
             return;
         }
-        if(search.getSearchEnum() == CrmSearchBO.FieldSearchEnum.ID) {
+        if (search.getSearchEnum() == CrmSearchBO.FieldSearchEnum.ID) {
             queryBuilder.filter(QueryBuilders.idsQuery().addIds(search.getValues().toArray(new String[0])));
             return;
         }
@@ -401,7 +403,7 @@ public interface CrmPageService {
                 boolean value = TypeUtils.castToBoolean(search.getValues().get(0));
                 value = (search.getSearchEnum() == CrmSearchBO.FieldSearchEnum.IS) == value;
                 if (value) {
-                    queryBuilder.filter(QueryBuilders.termQuery(search.getName(),"1"));
+                    queryBuilder.filter(QueryBuilders.termQuery(search.getName(), "1"));
                 } else {
                     BoolQueryBuilder builder = QueryBuilders.boolQuery();
                     builder.should(QueryBuilders.termQuery(search.getName(), "0"));
@@ -411,7 +413,7 @@ public interface CrmPageService {
                 }
                 break;
             }
-            case CHECKBOX:{
+            case CHECKBOX: {
                 search.setName(search.getName());
                 ElasticUtil.checkboxSearch(search, queryBuilder);
                 break;
@@ -425,18 +427,18 @@ public interface CrmPageService {
                 break;
             case DATE:
             case DATETIME:
-                ElasticUtil.dateSearch(search, queryBuilder,fieldEnum);
+                ElasticUtil.dateSearch(search, queryBuilder, fieldEnum);
                 break;
             case AREA_POSITION:
                 PrefixQueryBuilder prefixQuery = QueryBuilders.prefixQuery(search.getName(), JSONToken.name(JSONToken.LBRACKET) + CollUtil.join(search.getValues(), Const.SEPARATOR));
                 queryBuilder.filter(prefixQuery);
                 break;
             case CURRENT_POSITION:
-                if(search.getSearchEnum() == CrmSearchBO.FieldSearchEnum.IS) {
+                if (search.getSearchEnum() == CrmSearchBO.FieldSearchEnum.IS) {
                     search.setValues(Collections.singletonList("\"" + search.getValues().get(0) + "\""));
                     search.setSearchEnum(CrmSearchBO.FieldSearchEnum.CONTAINS);
                 }
-                if(search.getSearchEnum() == CrmSearchBO.FieldSearchEnum.IS_NOT) {
+                if (search.getSearchEnum() == CrmSearchBO.FieldSearchEnum.IS_NOT) {
                     search.setValues(Collections.singletonList("\"" + search.getValues().get(0) + "\""));
                     search.setSearchEnum(CrmSearchBO.FieldSearchEnum.NOT_CONTAINS);
                 }
@@ -473,15 +475,17 @@ public interface CrmPageService {
                 }
             } else {
                 authBoolQuery.should(QueryBuilders.termsQuery("ownerUserId", dataAuthUserIds));
-                if (Arrays.asList(CrmTypeEnum.CUSTOMER,CrmTypeEnum.CONTACTS,CrmTypeEnum.BUSINESS,CrmTypeEnum.RECEIVABLES,CrmTypeEnum.CONTRACT).contains(crmTypeEnum)) {
-                    authBoolQuery.should(QueryBuilders.termQuery("teamMemberIds",userId));
+                if (Arrays.asList(CrmTypeEnum.CUSTOMER, CrmTypeEnum.CONTACTS, CrmTypeEnum.BUSINESS, CrmTypeEnum.RECEIVABLES, CrmTypeEnum.CONTRACT).contains(crmTypeEnum)) {
+                    authBoolQuery.should(QueryBuilders.termQuery("teamMemberIds", userId));
                 }
             }
         }
         boolQueryBuilder.must(authBoolQuery);
     }
 
-    /**  //排序以及查询字段
+    /**
+     * //排序以及查询字段
+     *
      * @param crmSearchBO   data
      * @param sourceBuilder data
      */
@@ -495,7 +499,7 @@ public interface CrmPageService {
         crmFieldSortList.add(new CrmFieldSortVO().setFieldName("lastTime").setName("最后联系时间").setType(FieldEnum.DATETIME.getType()));
         crmFieldSortList.add(new CrmFieldSortVO().setFieldName("poolTime").setName("进入公海时间").setType(FieldEnum.DATETIME.getType()));
         crmFieldSortList.add(new CrmFieldSortVO().setFieldName("contactsId").setName("联系人ID").setType(FieldEnum.TEXT.getType()));
-        if(CrmTypeEnum.RECEIVABLES_PLAN == getLabel()) {
+        if (CrmTypeEnum.RECEIVABLES_PLAN == getLabel()) {
             crmFieldSortList.add(new CrmFieldSortVO().setFieldName("receivablesId").setName("回款ID").setType(FieldEnum.TEXT.getType()));
         }
         if (crmSearchBO.getPage() <= 100) {
@@ -655,7 +659,7 @@ public interface CrmPageService {
                     if (value instanceof String) {
                         map.put(modelField.getFieldName(), StrUtil.splitTrim(value.toString(), ","));
                     } else if (value instanceof Collection) {
-                        map.put(modelField.getFieldName(),value);
+                        map.put(modelField.getFieldName(), value);
                     }
                 }
             }
@@ -663,12 +667,12 @@ public interface CrmPageService {
         });
         setOtherField(map);
         //包含负责人的数据增加一个所属部门
-        if(map.containsKey("ownerUserId")){
+        if (map.containsKey("ownerUserId")) {
             SimpleUser simpleUser = UserCacheUtil.getSimpleUser(TypeUtils.castToLong(map.get("ownerUserId")));
-            map.put("ownerDeptId",simpleUser.getDeptId());
-            map.put("ownerDeptName",simpleUser.getDeptName());
+            map.put("ownerDeptId", simpleUser.getDeptId());
+            map.put("ownerDeptName", simpleUser.getDeptName());
         }
-        UpdateRequest request = new UpdateRequest(getIndex(), getDocType(),id.toString());
+        UpdateRequest request = new UpdateRequest(getIndex(), getDocType(), id.toString());
         request.doc(map);
         request.docAsUpsert(true);
         try {
@@ -790,10 +794,10 @@ public interface CrmPageService {
         ids.forEach(id -> {
             UpdateRequest request = new UpdateRequest(getIndex(), getDocType(), id.toString());
             //包含负责人的数据增加一个所属部门
-            if(map.containsKey("ownerUserId")){
+            if (map.containsKey("ownerUserId")) {
                 SimpleUser simpleUser = UserCacheUtil.getSimpleUser(TypeUtils.castToLong(map.get("ownerUserId")));
-                map.put("ownerDeptId",simpleUser.getDeptId());
-                map.put("ownerDeptName",simpleUser.getDeptName());
+                map.put("ownerDeptId", simpleUser.getDeptId());
+                map.put("ownerDeptName", simpleUser.getDeptName());
             }
             request.doc(map);
             bulkRequest.add(request);
@@ -965,7 +969,7 @@ public interface CrmPageService {
             filedVOS.add(filedVO);
         }
         List<CrmRoleField> roleFieldList = getBean(ICrmRoleFieldService.class).queryUserFieldAuth(getLabel().getType(), 1);
-        Map<String, CrmRoleField> levelMap = roleFieldList.stream().collect(Collectors.toMap(crmRoleField->StrUtil.toCamelCase(crmRoleField.getFieldName()), Function.identity()));
+        Map<String, CrmRoleField> levelMap = roleFieldList.stream().collect(Collectors.toMap(crmRoleField -> StrUtil.toCamelCase(crmRoleField.getFieldName()), Function.identity()));
         if (getLabel().equals(CrmTypeEnum.CUSTOMER) || getLabel().equals(CrmTypeEnum.LEADS)) {
             filedVOS.add(new CrmModelFiledVO("last_content", FieldEnum.TEXTAREA, "最后跟进记录", 1).setValue(crmModel.get("lastContent")));
         }
@@ -980,24 +984,24 @@ public interface CrmPageService {
                 !getLabel().equals(CrmTypeEnum.INVOICE)) {
             filedVOS.add(new CrmModelFiledVO("last_time", FieldEnum.DATETIME, "最后跟进时间", 1).setValue(crmModel.get("lastTime")));
         }
-        if (getLabel().equals(CrmTypeEnum.RECEIVABLES_PLAN)){
+        if (getLabel().equals(CrmTypeEnum.RECEIVABLES_PLAN)) {
             filedVOS.add(new CrmModelFiledVO("num", FieldEnum.TEXT, "期数", 1).setValue(crmModel.get("num")));
             filedVOS.add(new CrmModelFiledVO("real_received_money", FieldEnum.TEXT, "实际回款金额", 1).setValue(crmModel.get("realReceivedMoney")));
             filedVOS.add(new CrmModelFiledVO("unreceived_money", FieldEnum.TEXT, "未回款金额", 1).setValue(crmModel.get("unreceivedMoney")));
             filedVOS.add(new CrmModelFiledVO("real_return_date", FieldEnum.DATETIME, "实际回款日期", 1).setValue(crmModel.get("realReturnDate")));
         }
-        if (Arrays.asList(CrmTypeEnum.CUSTOMER,CrmTypeEnum.CONTACTS,CrmTypeEnum.BUSINESS,CrmTypeEnum.RECEIVABLES,CrmTypeEnum.CONTRACT).contains(getLabel())) {
+        if (Arrays.asList(CrmTypeEnum.CUSTOMER, CrmTypeEnum.CONTACTS, CrmTypeEnum.BUSINESS, CrmTypeEnum.RECEIVABLES, CrmTypeEnum.CONTRACT).contains(getLabel())) {
             List<CrmTeamMembers> teamMembers = ApplicationContextHolder.getBean(ICrmTeamMembersService.class)
                     .lambdaQuery().select(CrmTeamMembers::getUserId)
                     .eq(CrmTeamMembers::getType, getLabel().getType())
                     .eq(CrmTeamMembers::getTypeId, crmModel.get(getLabel().getPrimaryKey()))
                     .list();
-            filedVOS.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.TEXT, "相关团队", 1).setValue(teamMembers.stream().map(teamMember->UserCacheUtil.getUserName(teamMember.getUserId())).collect(Collectors.joining(Const.SEPARATOR))));
+            filedVOS.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.TEXT, "相关团队", 1).setValue(teamMembers.stream().map(teamMember -> UserCacheUtil.getUserName(teamMember.getUserId())).collect(Collectors.joining(Const.SEPARATOR))));
         }
         filedVOS.removeIf(field -> {
             String fieldName = StrUtil.toCamelCase(field.getFieldName());
             //不是admin用户，并且字段授权为不可查询
-            return !UserUtil.isAdmin() && levelMap.containsKey(fieldName) && Objects.equals(1,levelMap.get(fieldName).getAuthLevel());
+            return !UserUtil.isAdmin() && levelMap.containsKey(fieldName) && Objects.equals(1, levelMap.get(fieldName).getAuthLevel());
         });
         for (CrmModelFiledVO filedVO : filedVOS) {
             filedVO.setSysInformation(1);

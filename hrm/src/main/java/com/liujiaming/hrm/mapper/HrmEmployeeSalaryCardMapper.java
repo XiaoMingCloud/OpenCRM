@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmEmployeeSalaryCard;
  * 员工薪资卡信息 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmEmployeeSalaryCardMapper extends BaseMapper<HrmEmployeeSalaryCard> {

@@ -20,12 +20,14 @@ public interface IHrmSalaryOptionService extends BaseService<HrmSalaryOption> {
 
     /**
      * 查询薪资项详情
+     *
      * @return
      */
     SalaryOptionDetailVO querySalaryOptionDetail();
 
     /**
      * 查询薪资项列表
+     *
      * @return
      */
     List<SalaryOptionVO> querySalaryOptionList();
@@ -33,6 +35,7 @@ public interface IHrmSalaryOptionService extends BaseService<HrmSalaryOption> {
 
     /**
      * 修改薪资项
+     *
      * @param setSalaryOptionBO
      */
     void setSalaryOption(SetSalaryOptionBO setSalaryOptionBO);

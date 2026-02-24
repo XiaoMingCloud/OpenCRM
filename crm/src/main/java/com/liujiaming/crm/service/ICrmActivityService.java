@@ -23,30 +23,34 @@ public interface ICrmActivityService extends BaseService<CrmActivity> {
 
     /**
      * 删除活动记录
+     *
      * @param crmActivityEnum 记录类型
-     * @param ids ids
+     * @param ids             ids
      */
     public void deleteActivityRecord(CrmActivityEnum crmActivityEnum, List<Integer> ids);
 
     /**
      * 新增活动记录
-     * @param type type
-     * @param activityEnum 类型
-     * @param activityTypeId  类型ID
+     *
+     * @param type           type
+     * @param activityEnum   类型
+     * @param activityTypeId 类型ID
      * @param businessChange 商机变动
      */
     public void addActivity(Integer type, CrmActivityEnum activityEnum, Integer activityTypeId, String businessChange);
 
     /**
      * 新增活动记录
-     * @param type type
-     * @param activityEnum 类型
-     * @param activityTypeId  类型ID
+     *
+     * @param type           type
+     * @param activityEnum   类型
+     * @param activityTypeId 类型ID
      */
     public void addActivity(Integer type, CrmActivityEnum activityEnum, Integer activityTypeId);
 
     /**
      * 查询活动记录列表
+     *
      * @param crmActivity activity
      * @return data
      */
@@ -54,17 +58,19 @@ public interface ICrmActivityService extends BaseService<CrmActivity> {
 
     /**
      * 添加跟进记录
+     *
      * @param crmActivity crmActivity
      */
     public void addCrmActivityRecord(CrmActivity crmActivity);
 
     /**
      * 查询文件batchId
-     * @param id id
+     *
+     * @param id           id
      * @param activityType 类型
      * @return data
      */
-    public List<String> queryFileBatchId(Integer id,Integer activityType);
+    public List<String> queryFileBatchId(Integer id, Integer activityType);
 
     public void updateNextTime(CrmActivity crmActivity);
 

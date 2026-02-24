@@ -22,27 +22,27 @@ public class WorkLog {
 
     public Content deleteWork(Integer workId) {
         Work work = workService.getById(workId);
-        return new Content(work.getName(),"删除了项目:"+work.getName());
+        return new Content(work.getName(), "删除了项目:" + work.getName());
     }
 
     public Content leave(Integer workId) {
         Work work = workService.getById(workId);
-        return new Content(work.getName(),"退出了项目:"+work.getName());
+        return new Content(work.getName(), "退出了项目:" + work.getName());
     }
 
     public Content removeWorkOwnerUser(RemoveWorkOwnerUserBO workOwnerUserBO) {
         Work work = workService.getById(workOwnerUserBO.getWorkId());
-        return new Content(work.getName(),"移出了项目成员:"+ UserCacheUtil.getUserName(workOwnerUserBO.getOwnerUserId()));
+        return new Content(work.getName(), "移出了项目成员:" + UserCacheUtil.getUserName(workOwnerUserBO.getOwnerUserId()));
     }
 
     public Content deleteTaskList(DeleteTaskClassBO deleteTaskClassBO) {
         WorkTaskClass taskClass = workTaskClassService.getById(deleteTaskClassBO.getClassId());
         Work work = workService.getById(deleteTaskClassBO.getWorkId());
-        return new Content(work.getName(),"删除了分类:"+ taskClass.getName());
+        return new Content(work.getName(), "删除了分类:" + taskClass.getName());
     }
 
     public Content activation(Integer taskId) {
         WorkTask task = workTaskService.getById(taskId);
-        return new Content(task.getName(),"激活已归档任务:"+ task.getName());
+        return new Content(task.getName(), "激活已归档任务:" + task.getName());
     }
 }

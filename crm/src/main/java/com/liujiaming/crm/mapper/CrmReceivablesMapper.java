@@ -19,11 +19,11 @@ public interface CrmReceivablesMapper extends BaseMapper<CrmReceivables> {
     /**
      * 通过id查询回款数据
      *
-     * @param id id
+     * @param id     id
      * @param userId 用户ID
      * @return data
      */
     public CrmModel queryById(@Param("id") Integer id, @Param("userId") Long userId);
 
-    BasePage<JSONObject> queryListByContractId(BasePage<JSONObject> page,@Param("contractId") Integer contractId, @Param("conditions") String conditions);
+    BasePage<JSONObject> queryListByContractId(BasePage<JSONObject> page, @Param("contractId") Integer contractId, @Param("conditions") String conditions);
 }

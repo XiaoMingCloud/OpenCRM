@@ -6,7 +6,6 @@ import com.liujiaming.core.feign.crm.entity.CrmSearchBO;
 import com.liujiaming.core.feign.crm.entity.ExamineField;
 import com.liujiaming.core.feign.crm.entity.SimpleCrmEntity;
 import com.liujiaming.core.feign.crm.fallback.CrmServiceFallback;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,14 +20,15 @@ public interface CrmService {
 
     /**
      * 查询客户信息
+     *
      * @param ids ids
      * @return entity
      */
     @PostMapping("/crmCustomer/querySimpleEntity")
     public Result<List<SimpleCrmEntity>> queryCustomerInfo(@RequestBody Collection ids);
 
-	@PostMapping("/crmCustomer/queryCustomerName")
-	Result<String> queryCustomerName(@RequestParam("customerId") Integer customerId);
+    @PostMapping("/crmCustomer/queryCustomerName")
+    Result<String> queryCustomerName(@RequestParam("customerId") Integer customerId);
 
     @PostMapping("/crmLeads/querySimpleEntity")
     public Result<List<SimpleCrmEntity>> queryLeadsInfo(@RequestBody Collection ids);
@@ -113,19 +113,25 @@ public interface CrmService {
     Result putInInternational();
 
     @PostMapping("/crmCustomerPool/queryPoolNameListByAuth")
-    Result<List> queryPoolNameListByAuth() ;
+    Result<List> queryPoolNameListByAuth();
 
 
     /**
      * 查询审批类型
+     *
      * @param label
      * @return
      */
     @PostMapping("/crmField/queryExamineField")
     public Result<List<ExamineField>> queryExamineField(@RequestParam("label") Integer label);
 
+    /**
+     * 查询列表页数据
+     *
+     * @param search
+     * @return
+     */
     @PostMapping("/crmCustomer/queryPageList")
-    @ApiOperation("查询列表页数据")
     Result<BasePage<Map<String, Object>>> queryCustomerPageList(@RequestBody CrmSearchBO search);
 
 }

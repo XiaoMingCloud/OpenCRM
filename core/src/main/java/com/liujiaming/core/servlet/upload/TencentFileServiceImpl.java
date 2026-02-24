@@ -19,16 +19,15 @@ import java.io.InputStream;
 
 /**
  * 腾讯云
+ *
  * @author liujiaming
  * @date 2024/10/16
  */
 @Slf4j
 public class TencentFileServiceImpl implements FileService {
 
-    private UploadConfig.CosConfig config;
-
     private static final String JOIN_STR = "-";
-
+    private UploadConfig.CosConfig config;
     private COSClient clint;
 
     public TencentFileServiceImpl(UploadConfig.CosConfig config) {
@@ -54,8 +53,8 @@ public class TencentFileServiceImpl implements FileService {
         String key = BaseUtil.getDate() + "/" + entity.getFileId() + JOIN_STR + entity.getName();
         entity.setType(UploadFileEnum.ALI_COS.getConfig());
         if ("1".equals(entity.getIsPublic())) {
-            entity.setPath(config.getPublicUrl()+key);
-        }else {
+            entity.setPath(config.getPublicUrl() + key);
+        } else {
             entity.setPath(key);
         }
         try {
@@ -66,7 +65,7 @@ public class TencentFileServiceImpl implements FileService {
             FileUtils.deleteDirectory(targetFile);
             return entity;
         } catch (IOException e) {
-            log.error("生成临时文件【{}】失败！",key);
+            log.error("生成临时文件【{}】失败！", key);
             return null;
         } finally {
             clint.shutdown();
@@ -134,7 +133,7 @@ public class TencentFileServiceImpl implements FileService {
     }
 
     @Override
-    public void downFileByUrl(String url,File file) {
+    public void downFileByUrl(String url, File file) {
         String key = url.replace(config.getPublicUrl(), "");
         try {
             GetObjectRequest getObjectRequest = new GetObjectRequest(config.getBucketName().get("1"), key);

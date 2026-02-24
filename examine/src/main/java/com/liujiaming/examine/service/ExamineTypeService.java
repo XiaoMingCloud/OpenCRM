@@ -50,13 +50,14 @@ public interface ExamineTypeService {
 
     /**
      * 查询详情页需要的审批详情
+     *
      * @param examineFlow 当前审批流程
-     * @param map 缓存的map
+     * @param map         缓存的map
      * @return data
      */
     public ExamineFlowVO createFlowInfo(ExamineFlow examineFlow, Map<String, Object> map, List<UserInfo> allUserList, Long ownerUserId);
 
-    default public SimpleUser toSimPleUser(UserInfo userInfo){
+    default public SimpleUser toSimPleUser(UserInfo userInfo) {
         SimpleUser simpleUser = new SimpleUser();
         simpleUser.setUserId(userInfo.getUserId());
         simpleUser.setRealname(userInfo.getRealname());
@@ -65,13 +66,13 @@ public interface ExamineTypeService {
     }
 
 
-    default public List<Long> handleUserList(List<Long> userIds,Long examineId){
+    default public List<Long> handleUserList(List<Long> userIds, Long examineId) {
         List<Long> userList = new ArrayList<>();
-        if (CollUtil.isNotEmpty(userIds)){
+        if (CollUtil.isNotEmpty(userIds)) {
             AdminService adminService = ApplicationContextHolder.getBean(AdminService.class);
             userList = adminService.queryNormalUserByIds(userIds).getData();
         }
-        if (userList.size() == 0){
+        if (userList.size() == 0) {
             IExamineManagerUserService examineManagerUserService = ApplicationContextHolder.getBean(IExamineManagerUserService.class);
             userList = examineManagerUserService.queryExamineUser(examineId);
         }

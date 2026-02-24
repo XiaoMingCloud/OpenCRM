@@ -36,6 +36,7 @@ public interface ICrmBusinessTypeService extends BaseService<CrmBusinessType> {
     public void boostBusinessStatus(CrmBusinessStatusBO businessStatusBO);
 
     CrmListBusinessStatusVO queryListBusinessStatus(Integer typeId, Integer statusId, Integer isEnd);
+
     /**
      * 查询商机状态
      *

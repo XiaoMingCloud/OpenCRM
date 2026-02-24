@@ -52,10 +52,10 @@ public class RestControllerResponseAdvice implements ResponseBodyAdvice<Object> 
         return data;
     }
 
-    private void mapToJson(Map<Object,Object> map, int depth) {
-        Set<Object> set=new HashSet<>(map.keySet());
+    private void mapToJson(Map<Object, Object> map, int depth) {
+        Set<Object> set = new HashSet<>(map.keySet());
         for (Object key : set) {
-            if(key instanceof String){
+            if (key instanceof String) {
                 map.put(underlineToCame((String) key), parse(map.remove(key), depth));
             }
         }
@@ -68,7 +68,8 @@ public class RestControllerResponseAdvice implements ResponseBodyAdvice<Object> 
     }
 
     /**
-     *    将下划线命名法转换为驼峰命名法
+     * 将下划线命名法转换为驼峰命名法
+     *
      * @param param
      * @return
      */

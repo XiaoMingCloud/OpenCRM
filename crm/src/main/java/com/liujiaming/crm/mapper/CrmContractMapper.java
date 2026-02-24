@@ -29,7 +29,7 @@ public interface CrmContractMapper extends BaseMapper<CrmContract> {
     /**
      * 通过id查询商机数据
      *
-     * @param id id
+     * @param id     id
      * @param userId 用户ID
      * @return data
      */
@@ -37,9 +37,10 @@ public interface CrmContractMapper extends BaseMapper<CrmContract> {
 
     /**
      * 查询详情页数量
+     *
      * @param map map
      */
-    public CrmInfoNumVO queryNum(Map<String,Object> map);
+    public CrmInfoNumVO queryNum(Map<String, Object> map);
 
     List<CrmReceivablesPlan> queryReceivablesPlansByContractId(Integer contractId);
 
@@ -47,17 +48,17 @@ public interface CrmContractMapper extends BaseMapper<CrmContract> {
 
     CrmReceivablesPlan queryReceivablesPlansByReceivablesId(Integer receivablesId);
 
-    JSONObject querySubtotalByContractId(@Param("contractId")Integer contractId);
+    JSONObject querySubtotalByContractId(@Param("contractId") Integer contractId);
 
-    BasePage<JSONObject> queryProductPageList(BasePage<Object> parse,@Param("contractId") Integer contractId);
+    BasePage<JSONObject> queryProductPageList(BasePage<Object> parse, @Param("contractId") Integer contractId);
 
-    BasePage<JSONObject> queryReturnVisit(BasePage<Object> parse, @Param("contractId")Integer contractId, @Param("conditions")String conditions,@Param("nameList") List<CrmField> nameList);
+    BasePage<JSONObject> queryReturnVisit(BasePage<Object> parse, @Param("contractId") Integer contractId, @Param("conditions") String conditions, @Param("nameList") List<CrmField> nameList);
 
     List<String> endContract(@Param("data") CrmEventBO crmEventBO);
 
     List<String> receiveContract(@Param("data") CrmEventBO crmEventBO);
 
-    List<Integer> endContractList(@Param("userId") Long userId,@Param("time") Date time,@Param("expiringDay") Integer expiringDay);
+    List<Integer> endContractList(@Param("userId") Long userId, @Param("time") Date time, @Param("expiringDay") Integer expiringDay);
 
-    List<JSONObject> receiveContractList(@Param("userId") Long userId,@Param("time") Date time);
+    List<JSONObject> receiveContractList(@Param("userId") Long userId, @Param("time") Date time);
 }

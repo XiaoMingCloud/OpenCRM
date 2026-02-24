@@ -16,5 +16,5 @@ import org.apache.ibatis.annotations.Param;
 public interface CrmExamineRecordMapper extends BaseMapper<CrmExamineRecord> {
     public JSONObject queryExamineRecordById(@Param("recordId") Integer recordId);
 
-    public JSONObject queryInfoByRecordId(@Param("recordId") Integer recordId,@Param("tableName")String tableName);
+    public JSONObject queryInfoByRecordId(@Param("recordId") Integer recordId, @Param("tableName") String tableName);
 }

@@ -17,7 +17,7 @@ public class CrmMarketingLog {
     private ICrmMarketingService crmMarketingService = ApplicationContextHolder.getBean(ICrmMarketingService.class);
 
     public Content update(CrmMarketing crmMarketing) {
-        return sysLogUtil.updateRecord(BeanUtil.beanToMap(crmMarketingService.getById(crmMarketing.getMarketingId())), BeanUtil.beanToMap(crmMarketing), CrmTypeEnum.MARKETING,crmMarketing.getMarketingName());
+        return sysLogUtil.updateRecord(BeanUtil.beanToMap(crmMarketingService.getById(crmMarketing.getMarketingId())), BeanUtil.beanToMap(crmMarketing), CrmTypeEnum.MARKETING, crmMarketing.getMarketingName());
     }
 
     public List<Content> updateStatus(@RequestParam("marketingIds") String marketingIds, @RequestParam("status") Integer status) {
@@ -30,7 +30,7 @@ public class CrmMarketingLog {
             } else {
                 detail = "将活动：" + marketing.getMarketingName() + "停用";
             }
-            contentList.add(new Content(marketing.getMarketingName(),detail));
+            contentList.add(new Content(marketing.getMarketingName(), detail));
         }
         return contentList;
     }

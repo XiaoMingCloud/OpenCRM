@@ -3,8 +3,19 @@
 <mapper namespace="com.liujiaming.hrm.mapper.HrmEmployeeFieldManageMapper">
 
     <select id="queryEmployeeManageField" resultType="com.liujiaming.hrm.entity.VO.EmployeeFieldManageVO">
-        SELECT a.id,a.entry_status, b.field_id,b.field_name,b.`name`,b.label,b.label_group,a.is_manage_visible
-        from xiaomingcloud_hrm_employee_field_manage a INNER JOIN xiaomingcloud_hrm_employee_field b on a.field_name=b.field_name
-        WHERE  a.entry_status=#{entryStatus} and b.label=#{label} and b.type != 50 ORDER BY b.label_group,b.sorting
+        SELECT a.id,
+               a.entry_status,
+               b.field_id,
+               b.field_name,
+               b.`name`,
+               b.label,
+               b.label_group,
+               a.is_manage_visible
+        from xiaomingcloud_hrm_employee_field_manage a
+                 INNER JOIN xiaomingcloud_hrm_employee_field b on a.field_name = b.field_name
+        WHERE a.entry_status = #{entryStatus}
+          and b.label = #{label}
+          and b.type != 50
+        ORDER BY b.label_group, b.sorting
     </select>
 </mapper>

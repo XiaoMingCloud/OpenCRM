@@ -32,7 +32,7 @@
     </select>
     <select id="queryClockListByTime" resultType="com.liujiaming.hrm.entity.PO.HrmAttendanceClock">
         select a.*,b.employee_name from xiaomingcloud_hrm_attendance_clock a
-                                            left join xiaomingcloud_hrm_employee b on a.clock_employee_id = b.employee_id
+        left join xiaomingcloud_hrm_employee b on a.clock_employee_id = b.employee_id
         where date_format(attendance_time,'%Y-%m-%d') = #{time}
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">
@@ -63,10 +63,12 @@
         group by date_format(attendance_time,'%Y-%m-%d')
     </select>
     <select id="queryMyPageList" resultType="com.liujiaming.hrm.entity.VO.QueryAttendancePageVO">
-        select a.*,b.employee_name,b.job_number,b.post,c.name as deptName from xiaomingcloud_hrm_attendance_clock a
-        left join xiaomingcloud_hrm_employee b on a.clock_employee_id = b.employee_id
-        left join xiaomingcloud_hrm_dept c on b.dept_id = c.dept_id
-        where b.is_del = 0 and a.clock_employee_id = #{employeeId}
+        select a.*, b.employee_name, b.job_number, b.post, c.name as deptName
+        from xiaomingcloud_hrm_attendance_clock a
+                 left join xiaomingcloud_hrm_employee b on a.clock_employee_id = b.employee_id
+                 left join xiaomingcloud_hrm_dept c on b.dept_id = c.dept_id
+        where b.is_del = 0
+          and a.clock_employee_id = #{employeeId}
         order by a.clock_time desc
     </select>
 </mapper>

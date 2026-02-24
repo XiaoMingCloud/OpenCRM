@@ -39,7 +39,7 @@ public class OaExamineFieldExtendServiceImpl extends BaseServiceImpl<OaExamineFi
 
     @Override
     public boolean saveOrUpdateOaExamineFieldExtend(List<OaExamineFieldExtend> oaExamineFieldExtendList, Integer parentFieldId, boolean isUpdate) {
-        if (parentFieldId == null){
+        if (parentFieldId == null) {
             return false;
         }
         if (isUpdate) {
@@ -66,7 +66,7 @@ public class OaExamineFieldExtendServiceImpl extends BaseServiceImpl<OaExamineFi
 
     @Override
     public boolean deleteOaExamineFieldExtend(Integer parentFieldId) {
-        return lambdaUpdate().eq(OaExamineFieldExtend::getParentFieldId,parentFieldId).remove();
+        return lambdaUpdate().eq(OaExamineFieldExtend::getParentFieldId, parentFieldId).remove();
     }
 
 
@@ -76,11 +76,11 @@ public class OaExamineFieldExtendServiceImpl extends BaseServiceImpl<OaExamineFi
             case CHECKBOX:
                 record.setDefaultValue(StrUtil.splitTrim((CharSequence) record.getDefaultValue(), Const.SEPARATOR));
             case SELECT:
-                if(Objects.equals(record.getRemark(),FieldEnum.OPTIONS_TYPE.getFormType())) {
+                if (Objects.equals(record.getRemark(), FieldEnum.OPTIONS_TYPE.getFormType())) {
                     JSONObject optionsData = JSON.parseObject(record.getOptions());
                     record.setOptionsData(optionsData);
                     record.setSetting(new ArrayList<>(optionsData.keySet()));
-                }else {
+                } else {
                     record.setSetting(StrUtil.splitTrim(record.getOptions(), Const.SEPARATOR));
                 }
                 break;

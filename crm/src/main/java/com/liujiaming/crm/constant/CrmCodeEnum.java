@@ -11,7 +11,7 @@ import com.liujiaming.core.common.ResultCode;
 public enum CrmCodeEnum implements ResultCode {
     //客户模块管理
     ADMIN_MODULE_CLOSE_ERROR(2001, "客户管理模块不能关闭"),
-    CRM_FIELD_NUM_ERROR(2002, "每个模块最多存在"+ Const.QUERY_MAX_SIZE +"个字段"),
+    CRM_FIELD_NUM_ERROR(2002, "每个模块最多存在" + Const.QUERY_MAX_SIZE + "个字段"),
     CRM_LEADS_TRANSFER_ERROR(2003, "已转换线索不可重复转换"),
     CRM_DATE_REMOVE_ERROR(2004, "数据已被删除"),
     CRM_PRODUCT_CATEGORY_ERROR(2005, "该产品类别已关联产品，不能删除！"),
@@ -41,24 +41,24 @@ public enum CrmCodeEnum implements ResultCode {
     CRM_NEXT_TIME_ERROR(2029, "最后跟进时间必须大于当前时间"),
     CRM_CRMRETURNVISIT_NUM_ERROR(2030, "回访编号已存在，请校对后再添加！"),
     CRM_ILLEGAL_CHARACTERS_ERROR(2031, "包含非法字符"),
-    CRM_PHONE_FORMAT_ERROR(2032,"手机号格式错误"),
-    CRM_PRICE_FORMAT_ERROR(2033,"价格应为数字格式"),
-    CRM_DATETIME_FORMAT_ERROR(2034,"日期格式错误，例:2024-01-01 00:00:00"),
-    CRM_DATE_FORMAT_ERROR(2035,"日期格式错误，例:2024-01-01"),
-    CRM_CUSTOMER_POOL_EXIST_USER_ERROR(2036,"公海内有客户，不能停用"),
-    CRM_CUSTOMER_POOL_LAST_ERROR(2037,"最后一个启用公海不能停用"),
-    CRM_FIELD_EXISTED(2038,"%s已存在"),
-    THE_NUMBER_OF_CUSTOMERS_HAS_REACHED_THE_LIMIT(2039,"该员工拥有客户数已达上限"),
+    CRM_PHONE_FORMAT_ERROR(2032, "手机号格式错误"),
+    CRM_PRICE_FORMAT_ERROR(2033, "价格应为数字格式"),
+    CRM_DATETIME_FORMAT_ERROR(2034, "日期格式错误，例:2024-01-01 00:00:00"),
+    CRM_DATE_FORMAT_ERROR(2035, "日期格式错误，例:2024-01-01"),
+    CRM_CUSTOMER_POOL_EXIST_USER_ERROR(2036, "公海内有客户，不能停用"),
+    CRM_CUSTOMER_POOL_LAST_ERROR(2037, "最后一个启用公海不能停用"),
+    CRM_FIELD_EXISTED(2038, "%s已存在"),
+    THE_NUMBER_OF_CUSTOMERS_HAS_REACHED_THE_LIMIT(2039, "该员工拥有客户数已达上限"),
     CRM_NO_AUTH(2040, "没有权限"),
-    CRM_CUSTOMER_POOL_USER_IS_NULL_ERROR(2041,"公海管理员或公海成员不能为空"),
-    CRM_CUSTOMER_POOL_EXIST_USER_DELETE_ERROR(2042,"公海内有客户，不能删除"),
-    CRM_CUSTOMER_POOL_LAST_DELETE_ERROR(2043,"最后一个启用公海不能删除"),
-    CRM_PRINT_TEMPLATE_NOT_EXIST_ERROR(2044,"使用的打印模板不能为空"),
-    CRM_PRINT_PRE_VIEW_ERROR(2045,"仅支持pdf和word格式预览"),
-    CRM_BUSINESS_TYPE_RATE_ERROR(2046,"赢单率不能大于100"),
-    CRM_BUSINESS_TYPE_OCCUPY_ERROR(2047,"使用中的商机组不可以修改"),
-    CRM_CONTRACT_CONFIG_ERROR(2048,"请设置提前提醒天数"),
-    CRM_CUSTOMER_SETTING_USER_EXIST_ERROR(2049,"已经有员工或部门信息包含在别的规则里面"),
+    CRM_CUSTOMER_POOL_USER_IS_NULL_ERROR(2041, "公海管理员或公海成员不能为空"),
+    CRM_CUSTOMER_POOL_EXIST_USER_DELETE_ERROR(2042, "公海内有客户，不能删除"),
+    CRM_CUSTOMER_POOL_LAST_DELETE_ERROR(2043, "最后一个启用公海不能删除"),
+    CRM_PRINT_TEMPLATE_NOT_EXIST_ERROR(2044, "使用的打印模板不能为空"),
+    CRM_PRINT_PRE_VIEW_ERROR(2045, "仅支持pdf和word格式预览"),
+    CRM_BUSINESS_TYPE_RATE_ERROR(2046, "赢单率不能大于100"),
+    CRM_BUSINESS_TYPE_OCCUPY_ERROR(2047, "使用中的商机组不可以修改"),
+    CRM_CONTRACT_CONFIG_ERROR(2048, "请设置提前提醒天数"),
+    CRM_CUSTOMER_SETTING_USER_EXIST_ERROR(2049, "已经有员工或部门信息包含在别的规则里面"),
     CRM_NUMBER_SETTING_LENGTH_ERROR(2050, "编号规则不得少于两级"),
     CRM_NUMBER_SETTING_DATE_NOTNULL_ERROR(2051, "启用重新开始编号需要有日期编号规则"),
     CRM_CAN_ONLY_DELETE_FOLLOW_UP_RECORDS(2052, "只能删除跟进记录"),
@@ -94,21 +94,21 @@ public enum CrmCodeEnum implements ResultCode {
     CRM_CONTACTS_DATA_ERROR(2083, "检测到没有绑定客户，请确认！"),
     CRM_CONTRACT_EXAMINE_PASS_HINT_ERROR(2085, "已通过的合同需要作废后才可编辑！"),
     CRM_ACTIVITY_FORM_NONENTITY_ERROR(2086, "活动表单已不存在！"),
-    THE_FIELD_NAME_OF_THE_FORM_CANNOT_BE_REPEATED(2087,"自定义表单字段名称不能重复"),
-    THE_FIELD_NUM_RESTRICT_ERROR(2088,"自定义表单限制的数值格式错误"),
-    THE_FIELD_DETAIL_TABLE_FORMAT_ERROR(2089,"清设置表格内的具体字段！"),
-    CRM_RECEIVABLES_PLAN_ADD_ERROR(2090,"只有审核通过或审核中的合同才可以添加回款计划！"),
+    THE_FIELD_NAME_OF_THE_FORM_CANNOT_BE_REPEATED(2087, "自定义表单字段名称不能重复"),
+    THE_FIELD_NUM_RESTRICT_ERROR(2088, "自定义表单限制的数值格式错误"),
+    THE_FIELD_DETAIL_TABLE_FORMAT_ERROR(2089, "清设置表格内的具体字段！"),
+    CRM_RECEIVABLES_PLAN_ADD_ERROR(2090, "只有审核通过或审核中的合同才可以添加回款计划！"),
     CRM_CUSTOMER_POOL_NOT_IS_ADMIN(2091, "没有该公海权限，不能进行操作"),
     ;
 
+
+    private int code;
+    private String msg;
 
     CrmCodeEnum(int code, String msg) {
         this.code = code;
         this.msg = msg;
     }
-
-    private int code;
-    private String msg;
 
     @Override
     public int getCode() {

@@ -24,7 +24,7 @@ public class ExamineLogUserVO {
     private ExamineUserVO examineUser;
 
     @Builder
-    public static class ExamineUserVO{
+    public static class ExamineUserVO {
         private Date examineTime;
 
         private Integer examineStatus;

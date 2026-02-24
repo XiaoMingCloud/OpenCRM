@@ -2,7 +2,8 @@ package com.liujiaming.core.common.cache;
 
 /**
  * crm缓存key
- * @author hmb
+ *
+ * @author liujiaming
  */
 public interface CrmCacheKey {
     /**

@@ -14,14 +14,14 @@ import org.springframework.stereotype.Service;
 public class insuranceActionRecordServiceImpl extends AbstractHrmActionRecordService {
 
     @SysLogHandler(isReturn = true)
-    public Content computeInsuranceDataLog(HrmInsuranceMonthRecord insuranceMonthRecord){
-        String detail = "生成"+insuranceMonthRecord.getYear()+"="+insuranceMonthRecord.getTitle();
-        return new Content(insuranceMonthRecord.getTitle(),detail, BehaviorEnum.SAVE);
+    public Content computeInsuranceDataLog(HrmInsuranceMonthRecord insuranceMonthRecord) {
+        String detail = "生成" + insuranceMonthRecord.getYear() + "=" + insuranceMonthRecord.getTitle();
+        return new Content(insuranceMonthRecord.getTitle(), detail, BehaviorEnum.SAVE);
     }
 
     @SysLogHandler(isReturn = true)
     public Content deleteInsurance(HrmInsuranceMonthRecord insuranceMonthRecord) {
-        String detail = "删除了"+insuranceMonthRecord.getYear()+"="+insuranceMonthRecord.getTitle();
-        return new Content(insuranceMonthRecord.getTitle(),detail, BehaviorEnum.DELETE);
+        String detail = "删除了" + insuranceMonthRecord.getYear() + "=" + insuranceMonthRecord.getTitle();
+        return new Content(insuranceMonthRecord.getTitle(), detail, BehaviorEnum.DELETE);
     }
 }

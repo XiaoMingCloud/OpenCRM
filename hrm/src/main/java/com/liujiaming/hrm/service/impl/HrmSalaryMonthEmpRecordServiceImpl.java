@@ -22,6 +22,6 @@ public class HrmSalaryMonthEmpRecordServiceImpl extends BaseServiceImpl<HrmSalar
 
     @Override
     public List<Integer> queryEmployeeIds(Integer sRecordId, Collection<Integer> dataAuthEmployeeIds) {
-        return getBaseMapper().queryEmployeeIds(sRecordId,dataAuthEmployeeIds);
+        return getBaseMapper().queryEmployeeIds(sRecordId, dataAuthEmployeeIds);
     }
 }

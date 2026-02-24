@@ -10,6 +10,7 @@ public interface BiCustomerService {
 
     /**
      * 查询客户总量分析图
+     *
      * @param biParams params
      * @return data
      */
@@ -17,6 +18,7 @@ public interface BiCustomerService {
 
     /**
      * 查询客户总量分析图
+     *
      * @param biParams params
      * @return data
      */
@@ -24,6 +26,7 @@ public interface BiCustomerService {
 
     /**
      * 客户跟进次数分析
+     *
      * @param biParams params
      * @return data
      */
@@ -31,6 +34,7 @@ public interface BiCustomerService {
 
     /**
      * 客户跟进次数分析表
+     *
      * @param biParams params
      * @return data
      */
@@ -38,6 +42,7 @@ public interface BiCustomerService {
 
     /**
      * 客户跟进方式分析表
+     *
      * @param biParams params
      * @return data
      */
@@ -45,6 +50,7 @@ public interface BiCustomerService {
 
     /**
      * 客户转化率分析图
+     *
      * @param biParams params
      * @return data
      */
@@ -52,6 +58,7 @@ public interface BiCustomerService {
 
     /**
      * 客户转化率分析表
+     *
      * @param biParams params
      * @return data
      */
@@ -59,6 +66,7 @@ public interface BiCustomerService {
 
     /**
      * 公海客户分析图
+     *
      * @param biParams params
      * @return data
      */
@@ -66,6 +74,7 @@ public interface BiCustomerService {
 
     /**
      * 公海客户分析表
+     *
      * @param biParams params
      * @return data
      */
@@ -73,6 +82,7 @@ public interface BiCustomerService {
 
     /**
      * 员工客户成交周期图
+     *
      * @param biParams params
      * @return data
      */
@@ -80,6 +90,7 @@ public interface BiCustomerService {
 
     /**
      * 员工客户成交周期表
+     *
      * @param biParams params
      * @return data
      */
@@ -87,6 +98,7 @@ public interface BiCustomerService {
 
     /**
      * 地区成交周期图
+     *
      * @param biParams params
      * @return data
      */
@@ -94,6 +106,7 @@ public interface BiCustomerService {
 
     /**
      * 产品成交周期图
+     *
      * @param biParams params
      * @return data
      */
@@ -101,6 +114,7 @@ public interface BiCustomerService {
 
     /**
      * 客户满意度分析
+     *
      * @param biParams params
      * @return data
      */
@@ -108,6 +122,7 @@ public interface BiCustomerService {
 
     /**
      * 产品满意度分析
+     *
      * @param biParams params
      * @return data
      */

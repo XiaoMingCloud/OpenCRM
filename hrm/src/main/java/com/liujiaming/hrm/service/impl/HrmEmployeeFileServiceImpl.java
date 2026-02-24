@@ -23,7 +23,7 @@ import java.util.Map;
  * 员工附件表 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -48,7 +48,7 @@ public class HrmEmployeeFileServiceImpl extends BaseServiceImpl<HrmEmployeeFileM
         List<HrmEmployeeFile> list = lambdaQuery().eq(HrmEmployeeFile::getEmployeeId, queryFileBySubTypeBO.getEmployeeId())
                 .eq(HrmEmployeeFile::getSubType, queryFileBySubTypeBO.getSubType())
                 .list();
-        list.forEach(employeeFile->{
+        list.forEach(employeeFile -> {
             employeeFile.setFile(adminFileService.queryById(Long.valueOf(employeeFile.getFileId())).getData());
         });
         return list;

@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmSalaryChangeRecord;
  * 定薪调薪记录表 服务类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-05
  */
 public interface IHrmSalaryChangeRecordService extends BaseService<HrmSalaryChangeRecord> {

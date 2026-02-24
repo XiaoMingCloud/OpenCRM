@@ -1,6 +1,4 @@
 package com.liujiaming.admin.controller;
-
-
 import com.alibaba.fastjson.JSONObject;
 import com.liujiaming.admin.common.AdminRoleTypeEnum;
 import com.liujiaming.admin.common.log.AdminRoleLog;
@@ -19,12 +17,9 @@ import com.liujiaming.core.common.log.BehaviorEnum;
 import com.liujiaming.core.common.log.SysLog;
 import com.liujiaming.core.common.log.SysLogHandler;
 import com.liujiaming.core.utils.UserUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -41,8 +36,7 @@ import java.util.stream.Collectors;
  */
 @RestController
 @RequestMapping("/adminRole")
-@Api(tags = "角色模块")
-@SysLog(subModel = SubModelType.ADMIN_ROLE_PERMISSIONS,logClass = AdminRoleLog.class)
+@SysLog(subModel = SubModelType.ADMIN_ROLE_PERMISSIONS, logClass = AdminRoleLog.class)
 public class AdminRoleController {
     @Autowired
     private IAdminRoleService adminRoleService;
@@ -60,7 +54,7 @@ public class AdminRoleController {
      * @return
      */
     @PostMapping("/auth")
-    @ApiOperation("角色权限列表")
+    /** 角色权限列表 **/
     public Result<JSONObject> auth() {
         JSONObject object = adminRoleService.auth(UserUtil.getUserId());
         AdminModelSort one = adminModelSortService.lambdaQuery().select(AdminModelSort::getModel).eq(AdminModelSort::getType, 1).eq(AdminModelSort::getUserId, UserUtil.getUserId()).orderByAsc(AdminModelSort::getSort).last(" limit 1").one();
@@ -69,22 +63,21 @@ public class AdminRoleController {
     }
 
 
-
     @PostMapping("/getRoleList")
-    @ApiOperation("查询新增员工时的可设置的角色")
-    public Result<List<AdminRoleVO>> getRoleList(){
+    /** 查询新增员工时的可设置的角色 **/
+    public Result<List<AdminRoleVO>> getRoleList() {
         return R.ok(adminRoleService.getRoleList());
     }
 
     @PostMapping("/getAllRoleList")
-    @ApiOperation("查询全部角色列表")
+    /** 查询全部角色列表 **/
     public Result<List<AdminRoleVO>> getAllRoleList() {
         List<AdminRoleVO> allRoleList = adminRoleService.getAllRoleList();
         return R.ok(allRoleList);
     }
 
     @PostMapping("/getRoleTypeList")
-    @ApiOperation("获取角色类型列表")
+    /** 获取角色类型列表 **/
     public Result<List<Map<String, Object>>> getRoleTypeList() {
         List<Map<String, Object>> data = new ArrayList<>(6);
         data.add(new JSONObject().fluentPut("name", "系统管理角色").fluentPut("roleType", 1));
@@ -95,7 +88,7 @@ public class AdminRoleController {
     }
 
     @PostMapping("/getRoleByType/{type}")
-    @ApiOperation("通过角色类型查询角色")
+    /** 通过角色类型查询角色 **/
     public Result<List<AdminRole>> getRoleByType(@PathVariable("type") Integer type) {
         AdminRoleTypeEnum roleTypeEnum = AdminRoleTypeEnum.parse(type);
         List<AdminRole> roleByType = adminRoleService.getRoleByType(roleTypeEnum);
@@ -138,23 +131,23 @@ public class AdminRoleController {
     }
 
     @PostMapping("/add")
-    @ApiOperation("添加角色")
-    @SysLogHandler(behavior = BehaviorEnum.SAVE,object = "#adminRole.roleName",detail = "'添加了角色:'+#adminRole.roleName")
+    /** 添加角色 **/
+    @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "#adminRole.roleName", detail = "'添加了角色:'+#adminRole.roleName")
     public Result add(@RequestBody AdminRole adminRole) {
         adminRoleService.add(adminRole);
         return R.ok();
     }
 
     @PostMapping("/update")
-    @ApiOperation("修改角色")
-    @SysLogHandler(behavior = BehaviorEnum.SAVE,object = "#adminRole.roleName",detail = "'修改了了角色:'+#adminRole.roleName")
+    /** 修改角色 **/
+    @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "#adminRole.roleName", detail = "'修改了了角色:'+#adminRole.roleName")
     public Result update(@RequestBody AdminRole adminRole) {
         adminRoleService.add(adminRole);
         return R.ok();
     }
 
     @PostMapping("/delete")
-    @ApiOperation("删除角色")
+    /** 删除角色 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
     public Result delete(@RequestParam("roleId") Integer roleId) {
         adminRoleService.delete(roleId);
@@ -162,7 +155,7 @@ public class AdminRoleController {
     }
 
     @PostMapping("/copy")
-    @ApiOperation("复制角色")
+    /** 复制角色 **/
     @SysLogHandler(behavior = BehaviorEnum.COPY)
     public Result copy(@RequestParam("roleId") Integer roleId) {
         adminRoleService.copy(roleId);
@@ -170,49 +163,50 @@ public class AdminRoleController {
     }
 
     @PostMapping("/relatedDeptUser")
-    @ApiOperation("角色关联员工部门")
+    /** 角色关联员工部门 **/
     public Result relatedDeptUser(@RequestBody AdminRoleBO adminRoleBO) {
-        adminRoleService.relatedDeptUser(adminRoleBO.getUserIds(),adminRoleBO.getDeptIds(),adminRoleBO.getRoleIds());
+        adminRoleService.relatedDeptUser(adminRoleBO.getUserIds(), adminRoleBO.getDeptIds(), adminRoleBO.getRoleIds());
         return R.ok();
     }
 
     @PostMapping("/relatedUser")
-    @ApiOperation("角色关联员工")
+    /** 角色关联员工 **/
     public Result relatedUser(@RequestBody AdminRoleBO adminRoleBO) {
         adminRoleService.relatedUser(adminRoleBO.getUserIds(), adminRoleBO.getRoleIds());
         return R.ok();
     }
 
     @PostMapping("/unbindingUser")
-    @ApiOperation("取消角色关联员工")
+    /** 取消角色关联员工 **/
     public Result unbindingUser(@RequestParam("userId") Long userId, @RequestParam("roleId") Integer roleId) {
         adminRoleService.unbindingUser(userId, roleId);
         return R.ok();
     }
 
     @PostMapping("/updateRoleMenu")
-    @ApiOperation("保存角色菜单关系")
+    /** 保存角色菜单关系 **/
     public Result updateRoleMenu(@RequestBody AdminRole adminRole) {
         adminRoleService.updateRoleMenu(adminRole);
         return R.ok();
     }
 
     @PostMapping("/updateAuthRole/{roleId}")
-    @ApiOperation("保存角色与能看到角色的关系关系")
-    public Result updateAuthRole(@PathVariable("roleId") Integer roleId,@RequestBody List<Integer> authRoleIds) {
-        adminRoleAuthService.saveRoleAuth(roleId,authRoleIds);
+    /** 保存角色与能看到角色的关系关系 **/
+    public Result updateAuthRole(@PathVariable("roleId") Integer roleId, @RequestBody List<Integer> authRoleIds) {
+        adminRoleAuthService.saveRoleAuth(roleId, authRoleIds);
         return Result.ok();
     }
 
     @PostMapping("/queryAuthRole/{roleId}")
-    @ApiOperation("查询角色与能看到角色的关系关系")
-    public Result<List<Integer>> queryAuthRole(@PathVariable("roleId") Integer roleId){
+    /** 查询角色与能看到角色的关系关系 **/
+    public Result<List<Integer>> queryAuthRole(@PathVariable("roleId") Integer roleId) {
         List<Integer> roleIdList = adminRoleAuthService.queryByRoleId(roleId);
         return Result.ok(roleIdList);
     }
 
     /**
      * 查询项目角色 ，work服务远程有调用这个接口
+     *
      * @param label
      * @return
      */
@@ -225,7 +219,7 @@ public class AdminRoleController {
 
     @PostMapping(value = "/setWorkRole")
     @ApiExplain("设置项目管理角色")
-    @SysLogHandler(subModel = SubModelType.WORK_PROJECT,behavior = BehaviorEnum.SAVE,object = "#object[roleName]",detail = "'设置项目角色:'+#object[roleName]")
+    @SysLogHandler(subModel = SubModelType.WORK_PROJECT, behavior = BehaviorEnum.SAVE, object = "#object[roleName]", detail = "'设置项目角色:'+#object[roleName]")
     public Result setWorkRole(@RequestBody JSONObject object) {
         adminRoleService.setWorkRole(object);
         return R.ok();
@@ -233,21 +227,21 @@ public class AdminRoleController {
 
     @PostMapping(value = "/deleteWorkRole")
     @ApiExplain("删除项目管理角色")
-    @SysLogHandler(subModel = SubModelType.WORK_PROJECT,behavior = BehaviorEnum.DELETE)
+    @SysLogHandler(subModel = SubModelType.WORK_PROJECT, behavior = BehaviorEnum.DELETE)
     public Result deleteWorkRole(@RequestParam("roleId") Integer roleId) {
         adminRoleService.deleteWorkRole(roleId);
         return R.ok();
     }
 
     @PostMapping(value = "/queryProjectRoleList")
-    @ApiOperation("查询项目管理角色列表")
+    /** 查询项目管理角色列表 **/
     public Result<List<AdminRole>> queryProjectRoleList() {
         List<AdminRole> adminRoles = adminRoleService.queryProjectRoleList();
         return R.ok(adminRoles);
     }
 
     @PostMapping(value = "/queryWorkRoleList")
-    @ApiOperation("查询项目管理角色列表")
+    /** 查询项目管理角色列表 **/
     public Result<List<AdminRole>> queryWorkRoleList() {
         List<AdminRole> adminRoles = adminRoleService.queryRoleList();
         return R.ok(adminRoles);
@@ -255,7 +249,7 @@ public class AdminRoleController {
 
     @PostMapping("/adminRole/queryUserIdByRoleId")
     @ApiExplain("根据角色ID查询用户ID列表")
-    public Result<List<Long>> queryUserIdByRoleId(@RequestParam("roleId") Integer roleId){
+    public Result<List<Long>> queryUserIdByRoleId(@RequestParam("roleId") Integer roleId) {
         List<Long> userIds = adminRoleService.queryUserIdByRoleId(roleId);
         return R.ok(userIds);
     }

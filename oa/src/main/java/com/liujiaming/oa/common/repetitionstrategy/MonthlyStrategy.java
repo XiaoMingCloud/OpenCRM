@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * 每月循环策略
  *
- * @author hmb
+ * @author liujiaming
  */
 @Component("Monthly")
 public class MonthlyStrategy extends AbstractRepetitionStrategy {
@@ -27,14 +27,14 @@ public class MonthlyStrategy extends AbstractRepetitionStrategy {
             for (OaEvent oaEvent : oaEventList) {
                 Date endDate = oaEvent.getRepeatEndTime();
                 long duration = oaEvent.getEndTime().getTime() - oaEvent.getStartTime().getTime();
-                if (isContinue(oaEvent,day,endDate)){
+                if (isContinue(oaEvent, day, endDate)) {
                     continue;
                 }
-                if (oaEvent.getStartTime().getTime() > day.getTime()){
+                if (oaEvent.getStartTime().getTime() > day.getTime()) {
                     continue;
                 }
-                DateTime offStartTime = DateUtil.parseDateTime(DateUtil.formatDate(day)+" "+ DateUtil.formatTime(oaEvent.getStartTime()));
-                long betweenMonth = DateUtil.betweenMonth(oaEvent.getStartTime(),offStartTime, true);
+                DateTime offStartTime = DateUtil.parseDateTime(DateUtil.formatDate(day) + " " + DateUtil.formatTime(oaEvent.getStartTime()));
+                long betweenMonth = DateUtil.betweenMonth(oaEvent.getStartTime(), offStartTime, true);
                 Integer repeatRate = oaEvent.getRepeatRate();
                 if (betweenMonth % repeatRate != 0) {
                     continue;
@@ -42,10 +42,10 @@ public class MonthlyStrategy extends AbstractRepetitionStrategy {
                 String repeatTime = oaEvent.getRepeatTime();
                 int repeatDate = Integer.parseInt(repeatTime);
                 final int dd = Integer.parseInt(DateUtil.format(day, "dd"));
-                if (dd == repeatDate){
+                if (dd == repeatDate) {
                     OaEventDTO oaEventDTO = transfer(oaEvent);
                     oaEventDTO.setStartTime(offStartTime.getTime());
-                    oaEventDTO.setEndTime(offStartTime.getTime()+duration);
+                    oaEventDTO.setEndTime(offStartTime.getTime() + duration);
                     eventList.add(oaEventDTO);
                 }
             }
@@ -55,6 +55,6 @@ public class MonthlyStrategy extends AbstractRepetitionStrategy {
 
     @Override
     protected Date processCountTime(Date startTime, int offset) {
-        return DateUtil.offsetMonth(startTime,offset);
+        return DateUtil.offsetMonth(startTime, offset);
     }
 }

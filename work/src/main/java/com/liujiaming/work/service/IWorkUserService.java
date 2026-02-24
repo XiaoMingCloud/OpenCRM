@@ -14,9 +14,10 @@ import com.liujiaming.work.entity.PO.WorkUser;
 public interface IWorkUserService extends BaseService<WorkUser> {
     /**
      * 查询角色ID
+     *
      * @param userId 用户ID
      * @param workId 项目ID
      * @return data
      */
-    public Integer getRoleId(Long userId,Integer workId);
+    public Integer getRoleId(Long userId, Integer workId);
 }

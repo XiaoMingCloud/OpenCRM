@@ -2,21 +2,14 @@ package com.liujiaming.admin.controller;
 
 
 import cn.hutool.core.util.NumberUtil;
-import cn.hutool.core.util.StrUtil;
 import com.liujiaming.admin.entity.BO.AdminDeleteByBatchIdBO;
 import com.liujiaming.admin.entity.BO.RenameFileBO;
 import com.liujiaming.admin.service.IAdminFileService;
 import com.liujiaming.core.common.ApiExplain;
 import com.liujiaming.core.common.Result;
-import com.liujiaming.core.common.SystemCodeEnum;
-import com.liujiaming.core.exception.CrmException;
 import com.liujiaming.core.servlet.LoginFromCookie;
 import com.liujiaming.core.servlet.upload.FileEntity;
 import com.liujiaming.core.servlet.upload.UploadEntity;
-import com.liujiaming.core.utils.UserUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -37,66 +30,66 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/adminFile")
-@Api(tags = "文件操作相关接口")
+/** 文件操作相关接口 **/
 public class AdminFileController {
 
     @Autowired
     private IAdminFileService adminFileService;
 
     @PostMapping("/upload")
-    @ApiOperation("上传文件")
+    /** 上传文件 **/
     public Result<UploadEntity> upload(@RequestParam("file")
-                                       @ApiParam("文件") MultipartFile file,
-                                       @ApiParam("batchId") String batchId,
-                                       @ApiParam("文件类型") String type,
-                                       @RequestParam(value = "isPublic",required = false)String isPublic) throws IOException {
-        UploadEntity entity = adminFileService.upload(file,batchId, type,isPublic);
+                                        MultipartFile file,
+                                        String batchId,
+                                        String type,
+                                       @RequestParam(value = "isPublic", required = false) String isPublic) throws IOException {
+        UploadEntity entity = adminFileService.upload(file, batchId, type, isPublic);
         return Result.ok(entity);
     }
 
     @PostMapping("/uploadBySingle")
-    @ApiOperation("上传单个文件")
+    /** 上传单个文件 **/
     public Result<UploadEntity> uploadBySingle(@RequestParam("file")
-                                       @ApiParam("文件") MultipartFile file,
-                                       @ApiParam("batchId") String batchId,
-                                       @ApiParam("文件类型") String type,
-                                       @RequestParam(value = "isPublic",required = false)String isPublic) throws IOException {
+                                                MultipartFile file,
+                                                String batchId,
+                                                String type,
+                                               @RequestParam(value = "isPublic", required = false) String isPublic) throws IOException {
 
-        UploadEntity entity = adminFileService.uploadBySingle(file,batchId, type,isPublic);
+        UploadEntity entity = adminFileService.uploadBySingle(file, batchId, type, isPublic);
         return Result.ok(entity);
     }
 
     @RequestMapping(value = "/queryFileList/{batchId}", method = RequestMethod.POST)
-    @ApiOperation(value = "通过批次ID查询文件列表", httpMethod = "POST")
+    /** 通过批次ID查询文件列表 **/
     public Result<List<FileEntity>> queryFileList(@NotNull @PathVariable String batchId) {
         List<FileEntity> entityList = adminFileService.queryFileList(batchId);
         return Result.ok(entityList);
     }
 
     @RequestMapping(value = "/queryById/{fileId}", method = RequestMethod.POST)
-    @ApiOperation(value = "通过ID查询文件", httpMethod = "POST")
-    public Result<FileEntity> queryById(@NotNull @PathVariable @ApiParam("文件ID") Long fileId) {
+    /** 通过ID查询文件 **/
+    public Result<FileEntity> queryById(@NotNull @PathVariable  Long fileId) {
         FileEntity fileEntity = adminFileService.queryById(fileId);
         return Result.ok(fileEntity);
     }
 
     @RequestMapping(value = "/queryByIds", method = RequestMethod.POST)
-    @ApiOperation(value = "通过ID查询文件", httpMethod = "POST")
+    /** 通过ID查询文件 **/
     public Result<List<FileEntity>> queryByIds(@RequestBody Collection<Long> fileIds) {
         List<FileEntity> fileEntitys = adminFileService.queryByIds(fileIds);
         return Result.ok(fileEntitys);
     }
 
     @RequestMapping(value = "/queryOneByBatchId/{batchId}", method = RequestMethod.POST)
-    @ApiOperation(value = "通过批次ID查询单个文件", httpMethod = "POST")
-    public Result<FileEntity> queryOneByBatchId(@NotNull @PathVariable @ApiParam("batchId") String batchId) {
+    /** 通过批次ID查询单个文件 **/
+    public Result<FileEntity> queryOneByBatchId(@NotNull @PathVariable  String batchId) {
         FileEntity fileEntity = adminFileService.queryOneByBatchId(batchId);
         return Result.ok(fileEntity);
     }
 
     @RequestMapping(value = "/deleteById/{fileId}", method = RequestMethod.POST)
-    @ApiOperation(value = "通过ID/批次ID删除文件", httpMethod = "POST")
-    public Result deleteById(@NotNull @PathVariable @ApiParam("文件ID") String fileId) {
+    /** 通过ID/批次ID删除文件 **/
+    public Result deleteById(@NotNull @PathVariable  String fileId) {
         if (NumberUtil.isLong(fileId)) {
             adminFileService.deleteById(Long.parseLong(fileId));
         } else {
@@ -108,28 +101,28 @@ public class AdminFileController {
     }
 
     @RequestMapping(value = "/deleteByBatchId", method = RequestMethod.POST)
-    @ApiOperation(value = "通过批次ID和文件类型删除文件", httpMethod = "POST")
+    /** 通过批次ID和文件类型删除文件 **/
     public Result deleteByBatchId(@RequestBody AdminDeleteByBatchIdBO deleteByBatchIdBO) {
         adminFileService.deleteByBatchId(deleteByBatchIdBO);
         return Result.ok();
     }
 
     @RequestMapping(value = "/deleteByBatchIds", method = RequestMethod.POST)
-    @ApiOperation(value = "通过批次ID删除文件", httpMethod = "POST")
-    public Result deleteByBatchId(@RequestBody @ApiParam("batchId") List<String> batchId) {
+    /** 通过批次ID删除文件 **/
+    public Result deleteByBatchId(@RequestBody  List<String> batchId) {
         adminFileService.deleteByBatchId(batchId);
         return Result.ok();
     }
 
     @RequestMapping(value = "/down/{fileId}")
-    @ApiOperation(value = "下载文件接口", httpMethod = "POST")
+    /** 下载文件接口 **/
     @LoginFromCookie
-    public void down(@PathVariable("fileId") @ApiParam("文件ID") Long fileId, HttpServletResponse response) {
+    public void down(@PathVariable("fileId")  Long fileId, HttpServletResponse response) {
         adminFileService.down(response, fileId);
     }
 
     @PostMapping(value = "/renameFileById")
-    @ApiOperation(value = "根据ID修改附件名称", httpMethod = "POST")
+    /** 根据ID修改附件名称 **/
     public Result renameFileById(@RequestBody RenameFileBO renameFileBO) {
         adminFileService.renameFileById(renameFileBO);
         return Result.ok();

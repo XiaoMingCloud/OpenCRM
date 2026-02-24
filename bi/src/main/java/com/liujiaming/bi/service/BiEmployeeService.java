@@ -8,6 +8,7 @@ import java.util.List;
 public interface BiEmployeeService {
     /**
      * 合同数量分析
+     *
      * @param biParams params
      * @return data
      */
@@ -15,6 +16,7 @@ public interface BiEmployeeService {
 
     /**
      * 合同汇总表
+     *
      * @param biParams params
      * @return data
      */
@@ -22,6 +24,7 @@ public interface BiEmployeeService {
 
     /**
      * 发票统计
+     *
      * @param biParams params
      * @return data
      */

@@ -1,7 +1,6 @@
 package com.liujiaming.core.feign.examine.service;
 
 import com.liujiaming.core.common.Result;
-
 import com.liujiaming.core.feign.examine.entity.ExamineInfoVo;
 import com.liujiaming.core.feign.examine.entity.ExamineRecordLog;
 import com.liujiaming.core.feign.examine.entity.ExamineRecordReturnVO;
@@ -16,9 +15,8 @@ import java.util.List;
 
 /**
  * 远程调用审批服务
- *
  */
-@FeignClient(name = "examine",contextId = "record" ,fallbackFactory = ExamineServiceFallback.class)
+@FeignClient(name = "examine", contextId = "record", fallbackFactory = ExamineServiceFallback.class)
 public interface ExamineService {
 
     @PostMapping("/examineRecord/addExamineRecord")
@@ -36,6 +34,7 @@ public interface ExamineService {
 
     /**
      * 查询审批
+     *
      * @param examineId
      * @return
      */
@@ -46,20 +45,21 @@ public interface ExamineService {
     public Result<Boolean> deleteExamineRecord(@RequestParam("recordId") Integer recordId);
 
     @PostMapping("/examineRecord/updateExamineRecord")
-    public Result<Boolean> updateExamineRecord(@RequestParam("recordId") Integer recordId,@RequestParam("examineStatus") Integer examineStatus);
+    public Result<Boolean> updateExamineRecord(@RequestParam("recordId") Integer recordId, @RequestParam("examineStatus") Integer examineStatus);
 
     @PostMapping("/examineWaiting/queryOaExamineIdList")
-    public Result<List<Integer>> queryOaExamineIdList(@RequestParam("status")Integer status,@RequestParam("categoryId")Integer categoryId);
+    public Result<List<Integer>> queryOaExamineIdList(@RequestParam("status") Integer status, @RequestParam("categoryId") Integer categoryId);
 
 
     /**
      * 根据条件查询审批流程表ID列表
+     *
      * @param label
      * @param status
      * @return
      */
     @PostMapping("/examineWaiting/queryCrmExamineIdList")
-    public Result<List<Integer>> queryCrmExamineIdList(@RequestParam("label")Integer label,@RequestParam("status")Integer status);
+    public Result<List<Integer>> queryCrmExamineIdList(@RequestParam("label") Integer label, @RequestParam("status") Integer status);
 
     @PostMapping("/examineRecord/deleteExamineRecordAndLog")
     public Result<Boolean> deleteExamineRecordAndLog(@RequestParam("label") Integer label);

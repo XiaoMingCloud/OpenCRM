@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 /**
  * 工资薪金策略
  *
- * @author hmb
+ * @author liujiaming
  */
 @Component("SALARY_TAX_TYPE")
 public class SalaryAbstractTaxRuleStrategy extends AbstractTaxRuleStrategy {
@@ -36,7 +36,7 @@ public class SalaryAbstractTaxRuleStrategy extends AbstractTaxRuleStrategy {
 
     @Override
     public List<HrmSalaryMonthOptionValue> computeSalary(HrmSalaryMonthEmpRecord salaryMonthEmpRecord, HrmSalaryTaxRule taxRule,
-                                                          Map<Integer, String> cumulativeTaxOfLastMonthData) {
+                                                         Map<Integer, String> cumulativeTaxOfLastMonthData) {
         List<HrmSalaryMonthOptionValue> salaryMonthOptionValueList = new ArrayList<>();
         BigDecimal shouldTaxSalary = new BigDecimal(0);
         //基础应税工资-不包含每月减除费用(应发工资 + 特殊计税项 - 扣代缴项总金额 ) code = 210101
@@ -53,10 +53,10 @@ public class SalaryAbstractTaxRuleStrategy extends AbstractTaxRuleStrategy {
         Map<Integer, String> lastTaxOptionValueMap;
         List<HrmSalaryMonthOptionValue> lastTaxOptionValueList = salaryMonthOptionValueService.lambdaQuery().eq(HrmSalaryMonthOptionValue::getSEmpRecordId, salaryMonthEmpRecord.getSEmpRecordId())
                 .in(HrmSalaryMonthOptionValue::getCode, lastTaxOptionCodeMap.values()).list();
-        if (CollUtil.isNotEmpty(lastTaxOptionValueList) && cumulativeTaxOfLastMonthData == null){
+        if (CollUtil.isNotEmpty(lastTaxOptionValueList) && cumulativeTaxOfLastMonthData == null) {
             //如果是更新薪资,则查询本月生成的上月个税累计信息
             lastTaxOptionValueMap = lastTaxOptionValueList.stream().collect(Collectors.toMap(HrmSalaryMonthOptionValue::getCode, HrmSalaryMonthOptionValue::getValue));
-        }else {
+        } else {
             List<HrmSalaryMonthOptionValue> lastTaxOptionValueList1;
             //本月个税累计对应上月个税累计code
             Optional<HrmSalaryMonthEmpRecord> lastSalaryMonthEmpRecordOpt = salaryMonthEmpRecordService.lambdaQuery().eq(HrmSalaryMonthEmpRecord::getYear, salaryMonthEmpRecord.getYear())
@@ -66,7 +66,7 @@ public class SalaryAbstractTaxRuleStrategy extends AbstractTaxRuleStrategy {
                 HrmSalaryMonthEmpRecord lastSalaryMonthEmpRecord = lastSalaryMonthEmpRecordOpt.get();
                 lastTaxOptionValueList1 = salaryMonthOptionValueService.lambdaQuery().eq(HrmSalaryMonthOptionValue::getSEmpRecordId, lastSalaryMonthEmpRecord.getSEmpRecordId())
                         .in(HrmSalaryMonthOptionValue::getCode, lastTaxOptionCodeMap.keySet()).list();
-                if (CollUtil.isEmpty(lastTaxOptionValueList1)){
+                if (CollUtil.isEmpty(lastTaxOptionValueList1)) {
                     lastTaxOptionCodeMap.keySet().forEach(code -> {
                         HrmSalaryMonthOptionValue salaryMonthOptionValue = new HrmSalaryMonthOptionValue();
                         salaryMonthOptionValue.setSEmpRecordId(salaryMonthEmpRecord.getSEmpRecordId());
@@ -86,7 +86,7 @@ public class SalaryAbstractTaxRuleStrategy extends AbstractTaxRuleStrategy {
                     lastTaxOptionValueList1.add(salaryMonthOptionValue);
                 });
             }
-            lastTaxOptionValueMap = lastTaxOptionValueList1.stream().peek(option-> option.setCode(lastTaxOptionCodeMap.get(option.getCode())))
+            lastTaxOptionValueMap = lastTaxOptionValueList1.stream().peek(option -> option.setCode(lastTaxOptionCodeMap.get(option.getCode())))
                     .collect(Collectors.toMap(HrmSalaryMonthOptionValue::getCode, HrmSalaryMonthOptionValue::getValue));
             if (CollUtil.isNotEmpty(cumulativeTaxOfLastMonthData)) {
                 //是否导入上月个税累计,导入需覆盖
@@ -108,7 +108,8 @@ public class SalaryAbstractTaxRuleStrategy extends AbstractTaxRuleStrategy {
         //累计应纳税额 同一个纳税年度内，员工在该企业累计至当前月份的累计应缴个税 code=270106
         TaxEntity taxEntity = taxRateRangeMap.get(cumulativeTaxableIncome);
         BigDecimal cumulativeTaxPayable = cumulativeTaxableIncome.multiply(new BigDecimal(taxEntity.getTaxRate())).divide(new BigDecimal(100), 2, BigDecimal.ROUND_UP)
-                .subtract(new BigDecimal(taxEntity.getQuickDeduction())).setScale(2,BigDecimal.ROUND_HALF_UP);;
+                .subtract(new BigDecimal(taxEntity.getQuickDeduction())).setScale(2, BigDecimal.ROUND_HALF_UP);
+        ;
         //当月个人所得税 = 累计应纳税额 - 累计已预交税额
         BigDecimal payTaxSalary = cumulativeTaxPayable.subtract(new BigDecimal(lastTaxOptionValueMap.get(250105)));
         //实发工资 = 应发工资 - 扣代缴项总金额 - 个人所得税 + 税后补发 - 税后补扣  code=240101
@@ -133,9 +134,9 @@ public class SalaryAbstractTaxRuleStrategy extends AbstractTaxRuleStrategy {
         codeValueMap.put(270105, cumulativeTaxableIncome.toString());
         codeValueMap.put(270106, cumulativeTaxPayable.toString());
         salaryMonthOptionValueService.lambdaUpdate().in(HrmSalaryMonthOptionValue::getCode, Arrays.asList(
-                210101, 220101, 230101, 240101,
-                250101, 250102, 250103, 250105,
-                270101, 270102, 270103, 270104, 270105, 270106))
+                        210101, 220101, 230101, 240101,
+                        250101, 250102, 250103, 250105,
+                        270101, 270102, 270103, 270104, 270105, 270106))
                 .eq(HrmSalaryMonthOptionValue::getSEmpRecordId, salaryMonthEmpRecord.getSEmpRecordId()).remove();
         codeValueMap.forEach((code, value) -> {
             HrmSalaryMonthOptionValue salaryMonthOptionValue = new HrmSalaryMonthOptionValue();

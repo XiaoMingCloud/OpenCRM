@@ -1,6 +1,5 @@
 package com.liujiaming.hrm.entity.BO;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -8,9 +7,13 @@ import lombok.Setter;
 @Getter
 public class UpdateFieldWidthBO {
 
-    @ApiModelProperty("字段id")
+    /**
+     * 字段id
+     **/
     private Integer fieldId;
 
-    @ApiModelProperty("宽度")
+    /**
+     * 宽度
+     **/
     private Integer width;
 }

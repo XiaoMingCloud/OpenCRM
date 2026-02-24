@@ -1,19 +1,24 @@
 package com.liujiaming.work.entity.BO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
  * @author liujiaming
  */
+
+/**
+ * 任务描述参数
+ **/
 @Data
-@ApiModel("任务描述参数")
 public class WorkTaskDescriptionBO {
 
-    @ApiModelProperty("任务id")
+    /**
+     * 任务id
+     **/
     private Integer taskId;
 
-    @ApiModelProperty("任务描述")
+    /**
+     * 任务描述
+     **/
     private String description;
 }

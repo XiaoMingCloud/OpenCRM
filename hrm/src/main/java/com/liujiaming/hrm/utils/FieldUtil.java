@@ -14,16 +14,16 @@ import java.util.List;
 /**
  * @Description: 自定义字段工具类
  * @author: hmb
- * @date:  2024-05-14 18:46
+ * @date: 2024-05-14 18:46
  */
 public final class FieldUtil {
 
-    public static Object convertFieldValue(Integer type,Object objValue,Integer isFixed){
+    public static Object convertFieldValue(Integer type, Object objValue, Integer isFixed) {
         Object value;
         if (type == FieldTypeEnum.NUMBER.getValue()
-        || (type == FieldTypeEnum.SELECT.getValue() && isFixed == IsEnum.YES.getValue())){
+                || (type == FieldTypeEnum.SELECT.getValue() && isFixed == IsEnum.YES.getValue())) {
             value = Convert.toInt(objValue);
-        }else {
+        } else {
             value = Convert.toStr(objValue);
         }
         return value;
@@ -31,12 +31,13 @@ public final class FieldUtil {
 
     /**
      * 高级筛选条件转换
+     *
      * @param filterList
      * @return
      */
     public static List<String> transferSqlCondition(List<QueryFilterFieldBO> filterList) {
         List<String> queryList = new ArrayList<>();
-        if (CollUtil.isEmpty(filterList)){
+        if (CollUtil.isEmpty(filterList)) {
             return queryList;
         }
         for (QueryFilterFieldBO filterFieldBO : filterList) {
@@ -49,7 +50,7 @@ public final class FieldUtil {
             if (CollUtil.isNotEmpty(values) || conditionTypeEnum.equals(ConditionType.DATE) || conditionTypeEnum.equals(ConditionType.DATETIME)
                     || conditionTypeEnum.equals(ConditionType.IS_NULL) || conditionTypeEnum.equals(ConditionType.IS_NOT_NULL)) {
                 conditions.append(" and ").append(name);
-                if (fieldTypeEnum.equals(FieldTypeEnum.CHECKBOX)){
+                if (fieldTypeEnum.equals(FieldTypeEnum.CHECKBOX)) {
                     if (conditionTypeEnum.equals(ConditionType.CONTAINS)) {
                         for (int i = 0; i < values.size(); i++) {
                             String option = values.get(i);
@@ -66,7 +67,7 @@ public final class FieldUtil {
                         conditions.append(" = '").append(CollectionUtil.join(values, ",")).append("'");
                     }
                 }
-                switch (conditionTypeEnum){
+                switch (conditionTypeEnum) {
                     case IS:
                         conditions.append(" = '").append(values.get(0)).append("'");
                         break;
@@ -109,7 +110,8 @@ public final class FieldUtil {
                     case DATETIME:
                         conditions.append(" between '").append(values.get(0)).append("' and '").append(values.get(1)).append("'");
                         break;
-                    default:break;
+                    default:
+                        break;
                 }
             } else {
                 continue;

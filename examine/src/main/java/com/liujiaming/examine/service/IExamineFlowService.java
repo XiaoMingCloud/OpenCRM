@@ -17,12 +17,13 @@ public interface IExamineFlowService extends BaseService<ExamineFlow> {
 
     /**
      * 查询下一审批流程
-     * @param examineId 审批流ID
-     * @param flowId 当前流程ID，如果查询第一层传null
+     *
+     * @param examineId    审批流ID
+     * @param flowId       当前流程ID，如果查询第一层传null
      * @param conditionMap 条件判断数据信息，只有条件流程需要
      * @return data
      */
-    public ExamineFlow queryNextExamineFlow(Long examineId, Integer flowId, Map<String,Object> conditionMap);
+    public ExamineFlow queryNextExamineFlow(Long examineId, Integer flowId, Map<String, Object> conditionMap);
 
     /**
      * 查询上一层审批流

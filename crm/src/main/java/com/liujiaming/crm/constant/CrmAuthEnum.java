@@ -29,11 +29,11 @@ public enum CrmAuthEnum {
     ;
 
 
+    private int value;
+
     private CrmAuthEnum(int value) {
         this.value = value;
     }
-
-    private int value;
 
     /**
      * 根据功能和权限获取菜单ID，在CRM模块中菜单ID是完全固定的常量
@@ -55,6 +55,7 @@ public enum CrmAuthEnum {
      * 442 新建 443 修改 441 列表 441 详情 444 删除
      * 936 跟进记录
      * 937 新建 938 修改 939 列表 940 详情 941 删除
+     *
      * @param crmTypeEnum label
      * @return menuId
      */
@@ -62,13 +63,17 @@ public enum CrmAuthEnum {
         /*
             跟进记录
          */
-        if(crmTypeEnum == null){
-            switch (this){
-                case ADD: return  442;
-                case EDIT: return  443;
+        if (crmTypeEnum == null) {
+            switch (this) {
+                case ADD:
+                    return 442;
+                case EDIT:
+                    return 443;
                 case LIST:
-                case READ: return  441;
-                case DELETE: return  444;
+                case READ:
+                    return 441;
+                case DELETE:
+                    return 444;
             }
         }
         int start = 0;
@@ -86,7 +91,7 @@ public enum CrmAuthEnum {
                 }
             }
             case CONTACTS:
-                    start = 39;
+                start = 39;
             case PRODUCT:
                 if (CrmTypeEnum.PRODUCT == crmTypeEnum) {
                     start = 64;
@@ -103,7 +108,7 @@ public enum CrmAuthEnum {
                 if (CrmTypeEnum.RECEIVABLES == crmTypeEnum) {
                     start = 59;
                 }
-                if(CrmTypeEnum.PRODUCT == crmTypeEnum && this == DELETE){
+                if (CrmTypeEnum.PRODUCT == crmTypeEnum && this == DELETE) {
                     return 211;
                 }
             case INVOICE:

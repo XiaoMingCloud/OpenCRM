@@ -1,6 +1,5 @@
 package com.liujiaming.oa.entity.BO;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,13 +10,19 @@ import java.util.Set;
 @Setter
 public class SetExamineCategoryBO {
 
-    @ApiModelProperty("审批类型id")
+    /**
+     * 审批类型id
+     **/
     private Integer id;
 
-    @ApiModelProperty("标题")
+    /**
+     * 标题
+     **/
     private String title;
 
-    @ApiModelProperty("备注")
+    /**
+     * 备注
+     **/
     private String remarks;
 
     private String icon;
@@ -33,7 +38,7 @@ public class SetExamineCategoryBO {
 
     @Getter
     @Setter
-    public static class Step{
+    public static class Step {
         private Set<Long> checkUserId;
 
         private Integer stepType;

@@ -11,11 +11,11 @@ import java.util.Map;
 @Repository
 public interface BiFunnelMapper {
 
-    public List<JSONObject> sellFunnel(Map<String,Object> map);
+    public List<JSONObject> sellFunnel(Map<String, Object> map);
 
-    public List<JSONObject> addBusinessAnalyze(Map<String,Object> map);
+    public List<JSONObject> addBusinessAnalyze(Map<String, Object> map);
 
-    public List<JSONObject> win(Map<String,Object> map);
+    public List<JSONObject> win(Map<String, Object> map);
 
     public BasePage<JSONObject> sellFunnelList(BasePage<JSONObject> page, @Param("userIds") List<Long> ids, @Param("sqlDateFormat") String sqlDateFormat, @Param("time") String time);
 }

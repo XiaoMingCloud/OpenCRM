@@ -11,7 +11,8 @@
         LEFT JOIN xiaomingcloud_admin_user as b on FIND_IN_SET(b.user_id,a.owner_user_ids)
         LEFT JOIN xiaomingcloud_admin_dept as c on FIND_IN_SET(c.dept_id,a.dept_ids)
         WHERE 1=1
-        and (c.dept_id=#{deptId} or b.user_id=#{userId} or (a.owner_user_ids ='' and a.dept_ids ='') or a.create_user_id=#{userId})
+        and (c.dept_id=#{deptId} or b.user_id=#{userId} or (a.owner_user_ids ='' and a.dept_ids ='') or
+        a.create_user_id=#{userId})
         <if test="type==1">
             and a.start_time &lt; NOW() and a.end_time&gt;NOW()
         </if>

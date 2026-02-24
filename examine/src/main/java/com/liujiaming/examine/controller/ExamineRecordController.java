@@ -11,7 +11,6 @@ import com.liujiaming.examine.entity.VO.ExamineRecordLogVO;
 import com.liujiaming.examine.entity.VO.ExamineRecordVO;
 import com.liujiaming.examine.service.IExamineRecordLogService;
 import com.liujiaming.examine.service.IExamineRecordService;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -41,27 +40,29 @@ public class ExamineRecordController {
         ExamineRecordReturnVO examineRecordVO = examineRecordService.addExamineRecord(examineRecordSaveBO);
         return Result.ok(examineRecordVO);
     }
+
     /**
      * 通过 或 拒绝 撤回
+     *
      * @param examineBO
      * @return
      */
     @PostMapping("/auditExamine")
-    @ApiOperation("进行审批")
+    /** 进行审批 **/
     public Result auditExamine(@RequestBody ExamineBO examineBO) {
         examineRecordService.auditExamine(examineBO);
         return Result.ok();
     }
 
     @PostMapping("/queryExamineRecordLog")
-    @ApiOperation("获取完整审批历史记录")
-    public Result<List<ExamineRecordLogVO>> queryExamineRecord(@RequestParam(value = "ownerUserId",required = false) String ownerUserId, @RequestParam("recordId") Integer recordId) {
-        return Result.ok(examineRecordLogService.queryExamineRecordLog(recordId,ownerUserId));
+    /** 获取完整审批历史记录 **/
+    public Result<List<ExamineRecordLogVO>> queryExamineRecord(@RequestParam(value = "ownerUserId", required = false) String ownerUserId, @RequestParam("recordId") Integer recordId) {
+        return Result.ok(examineRecordLogService.queryExamineRecordLog(recordId, ownerUserId));
     }
 
 
     @PostMapping("/queryExamineRecordInfo")
-    @ApiOperation("获取未结束审批流程的待审核人")
+    /** 获取未结束审批流程的待审核人 **/
     public Result<ExamineRecordReturnVO> queryExamineRecordInfo(@RequestParam("recordId") Integer recordId) {
         return Result.ok(examineRecordService.queryExamineRecordInfo(recordId));
     }
@@ -81,8 +82,8 @@ public class ExamineRecordController {
 
     @PostMapping("/updateExamineRecord")
     @ApiExplain("同步修改审批状态")
-    public Result<Boolean> updateExamineRecord(@RequestParam("recordId") Integer recordId,@RequestParam("examineStatus") Integer examineStatus) {
-        return Result.ok(examineRecordService.updateExamineRecord(recordId,examineStatus));
+    public Result<Boolean> updateExamineRecord(@RequestParam("recordId") Integer recordId, @RequestParam("examineStatus") Integer examineStatus) {
+        return Result.ok(examineRecordService.updateExamineRecord(recordId, examineStatus));
     }
 
 
@@ -93,9 +94,9 @@ public class ExamineRecordController {
     }
 
     @PostMapping("/queryExamineRecordList")
-    @ApiOperation("获取审批详情")
-    public Result<ExamineRecordVO> queryExamineRecordList(@RequestParam("recordId") Integer recordId, @RequestParam(value = "ownerUserId",required = false) Long ownerUserId) {
-        return Result.ok(examineRecordService.queryExamineRecordList(recordId,ownerUserId));
+    /** 获取审批详情 **/
+    public Result<ExamineRecordVO> queryExamineRecordList(@RequestParam("recordId") Integer recordId, @RequestParam(value = "ownerUserId", required = false) Long ownerUserId) {
+        return Result.ok(examineRecordService.queryExamineRecordList(recordId, ownerUserId));
     }
 
 

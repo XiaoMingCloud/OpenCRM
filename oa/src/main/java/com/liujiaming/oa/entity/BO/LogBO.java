@@ -2,8 +2,6 @@ package com.liujiaming.oa.entity.BO;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.liujiaming.core.entity.PageEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -12,18 +10,24 @@ import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-@ApiModel("日志搜索BO")
+/** 日志搜索BO **/
 public class LogBO extends PageEntity {
 
-    @ApiModelProperty("类型")
+    /**
+     * 类型
+     **/
     private Integer by;
 
-    @ApiModelProperty("日期类型")
+    /**
+     * 日期类型
+     **/
     private String type;
 
     private Integer completeType;
 
-    @ApiModelProperty("创建人ID")
+    /**
+     * 创建人ID
+     **/
     private String createUserId;
 
     @JsonFormat(pattern = "yyyy-MM-dd")
@@ -32,7 +36,9 @@ public class LogBO extends PageEntity {
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date endTime;
 
-    @ApiModelProperty("部门列表")
+    /**
+     * 部门列表
+     **/
     private List<Integer> deptIds;
 
     private Integer categoryId;

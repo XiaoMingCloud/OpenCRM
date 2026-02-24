@@ -88,23 +88,29 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
     private CrmService crmService;
 
     @Autowired
-    private  IAdminDeptService iAdminDeptService;
+    private IAdminDeptService iAdminDeptService;
 
     @Autowired
     private IAdminDeptService deptService;
 
     @CreateCache(name = Const.ADMIN_USER_NAME_CACHE_NAME, expire = 3, timeUnit = TimeUnit.DAYS)
     private Cache<Long, SimpleUser> userCache;
-
+    @Autowired
+    private HrmService hrmService;
+    @Value("${seata.config.nacos.serverAddr}")
+    private String serverAddr;
+    @Autowired
+    private DataSourceProperties dataSourceProperties;
 
     /**
      * 根据用户名查用户
+     *
      * @param username
      * @return
      */
     @Override
     public List<Map<String, Object>> findByUsername(String username) {
-       List<Map<String, Object>> userInfoList = getBaseMapper().findByUsername(username);
+        List<Map<String, Object>> userInfoList = getBaseMapper().findByUsername(username);
         return userInfoList;
     }
 
@@ -162,10 +168,10 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
         }
         LambdaQueryWrapper<AdminUserHisTable> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.select(AdminUserHisTable::getUserId);
-        queryWrapper.eq(AdminUserHisTable::getHisTable,1);
+        queryWrapper.eq(AdminUserHisTable::getHisTable, 1);
         List<Long> longs = ApplicationContextHolder.getBean(IAdminUserHisTableService.class).listObjs(queryWrapper, user -> Long.valueOf(user.toString()));
         basePage.getRecords().forEach(adminUserVO -> {
-            if(longs.contains(adminUserVO.getUserId())){
+            if (longs.contains(adminUserVO.getUserId())) {
                 adminUserVO.setHisTable(1);
             }
             List<AdminRole> adminRoleList = adminRoleService.queryRoleListByUserId(adminUserVO.getUserId());
@@ -181,7 +187,6 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
         userVO.setDeptName(UserCacheUtil.getDeptName(userVO.getDeptId()));
         return userVO;
     }
-
 
     @Override
     public JSONObject countUserByLabel() {
@@ -210,7 +215,6 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
     public List<Long> queryChildUserId(Long userId) {
         return RecursionUtil.getChildList(list(), "parentId", userId, "userId", "userId");
     }
-
 
     /**
      * 新增或修改用户
@@ -244,7 +248,7 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
         updateById(adminUser);
         crmService.batchUpdateEsData(adminUser.getUserId().toString(), adminUser.getRealname());
         Long key = adminUser.getUserId();
-        userCache.put(key, new SimpleUser(adminUser.getUserId(),adminUser.getImg(),adminUser.getRealname(),adminUser.getDeptId(),adminDeptService.getNameByDeptId(adminUser.getDeptId())));
+        userCache.put(key, new SimpleUser(adminUser.getUserId(), adminUser.getImg(), adminUser.getRealname(), adminUser.getDeptId(), adminDeptService.getNameByDeptId(adminUser.getDeptId())));
     }
 
     @Override
@@ -261,10 +265,10 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
         this.lambdaUpdate().set(AdminUser::getDeptId, deptId).in(AdminUser::getUserId, userIdList).update();
         for (Long userId : userIdList) {
             SimpleUser simpleUser = userCache.get(userId);
-            if(simpleUser != null) {
+            if (simpleUser != null) {
                 simpleUser.setDeptId(deptId);
                 simpleUser.setDeptName(dept.getName());
-                userCache.put(userId,simpleUser);
+                userCache.put(userId, simpleUser);
             }
         }
     }
@@ -297,7 +301,7 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
         adminUserConfigService.initUserConfig(adminUserPO.getUserId());
         adminUserRoleService.saveByUserId(adminUserPO.getUserId(), false, StrUtil.splitTrim(adminUser.getRoleId(), Const.SEPARATOR));
         Long key = adminUserPO.getUserId();
-        userCache.put(key, new SimpleUser(adminUserPO.getUserId(),adminUserPO.getImg(),adminUserPO.getRealname(),adminUserPO.getDeptId(),adminDeptService.getNameByDeptId(adminUserPO.getDeptId())));
+        userCache.put(key, new SimpleUser(adminUserPO.getUserId(), adminUserPO.getImg(), adminUserPO.getRealname(), adminUserPO.getDeptId(), adminDeptService.getNameByDeptId(adminUserPO.getDeptId())));
     }
 
     /**
@@ -416,44 +420,44 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
                     return;
                 }
                 AdminUser adminUser = new AdminUser();
-                if(rowList.size() < 6){
+                if (rowList.size() < 6) {
                     rowList.add(0, "部门不能为空");
                     errList.add(rowList);
                     return;
                 }
                 String deptNames = Optional.ofNullable(rowList.get(5)).orElse("").toString().trim();
-                if(!StrUtil.isEmpty(deptNames)){
+                if (!StrUtil.isEmpty(deptNames)) {
                     String[] strArr = deptNames.split("/");
                     Integer deptId = null;
                     for (int i = 0; i < strArr.length; i++) {
                         AdminDept dept;
                         if (i == 0) {
-                             dept = adminDeptService.lambdaQuery().select(AdminDept::getDeptId)
+                            dept = adminDeptService.lambdaQuery().select(AdminDept::getDeptId)
                                     .eq(AdminDept::getName, strArr[0])
                                     .last("limit 1").one();
 
-                        }else {
+                        } else {
                             dept = adminDeptService.lambdaQuery().select(AdminDept::getDeptId)
-                                    .eq(AdminDept::getName, strArr[i]).eq(AdminDept::getPid,deptId)
+                                    .eq(AdminDept::getName, strArr[i]).eq(AdminDept::getPid, deptId)
                                     .last("limit 1").one();
                         }
-                        if(dept == null){
+                        if (dept == null) {
                             Integer a = i + 1;
-                            rowList.add(0, a +"级部门不存在");
+                            rowList.add(0, a + "级部门不存在");
                             errList.add(rowList);
                             return;
                         }
                         deptId = dept.getDeptId();
                     }
 
-                    if(deptId == null){
+                    if (deptId == null) {
                         rowList.add(0, "部门不存在");
                         errList.add(rowList);
                         return;
                     }
                     adminUser.setDeptId(deptId);
 
-                }else {
+                } else {
                     rowList.add(0, "部门不能为空");
                     errList.add(rowList);
                     return;
@@ -462,16 +466,16 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
                 String password = rowList.get(1).toString().trim();
                 String realname = rowList.get(2).toString().trim();
                 String sex = null;
-                if (rowList.get(3) != null){
-                     sex = Optional.ofNullable(rowList.get(3)).orElse("").toString().trim();
+                if (rowList.get(3) != null) {
+                    sex = Optional.ofNullable(rowList.get(3)).orElse("").toString().trim();
                 }
 
                 String email = null;
-                if (rowList.get(4) != null){
+                if (rowList.get(4) != null) {
                     email = Optional.ofNullable(rowList.get(4)).orElse("").toString().trim();
                 }
                 String post = null;
-                if (rowList.size() > 6){
+                if (rowList.size() > 6) {
                     post = Optional.ofNullable(rowList.get(6)).orElse("").toString().trim();
                 }
                 String salt = IdUtil.fastSimpleUUID();
@@ -494,9 +498,9 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
                 }
                 save(adminUser);
                 adminUserConfigService.initUserConfig(UserUtil.getUserId());
-            }else {
-                if (rowIndex == 1){
-                    rowList.add(0,"错误信息");
+            } else {
+                if (rowIndex == 1) {
+                    rowList.add(0, "错误信息");
                 }
                 errList.add(rowIndex, rowList);
             }
@@ -597,6 +601,7 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
             lambdaUpdate().set(AdminUser::getStatus, adminUserStatusBO.getStatus()).eq(AdminUser::getUserId, id).update();
         }
     }
+
     /**
      * 激活账号
      *
@@ -746,6 +751,7 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
     /**
      * 根据部门ids查询用户列表
      * 2024年10月9日 liujiaming修改了查找算法,先查找子部门再往下面查找
+     *
      * @param ids id列表
      * @return data
      */
@@ -754,10 +760,10 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
         if (ids.size() == 0) {
             return new ArrayList<>();
         }
-    List<Integer> newIds=    new ArrayList<>();
-       // 先查询子部门列表
+        List<Integer> newIds = new ArrayList<>();
+        // 先查询子部门列表
         for (Integer id : ids) {
-            newIds.addAll(iAdminDeptService.queryChildDept(id) );
+            newIds.addAll(iAdminDeptService.queryChildDept(id));
         }
         newIds.addAll(ids);
         LambdaQueryWrapper<AdminUser> queryWrapper = new LambdaQueryWrapper<>();
@@ -769,9 +775,6 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
         }
         return listObjs(queryWrapper, obj -> Long.valueOf(obj.toString()));
     }
-
-    @Autowired
-    private HrmService hrmService;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -883,7 +886,8 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
 
     /**
      * 查询当前系统有没有初始化
-     *据数据库中的记录数量判断系统状态
+     * 据数据库中的记录数量判断系统状态
+     *
      * @return data
      */
     @Override
@@ -919,12 +923,6 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
         adminUserConfigService.save(new AdminUserConfig(null, UserUtil.getSuperUser(), 1, "InitUserConfig", jsonObject.toJSONString(), "用户信息"));
         registerSeataToNacos();
     }
-
-    @Value("${seata.config.nacos.serverAddr}")
-    private String serverAddr;
-
-    @Autowired
-    private DataSourceProperties dataSourceProperties;
 
     private void registerSeataToNacos() {
         Map<String, String> nacosMap = new HashMap<>();
@@ -993,11 +991,12 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "员工";
             }
-        }, list, response,"user");
+        }, list, response, "user");
     }
 
     @Override
@@ -1005,14 +1004,15 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
         LambdaQueryWrapper<AdminUser> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.select(AdminUser::getUserId);
         /* type=2代表不查询禁用员工 */
-        if (Objects.equals(2,type)) {
-            queryWrapper.ne(AdminUser::getStatus,0);
+        if (Objects.equals(2, type)) {
+            queryWrapper.ne(AdminUser::getStatus, 0);
         }
         return this.listObjs(queryWrapper, TypeUtils::castToLong);
     }
 
     /**
      * 查询当前登录用户的基本信息
+     *
      * @param request
      * @param response
      * @return
@@ -1020,7 +1020,7 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
     @Override
     public AdminUserVO queryLoginUser(HttpServletRequest request, HttpServletResponse response) {
         String name = "readNotice";
-        AdminUser user =this.getById(UserUtil.getUserId());
+        AdminUser user = this.getById(UserUtil.getUserId());
         if (user == null) {
             throw new NoLoginException();
         }
@@ -1038,29 +1038,30 @@ public class AdminUserServiceImpl extends BaseServiceImpl<AdminUserMapper, Admin
             adminUser.setEmailId(data);
         }
         AdminUserConfig userConfigByName = adminUserConfigService.queryUserConfigByName("InitUserConfig");
-        if(userConfigByName != null){
+        if (userConfigByName != null) {
             adminUser.setServerUserInfo(JSON.parseObject(userConfigByName.getValue()));
         }
         return adminUser;
     }
 
-    private List<JSONObject> queryField(){
+    private List<JSONObject> queryField() {
         List<JSONObject> list = new ArrayList<>();
-        list.add(queryField("username", FieldEnum.TEXT.getFormType(),FieldEnum.TEXT.getType(),"手机号",1));
-        list.add(queryField("password",FieldEnum.TEXT.getFormType(),FieldEnum.TEXT.getType(),"登录密码",1));
-        list.add(queryField("realname",FieldEnum.TEXT.getFormType(),FieldEnum.TEXT.getType(),"姓名",1));
-        list.add(queryField("sex",FieldEnum.TEXT.getFormType(),FieldEnum.TEXT.getType(),"性别",0));
-        list.add(queryField("email",FieldEnum.TEXT.getFormType(),FieldEnum.TEXT.getType(),"邮箱",0));
-        list.add(queryField("deptName",FieldEnum.TEXT.getFormType(),FieldEnum.TEXT.getType(),"部门",1));
-        list.add(queryField("post",FieldEnum.TEXT.getFormType(),FieldEnum.TEXT.getType(),"岗位",0));
+        list.add(queryField("username", FieldEnum.TEXT.getFormType(), FieldEnum.TEXT.getType(), "手机号", 1));
+        list.add(queryField("password", FieldEnum.TEXT.getFormType(), FieldEnum.TEXT.getType(), "登录密码", 1));
+        list.add(queryField("realname", FieldEnum.TEXT.getFormType(), FieldEnum.TEXT.getType(), "姓名", 1));
+        list.add(queryField("sex", FieldEnum.TEXT.getFormType(), FieldEnum.TEXT.getType(), "性别", 0));
+        list.add(queryField("email", FieldEnum.TEXT.getFormType(), FieldEnum.TEXT.getType(), "邮箱", 0));
+        list.add(queryField("deptName", FieldEnum.TEXT.getFormType(), FieldEnum.TEXT.getType(), "部门", 1));
+        list.add(queryField("post", FieldEnum.TEXT.getFormType(), FieldEnum.TEXT.getType(), "岗位", 0));
         return list;
     }
-     private JSONObject queryField(String fieldName, String formType, Integer type ,String name,Integer isNull){
-         JSONObject json = new JSONObject();
-         json.fluentPut("fieldName",fieldName)
-                 .fluentPut("formType", formType)
-                 .fluentPut("type", type)
-                 .fluentPut("name",name).fluentPut("isNull",isNull);
-         return json;
-     }
+
+    private JSONObject queryField(String fieldName, String formType, Integer type, String name, Integer isNull) {
+        JSONObject json = new JSONObject();
+        json.fluentPut("fieldName", fieldName)
+                .fluentPut("formType", formType)
+                .fluentPut("type", type)
+                .fluentPut("name", name).fluentPut("isNull", isNull);
+        return json;
+    }
 }

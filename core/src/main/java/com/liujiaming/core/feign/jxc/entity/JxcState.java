@@ -1,7 +1,5 @@
 package com.liujiaming.core.feign.jxc.entity;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.ToString;
 
@@ -15,10 +13,14 @@ import lombok.ToString;
  */
 @Data
 @ToString
-@ApiModel(value = "JxcState对象", description = "状态返回")
+/** JxcState对象 **/
 public class JxcState {
-    @ApiModelProperty("0 删除 1不删除 2 正在审核 3审核完成 4 拒绝 5 撤回 ")
+    /**
+     * 0 删除 1不删除 2 正在审核 3审核完成 4 拒绝 5 撤回
+     **/
     private Integer state;
-    @ApiModelProperty("负责人")
+    /**
+     * 负责人
+     **/
     private Long ownerUserId;
 }

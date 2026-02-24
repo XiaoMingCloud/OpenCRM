@@ -6,6 +6,7 @@ import java.lang.annotation.*;
 
 /**
  * 系统日志注解
+ *
  * @author liujiaming
  */
 @Retention(RetentionPolicy.RUNTIME)  //注解将在运行时可通过反射机制读取

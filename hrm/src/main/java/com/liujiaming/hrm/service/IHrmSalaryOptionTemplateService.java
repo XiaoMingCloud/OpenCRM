@@ -18,6 +18,7 @@ public interface IHrmSalaryOptionTemplateService extends BaseService<HrmSalaryOp
 
     /**
      * 查询薪资模板列表
+     *
      * @return
      */
     List<SalaryOptionVO> querySalaryOptionTemplateList();

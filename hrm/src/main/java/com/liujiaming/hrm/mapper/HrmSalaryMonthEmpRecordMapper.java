@@ -26,9 +26,10 @@ public interface HrmSalaryMonthEmpRecordMapper extends BaseMapper<HrmSalaryMonth
 
     /**
      * 查询计薪人员id
+     *
      * @return
      */
-    List<Map<String,Object>> queryPaySalaryEmployeeList(@Param("endTime") Date endTime,@Param("employeeIds") Collection<Integer> dataAuthEmployeeIds);
+    List<Map<String, Object>> queryPaySalaryEmployeeList(@Param("endTime") Date endTime, @Param("employeeIds") Collection<Integer> dataAuthEmployeeIds);
 
     BasePage<QuerySalaryPageListVO> querySalaryPageList(BasePage<QuerySalaryPageListVO> parse, @Param("data") QuerySalaryPageListBO querySalaryPageListBO,
                                                         @Param("employeeIds") Collection<Integer> dataAuthEmployeeIds);
@@ -39,7 +40,7 @@ public interface HrmSalaryMonthEmpRecordMapper extends BaseMapper<HrmSalaryMonth
     List<Integer> querysEmpRecordIds(@Param("data") QuerySalaryPageListBO querySalaryPageListBO,
                                      @Param("employeeIds") Collection<Integer> dataAuthEmployeeIds);
 
-    BasePage<QuerySalaryListVO> querySalaryRecord(BasePage<Object> parse,@Param("employeeId") Integer employeeId);
+    BasePage<QuerySalaryListVO> querySalaryRecord(BasePage<Object> parse, @Param("employeeId") Integer employeeId);
 
-    List<Integer> queryEmployeeIds(@Param("sRecordId") Integer sRecordId,@Param("employeeIds") Collection<Integer> dataAuthEmployeeIds);
+    List<Integer> queryEmployeeIds(@Param("sRecordId") Integer sRecordId, @Param("employeeIds") Collection<Integer> dataAuthEmployeeIds);
 }

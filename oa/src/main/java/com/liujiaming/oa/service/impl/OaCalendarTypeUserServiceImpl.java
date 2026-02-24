@@ -31,7 +31,7 @@ public class OaCalendarTypeUserServiceImpl extends BaseServiceImpl<OaCalendarTyp
         Result<List<Long>> listResult = adminService.queryUserList(1);
         List<Long> userIds = listResult.getData();
         List<OaCalendarTypeUser> oaCalendarTypeUsers = new ArrayList<>();
-        userIds.forEach(userId->{
+        userIds.forEach(userId -> {
             OaCalendarTypeUser oaCalendarTypeUser = new OaCalendarTypeUser();
             oaCalendarTypeUser.setTypeId(typeId);
             oaCalendarTypeUser.setUserId(userId);

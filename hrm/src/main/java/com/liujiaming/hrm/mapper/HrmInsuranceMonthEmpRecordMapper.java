@@ -23,10 +23,10 @@ import java.util.List;
  */
 public interface HrmInsuranceMonthEmpRecordMapper extends BaseMapper<HrmInsuranceMonthEmpRecord> {
 
-    BasePage<QueryEmpInsuranceMonthVO> queryEmpInsuranceMonth(BasePage<QueryEmpInsuranceMonthVO> parse,@Param("data") QueryEmpInsuranceMonthBO queryEmpInsuranceMonthBO);
+    BasePage<QueryEmpInsuranceMonthVO> queryEmpInsuranceMonth(BasePage<QueryEmpInsuranceMonthVO> parse, @Param("data") QueryEmpInsuranceMonthBO queryEmpInsuranceMonthBO);
 
-    List<SimpleHrmEmployeeVO> queryNoInsuranceEmp(@Param("iRecordId") Integer iRecordId,@Param("dateTime") DateTime dateTime);
+    List<SimpleHrmEmployeeVO> queryNoInsuranceEmp(@Param("iRecordId") Integer iRecordId, @Param("dateTime") DateTime dateTime);
 
-    BasePage<QueryInsurancePageListVO> myInsurancePageList(BasePage<QueryInsurancePageListVO> parse,@Param("data") QueryInsuranceRecordListBO recordListBO);
+    BasePage<QueryInsurancePageListVO> myInsurancePageList(BasePage<QueryInsurancePageListVO> parse, @Param("data") QueryInsuranceRecordListBO recordListBO);
 
 }

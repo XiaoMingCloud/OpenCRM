@@ -10,9 +10,6 @@ import com.liujiaming.core.common.ModelType;
 import com.liujiaming.core.common.Result;
 import com.liujiaming.core.entity.BasePage;
 import com.liujiaming.core.utils.ExcelParseUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiModelProperty;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,27 +24,24 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * <p>
- *
- *
  * 系统日志 前端控制器
- * </p>
  *
  * @author liujiaming
  * @since 2024-11-25
  */
 @RestController
 @RequestMapping("/adminSysLog")
-@Api(tags = "系统日志")
 @Slf4j
 public class SysLogController {
 
     @Autowired
     private ISysLogService sysLogService;
 
-    @ApiModelProperty("保存系统日志")
+    /**
+     * 保存系统日志
+     **/
     @PostMapping("/saveSysLog")
-    public Result saveSysLog(@RequestBody SysLog sysLog){
+    public Result saveSysLog(@RequestBody SysLog sysLog) {
         sysLogService.saveSysLog(sysLog);
         return Result.ok();
     }
@@ -56,20 +50,21 @@ public class SysLogController {
     /**
      * 查询系统日志列表 包括 数据操作日志
      * 系统操作日志 这里不包括登陆日志
+     *
      * @param querySysLogBO
      * @return
      */
 
     @PostMapping("/querySysLogPageList")
-    @ApiOperation("查询系统日志列表")
-    public Result<BasePage<SysLog>> querySysLogPageList(@RequestBody QuerySysLogBO querySysLogBO){
+    /** 查询系统日志列表 **/
+    public Result<BasePage<SysLog>> querySysLogPageList(@RequestBody QuerySysLogBO querySysLogBO) {
         BasePage<SysLog> page = sysLogService.querySysLogPageList(querySysLogBO);
         return Result.ok(page);
     }
 
     @PostMapping("/exportSysLog")
-    @ApiOperation("导出系统日志")
-    public void exportSysLog(@RequestBody QuerySysLogBO querySysLogBO, HttpServletResponse response){
+    /** 导出系统日志 **/
+    public void exportSysLog(@RequestBody QuerySysLogBO querySysLogBO, HttpServletResponse response) {
         querySysLogBO.setPageType(0);
         BasePage<SysLog> page = sysLogService.querySysLogPageList(querySysLogBO);
         List<Map<String, Object>> objectList = page.getList().stream().map(obj -> {
@@ -95,6 +90,7 @@ public class SysLogController {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
             }
+
             @Override
             public String getExcelName() {
                 return "系统日志";
@@ -104,27 +100,28 @@ public class SysLogController {
 
     /**
      * 保存登陆日志，提供给远程调用
+     *
      * @param loginLog
      * @return
      */
     @PostMapping("/saveLoginLog")
-    public Result saveLoginLog(@RequestBody LoginLog loginLog){
+    public Result saveLoginLog(@RequestBody LoginLog loginLog) {
         sysLogService.saveLoginLog(loginLog);
         return Result.ok();
     }
 
 
     @PostMapping("/queryLoginLogPageList")
-    @ApiOperation("查询登录日志列表")
-    public Result<BasePage<LoginLog>> queryLoginLogPageList(@RequestBody QuerySysLogBO querySysLogBO){
+    /** 查询登录日志列表 **/
+    public Result<BasePage<LoginLog>> queryLoginLogPageList(@RequestBody QuerySysLogBO querySysLogBO) {
         BasePage<LoginLog> page = sysLogService.queryLoginLogPageList(querySysLogBO);
         return Result.ok(page);
     }
 
 
     @PostMapping("/exportLoginLog")
-    @ApiOperation("导出登陆日志")
-    public void exportLoginLog(@RequestBody QuerySysLogBO querySysLogBO, HttpServletResponse response){
+    /** 导出登陆日志 **/
+    public void exportLoginLog(@RequestBody QuerySysLogBO querySysLogBO, HttpServletResponse response) {
         querySysLogBO.setPageType(0);
         BasePage<LoginLog> page = sysLogService.queryLoginLogPageList(querySysLogBO);
         List<Map<String, Object>> objectList = page.getList().stream().map(obj -> {
@@ -132,7 +129,7 @@ public class SysLogController {
             map.remove("id");
             map.remove("userId");
             map.remove("failResult");
-            map.put("authResult", obj.getAuthResult()==1?"成功":"失败");
+            map.put("authResult", obj.getAuthResult() == 1 ? "成功" : "失败");
             return map;
         }).collect(Collectors.toList());
 
@@ -150,6 +147,7 @@ public class SysLogController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "登录日志";

@@ -12,7 +12,7 @@ import java.util.Map;
  * 社保方案表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmInsuranceSchemeMapper extends BaseMapper<HrmInsuranceScheme> {
@@ -22,8 +22,9 @@ public interface HrmInsuranceSchemeMapper extends BaseMapper<HrmInsuranceScheme>
 
     /**
      * 查询社保方案统计
+     *
      * @param schemeId
      * @return
      */
-    Map<String,Object> queryInsuranceSchemeCountById(Integer schemeId);
+    Map<String, Object> queryInsuranceSchemeCountById(Integer schemeId);
 }

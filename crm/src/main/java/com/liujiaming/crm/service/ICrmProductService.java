@@ -72,7 +72,7 @@ public interface ICrmProductService extends BaseService<CrmProduct> {
     /**
      * 修改负责人
      *
-     * @param ids       id列表
+     * @param ids            id列表
      * @param newOwnerUserId 新负责人ID
      */
     public void changeOwnerUser(List<Integer> ids, Long newOwnerUserId);
@@ -96,12 +96,14 @@ public interface ICrmProductService extends BaseService<CrmProduct> {
 
     /**
      * 修改产品状态
+     *
      * @param productStatus status
      */
     public void updateStatus(CrmProductStatusBO productStatus);
 
     /**
      * 查询详情页基本信息
+     *
      * @param productId id
      * @return data
      */
@@ -117,6 +119,7 @@ public interface ICrmProductService extends BaseService<CrmProduct> {
 
     /**
      * 查询文件列表
+     *
      * @param productId id
      * @return file
      */
@@ -124,6 +127,7 @@ public interface ICrmProductService extends BaseService<CrmProduct> {
 
     /**
      * 查询产品对象
+     *
      * @return list
      */
     public List<SimpleCrmEntity> querySimpleEntity();

@@ -36,6 +36,6 @@ public interface AdminRoleMapper extends BaseMapper<AdminRole> {
 
     void deleteWorkRole(@Param("roleId") Integer roleId, @Param("editRoleId") Integer editRoleId);
 
-    List<AdminRole> queryRoleByRoleTypeAndUserId(@Param("type") Integer type,@Param("userId") Long userId);
+    List<AdminRole> queryRoleByRoleTypeAndUserId(@Param("type") Integer type, @Param("userId") Long userId);
 
 }

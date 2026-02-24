@@ -19,7 +19,7 @@ import org.springframework.context.annotation.FilterType;
 @EnableDiscoveryClient
 @EnableFeignClients(basePackageClasses = {CoreApplication.class, GatewayApplication.class})
 @ComponentScan(basePackageClasses = {CoreApplication.class, GatewayApplication.class}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.liujiaming.core.config.*"))
-@EnableMethodCache(basePackages = "com.liujiaming.gateway",order = -9999)
+@EnableMethodCache(basePackages = "com.liujiaming.gateway", order = -9999)
 @EnableCreateCacheAnnotation
 public class GatewayApplication {
     public static void main(String[] args) {

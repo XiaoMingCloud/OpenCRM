@@ -15,8 +15,8 @@ public interface IOaExamineStepService extends BaseService<OaExamineStep> {
 
 
     /**
-     固定审批
-    查询下一个审批步骤
+     * 固定审批
+     * 查询下一个审批步骤
      */
     OaExamineStep queryExamineStepByNextExamineIdOrderByStepId(Integer categoryId, Integer examineStepId);
 }

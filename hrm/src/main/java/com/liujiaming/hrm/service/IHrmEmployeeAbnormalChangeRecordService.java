@@ -13,7 +13,7 @@ import java.util.List;
  * 员工异常表动记录表（薪资列表统计需要） 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-06-08
  */
 public interface IHrmEmployeeAbnormalChangeRecordService extends BaseService<HrmEmployeeAbnormalChangeRecord> {
@@ -21,19 +21,22 @@ public interface IHrmEmployeeAbnormalChangeRecordService extends BaseService<Hrm
 
     /**
      * 添加异动记录
-     * @param employeeId 员工id
+     *
+     * @param employeeId         员工id
      * @param abnormalChangeType 异动类型
      */
     void addAbnormalChangeRecord(Integer employeeId, AbnormalChangeType abnormalChangeType, Date changeTime);
 
     /**
      * 按年和月查询员工异动记录
+     *
      * @return
      */
     List<HrmEmployeeAbnormalChangeRecord> queryListByDate(Date startTime, Date endTime, Collection<Integer> employeeIds, Integer type);
 
     /**
      * 按年和月查询员工异动记录
+     *
      * @return
      */
     List<HrmEmployeeAbnormalChangeRecord> queryListByDate1(int year, int monthValue, Integer type, Collection<Integer> employeeIds);

@@ -3,23 +3,30 @@
 <mapper namespace="com.liujiaming.admin.mapper.AdminRoleMapper">
     <select id="getRoleMenu" resultType="java.lang.Integer">
         select b.menu_id
-        from xiaomingcloud_admin_role_menu as a inner join xiaomingcloud_admin_menu as b on a.menu_id = b.menu_id
+        from xiaomingcloud_admin_role_menu as a
+                 inner join xiaomingcloud_admin_menu as b on a.menu_id = b.menu_id
         where a.role_id = #{roleId}
-          and (b.parent_id in (SELECT menu_id FROM xiaomingcloud_admin_menu WHERE parent_id = #{parentId}) or b.parent_id = #{parentId})
+          and (b.parent_id in (SELECT menu_id FROM xiaomingcloud_admin_menu WHERE parent_id = #{parentId}) or
+               b.parent_id = #{parentId})
     </select>
 
     <select id="queryDataType" resultType="java.lang.Integer">
-        select data_type from xiaomingcloud_admin_role as a
-        inner join xiaomingcloud_admin_user_role as b on a.role_id = b.role_id and b.user_id = #{userId}
-        inner join xiaomingcloud_admin_role_menu as c on a.role_id = c.role_id and c.menu_id = #{menuId}
+        select data_type
+        from xiaomingcloud_admin_role as a
+                 inner join xiaomingcloud_admin_user_role as b on a.role_id = b.role_id and b.user_id = #{userId}
+                 inner join xiaomingcloud_admin_role_menu as c on a.role_id = c.role_id and c.menu_id = #{menuId}
         ORDER BY data_type desc limit 1
     </select>
-    <delete id="deleteWorkRole" >
-        update `xiaomingcloud_work_user` set role_id = #{roleId} where role_id = #{editRoleId}
+    <delete id="deleteWorkRole">
+        update `xiaomingcloud_work_user`
+        set role_id = #{roleId}
+        where role_id = #{editRoleId}
     </delete>
     <select id="queryRoleByRoleTypeAndUserId" resultType="com.liujiaming.admin.entity.PO.AdminRole">
-        select a.* from xiaomingcloud_admin_role a
-                             join xiaomingcloud_admin_user_role b on a.role_id = b.role_id
-        where a.role_type = #{type} and b.user_id = #{userId}
+        select a.*
+        from xiaomingcloud_admin_role a
+                 join xiaomingcloud_admin_user_role b on a.role_id = b.role_id
+        where a.role_type = #{type}
+          and b.user_id = #{userId}
     </select>
 </mapper>

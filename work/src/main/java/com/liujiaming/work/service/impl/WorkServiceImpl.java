@@ -26,18 +26,14 @@ import com.liujiaming.core.feign.crm.entity.SimpleCrmEntity;
 import com.liujiaming.core.feign.crm.service.CrmService;
 import com.liujiaming.core.servlet.BaseServiceImpl;
 import com.liujiaming.core.servlet.upload.FileEntity;
+import com.liujiaming.core.utils.*;
 import com.liujiaming.work.common.WorkAuthUtil;
 import com.liujiaming.work.common.WorkCodeEnum;
 import com.liujiaming.work.common.WorkUtil;
 import com.liujiaming.work.entity.BO.*;
 import com.liujiaming.work.entity.PO.*;
 import com.liujiaming.work.entity.VO.*;
-import com.liujiaming.work.entity.PO.*;
-import com.liujiaming.work.entity.VO.*;
 import com.liujiaming.work.mapper.WorkMapper;
-import com.liujiaming.work.service.*;
-import com.liujiaming.core.utils.*;
-import com.liujiaming.work.entity.BO.*;
 import com.liujiaming.work.service.*;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.ss.usermodel.*;
@@ -94,8 +90,8 @@ public class WorkServiceImpl extends BaseServiceImpl<WorkMapper, Work> implement
     @Autowired
     private CrmService crmService;
 
-        /*
-        * 新增项目*/
+    /*
+     * 新增项目*/
     @Override
     public Work addWork(Work work) {
         Long userId = UserUtil.getUserId();
@@ -172,7 +168,7 @@ public class WorkServiceImpl extends BaseServiceImpl<WorkMapper, Work> implement
         Long userId = user.getUserId();
         Integer roleId = workUserService.getRoleId(userId, workId);
         List<Integer> adminMenus = Collections.singletonList(301);
-        String[] menuArr = new String[]{"setWork", "excelExport", "saveTaskClass", "updateTaskClass", "updateClassOrder", "deleteTaskClass", "saveTask", "setTaskStatus", "setTaskTitle", "setTaskDescription", "setTaskMainUser", "setTaskTime", "setTaskLabel", "setTaskOwnerUser", "setTaskPriority", "setTaskOrder", "archiveTask", "deleteTask", "cleanTask", "uploadTaskFile", "deleteTaskFile", "excelImport", "addChildTask", "updateChildTask", "deleteChildTask", "restoreTask", "saveTaskRelation", "setChildTaskStatus","manageTaskOwnerUser"};
+        String[] menuArr = new String[]{"setWork", "excelExport", "saveTaskClass", "updateTaskClass", "updateClassOrder", "deleteTaskClass", "saveTask", "setTaskStatus", "setTaskTitle", "setTaskDescription", "setTaskMainUser", "setTaskTime", "setTaskLabel", "setTaskOwnerUser", "setTaskPriority", "setTaskOrder", "archiveTask", "deleteTask", "cleanTask", "uploadTaskFile", "deleteTaskFile", "excelImport", "addChildTask", "updateChildTask", "deleteChildTask", "restoreTask", "saveTaskRelation", "setChildTaskStatus", "manageTaskOwnerUser"};
         JSONObject object = new JSONObject();
         List<String> menuRecords = getBaseMapper().queryMenuByRoleId(roleId);
         adminMenus.forEach(menu -> {
@@ -214,6 +210,7 @@ public class WorkServiceImpl extends BaseServiceImpl<WorkMapper, Work> implement
 
     /**
      * 编辑更新项目
+     *
      * @param work
      * @return
      */
@@ -282,9 +279,9 @@ public class WorkServiceImpl extends BaseServiceImpl<WorkMapper, Work> implement
             work.setArchiveTime(new Date());
         }
         //处理之前上传的封面
-        if (Objects.equals(0, work.getIsSystemCover())){
+        if (Objects.equals(0, work.getIsSystemCover())) {
             List<FileEntity> fileEntities = adminFileService.queryFileList(work.getBatchId()).getData();
-            if (fileEntities != null && fileEntities.size() > 1){
+            if (fileEntities != null && fileEntities.size() > 1) {
                 fileEntities.sort(Comparator.comparing(FileEntity::getCreateTime).reversed());
                 fileEntities.remove(0);
                 fileEntities.forEach(fileEntity -> adminFileService.delete(fileEntity.getFileId()));
@@ -296,6 +293,7 @@ public class WorkServiceImpl extends BaseServiceImpl<WorkMapper, Work> implement
 
     /**
      * 删除任务
+     *
      * @param workId
      */
     @Override
@@ -505,9 +503,9 @@ public class WorkServiceImpl extends BaseServiceImpl<WorkMapper, Work> implement
                     } else if (r2.getStatus() == 5) {
                         return -1;
                     } else {
-                        if (r1.getUpdateTime() != null && r2.getUpdateTime() != null){
+                        if (r1.getUpdateTime() != null && r2.getUpdateTime() != null) {
                             return -r1.getUpdateTime().compareTo(r2.getUpdateTime());
-                        }else {
+                        } else {
                             return 1;
                         }
                     }
@@ -520,6 +518,7 @@ public class WorkServiceImpl extends BaseServiceImpl<WorkMapper, Work> implement
 
     /**
      * 查询归档项目列表
+     *
      * @param pageEntity
      * @return
      */
@@ -531,6 +530,7 @@ public class WorkServiceImpl extends BaseServiceImpl<WorkMapper, Work> implement
 
     /**
      * workType 为id或者all
+     *
      * @param workType
      * @return
      */

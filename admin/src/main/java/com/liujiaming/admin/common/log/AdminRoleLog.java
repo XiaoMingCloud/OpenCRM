@@ -11,16 +11,16 @@ public class AdminRoleLog {
 
     public Content delete(Integer roleId) {
         AdminRole adminRole = adminRoleService.getById(roleId);
-        return new Content(adminRole.getRoleName(),"删除了角色:"+adminRole.getRoleName(), BehaviorEnum.DELETE);
+        return new Content(adminRole.getRoleName(), "删除了角色:" + adminRole.getRoleName(), BehaviorEnum.DELETE);
     }
 
     public Content copy(Integer roleId) {
         AdminRole adminRole = adminRoleService.getById(roleId);
-        return new Content(adminRole.getRoleName(),"复制了角色:"+adminRole.getRoleName(), BehaviorEnum.COPY);
+        return new Content(adminRole.getRoleName(), "复制了角色:" + adminRole.getRoleName(), BehaviorEnum.COPY);
     }
 
     public Content deleteWorkRole(Integer roleId) {
         AdminRole adminRole = adminRoleService.getById(roleId);
-        return new Content(adminRole.getRoleName(),"删除了项目角色:"+adminRole.getRoleName(), BehaviorEnum.DELETE);
+        return new Content(adminRole.getRoleName(), "删除了项目角色:" + adminRole.getRoleName(), BehaviorEnum.DELETE);
     }
 }

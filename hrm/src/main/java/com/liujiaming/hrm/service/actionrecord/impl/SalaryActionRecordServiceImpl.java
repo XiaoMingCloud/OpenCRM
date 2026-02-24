@@ -14,20 +14,20 @@ import org.springframework.stereotype.Service;
 public class SalaryActionRecordServiceImpl extends AbstractHrmActionRecordService {
 
     @SysLogHandler(isReturn = true)
-    public Content addNextMonthSalaryLog(HrmSalaryMonthRecord salaryMonthRecord){
-        String detail = "添加"+salaryMonthRecord.getYear()+"-"+salaryMonthRecord.getTitle();
-        return new Content(salaryMonthRecord.getTitle(),detail, BehaviorEnum.SAVE);
+    public Content addNextMonthSalaryLog(HrmSalaryMonthRecord salaryMonthRecord) {
+        String detail = "添加" + salaryMonthRecord.getYear() + "-" + salaryMonthRecord.getTitle();
+        return new Content(salaryMonthRecord.getTitle(), detail, BehaviorEnum.SAVE);
     }
 
     @SysLogHandler(isReturn = true)
     public Content computeSalaryDataLog(HrmSalaryMonthRecord salaryMonthRecord) {
-        String detail = "核算"+salaryMonthRecord.getYear()+"-"+salaryMonthRecord.getTitle();
-        return new Content(salaryMonthRecord.getTitle(),detail, BehaviorEnum.SAVE);
+        String detail = "核算" + salaryMonthRecord.getYear() + "-" + salaryMonthRecord.getTitle();
+        return new Content(salaryMonthRecord.getTitle(), detail, BehaviorEnum.SAVE);
     }
 
     @SysLogHandler(isReturn = true)
     public Content deleteSalaryLog(HrmSalaryMonthRecord salaryMonthRecord) {
-        String detail = "删除"+salaryMonthRecord.getYear()+"-"+salaryMonthRecord.getTitle();
-        return new Content(salaryMonthRecord.getTitle(),detail, BehaviorEnum.SAVE);
+        String detail = "删除" + salaryMonthRecord.getYear() + "-" + salaryMonthRecord.getTitle();
+        return new Content(salaryMonthRecord.getTitle(), detail, BehaviorEnum.SAVE);
     }
 }

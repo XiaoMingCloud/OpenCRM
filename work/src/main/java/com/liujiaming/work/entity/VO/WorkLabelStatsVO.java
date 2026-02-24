@@ -1,7 +1,5 @@
 package com.liujiaming.work.entity.VO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
@@ -10,20 +8,30 @@ import lombok.experimental.Accessors;
  */
 @Data
 @Accessors(chain = true)
-@ApiModel("项目任务标签统计信息")
+/** 项目任务标签统计信息 **/
 public class WorkLabelStatsVO {
-    @ApiModelProperty("标签id")
+    /**
+     * 标签id
+     **/
     private Integer labelId;
 
-    @ApiModelProperty("标签名称")
+    /**
+     * 标签名称
+     **/
     private String name;
 
-    @ApiModelProperty("标签颜色")
+    /**
+     * 标签颜色
+     **/
     private String color;
 
-    @ApiModelProperty("任务完成数")
+    /**
+     * 任务完成数
+     **/
     private Integer complete;
 
-    @ApiModelProperty("任务未完成数")
+    /**
+     * 任务未完成数
+     **/
     private Integer undone;
 }

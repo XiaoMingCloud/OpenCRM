@@ -1,7 +1,5 @@
 package com.liujiaming.crm.entity.BO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.ToString;
 
@@ -10,15 +8,21 @@ import lombok.ToString;
  */
 @Data
 @ToString
-@ApiModel("crm首要联系人BO对象")
+/** crm首要联系人BO对象 **/
 public class CrmFirstContactsBO {
 
-    @ApiModelProperty("联系人ID")
+    /**
+     * 联系人ID
+     **/
     private Integer contactsId;
 
-    @ApiModelProperty("客户ID")
+    /**
+     * 客户ID
+     **/
     private Integer customerId;
 
-    @ApiModelProperty("商机ID")
+    /**
+     * 商机ID
+     **/
     private Integer businessId;
 }

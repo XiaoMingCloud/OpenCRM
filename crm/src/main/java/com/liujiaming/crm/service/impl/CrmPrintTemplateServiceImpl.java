@@ -47,7 +47,6 @@ import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.entity.VO.CrmPrintFieldVO;
 import com.liujiaming.crm.mapper.CrmPrintTemplateMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.service.*;
 import org.apache.poi.poifs.filesystem.DirectoryEntry;
 import org.apache.poi.poifs.filesystem.POIFSFileSystem;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -333,7 +332,7 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
         if (!Arrays.asList("pdf", "word").contains(type)) {
             throw new CrmException(CrmCodeEnum.CRM_PRINT_PRE_VIEW_ERROR);
         }
-        if(StrUtil.isEmpty(content)){
+        if (StrUtil.isEmpty(content)) {
             content = "<br/>";
         }
         String slash = BaseUtil.isWindows() ? "\\" : "/";
@@ -421,7 +420,7 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
                 PdfWriter pdfWriter = PdfWriter.getInstance(document, new FileOutputStream(file));
                 document.open();
                 ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(html.getBytes());
-                XMLWorkerHelper.getInstance().parseXHtml(pdfWriter, document, byteArrayInputStream, StandardCharsets.UTF_8,new FontProvider());
+                XMLWorkerHelper.getInstance().parseXHtml(pdfWriter, document, byteArrayInputStream, StandardCharsets.UTF_8, new FontProvider());
                 document.close();
                 pdfWriter.close();
             } catch (Exception e) {
@@ -468,7 +467,7 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
                 pdfWriter = PdfWriter.getInstance(document, new FileOutputStream(file));
                 document.open();
                 ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(html.getBytes());
-                XMLWorkerHelper.getInstance().parseXHtml(pdfWriter, document, byteArrayInputStream, StandardCharsets.UTF_8,new FontProvider());
+                XMLWorkerHelper.getInstance().parseXHtml(pdfWriter, document, byteArrayInputStream, StandardCharsets.UTF_8, new FontProvider());
             } catch (Exception e) {
                 e.printStackTrace();
             } finally {
@@ -484,29 +483,6 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
         object.put("pdf", path);
         redis.setex(CrmCacheKey.CRM_PRINT_TEMPLATE_CACHE_KEY + uuid, 3600 * 24, object.toJSONString());
         return uuid;
-    }
-
-    public class FontProvider extends XMLWorkerFontProvider {
-        @Override
-        public Font getFont(String fontname, String encoding, boolean embedded, float size, int style, BaseColor color) {
-            try {
-                BaseFont baseFont = BaseFont.createFont("/fonts/simsun.ttf", BaseFont.IDENTITY_H, BaseFont.NOT_EMBEDDED);
-                return new Font(baseFont,size,style,color);
-            } catch (Exception e) {
-                log.error("本地字体引用出错",e);
-            }
-            return super.getFont(fontname, encoding,embedded,size,style,color);
-        }
-        @Override
-        public Font getFont(String fontname, String encoding, float size, int style) {
-            try {
-                BaseFont baseFont = BaseFont.createFont("/fonts/simsun.ttf", BaseFont.IDENTITY_H, BaseFont.NOT_EMBEDDED);
-                return new Font(baseFont,size,style);
-            } catch (Exception e) {
-                log.error("本地字体引用出错",e);
-            }
-            return super.getFont(fontname, encoding,size,style);
-        }
     }
 
     private String replaceContent(Integer id, String content, Integer type) {
@@ -529,7 +505,7 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
             List<CrmModelFiledVO> customerFieldList = crmFieldService.queryField(2);
             Map<String, Integer> customerFieldMap = customerFieldList.stream().collect(Collectors.toMap(CrmModelFiledVO::getFieldName, CrmModelFiledVO::getType));
             CrmModel record = ApplicationContextHolder.getBean(ICrmBusinessService.class).queryById(id);
-            CrmModel customer = ApplicationContextHolder.getBean(ICrmCustomerService.class).queryById((Integer) record.get("customerId"),null);
+            CrmModel customer = ApplicationContextHolder.getBean(ICrmCustomerService.class).queryById((Integer) record.get("customerId"), null);
             List<JSONObject> businessProductList = getBaseMapper().queryBusinessProduct(id);
             spanList.forEach(span -> {
                 String key = ReUtil.getGroup1("<span.*?data-wk-tag=\"(.*?)\".*?</span>", span);
@@ -578,7 +554,7 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
             List<CrmModelFiledVO> contactsFieldList = crmFieldService.queryField(3);
             Map<String, Integer> contactsFieldMap = contactsFieldList.stream().collect(Collectors.toMap(CrmModelFiledVO::getFieldName, CrmModelFiledVO::getType));
             CrmModel record = ApplicationContextHolder.getBean(ICrmContractService.class).queryById(id);
-            CrmModel customer = ApplicationContextHolder.getBean(ICrmCustomerService.class).queryById((Integer) record.get("customerId"),null);
+            CrmModel customer = ApplicationContextHolder.getBean(ICrmCustomerService.class).queryById((Integer) record.get("customerId"), null);
             CrmModel contacts = new CrmModel();
             if (record.get("contactsId") != null) {
                 contacts = ApplicationContextHolder.getBean(ICrmContactsService.class).queryById((Integer) record.get("contactsId"));
@@ -701,18 +677,18 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
                 record.put(fieldName, data.stream().map(SimpleDept::getName).collect(Collectors.joining(Const.SEPARATOR)));
             }
         } else if (formType.equals(FieldEnum.FILE.getType())) {
-            if (ObjectUtil.isNotEmpty(value)){
+            if (ObjectUtil.isNotEmpty(value)) {
                 List<FileEntity> data = ApplicationContextHolder.getBean(AdminFileService.class).queryFileList((String) value).getData();
                 record.put(fieldName, data.stream().map(FileEntity::getName).collect(Collectors.joining(Const.SEPARATOR)));
-            }else {
+            } else {
                 record.put(fieldName, "");
             }
 
-        }else if (formType.equals(FieldEnum.AREA_POSITION.getType())) {
-            if (ObjectUtil.isNotEmpty(value)){
+        } else if (formType.equals(FieldEnum.AREA_POSITION.getType())) {
+            if (ObjectUtil.isNotEmpty(value)) {
                 JSONArray array = JSON.parseArray((String) value);
                 StringBuilder str = new StringBuilder();
-                for (int i=0;i<array.size();i++) {
+                for (int i = 0; i < array.size(); i++) {
                     JSONObject json = array.getJSONObject(i);
                     if (str.length() != 0) {
                         str.append(",");
@@ -720,14 +696,14 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
                     str.append(json.getString("name"));
                 }
                 record.put(fieldName, str.toString());
-            }else {
+            } else {
                 record.put(fieldName, "");
             }
-        }else if (formType.equals(FieldEnum.CURRENT_POSITION.getType())) {
-            if (ObjectUtil.isNotEmpty(value)){
-               JSONObject json = JSON.parseObject((String) value);
+        } else if (formType.equals(FieldEnum.CURRENT_POSITION.getType())) {
+            if (ObjectUtil.isNotEmpty(value)) {
+                JSONObject json = JSON.parseObject((String) value);
                 record.put(fieldName, json.get("address"));
-            }else {
+            } else {
                 record.put(fieldName, "");
             }
         }
@@ -753,7 +729,7 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
                         Integer formType = productFieldMap.get(fieldName);
                         getName(orderProduct, fieldName, formType);
                     }
-                    if ("categoryId".equals(fieldName)){
+                    if ("categoryId".equals(fieldName)) {
                         fieldName = "categoryName";
                     }
                     String value = orderProduct.getString(fieldName);
@@ -775,6 +751,7 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
 
     /**
      * 复制模板
+     *
      * @param templateId templateId
      */
     @Override
@@ -809,6 +786,7 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
 
     /**
      * 保存打印记录
+     *
      * @param crmPrintRecord record
      */
     @Override
@@ -820,13 +798,14 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
 
     /**
      * 查询打印记录
+     *
      * @param crmType crm类型
-     * @param typeId 类型ID
+     * @param typeId  类型ID
      */
     @Override
     public List<CrmPrintRecord> queryPrintRecord(Integer crmType, Integer typeId) {
         List<CrmPrintRecord> crmPrintRecords = getBaseMapper().queryPrintRecord(crmType, typeId);
-        crmPrintRecords.forEach(record->{
+        crmPrintRecords.forEach(record -> {
             record.setCreateUserName(UserCacheUtil.getUserName(record.getCreateUserId()));
         });
         return crmPrintRecords;
@@ -834,11 +813,36 @@ public class CrmPrintTemplateServiceImpl extends BaseServiceImpl<CrmPrintTemplat
 
     /**
      * 根据ID查询
+     *
      * @param recordId recordId
      * @return data
      */
     @Override
     public CrmPrintRecord queryPrintRecordById(Integer recordId) {
         return crmPrintRecordService.getById(recordId);
+    }
+
+    public class FontProvider extends XMLWorkerFontProvider {
+        @Override
+        public Font getFont(String fontname, String encoding, boolean embedded, float size, int style, BaseColor color) {
+            try {
+                BaseFont baseFont = BaseFont.createFont("/fonts/simsun.ttf", BaseFont.IDENTITY_H, BaseFont.NOT_EMBEDDED);
+                return new Font(baseFont, size, style, color);
+            } catch (Exception e) {
+                log.error("本地字体引用出错", e);
+            }
+            return super.getFont(fontname, encoding, embedded, size, style, color);
+        }
+
+        @Override
+        public Font getFont(String fontname, String encoding, float size, int style) {
+            try {
+                BaseFont baseFont = BaseFont.createFont("/fonts/simsun.ttf", BaseFont.IDENTITY_H, BaseFont.NOT_EMBEDDED);
+                return new Font(baseFont, size, style);
+            } catch (Exception e) {
+                log.error("本地字体引用出错", e);
+            }
+            return super.getFont(fontname, encoding, size, style);
+        }
     }
 }

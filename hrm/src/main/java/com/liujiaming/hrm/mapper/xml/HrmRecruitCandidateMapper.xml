@@ -51,13 +51,15 @@
             and c.interview_employee_id = #{data.interviewEmployeeId}
         </if>
         <if test="data.interviewTime != null ">
-            and date_format(c.interview_time,'%y-%m-%d') between date_format(#{data.interviewTime[0]},'%y-%m-%d') and date_format(#{data.interviewTime[1]},'%y-%m-%d')
+            and date_format(c.interview_time,'%y-%m-%d') between date_format(#{data.interviewTime[0]},'%y-%m-%d') and
+            date_format(#{data.interviewTime[1]},'%y-%m-%d')
         </if>
         <if test="data.status != null and data.status != '' ">
             and a.status = #{data.status}
         </if>
         <if test="data.createTime != null ">
-            and date_format(a.create_time,'%y-%m-%d') between date_format(#{data.createTime[0]},'%y-%m-%d') and date_format(#{data.createTime[1]},'%y-%m-%d')
+            and date_format(a.create_time,'%y-%m-%d') between date_format(#{data.createTime[0]},'%y-%m-%d') and
+            date_format(#{data.createTime[1]},'%y-%m-%d')
         </if>
         <if test="data.createUserId != null and data.createUserId != '' ">
             and a.create_user_id = #{data.createUserId}
@@ -97,7 +99,7 @@
     </select>
     <select id="queryDataAuthCandidateStatus" resultType="java.util.Map">
         select count(a.status) as count,a.status from xiaomingcloud_hrm_recruit_candidate a
-                                 left join xiaomingcloud_hrm_recruit_post b on a.post_id = b.post_id
+        left join xiaomingcloud_hrm_recruit_post b on a.post_id = b.post_id
         where 1 = 1
         <choose>
             <when test="deptIds != null and deptIds.size >0">
@@ -133,30 +135,32 @@
 
 
     <sql id="candidateSelectSql">
-                select a.*,
-        b.post_name,
-        b.status as postStatus,
-        c.type as interviewType,
-        c.interview_employee_id,
-        c.other_interview_employee_ids,
-        e.employee_name as interview_employee_name,
-        i.employee_id,
-        f.value as channelName,
-        (select group_concat(f.employee_name)
-        from `xiaomingcloud_hrm_employee` f
-        where find_in_set(f.employee_id, c.other_interview_employee_ids)) as other_interview_employee_name,
-        c.interview_time,
-        g.employee_name as ownerEmployeeName,
-        h.dept_id,
-        h.name as deptName
+        select a.*,
+               b.post_name,
+               b.status                                                           as postStatus,
+               c.type                                                             as interviewType,
+               c.interview_employee_id,
+               c.other_interview_employee_ids,
+               e.employee_name                                                    as interview_employee_name,
+               i.employee_id,
+               f.value                                                            as channelName,
+               (select group_concat(f.employee_name)
+                from `xiaomingcloud_hrm_employee` f
+                where find_in_set(f.employee_id, c.other_interview_employee_ids)) as other_interview_employee_name,
+               c.interview_time,
+               g.employee_name                                                    as ownerEmployeeName,
+               h.dept_id,
+               h.name                                                             as deptName
         from xiaomingcloud_hrm_recruit_candidate as a
-        left join xiaomingcloud_hrm_recruit_post as b on a.post_id = b.post_id
-        left join `xiaomingcloud_hrm_recruit_interview` c on a.candidate_id = c.candidate_id and a.stage_num = c.stage_num and c.result!=4
-        left join `xiaomingcloud_hrm_employee` e on c.interview_employee_id = e.employee_id
-        left join xiaomingcloud_hrm_recruit_channel f on a.channel_id = f.channel_id
-        left join xiaomingcloud_hrm_employee g on b.owner_employee_id = g.employee_id
-        left join xiaomingcloud_hrm_dept h on b.dept_id = h.dept_id
-        left join xiaomingcloud_hrm_employee i on  a.candidate_id= i.candidate_id
+                 left join xiaomingcloud_hrm_recruit_post as b on a.post_id = b.post_id
+                 left join `xiaomingcloud_hrm_recruit_interview` c
+                           on a.candidate_id = c.candidate_id and a.stage_num = c.stage_num and c.result!=4
+        left join `xiaomingcloud_hrm_employee` e
+        on c.interview_employee_id = e.employee_id
+            left join xiaomingcloud_hrm_recruit_channel f on a.channel_id = f.channel_id
+            left join xiaomingcloud_hrm_employee g on b.owner_employee_id = g.employee_id
+            left join xiaomingcloud_hrm_dept h on b.dept_id = h.dept_id
+            left join xiaomingcloud_hrm_employee i on a.candidate_id= i.candidate_id
         where 1 = 1
     </sql>
 </mapper>

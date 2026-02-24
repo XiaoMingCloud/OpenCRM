@@ -11,7 +11,7 @@ import java.util.List;
  * 员工绩效结果评定表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmAchievementEmployeeEvaluatoMapper extends BaseMapper<HrmAchievementEmployeeEvaluato> {

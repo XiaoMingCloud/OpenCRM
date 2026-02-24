@@ -17,6 +17,7 @@ public interface AdminLanguagePackMapper extends BaseMapper<AdminLanguagePack> {
 
     /**
      * 查询用户列表
+     *
      * @param page 分页参数
      * @return data
      */

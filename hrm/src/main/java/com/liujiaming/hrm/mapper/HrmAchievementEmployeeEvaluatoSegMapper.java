@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmAchievementEmployeeEvaluatoSeg;
  * 员工绩效考核项评定表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmAchievementEmployeeEvaluatoSegMapper extends BaseMapper<HrmAchievementEmployeeEvaluatoSeg> {

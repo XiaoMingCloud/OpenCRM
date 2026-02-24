@@ -18,6 +18,7 @@ public interface IAdminUserConfigService extends BaseService<AdminUserConfig> {
     /**
      * 根据名称查询用户配置信息
      * userId获取当前登录人
+     *
      * @param name 名称
      * @return data
      */
@@ -26,6 +27,7 @@ public interface IAdminUserConfigService extends BaseService<AdminUserConfig> {
     /**
      * 根据名称查询用户配置信息列表
      * userId获取当前登录人
+     *
      * @param name 名称
      * @return data
      */
@@ -34,6 +36,7 @@ public interface IAdminUserConfigService extends BaseService<AdminUserConfig> {
     /**
      * 根据名称删除用户配置信息
      * userId获取当前登录人
+     *
      * @param name 名称
      */
     public void deleteUserConfigByName(String name);
@@ -41,13 +44,15 @@ public interface IAdminUserConfigService extends BaseService<AdminUserConfig> {
 
     /**
      * 用户注册的时候初始化用户配置
+     *
      * @param userId 新增的用户ID
      */
     public void initUserConfig(Long userId);
 
     /**
      * 根据名称和内容查询配置用户
-     * @param name 名称
+     *
+     * @param name  名称
      * @param value 内容
      * @return data
      */
@@ -56,6 +61,7 @@ public interface IAdminUserConfigService extends BaseService<AdminUserConfig> {
 
     /**
      * 设置跟进记录常用语
+     *
      * @param stringList
      */
     void setActivityPhrase(List<String> stringList);

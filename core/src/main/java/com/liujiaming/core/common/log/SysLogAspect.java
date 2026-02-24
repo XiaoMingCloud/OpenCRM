@@ -40,8 +40,6 @@ import java.util.List;
 
 /**
  * 系统日志切面的处理逻辑
- *
- *
  */
 @Slf4j
 @Aspect
@@ -60,12 +58,11 @@ public class SysLogAspect {
      * 用于获取方法参数定义名字.
      */
     private DefaultParameterNameDiscoverer nameDiscoverer = new DefaultParameterNameDiscoverer();
+    private List<SysLogEntity> logEntityList;
 
     @Pointcut("@within(sysLogHandler) || @annotation(sysLogHandler)")
     public void point(SysLogHandler sysLogHandler) {
     }
-
-    private List<SysLogEntity> logEntityList;
 
     @SuppressWarnings("unchecked")  //一个 Java 注解，用于告诉编译器在特定的代码块中忽略指定类型的警告。"unchecked" 表示编译器会忽略“未经检查的类型转换”警告，通常与泛型相关
     @Before(value = "point(sysLogHandler)", argNames = "joinPoint,sysLogHandler")
@@ -191,7 +188,7 @@ public class SysLogAspect {
         List<Object> objectList = new ArrayList<>(args.length);
         for (Object arg : args) {
             boolean parse = parse(arg);
-            if(parse) {
+            if (parse) {
                 objectList.add(arg);
             }
         }
@@ -211,26 +208,13 @@ public class SysLogAspect {
         return sysLogEntity;
     }
 
-    private class JsonFilter implements PropertyFilter {
-
-        /**
-         * @param object the owner of the property
-         * @param name   the name of the property
-         * @param value  the value of the property
-         * @return true if the property will be included, false if to be filtered out
-         */
-        @Override
-        public boolean apply(Object object, String name, Object value) {
-            return parse(object) && parse(value);
-        }
-    }
-
     /**
      * 数据是否可以序列化
+     *
      * @param object
      * @return true
      */
-    private boolean parse(Object object){
+    private boolean parse(Object object) {
         if (object instanceof HttpServletRequest) {
             return false;
         } else if (object instanceof HttpServletResponse) {
@@ -242,6 +226,7 @@ public class SysLogAspect {
         }
         return true;
     }
+
     /**
      * 解析spEL表达式
      */
@@ -257,8 +242,22 @@ public class SysLogAspect {
                 context.setVariable(paramNames[i], args[i]);
             }
             Object value = expression.getValue(context);
-            return value!=null?value.toString():null;
+            return value != null ? value.toString() : null;
         }
         return null;
+    }
+
+    private class JsonFilter implements PropertyFilter {
+
+        /**
+         * @param object the owner of the property
+         * @param name   the name of the property
+         * @param value  the value of the property
+         * @return true if the property will be included, false if to be filtered out
+         */
+        @Override
+        public boolean apply(Object object, String name, Object value) {
+            return parse(object) && parse(value);
+        }
     }
 }

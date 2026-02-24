@@ -47,10 +47,10 @@ public abstract class AbstractHrmActionRecordService {
                 if (newValueObj instanceof Date || oldValueObj instanceof Date) {
                     oldValue = DateUtil.formatDateTime(Convert.toDate(oldValueObj));
                     newValue = DateUtil.formatDateTime(Convert.toDate(newValueObj));
-                }else if (newValueObj instanceof BigDecimal || oldValueObj instanceof BigDecimal) {
-                    oldValue = Convert.toBigDecimal(oldValueObj,new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
-                    newValue = Convert.toBigDecimal(newValueObj,new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
-                }else {
+                } else if (newValueObj instanceof BigDecimal || oldValueObj instanceof BigDecimal) {
+                    oldValue = Convert.toBigDecimal(oldValueObj, new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
+                    newValue = Convert.toBigDecimal(newValueObj, new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
+                } else {
                     oldValue = Convert.toStr(oldValueObj);
                     newValue = Convert.toStr(newValueObj);
                 }
@@ -60,7 +60,7 @@ public abstract class AbstractHrmActionRecordService {
                 if (StrUtil.isEmpty(newValue)) {
                     newValue = defaultValue;
                 }
-                if (!Objects.equals(oldValue,newValue)) {
+                if (!Objects.equals(oldValue, newValue)) {
                     contentList.add(compare(labelGroupEnum, properties, oldFieldKey, oldValue, newValue));
                 }
             }
@@ -93,10 +93,10 @@ public abstract class AbstractHrmActionRecordService {
         HrmEmployee newEmployee = employeeService.getById(newValue);
         String oldDesc = "无";
         String newDesc = "无";
-        if (oldEmployee != null){
+        if (oldEmployee != null) {
             oldDesc = oldEmployee.getEmployeeName();
         }
-        if (newEmployee != null){
+        if (newEmployee != null) {
             newDesc = newEmployee.getEmployeeName();
         }
         return "将" + fieldName + "由" + oldDesc + "改为" + newDesc;
@@ -115,10 +115,10 @@ public abstract class AbstractHrmActionRecordService {
         HrmDept newDept = hrmDeptService.getById(newValue);
         String oldDesc = "无";
         String newDesc = "无";
-        if (oldDept != null){
+        if (oldDept != null) {
             oldDesc = oldDept.getName();
         }
-        if (newDept != null){
+        if (newDept != null) {
             newDesc = newDept.getName();
         }
         return "将" + fieldName + "由" + oldDesc + "改为" + newDesc;

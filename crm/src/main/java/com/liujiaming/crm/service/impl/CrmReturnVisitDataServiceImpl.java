@@ -19,7 +19,7 @@ import java.util.List;
 
 /**
  * <p>
- *  服务实现类
+ * 服务实现类
  * </p>
  *
  * @author liujiaming
@@ -33,7 +33,8 @@ public class CrmReturnVisitDataServiceImpl extends BaseServiceImpl<CrmReturnVisi
 
     /**
      * 保存自定义字段数据
-     * @param array data
+     *
+     * @param array   data
      * @param batchId batchId
      */
     @Override
@@ -43,7 +44,7 @@ public class CrmReturnVisitDataServiceImpl extends BaseServiceImpl<CrmReturnVisi
         Date date = new Date();
         for (CrmModelFiledVO obj : array) {
             CrmReturnVisitData crmCustomerData = BeanUtil.copyProperties(obj, CrmReturnVisitData.class);
-            crmCustomerData.setValue(fieldService.convertObjectValueToString(obj.getType(),obj.getValue(),crmCustomerData.getValue()));
+            crmCustomerData.setValue(fieldService.convertObjectValueToString(obj.getType(), obj.getValue(), crmCustomerData.getValue()));
             crmCustomerData.setName(obj.getFieldName());
             crmCustomerData.setCreateTime(date);
             crmCustomerData.setBatchId(batchId);

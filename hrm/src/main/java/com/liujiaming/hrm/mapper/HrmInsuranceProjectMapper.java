@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmInsuranceProject;
  * 参保项目表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmInsuranceProjectMapper extends BaseMapper<HrmInsuranceProject> {

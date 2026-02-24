@@ -13,12 +13,11 @@ import java.util.List;
  * hrm员工操作记录表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmActionRecordMapper extends BaseMapper<HrmActionRecord> {
     /**
-     *
      * @param kv 字典值
      * @return
      */

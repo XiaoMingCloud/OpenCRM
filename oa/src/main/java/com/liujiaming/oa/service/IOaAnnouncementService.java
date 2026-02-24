@@ -16,12 +16,14 @@ import com.liujiaming.oa.entity.PO.OaAnnouncement;
 public interface IOaAnnouncementService extends BaseService<OaAnnouncement> {
     /**
      * 添加公告
+     *
      * @param oaAnnouncement
      */
     public void addOaAnnouncement(OaAnnouncement oaAnnouncement);
 
     /**
      * 编辑公告
+     *
      * @param oaAnnouncement
      */
     public void setOaAnnouncement(OaAnnouncement oaAnnouncement);
@@ -38,7 +40,8 @@ public interface IOaAnnouncementService extends BaseService<OaAnnouncement> {
 
     /**
      * 查询公共列表
+     *
      * @return data
      */
-    public BasePage<OaAnnouncement> queryList(PageEntity entity,Integer type);
+    public BasePage<OaAnnouncement> queryList(PageEntity entity, Integer type);
 }

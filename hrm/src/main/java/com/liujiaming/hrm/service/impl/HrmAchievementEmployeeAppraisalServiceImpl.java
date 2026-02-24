@@ -28,11 +28,7 @@ import com.liujiaming.hrm.constant.achievement.EmployeeAppraisalStatus;
 import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.*;
-import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.VO.*;
 import com.liujiaming.hrm.mapper.HrmAchievementEmployeeAppraisalMapper;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.actionrecord.impl.EmployeeAppraisalActionRecordServiceImpl;
 import com.liujiaming.hrm.utils.AchievementUtil;
@@ -52,7 +48,7 @@ import java.util.stream.Collectors;
  * 员工绩效考核 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -133,12 +129,12 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
         Integer resultConfirmorsCount = employeeResultConfirmorsService.lambdaQuery().eq(HrmAchievementEmployeeResultConfirmors::getEmployeeId, EmployeeHolder.getEmployeeId()).eq(HrmAchievementEmployeeResultConfirmors::getStatus, 0).count();
         //结果确认
         map.put(4, resultConfirmorsCount);
-        Integer myUnDoAppraisalCount = lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getEmployeeId, EmployeeHolder.getEmployeeId()).eq(HrmAchievementEmployeeAppraisal::getStatus,EmployeeAppraisalStatus.TO_BE_FILLED.getValue()).count();
+        Integer myUnDoAppraisalCount = lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getEmployeeId, EmployeeHolder.getEmployeeId()).eq(HrmAchievementEmployeeAppraisal::getStatus, EmployeeAppraisalStatus.TO_BE_FILLED.getValue()).count();
         //待填写绩效
-        map.put(7,myUnDoAppraisalCount);
-        Integer myDoAppraisalCount=lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getEmployeeId, EmployeeHolder.getEmployeeId()).ne(HrmAchievementEmployeeAppraisal::getStatus,EmployeeAppraisalStatus.TO_BE_FILLED.getValue()).count();
+        map.put(7, myUnDoAppraisalCount);
+        Integer myDoAppraisalCount = lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getEmployeeId, EmployeeHolder.getEmployeeId()).ne(HrmAchievementEmployeeAppraisal::getStatus, EmployeeAppraisalStatus.TO_BE_FILLED.getValue()).count();
         //已填写绩效
-        map.put(8,myDoAppraisalCount);
+        map.put(8, myDoAppraisalCount);
         return map;
     }
 
@@ -147,7 +143,7 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
         if (EmployeeHolder.getEmployeeInfo() == null) {
             return new BasePage<>();
         }
-        BasePage<QueryMyAppraisalVO> page = employeeAppraisalMapper.queryMyAppraisal(basePageBO.parse(), EmployeeHolder.getEmployeeId(),basePageBO.getStatus());
+        BasePage<QueryMyAppraisalVO> page = employeeAppraisalMapper.queryMyAppraisal(basePageBO.parse(), EmployeeHolder.getEmployeeId(), basePageBO.getStatus());
         page.getList().forEach(queryMyAppraisalVO -> {
             queryMyAppraisalVO.setAppraisalTime(AchievementUtil.appraisalTimeFormat(queryMyAppraisalVO.getStartTime(), queryMyAppraisalVO.getEndTime()));
         });
@@ -159,7 +155,7 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
         if (EmployeeHolder.getEmployeeInfo() == null) {
             return new BasePage<>();
         }
-        return employeeAppraisalMapper.queryTodoAppraisalByStatus(basePageBO.parse(), EmployeeHolder.getEmployeeId(), EmployeeAppraisalStatus.PENDING_CONFIRMATION.getValue(), basePageBO.getSearch(),basePageBO.getAppraisalId());
+        return employeeAppraisalMapper.queryTodoAppraisalByStatus(basePageBO.parse(), EmployeeHolder.getEmployeeId(), EmployeeAppraisalStatus.PENDING_CONFIRMATION.getValue(), basePageBO.getSearch(), basePageBO.getAppraisalId());
     }
 
     @Override
@@ -236,12 +232,12 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
             }
         }
         employeeSegItemService.saveBatch(itemList);
-        if (writeAppraisalBO.getIsDraft()==1){
+        if (writeAppraisalBO.getIsDraft() == 1) {
             //设置为草稿状态
             HrmAchievementEmployeeAppraisal employeeAppraisal = getById(employeeAppraisalId);
             employeeAppraisal.setIsDraft(1);
             updateById(employeeAppraisal);
-        }else {
+        } else {
             employeeAppraisalActionRecordService.submitAppraisalRecord(employeeAppraisalId);
             //填写成功进入目标待确认状态 并且添加目标确认记录
             HrmAchievementEmployeeAppraisal employeeAppraisal = getById(employeeAppraisalId);
@@ -251,7 +247,7 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
             employeeAppraisal.setStatus(EmployeeAppraisalStatus.TO_BE_FILLED.getValue());
             addTargetConfirm(employeeAppraisal);
             //绩效步骤回归到发起考核
-            HrmAchievementAppraisal hrmAchievementAppraisal= appraisalService.getById(employeeAppraisal.getAppraisalId());
+            HrmAchievementAppraisal hrmAchievementAppraisal = appraisalService.getById(employeeAppraisal.getAppraisalId());
             hrmAchievementAppraisal.setAppraisalSteps(0);
             appraisalService.updateById(hrmAchievementAppraisal);
         }
@@ -274,26 +270,26 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
         if (targetConfirmorsOpt.isPresent()) {
             HrmAchievementAppraisalTargetConfirmors targetConfirmors = targetConfirmorsOpt.get();
             //如果下一确认人不为空,添加确认记录
-            Integer employeeId = achievementUtil.findEmployeeIdByType(targetConfirmors.getType(), employeeAppraisal.getEmployeeId(), targetConfirmors.getEmployeeId(),"目标确认");
+            Integer employeeId = achievementUtil.findEmployeeIdByType(targetConfirmors.getType(), employeeAppraisal.getEmployeeId(), targetConfirmors.getEmployeeId(), "目标确认");
             employeeAppraisal.setFollowUpEmployeeId(employeeId);
             employeeAppraisal.setFollowSort(sort);
             updateById(employeeAppraisal);
             //如果下一确认人不为空,给下一确定人发送绩效目标待确认通知
-            HrmAchievementAppraisal hrmAchievementAppraisal= appraisalService.getById(employeeAppraisal.getAppraisalId());
-            sendMessage(EmployeeCacheUtil.getUserId(employeeAppraisal.getEmployeeId()),employeeId,employeeAppraisal.getEmployeeAppraisalId(), AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_CONFIRMATION.getType(),hrmAchievementAppraisal.getAppraisalName());
+            HrmAchievementAppraisal hrmAchievementAppraisal = appraisalService.getById(employeeAppraisal.getAppraisalId());
+            sendMessage(EmployeeCacheUtil.getUserId(employeeAppraisal.getEmployeeId()), employeeId, employeeAppraisal.getEmployeeAppraisalId(), AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_CONFIRMATION.getType(), hrmAchievementAppraisal.getAppraisalName());
         } else {
             //如果下一确认人为空,并且绩效状态是评定中
             // 则推进到结果评定状态,添加结果评定记录
             employeeAppraisal.setStatus(EmployeeAppraisalStatus.TO_BE_ASSESSED.getValue());
             HrmAchievementAppraisal appraisal = appraisalService.getById(employeeAppraisal.getAppraisalId());
             if (appraisal.getStatus() >= AppraisalStatus.UNDER_EVALUATION.getValue()) {
-                addEvaluato(employeeAppraisal,1);
+                addEvaluato(employeeAppraisal, 1);
             } else {
                 updateById(employeeAppraisal);
-                Integer unAssessedCount = lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getStatus,EmployeeAppraisalStatus.TO_BE_ASSESSED.getValue()).eq(HrmAchievementEmployeeAppraisal::getAppraisalId,employeeAppraisal.getAppraisalId()).count();
-                Integer count = lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getAppraisalId,employeeAppraisal.getAppraisalId()).count();
-                if(count.equals(unAssessedCount)){ //未评定的数量等于总数量时
-                    sendSponsorMessage(UserUtil.getUserId(),appraisal.getCreateUserId(),appraisal.getAppraisalId(),AdminMessageEnum.HRM_APPRAISAL_WRITE_COMPLETE.getType(),appraisal.getAppraisalName());
+                Integer unAssessedCount = lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getStatus, EmployeeAppraisalStatus.TO_BE_ASSESSED.getValue()).eq(HrmAchievementEmployeeAppraisal::getAppraisalId, employeeAppraisal.getAppraisalId()).count();
+                Integer count = lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getAppraisalId, employeeAppraisal.getAppraisalId()).count();
+                if (count.equals(unAssessedCount)) { //未评定的数量等于总数量时
+                    sendSponsorMessage(UserUtil.getUserId(), appraisal.getCreateUserId(), appraisal.getAppraisalId(), AdminMessageEnum.HRM_APPRAISAL_WRITE_COMPLETE.getType(), appraisal.getAppraisalName());
                 }
             }
         }
@@ -302,7 +298,7 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
     /**
      * 添加目标评定
      */
-    private void addEvaluato(HrmAchievementEmployeeAppraisal employeeAppraisal,Integer type) {
+    private void addEvaluato(HrmAchievementEmployeeAppraisal employeeAppraisal, Integer type) {
         employeeAppraisal.setStatus(EmployeeAppraisalStatus.TO_BE_ASSESSED.getValue());
         HrmAchievementAppraisal appraisal = appraisalService.getById(employeeAppraisal.getAppraisalId());
         Optional<HrmAchievementEmployeeEvaluato> lastEmployeeEvaluatoOpt = employeeEvaluatoService.lambdaQuery()
@@ -314,7 +310,7 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
                 .eq(HrmAchievementAppraisalEvaluators::getSort, sort).oneOpt();
         if (appraisalEvaluatorsOpt.isPresent()) {
             HrmAchievementAppraisalEvaluators evaluators = appraisalEvaluatorsOpt.get();
-            Integer evaluatoEmployeeId = achievementUtil.findEmployeeIdByType(evaluators.getType(), employeeAppraisal.getEmployeeId(), evaluators.getEmployeeId(),"结果评定");
+            Integer evaluatoEmployeeId = achievementUtil.findEmployeeIdByType(evaluators.getType(), employeeAppraisal.getEmployeeId(), evaluators.getEmployeeId(), "结果评定");
             HrmAchievementEmployeeEvaluato employeeEvaluato = new HrmAchievementEmployeeEvaluato();
             employeeEvaluato.setEmployeeAppraisalId(employeeAppraisal.getEmployeeAppraisalId());
             employeeEvaluato.setEmployeeId(evaluatoEmployeeId);
@@ -327,19 +323,19 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
             updateById(employeeAppraisal);
             //确认目标且开启评定后，结果评定人收到通知
             if (appraisal.getStatus() >= AppraisalStatus.UNDER_EVALUATION.getValue()) {
-                HrmEmployee hrmEmployee=employeeService.getById(employeeAppraisal.getEmployeeId());
-                HrmAchievementAppraisal hrmAchievementAppraisal= appraisalService.getById(employeeAppraisal.getAppraisalId());
-                sendMessage(EmployeeCacheUtil.getUserId(employeeAppraisal.getEmployeeId()),evaluatoEmployeeId,employeeAppraisal.getEmployeeAppraisalId(),AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_ASSESSED.getType(),hrmAchievementAppraisal.getAppraisalName());
+                HrmEmployee hrmEmployee = employeeService.getById(employeeAppraisal.getEmployeeId());
+                HrmAchievementAppraisal hrmAchievementAppraisal = appraisalService.getById(employeeAppraisal.getAppraisalId());
+                sendMessage(EmployeeCacheUtil.getUserId(employeeAppraisal.getEmployeeId()), evaluatoEmployeeId, employeeAppraisal.getEmployeeAppraisalId(), AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_ASSESSED.getType(), hrmAchievementAppraisal.getAppraisalName());
             }
         } else {
-            Integer count=lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getAppraisalId,appraisal.getAppraisalId()).count();
+            Integer count = lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getAppraisalId, appraisal.getAppraisalId()).count();
             //没有下一平定人,把考核状态修改为待结果确认,如果后天开启的结果确认,则需要计算评分
             employeeAppraisal.setStatus(EmployeeAppraisalStatus.TO_BE_CONFIRMED.getValue());
             updateById(employeeAppraisal);
-            Integer unConfirmedCount = lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getStatus,EmployeeAppraisalStatus.TO_BE_CONFIRMED.getValue()).eq(HrmAchievementEmployeeAppraisal::getAppraisalId,appraisal.getAppraisalId()).count();
+            Integer unConfirmedCount = lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getStatus, EmployeeAppraisalStatus.TO_BE_CONFIRMED.getValue()).eq(HrmAchievementEmployeeAppraisal::getAppraisalId, appraisal.getAppraisalId()).count();
             if (appraisal.getStatus() == AppraisalStatus.CONFIRMING.getValue()) {
                 appraisalService.computeScore(employeeAppraisal);
-                if (count.equals(unConfirmedCount)){ //当所有绩效都为待结果确认
+                if (count.equals(unConfirmedCount)) { //当所有绩效都为待结果确认
                     List<Integer> resultConfirmorsList = Lists.newArrayList(TagUtil.toSet(appraisal.getResultConfirmors()));
                     //生成考评结果确认
                     resultConfirmorsList.forEach(employeeId -> {
@@ -350,24 +346,24 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
                             throw new CrmException(HrmCodeEnum.RESULT_CONFIRM_EMPLOYEE_NO_EXIST, employee.getEmployeeName());
                         }
                         HrmAchievementEmployeeResultConfirmors esultConfirmors = employeeResultConfirmorsService.lambdaQuery().
-                                eq(HrmAchievementEmployeeResultConfirmors::getEmployeeId,employeeId).eq(HrmAchievementEmployeeResultConfirmors::getAppraisalId,appraisal.getAppraisalId()).one();
-                        if (null==esultConfirmors){
+                                eq(HrmAchievementEmployeeResultConfirmors::getEmployeeId, employeeId).eq(HrmAchievementEmployeeResultConfirmors::getAppraisalId, appraisal.getAppraisalId()).one();
+                        if (null == esultConfirmors) {
                             employeeResultConfirmors.setEmployeeId(employeeId);
                             employeeResultConfirmors.setAppraisalId(appraisal.getAppraisalId());
                             employeeResultConfirmorsService.save(employeeResultConfirmors);
                         }
                         //发送目标结果待确认通知
-                        sendMessage(UserUtil.getUserId(),employeeId,appraisal.getAppraisalId(),AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_CONFIRMED.getType(),appraisal.getAppraisalName());
+                        sendMessage(UserUtil.getUserId(), employeeId, appraisal.getAppraisalId(), AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_CONFIRMED.getType(), appraisal.getAppraisalName());
                     });
                 }
             } else {
                 // 整个员工绩效待结果评定为零，且未开启结果确认
-                if(count.equals(unConfirmedCount)){//待确定结果数等于绩效总数
-                    sendSponsorMessage(UserUtil.getUserId(),appraisal.getCreateUserId(),appraisal.getAppraisalId(),AdminMessageEnum.HRM_APPRAISAL_ASSESSED_COMPLETE.getType(),appraisal.getAppraisalName());
+                if (count.equals(unConfirmedCount)) {//待确定结果数等于绩效总数
+                    sendSponsorMessage(UserUtil.getUserId(), appraisal.getCreateUserId(), appraisal.getAppraisalId(), AdminMessageEnum.HRM_APPRAISAL_ASSESSED_COMPLETE.getType(), appraisal.getAppraisalName());
                 }
             }
         }
-        if (type==2){   // type 来源类型  1目标确认 2结果评定
+        if (type == 2) {   // type 来源类型  1目标确认 2结果评定
             employeeAppraisalActionRecordService.submitEvaluatoRecord(employeeAppraisal.getEmployeeAppraisalId());
         }
     }
@@ -393,7 +389,7 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
     @Transactional(rollbackFor = Exception.class)
     public void resultEvaluato(ResultEvaluatoBO resultEvaluatoBO) {
         HrmAchievementEmployeeAppraisal employeeAppraisal = getById(resultEvaluatoBO.getEmployeeAppraisalId());
-        HrmAchievementAppraisal hrmAchievementAppraisal= appraisalService.getById(employeeAppraisal.getAppraisalId());
+        HrmAchievementAppraisal hrmAchievementAppraisal = appraisalService.getById(employeeAppraisal.getAppraisalId());
         if (!employeeAppraisal.getStatus().equals(EmployeeAppraisalStatus.TO_BE_ASSESSED.getValue()) ||
                 !employeeAppraisal.getFollowUpEmployeeId().equals(EmployeeHolder.getEmployeeId())) {
             throw new CrmException(HrmCodeEnum.YOU_ARE_NOT_THE_CURRENT_REVIEWER);
@@ -418,7 +414,7 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
                 employeeEvaluatoSegList.add(employeeEvaluatoSeg);
             });
             employeeEvaluatoSegService.saveBatch(employeeEvaluatoSegList);
-            addEvaluato(employeeAppraisal,2);
+            addEvaluato(employeeAppraisal, 2);
         } else if (resultEvaluatoBO.getStatus() == 2) {
             rejectTarget(employeeAppraisal, resultEvaluatoBO.getRejectReason());
         } else if (resultEvaluatoBO.getStatus() == 3) {
@@ -427,7 +423,7 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
                     .eq(HrmAchievementEmployeeEvaluato::getSort, employeeEvaluato.getSort() - 1).last("limit 1").one();
             if (lastEmployeeEvaluato != null) {
                 //如果上一评定人不为空，则发送通知
-                sendContentMessage(EmployeeCacheUtil.getUserId(employeeAppraisal.getEmployeeId()),lastEmployeeEvaluato.getEmployeeId(),resultEvaluatoBO.getEmployeeAppraisalId(),AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_ASSESSED_REJECT.getType(),hrmAchievementAppraisal.getAppraisalName(),UserUtil.getUser().getRealname());
+                sendContentMessage(EmployeeCacheUtil.getUserId(employeeAppraisal.getEmployeeId()), lastEmployeeEvaluato.getEmployeeId(), resultEvaluatoBO.getEmployeeAppraisalId(), AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_ASSESSED_REJECT.getType(), hrmAchievementAppraisal.getAppraisalName(), UserUtil.getUser().getRealname());
             }
             rejectEvaluato(employeeAppraisal, resultEvaluatoBO.getRejectReason(), employeeEvaluato);
         }
@@ -458,7 +454,7 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
         employeeAppraisal.setFollowUpEmployeeId(lastEmployeeEvaluato.getEmployeeId());
         updateById(employeeAppraisal);
         HrmAchievementAppraisal appraisal = appraisalService.getById(employeeAppraisal.getAppraisalId());
-        employeeAppraisalActionRecordService.reject(appraisal.getAppraisalName(),employeeAppraisal.getEmployeeAppraisalId(), 3, rejectReason);
+        employeeAppraisalActionRecordService.reject(appraisal.getAppraisalName(), employeeAppraisal.getEmployeeAppraisalId(), 3, rejectReason);
     }
 
     /**
@@ -472,7 +468,7 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
         appraisal.setAppraisalSteps(0);
         appraisalService.updateById(appraisal);
         //驳回目标后，考核员工收到通知
-        sendContentMessage(UserUtil.getUserId(),employeeAppraisal.getEmployeeId(),employeeAppraisal.getEmployeeAppraisalId(),AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_WRITE_REJECT.getType(),appraisal.getAppraisalName(),UserUtil.getUser().getRealname());
+        sendContentMessage(UserUtil.getUserId(), employeeAppraisal.getEmployeeId(), employeeAppraisal.getEmployeeAppraisalId(), AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_WRITE_REJECT.getType(), appraisal.getAppraisalName(), UserUtil.getUser().getRealname());
         employeeEvaluatoService.lambdaUpdate()
                 .eq(HrmAchievementEmployeeEvaluato::getEmployeeAppraisalId, employeeAppraisal.getEmployeeAppraisalId())
                 .remove();
@@ -581,19 +577,19 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
             lambdaUpdate().set(HrmAchievementEmployeeAppraisal::getStatus, EmployeeAppraisalStatus.COMPLETE.getValue())
                     .eq(HrmAchievementEmployeeAppraisal::getAppraisalId, appraisalId).update();
             //所有员工都确认结果后，发起人收到归档通知
-            sendSponsorMessage(UserUtil.getUserId(),appraisal.getCreateUserId(),Integer.valueOf(appraisalId),AdminMessageEnum.HRM_APPRAISAL_ARCHIVE.getType(),appraisal.getAppraisalName());
+            sendSponsorMessage(UserUtil.getUserId(), appraisal.getCreateUserId(), Integer.valueOf(appraisalId), AdminMessageEnum.HRM_APPRAISAL_ARCHIVE.getType(), appraisal.getAppraisalName());
             //被考核人收到考核完成通知
-            List<Integer> employeeIds=employeeResultConfirmorsService.lambdaQuery()
+            List<Integer> employeeIds = employeeResultConfirmorsService.lambdaQuery()
                     .eq(HrmAchievementEmployeeResultConfirmors::getStatus, 1)
                     .eq(HrmAchievementEmployeeResultConfirmors::getAppraisalId, appraisalId).list().stream().map(HrmAchievementEmployeeResultConfirmors::getEmployeeId).collect(Collectors.toList());
-            employeeIds.forEach(employeeId->{
+            employeeIds.forEach(employeeId -> {
                 HrmAchievementEmployeeAppraisal employeeAppraisal = lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getEmployeeId, employeeId).eq(HrmAchievementEmployeeAppraisal::getAppraisalId, appraisalId).one();
-                if(null!=employeeAppraisal){
-                    sendMessage(UserUtil.getUserId(),employeeId,employeeAppraisal.getEmployeeAppraisalId(),AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_COMPLETE.getType(),appraisal.getAppraisalName());
+                if (null != employeeAppraisal) {
+                    sendMessage(UserUtil.getUserId(), employeeId, employeeAppraisal.getEmployeeAppraisalId(), AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_COMPLETE.getType(), appraisal.getAppraisalName());
                 }
             });
         }
-        employeeAppraisalActionRecordService.confirmResult(appraisal.getAppraisalName(),employeeAppraisalIds, count == 0);
+        employeeAppraisalActionRecordService.confirmResult(appraisal.getAppraisalName(), employeeAppraisalIds, count == 0);
     }
 
     @Override
@@ -613,14 +609,14 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
                 .set(HrmAchievementEmployeeSeg::getExplainDesc, updateScheduleBO.getExplainDesc())
                 .eq(HrmAchievementEmployeeSeg::getSegId, updateScheduleBO.getSegId())
                 .update();
-        employeeAppraisalActionRecordService.updateSchedule(appraisal.getAppraisalName(),updateScheduleBO, employeeSegService.getById(updateScheduleBO.getSegId()));
+        employeeAppraisalActionRecordService.updateSchedule(appraisal.getAppraisalName(), updateScheduleBO, employeeSegService.getById(updateScheduleBO.getSegId()));
     }
 
     @Override
     public List<AchievementAppraisalVO> queryTargetConfirmScreen(Integer employeeId, Integer status) {
 
-        List<TargetConfirmListVO> targetConfirmListVOList = employeeAppraisalMapper.queryTargetConfirmScreen(employeeId,status);
-        if(targetConfirmListVOList.size()>0) {
+        List<TargetConfirmListVO> targetConfirmListVOList = employeeAppraisalMapper.queryTargetConfirmScreen(employeeId, status);
+        if (targetConfirmListVOList.size() > 0) {
             List<Integer> collect = targetConfirmListVOList.stream().map(TargetConfirmListVO::getAppraisalId).distinct().collect(Collectors.toList());
             List<HrmAchievementAppraisal> list = appraisalService.query().select("appraisal_id", "appraisal_name").in("appraisal_id", collect).list();
             return list.stream().map(data -> BeanUtil.copyProperties(data, AchievementAppraisalVO.class)).collect(Collectors.toList());
@@ -629,12 +625,12 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
     }
 
     @Override
-    public List<AchievementAppraisalVO> queryEvaluatoScreen(Integer employeeId,Integer status) {
-        List<EvaluatoListVO> evaluatoListVOBaseList = employeeAppraisalMapper.queryEvaluatoScreen(employeeId,status);
-        if(evaluatoListVOBaseList.size()>0){
+    public List<AchievementAppraisalVO> queryEvaluatoScreen(Integer employeeId, Integer status) {
+        List<EvaluatoListVO> evaluatoListVOBaseList = employeeAppraisalMapper.queryEvaluatoScreen(employeeId, status);
+        if (evaluatoListVOBaseList.size() > 0) {
             List<Integer> collect = evaluatoListVOBaseList.stream().map(EvaluatoListVO::getAppraisalId).distinct().collect(Collectors.toList());
-            List<HrmAchievementAppraisal> list  =appraisalService.query().select("appraisal_id","appraisal_name").in("appraisal_id",collect).list();
-            return list.stream().map(data->BeanUtil.copyProperties(data,AchievementAppraisalVO.class)).collect(Collectors.toList());
+            List<HrmAchievementAppraisal> list = appraisalService.query().select("appraisal_id", "appraisal_name").in("appraisal_id", collect).list();
+            return list.stream().map(data -> BeanUtil.copyProperties(data, AchievementAppraisalVO.class)).collect(Collectors.toList());
         }
         return Collections.emptyList();
     }
@@ -656,12 +652,13 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
 
     /**
      * 发送通知
+     *
      * @param employeeId 接收人
-     * @param typeId 关联Id
-     * @param type 类型
-     * @param title 标题
+     * @param typeId     关联Id
+     * @param type       类型
+     * @param title      标题
      */
-    public void sendMessage(Long userId,Integer employeeId,Integer typeId,Integer type,String title) {
+    public void sendMessage(Long userId, Integer employeeId, Integer typeId, Integer type, String title) {
         AdminMessage adminMessage = new AdminMessage();
         adminMessage.setCreateUser(userId);
         adminMessage.setCreateTime(DateUtil.formatDateTime(new Date()));
@@ -675,14 +672,15 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
 
     /**
      * 发送带内容的通知
+     *
      * @param userId
      * @param employeeId
      * @param typeId
      * @param type
      * @param title
-     * @param content 内容
+     * @param content    内容
      */
-    public void sendContentMessage(Long userId,Integer employeeId,Integer typeId,Integer type,String title,String content) {
+    public void sendContentMessage(Long userId, Integer employeeId, Integer typeId, Integer type, String title, String content) {
         AdminMessage adminMessage = new AdminMessage();
         adminMessage.setCreateUser(userId);
         adminMessage.setCreateTime(DateUtil.formatDateTime(new Date()));
@@ -697,13 +695,14 @@ public class HrmAchievementEmployeeAppraisalServiceImpl extends BaseServiceImpl<
 
     /**
      * 给绩效发起人发送通知
+     *
      * @param userId
      * @param recipientUserId
      * @param typeId
      * @param type
      * @param title
      */
-    public void  sendSponsorMessage(Long userId,Long recipientUserId,Integer typeId,Integer type,String title){
+    public void sendSponsorMessage(Long userId, Long recipientUserId, Integer typeId, Integer type, String title) {
         AdminMessage adminMessage = new AdminMessage();
         adminMessage.setCreateUser(userId);
         adminMessage.setCreateTime(DateUtil.formatDateTime(new Date()));

@@ -138,14 +138,14 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
     @Override
     public List<CrmModelFiledVO> queryDefaultField() {
         List<CrmModelFiledVO> filedList = crmFieldService.queryField(getLabel().getType());
-        filedList.add(new CrmModelFiledVO("lastTime", FieldEnum.DATETIME,1));
-        filedList.add(new CrmModelFiledVO("lastContent", FieldEnum.TEXTAREA,1));
-        filedList.add(new CrmModelFiledVO("updateTime", FieldEnum.DATETIME,1));
-        filedList.add(new CrmModelFiledVO("createTime", FieldEnum.DATETIME,1));
-        filedList.add(new CrmModelFiledVO("ownerUserId", FieldEnum.USER,1));
-        filedList.add(new CrmModelFiledVO("createUserId", FieldEnum.USER,1));
-        filedList.add(new CrmModelFiledVO("ownerUserName", FieldEnum.TEXT,1));
-        filedList.add(new CrmModelFiledVO("createUserName", FieldEnum.TEXT,1));
+        filedList.add(new CrmModelFiledVO("lastTime", FieldEnum.DATETIME, 1));
+        filedList.add(new CrmModelFiledVO("lastContent", FieldEnum.TEXTAREA, 1));
+        filedList.add(new CrmModelFiledVO("updateTime", FieldEnum.DATETIME, 1));
+        filedList.add(new CrmModelFiledVO("createTime", FieldEnum.DATETIME, 1));
+        filedList.add(new CrmModelFiledVO("ownerUserId", FieldEnum.USER, 1));
+        filedList.add(new CrmModelFiledVO("createUserId", FieldEnum.USER, 1));
+        filedList.add(new CrmModelFiledVO("ownerUserName", FieldEnum.TEXT, 1));
+        filedList.add(new CrmModelFiledVO("createUserName", FieldEnum.TEXT, 1));
         return filedList;
     }
 
@@ -157,13 +157,13 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
      */
     @Override
     public List<CrmModelFiledVO> queryField(Integer id) {
-        return queryField(id,false);
+        return queryField(id, false);
     }
 
-    private List<CrmModelFiledVO> queryField(Integer id,boolean appendInformation) {
+    private List<CrmModelFiledVO> queryField(Integer id, boolean appendInformation) {
         CrmModel crmModel = queryById(id);
         List<CrmModelFiledVO> filedVOS = crmFieldService.queryField(crmModel);
-        if(appendInformation){
+        if (appendInformation) {
             List<CrmModelFiledVO> modelFiledVOS = appendInformation(crmModel);
             filedVOS.addAll(modelFiledVOS);
         }
@@ -173,6 +173,7 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
 
     /**
      * 查询新增线索所需字段
+     *
      * @param id
      * @return
      */
@@ -191,11 +192,11 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
      */
     @Override
     public BasePage<Map<String, Object>> queryPageList(CrmSearchBO search) {
-        BasePage<Map<String, Object>> basePage = queryList(search,false);
+        BasePage<Map<String, Object>> basePage = queryList(search, false);
         Long userId = UserUtil.getUserId();
         List<Integer> starIds = crmLeadsUserStarService.starList(userId);
         basePage.getList().forEach(map -> {
-            map.put("star", starIds.contains((Integer) map.get("leadsId"))?1:0);
+            map.put("star", starIds.contains((Integer) map.get("leadsId")) ? 1 : 0);
         });
         return basePage;
     }
@@ -205,7 +206,7 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
         if (ids.size() == 0) {
             return new ArrayList<>();
         }
-        List<CrmLeads> list = lambdaQuery().select(CrmLeads::getLeadsId,CrmLeads::getLeadsName).in(CrmLeads::getLeadsId, ids).list();
+        List<CrmLeads> list = lambdaQuery().select(CrmLeads::getLeadsId, CrmLeads::getLeadsName).in(CrmLeads::getLeadsId, ids).list();
         return list.stream().map(crmLeads -> {
             SimpleCrmEntity simpleCrmEntity = new SimpleCrmEntity();
             simpleCrmEntity.setId(crmLeads.getLeadsId());
@@ -253,7 +254,7 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
             crmLeads.setEmail(null);
         }
         //修改下次联系时间,待办事项需要提醒,需要同步最后跟进时间
-        if (crmLeads.getNextTime()!=null){
+        if (crmLeads.getNextTime() != null) {
             crmLeads.setLastTime(DateUtil.date());
         }
         if (crmLeads.getLeadsId() != null) {
@@ -269,7 +270,7 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
             crmLeads.setUpdateTime(DateUtil.date());
             crmLeads.setCreateUserId(UserUtil.getUserId());
             crmLeads.setIsTransform(0);
-            if(!isExcel){
+            if (!isExcel) {
                 crmLeads.setFollowup(0);
             }
             crmLeads.setCreateUserId(UserUtil.getUserId());
@@ -281,15 +282,15 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
             actionRecordUtil.addRecord(crmLeads.getLeadsId(), CrmTypeEnum.LEADS, crmLeads.getLeadsName());
         }
         crmModel.setEntity(BeanUtil.beanToMap(crmLeads));
-        savePage(crmModel, crmLeads.getLeadsId(),isExcel);
+        savePage(crmModel, crmLeads.getLeadsId(), isExcel);
     }
 
     @Override
     public void setOtherField(Map<String, Object> map) {
         String ownerUserName = UserCacheUtil.getUserName((Long) map.get("ownerUserId"));
-        map.put("ownerUserName",ownerUserName);
+        map.put("ownerUserName", ownerUserName);
         String createUserName = UserCacheUtil.getUserName((Long) map.get("createUserId"));
-        map.put("createUserName",createUserName);
+        map.put("createUserName", createUserName);
     }
 
 
@@ -334,7 +335,7 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
         for (Integer leadsId : leadsIds) {
             CrmLeads crmLeads = getById(leadsId);
             BaseUtil.getRedis().del(CrmCacheKey.CRM_BACKLOG_NUM_CACHE_KEY + crmLeads.getOwnerUserId().toString());
-            actionRecordUtil.addConversionRecord(leadsId,CrmTypeEnum.LEADS,newOwnerUserId,crmLeads.getLeadsName());
+            actionRecordUtil.addConversionRecord(leadsId, CrmTypeEnum.LEADS, newOwnerUserId, crmLeads.getLeadsName());
         }
         update(wrapper);
         BaseUtil.getRedis().del(CrmCacheKey.CRM_BACKLOG_NUM_CACHE_KEY + newOwnerUserId.toString());
@@ -349,7 +350,6 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
     }
 
 
-
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void transfer(List<Integer> leadsIds) {
@@ -357,7 +357,7 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
         Map<Integer, CrmModelSaveBO> crmModelSaveBoMap = new HashMap<>(8);
         for (Integer leadsId : leadsIds) {
             CrmModel leadsMap = queryById(leadsId);
-            CrmLeads crmLeads = BeanUtil.copyProperties(leadsMap,CrmLeads.class);
+            CrmLeads crmLeads = BeanUtil.copyProperties(leadsMap, CrmLeads.class);
             if (crmLeads.getIsTransform() == 1) {
                 throw new CrmException(CrmCodeEnum.CRM_LEADS_TRANSFER_ERROR);
             }
@@ -450,7 +450,7 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
             crmModelSaveBO.setEntity(BeanUtil.beanToMap(crmCustomer));
             List<CrmModelFiledVO> collect = customerDataList.stream().map(field -> BeanUtil.copyProperties(field, CrmModelFiledVO.class)).collect(Collectors.toList());
             crmModelSaveBO.setField(collect);
-            crmModelSaveBoMap.put(customerId,crmModelSaveBO);
+            crmModelSaveBoMap.put(customerId, crmModelSaveBO);
 
             actionRecordUtil.addConversionCustomerRecord(crmCustomer.getCustomerId(), CrmTypeEnum.CUSTOMER, crmCustomer.getCustomerName());
             lambdaUpdate().set(CrmLeads::getIsTransform, 1).set(CrmLeads::getUpdateTime, new Date()).set(CrmLeads::getCustomerId, crmCustomer.getCustomerId())
@@ -492,18 +492,18 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
         for (int i = 0; i < leadsIds.size(); i++) {
             Integer leadsId = leadsIds.get(i);
             Integer customerId = customerIds.get(i);
-            UpdateRequest updateRequest = new UpdateRequest(CrmTypeEnum.LEADS.getIndex(),"_doc",leadsId.toString());
-            Map<String,Object> map = new HashMap<>();
-            map.put("isTransform",1);
-            map.put("updateTime",DateUtil.formatDateTime(new Date()));
-            map.put("customerId",customerId);
+            UpdateRequest updateRequest = new UpdateRequest(CrmTypeEnum.LEADS.getIndex(), "_doc", leadsId.toString());
+            Map<String, Object> map = new HashMap<>();
+            map.put("isTransform", 1);
+            map.put("updateTime", DateUtil.formatDateTime(new Date()));
+            map.put("customerId", customerId);
             updateRequest.doc(map);
             try {
                 elasticsearchRestTemplate.getClient().update(updateRequest, RequestOptions.DEFAULT);
-            }catch (IOException e){
+            } catch (IOException e) {
                 log.error("es 更新异常!");
             }
-            customerService.savePage(crmModelSaveBoMap.get(customerId), customerId,false);
+            customerService.savePage(crmModelSaveBoMap.get(customerId), customerId, false);
         }
 
         elasticsearchRestTemplate.refresh(getIndex());
@@ -535,21 +535,23 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
         List<CrmModelFiledVO> crmModelFiledList = queryField(null);
         int k = 0;
         for (int i = 0; i < crmModelFiledList.size(); i++) {
-            if("leadsName".equals(crmModelFiledList.get(i).getFieldName())){
-                k=i;break;
+            if ("leadsName".equals(crmModelFiledList.get(i).getFieldName())) {
+                k = i;
+                break;
             }
         }
-        crmModelFiledList.add(k+1,new CrmModelFiledVO("ownerUserId",FieldEnum.TEXT,"负责人",1).setIsNull(1));
+        crmModelFiledList.add(k + 1, new CrmModelFiledVO("ownerUserId", FieldEnum.TEXT, "负责人", 1).setIsNull(1));
         ExcelParseUtil.importExcel(new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "线索";
             }
-        }, crmModelFiledList, response,"crm");
+        }, crmModelFiledList, response, "crm");
     }
 
     /**
@@ -560,20 +562,21 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
      */
     @Override
     public void exportExcel(HttpServletResponse response, CrmSearchBO search) {
-        List<Map<String, Object>> dataList = queryList(search,true).getList();
+        List<Map<String, Object>> dataList = queryList(search, true).getList();
         List<CrmFieldSortVO> headList = crmFieldService.queryListHead(getLabel().getType());
         ExcelParseUtil.exportExcel(dataList, new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
                 for (String fieldName : headMap.keySet()) {
-                    record.put(fieldName,ActionRecordUtil.parseValue(record.get(fieldName),headMap.get(fieldName),false));
+                    record.put(fieldName, ActionRecordUtil.parseValue(record.get(fieldName), headMap.get(fieldName), false));
                 }
             }
+
             @Override
             public String getExcelName() {
                 return "线索";
             }
-        },headList,response);
+        }, headList, response);
     }
 
     /**
@@ -599,7 +602,7 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
 
     @Override
     public List<CrmModelFiledVO> information(Integer leadsId) {
-        return queryField(leadsId,true);
+        return queryField(leadsId, true);
     }
 
     /**
@@ -676,20 +679,20 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
         Integer leadsId = updateInformationBO.getId();
         updateInformationBO.getList().forEach(record -> {
             CrmLeads oldLeads = getById(updateInformationBO.getId());
-            uniqueFieldIsAbnormal(record.getString("name"),record.getInteger("fieldId"),record.getString("value"),batchId);
+            uniqueFieldIsAbnormal(record.getString("name"), record.getInteger("fieldId"), record.getString("value"), batchId);
             Map<String, Object> oldLeadsMap = BeanUtil.beanToMap(oldLeads);
-            if (record.getInteger("fieldType") == 1){
-                Map<String,Object> crmLeadsMap = new HashMap<>(oldLeadsMap);
-                crmLeadsMap.put(record.getString("fieldName"),record.get("value"));
+            if (record.getInteger("fieldType") == 1) {
+                Map<String, Object> crmLeadsMap = new HashMap<>(oldLeadsMap);
+                crmLeadsMap.put(record.getString("fieldName"), record.get("value"));
                 CrmLeads crmLeads = BeanUtil.mapToBean(crmLeadsMap, CrmLeads.class, true);
-                actionRecordUtil.updateRecord(oldLeadsMap, crmLeadsMap, CrmTypeEnum.LEADS,crmLeads.getLeadsName(),crmLeads.getLeadsId());
-                update().set(StrUtil.toUnderlineCase(record.getString("fieldName")), record.get("value")).eq("leads_id",updateInformationBO.getId()).update();
-            }else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2){
-                CrmLeadsData leadsData = crmLeadsDataService.lambdaQuery().select(CrmLeadsData::getValue,CrmLeadsData::getId).eq(CrmLeadsData::getFieldId, record.getInteger("fieldId"))
+                actionRecordUtil.updateRecord(oldLeadsMap, crmLeadsMap, CrmTypeEnum.LEADS, crmLeads.getLeadsName(), crmLeads.getLeadsId());
+                update().set(StrUtil.toUnderlineCase(record.getString("fieldName")), record.get("value")).eq("leads_id", updateInformationBO.getId()).update();
+            } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
+                CrmLeadsData leadsData = crmLeadsDataService.lambdaQuery().select(CrmLeadsData::getValue, CrmLeadsData::getId).eq(CrmLeadsData::getFieldId, record.getInteger("fieldId"))
                         .eq(CrmLeadsData::getBatchId, batchId).one();
                 String value = leadsData != null ? leadsData.getValue() : null;
-                actionRecordUtil.publicContentRecord(CrmTypeEnum.LEADS, BehaviorEnum.UPDATE,leadsId,oldLeads.getLeadsName(),record,value);
-                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"),record.get("value"),record.getString("value"));
+                actionRecordUtil.publicContentRecord(CrmTypeEnum.LEADS, BehaviorEnum.UPDATE, leadsId, oldLeads.getLeadsName(), record, value);
+                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"), record.get("value"), record.getString("value"));
                 CrmLeadsData crmLeadsData = new CrmLeadsData();
                 crmLeadsData.setId(leadsData != null ? leadsData.getId() : null);
                 crmLeadsData.setFieldId(record.getInteger("fieldId"));
@@ -700,9 +703,9 @@ public class CrmLeadsServiceImpl extends BaseServiceImpl<CrmLeadsMapper, CrmLead
                 crmLeadsDataService.saveOrUpdate(crmLeadsData);
 
             }
-            updateField(record,leadsId);
+            updateField(record, leadsId);
         });
-        this.lambdaUpdate().set(CrmLeads::getUpdateTime,new Date()).eq(CrmLeads::getLeadsId,leadsId).update();
+        this.lambdaUpdate().set(CrmLeads::getUpdateTime, new Date()).eq(CrmLeads::getLeadsId, leadsId).update();
     }
 
     @Override

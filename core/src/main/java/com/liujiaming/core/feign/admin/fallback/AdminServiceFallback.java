@@ -5,7 +5,6 @@ import com.liujiaming.core.common.R;
 import com.liujiaming.core.common.Result;
 import com.liujiaming.core.entity.UserInfo;
 import com.liujiaming.core.feign.admin.entity.*;
-import com.liujiaming.core.feign.admin.entity.*;
 import com.liujiaming.core.feign.admin.service.AdminService;
 import feign.hystrix.FallbackFactory;
 import lombok.extern.slf4j.Slf4j;
@@ -14,6 +13,7 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+
 @Component
 @Slf4j
 public class AdminServiceFallback implements FallbackFactory<AdminService> {
@@ -23,25 +23,25 @@ public class AdminServiceFallback implements FallbackFactory<AdminService> {
             @Override
             public Result<UserInfo> getUserInfo(Long userId) {
                 log.error(cause.getMessage());
-                return R.error(503,"获取用户信息失败");
+                return R.error(503, "获取用户信息失败");
             }
 
             @Override
             public Result<String> queryDeptName(Integer deptId) {
                 log.error(cause.getMessage());
-                return R.error(503,"获取部门信息失败");
+                return R.error(503, "获取部门信息失败");
             }
 
             @Override
             public Result<List<Integer>> queryChildDeptId(Integer deptId) {
                 log.error(cause.getMessage());
-                return R.error(503,"查询子部门信息失败");
+                return R.error(503, "查询子部门信息失败");
             }
 
             @Override
             public Result<List<Long>> queryChildUserId(Long userId) {
                 log.error(cause.getMessage());
-                return R.error(503,"查询子部门信息失败");
+                return R.error(503, "查询子部门信息失败");
             }
 
             @Override

@@ -40,7 +40,6 @@
     </select>
 
 
-
     <select id="sellFunnelBusinessList" resultType="java.lang.String">
         SELECT ccb.business_id as businessId
         FROM xiaomingcloud_crm_business as ccb
@@ -51,8 +50,8 @@
         </if>
         and ccb.status_id = #{statusId}
         and ccb.is_end = 0
-        and  ccb.owner_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        and ccb.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime}
@@ -240,7 +239,6 @@
     </select>
 
 
-
     <select id="unContactCustomerCount" resultType="java.lang.Integer">
         SELECT COUNT(*)
         FROM xiaomingcloud_crm_customer a
@@ -259,7 +257,6 @@
             </otherwise>
         </choose>
     </select>
-
 
 
     <select id="salesTrend" resultType="java.util.HashMap">
@@ -309,7 +306,8 @@
             <otherwise>
                 return_time
             </otherwise>
-        </choose>,
+        </choose>
+        ,
         #{time.sqlDateFormat}
         ) = #{time.beginTime}
         <choose>
@@ -324,9 +322,6 @@
             </otherwise>
         </choose>
     </select>
-
-
-
 
 
     <select id="dataInfoCustomer" resultType="java.util.HashMap">
@@ -356,8 +351,6 @@
             </otherwise>
         </choose>
     </select>
-
-
 
 
     <select id="dataInfoCustomerPoolNum" resultType="java.lang.Integer">
@@ -449,7 +442,6 @@
             WHERE 1 = 0
         </if>
     </select>
-
 
 
     <select id="dataInfoContract" resultType="java.util.HashMap">
@@ -618,7 +610,6 @@
     </select>
 
 
-
     <select id="queryPerformance" resultType="com.alibaba.fastjson.JSONObject">
         SELECT
         <if test="queryItem">
@@ -671,7 +662,8 @@
             <when test="label == 2">
                 return_time
             </when>
-        </choose>,
+        </choose>
+        ,
         #{sqlDateFormat}
         )
         <choose>
@@ -711,31 +703,32 @@
                 AND to_days(NOW()) - TO_DAYS(create_time) = 1
             </when>
             <when test="data.type == 3">
-                AND   YEARWEEK(date_format(create_time,'%Y-%m-%d')) = YEARWEEK(now())
+                AND YEARWEEK(date_format(create_time,'%Y-%m-%d')) = YEARWEEK(now())
             </when>
             <when test="data.type == 4">
-                AND  YEARWEEK(date_format(create_time,'%Y-%m-%d')) = YEARWEEK(now()) -1
+                AND YEARWEEK(date_format(create_time,'%Y-%m-%d')) = YEARWEEK(now()) -1
             </when>
             <when test="data.type == 5">
-                AND  date_format(create_time,'%Y-%m')=date_format(now(),'%Y-%m')
+                AND date_format(create_time,'%Y-%m')=date_format(now(),'%Y-%m')
             </when>
             <when test="data.type == 6">
-                AND  date_format(create_time,'%Y-%m')=date_format(DATE_SUB(curdate(), INTERVAL 1 MONTH),'%Y-%m')
+                AND date_format(create_time,'%Y-%m')=date_format(DATE_SUB(curdate(), INTERVAL 1 MONTH),'%Y-%m')
             </when>
             <when test="data.type == 7">
-                AND  QUARTER(create_time)=QUARTER(now())
+                AND QUARTER(create_time)=QUARTER(now())
             </when>
             <when test="data.type == 8">
-                AND  QUARTER(create_time)=QUARTER(DATE_SUB(now(),interval 1 QUARTER))
+                AND QUARTER(create_time)=QUARTER(DATE_SUB(now(),interval 1 QUARTER))
             </when>
             <when test="data.type == 9">
-                AND   YEAR(create_time)=YEAR(NOW())
+                AND YEAR(create_time)=YEAR(NOW())
             </when>
             <when test="data.type == 10">
-                AND  YEAR(create_time)=YEAR(date_sub(now(),interval 1 year))
+                AND YEAR(create_time)=YEAR(date_sub(now(),interval 1 year))
             </when>
             <when test="data.type == 11">
-                AND  TO_DAYS(create_time) >= TO_DAYS(#{data.startTime}) and  TO_DAYS(create_time) &lt;= TO_DAYS(#{data.endTime})
+                AND TO_DAYS(create_time) >= TO_DAYS(#{data.startTime}) and TO_DAYS(create_time) &lt;=
+                TO_DAYS(#{data.endTime})
             </when>
         </choose>
         group by activity_type

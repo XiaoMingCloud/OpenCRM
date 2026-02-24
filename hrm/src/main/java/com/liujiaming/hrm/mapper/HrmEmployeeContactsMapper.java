@@ -9,11 +9,11 @@ import org.apache.ibatis.annotations.Param;
  * 员工联系人 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmEmployeeContactsMapper extends BaseMapper<HrmEmployeeContacts> {
 
-    Integer verifyUnique(@Param("fieldName") String fieldName,@Param("value") String value,@Param("contactsId") Integer contactsId);
+    Integer verifyUnique(@Param("fieldName") String fieldName, @Param("value") String value, @Param("contactsId") Integer contactsId);
 
 }

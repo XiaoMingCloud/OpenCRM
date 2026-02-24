@@ -10,7 +10,6 @@ import com.liujiaming.core.servlet.BaseService;
 import com.liujiaming.core.servlet.upload.FileEntity;
 import com.liujiaming.crm.common.CrmModel;
 import com.liujiaming.crm.entity.BO.*;
-import com.liujiaming.crm.entity.BO.*;
 import com.liujiaming.crm.entity.PO.CrmContract;
 import com.liujiaming.crm.entity.PO.CrmReceivablesPlan;
 import com.liujiaming.crm.entity.VO.CrmInfoNumVO;
@@ -37,7 +36,9 @@ public interface ICrmContractService extends BaseService<CrmContract> {
      * @return data
      */
     public List<CrmModelFiledVO> queryField(Integer id);
+
     public List<List<CrmModelFiledVO>> queryFormPositionField(Integer id);
+
     /**
      * 查询所有数据
      *
@@ -71,7 +72,7 @@ public interface ICrmContractService extends BaseService<CrmContract> {
     /**
      * 修改合同负责人
      *
-     * @param changOwnerUserBO       data
+     * @param changOwnerUserBO data
      */
     public void changeOwnerUser(CrmChangeOwnerUserBO changOwnerUserBO);
 
@@ -85,6 +86,7 @@ public interface ICrmContractService extends BaseService<CrmContract> {
 
     /**
      * 查询详情信息
+     *
      * @param contractId 合同ID
      * @return data
      */
@@ -92,6 +94,7 @@ public interface ICrmContractService extends BaseService<CrmContract> {
 
     /**
      * 查询产品通过合同ID
+     *
      * @param crmRelationPageBO 合同ID
      * @return data
      */
@@ -107,6 +110,7 @@ public interface ICrmContractService extends BaseService<CrmContract> {
 
     /**
      * 查询文件列表
+     *
      * @param contractId id
      * @return file
      */
@@ -114,6 +118,7 @@ public interface ICrmContractService extends BaseService<CrmContract> {
 
     /**
      * 查询回款计划通过合同ID
+     *
      * @param crmRelationPageBO 合同ID
      * @return data
      */
@@ -137,12 +142,13 @@ public interface ICrmContractService extends BaseService<CrmContract> {
 
     List<String> receiveContract(CrmEventBO crmEventBO);
 
-    BasePage<Map<String,Object>> eventContractPageList(QueryEventCrmPageBO eventCrmPageBO);
+    BasePage<Map<String, Object>> eventContractPageList(QueryEventCrmPageBO eventCrmPageBO);
 
     /**
      * 根据产品ID查询合同
+     *
      * @param biParams 参数
      * @return data
      */
-    public BasePage<Map<String,Object>> queryListByProductId(BiParams biParams);
+    public BasePage<Map<String, Object>> queryListByProductId(BiParams biParams);
 }

@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmAchievementAppraisalEvaluators;
  * 考核结果评定人 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmAchievementAppraisalEvaluatorsService extends BaseService<HrmAchievementAppraisalEvaluators> {

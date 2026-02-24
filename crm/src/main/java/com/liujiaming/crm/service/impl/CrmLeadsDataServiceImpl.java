@@ -56,7 +56,7 @@ public class CrmLeadsDataServiceImpl extends BaseServiceImpl<CrmLeadsDataMapper,
         Date date = new Date();
         for (CrmModelFiledVO obj : array) {
             CrmLeadsData leadsData = BeanUtil.copyProperties(obj, CrmLeadsData.class);
-            leadsData.setValue(fieldService.convertObjectValueToString(obj.getType(),obj.getValue(),leadsData.getValue()));
+            leadsData.setValue(fieldService.convertObjectValueToString(obj.getType(), obj.getValue(), leadsData.getValue()));
             leadsData.setName(obj.getFieldName());
             leadsData.setCreateTime(date);
             leadsData.setBatchId(batchId);
@@ -73,7 +73,7 @@ public class CrmLeadsDataServiceImpl extends BaseServiceImpl<CrmLeadsDataMapper,
     @Override
     public void deleteByBatchId(List<String> batchId) {
         LambdaQueryWrapper<CrmLeadsData> wrapper = new LambdaQueryWrapper<>();
-        wrapper.in(CrmLeadsData::getBatchId,batchId);
+        wrapper.in(CrmLeadsData::getBatchId, batchId);
         remove(wrapper);
     }
 

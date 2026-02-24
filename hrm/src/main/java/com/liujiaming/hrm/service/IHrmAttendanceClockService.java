@@ -25,12 +25,14 @@ public interface IHrmAttendanceClockService extends BaseService<HrmAttendanceClo
 
     /**
      * 添加活修改打卡
+     *
      * @param attendanceClock
      */
     void addOrUpdate(HrmAttendanceClock attendanceClock);
 
     /**
      * 查询打卡列表
+     *
      * @param attendancePageBO
      * @return
      */
@@ -38,6 +40,7 @@ public interface IHrmAttendanceClockService extends BaseService<HrmAttendanceClo
 
     /**
      * 根据时间和员工id查询打卡记录
+     *
      * @param time
      * @param employeeIds
      * @return
@@ -46,6 +49,7 @@ public interface IHrmAttendanceClockService extends BaseService<HrmAttendanceClo
 
     /**
      * 查询打卡时间列表
+     *
      * @param queryNotesStatusBO
      * @param employeeIds
      * @return
@@ -54,6 +58,7 @@ public interface IHrmAttendanceClockService extends BaseService<HrmAttendanceClo
 
     /**
      * 查询自己打卡列表(手机端使用)
+     *
      * @param pageEntity
      * @return
      */

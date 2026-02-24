@@ -12,7 +12,9 @@
     </select>
 
     <select id="test" resultType="java.lang.String">
-        SELECT xiaomingcloud_admin_auth.auth_name FROM xiaomingcloud_admin_auth WHERE xiaomingcloud_admin_auth.id = #{i}
+        SELECT xiaomingcloud_admin_auth.auth_name
+        FROM xiaomingcloud_admin_auth
+        WHERE xiaomingcloud_admin_auth.id = #{i}
     </select>
 
 </mapper>

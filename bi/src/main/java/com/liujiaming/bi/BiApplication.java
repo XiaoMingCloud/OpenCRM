@@ -18,12 +18,12 @@ import org.springframework.context.annotation.ComponentScan;
 @EnableFeignClients(basePackageClasses = {CoreApplication.class, BiApplication.class})
 @ComponentScan(basePackageClasses = {CoreApplication.class, BiApplication.class})
 @MapperScan(basePackages = "com.liujiaming.bi.mapper")
-@EnableMethodCache(basePackages = "com.liujiaming.bi",order = -9999)
+@EnableMethodCache(basePackages = "com.liujiaming.bi", order = -9999)
 @EnableCreateCacheAnnotation
 public class BiApplication {
-	public static void main(String[] args) {
-		System.setProperty("javax.xml.accessExternalSchema","all");
-		System.setProperty("javax.xml.accessExternalDTD","all");
-		SpringApplication.run(BiApplication.class, args);
-	}
+    public static void main(String[] args) {
+        System.setProperty("javax.xml.accessExternalSchema", "all");
+        System.setProperty("javax.xml.accessExternalDTD", "all");
+        SpringApplication.run(BiApplication.class, args);
+    }
 }

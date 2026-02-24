@@ -56,7 +56,7 @@ public class CrmProductDataServiceImpl extends BaseServiceImpl<CrmProductDataMap
         Date date = new Date();
         for (CrmModelFiledVO obj : array) {
             CrmProductData productData = BeanUtil.copyProperties(obj, CrmProductData.class);
-            productData.setValue(fieldService.convertObjectValueToString(obj.getType(),obj.getValue(),productData.getValue()));
+            productData.setValue(fieldService.convertObjectValueToString(obj.getType(), obj.getValue(), productData.getValue()));
             productData.setName(obj.getFieldName());
             productData.setCreateTime(date);
             productData.setBatchId(batchId);
@@ -72,7 +72,7 @@ public class CrmProductDataServiceImpl extends BaseServiceImpl<CrmProductDataMap
      */
     @Override
     public void deleteByBatchId(List<String> batchId) {
-        lambdaUpdate().in(CrmProductData::getBatchId,batchId).remove();
+        lambdaUpdate().in(CrmProductData::getBatchId, batchId).remove();
     }
 
 }

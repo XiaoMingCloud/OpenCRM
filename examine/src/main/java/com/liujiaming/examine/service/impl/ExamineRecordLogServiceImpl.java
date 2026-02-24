@@ -46,25 +46,25 @@ public class ExamineRecordLogServiceImpl extends BaseServiceImpl<ExamineRecordLo
      * @return num
      */
     @Override
-    public ExamineRecordLog queryNextExamineRecordLog(String batchId, Integer sort,Integer logId) {
+    public ExamineRecordLog queryNextExamineRecordLog(String batchId, Integer sort, Integer logId) {
         LambdaQueryChainWrapper<ExamineRecordLog> queryChainWrapper = lambdaQuery().eq(ExamineRecordLog::getBatchId, batchId);
         /*
          查询待审核或者审核中的
          */
-        queryChainWrapper.in(ExamineRecordLog::getExamineStatus, ExamineStatusEnum.UNDERWAY.getStatus(),ExamineStatusEnum.AWAIT.getStatus());
+        queryChainWrapper.in(ExamineRecordLog::getExamineStatus, ExamineStatusEnum.UNDERWAY.getStatus(), ExamineStatusEnum.AWAIT.getStatus());
         if (sort != null) {
             queryChainWrapper.gt(ExamineRecordLog::getSort, sort);
         }
         //排除自身
-        queryChainWrapper.ne(ExamineRecordLog::getLogId,logId);
+        queryChainWrapper.ne(ExamineRecordLog::getLogId, logId);
         return queryChainWrapper.last(" limit 1").one();
     }
 
     @Override
     public ExamineRecordLog queryExamineLogById(Integer examineLogId) {
         LambdaQueryWrapper<ExamineRecordLog> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-        lambdaQueryWrapper.eq(ExamineRecordLog::getLogId,examineLogId);
-        lambdaQueryWrapper.in(ExamineRecordLog::getExamineStatus, ExamineStatusEnum.UNDERWAY.getStatus(),ExamineStatusEnum.AWAIT.getStatus());
+        lambdaQueryWrapper.eq(ExamineRecordLog::getLogId, examineLogId);
+        lambdaQueryWrapper.in(ExamineRecordLog::getExamineStatus, ExamineStatusEnum.UNDERWAY.getStatus(), ExamineStatusEnum.AWAIT.getStatus());
         return this.getOne(lambdaQueryWrapper);
     }
 
@@ -73,11 +73,11 @@ public class ExamineRecordLogServiceImpl extends BaseServiceImpl<ExamineRecordLo
         List<ExamineRecordLogVO> examineRecordLogVoS = new ArrayList<>();
 
         LambdaQueryWrapper<ExamineRecordLog> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-        lambdaQueryWrapper.eq(ExamineRecordLog::getRecordId,recordId);
+        lambdaQueryWrapper.eq(ExamineRecordLog::getRecordId, recordId);
         //查询有效审批历史数据
         List<Integer> statusList = ListUtil.toList(ExamineStatusEnum.AWAIT.getStatus(),
-                ExamineStatusEnum.UN_SUBMITTED.getStatus(),ExamineStatusEnum.INVALID.getStatus());
-        lambdaQueryWrapper.notIn(ExamineRecordLog::getExamineStatus,statusList);
+                ExamineStatusEnum.UN_SUBMITTED.getStatus(), ExamineStatusEnum.INVALID.getStatus());
+        lambdaQueryWrapper.notIn(ExamineRecordLog::getExamineStatus, statusList);
         lambdaQueryWrapper.orderByAsc(ExamineRecordLog::getCreateTime);
         List<ExamineRecordLog> examineRecordLogs = this.list(lambdaQueryWrapper);
         //缓存人员名称 减少查询
@@ -101,10 +101,10 @@ public class ExamineRecordLogServiceImpl extends BaseServiceImpl<ExamineRecordLo
                 recordLogVO.setExamineTime(examineRecordLogV0.getCreateTime());
             } else {
                 Long examineUserId;
-                if (ExamineStatusEnum.RECHECK.getStatus().equals(examineRecordLog.getExamineStatus())){
+                if (ExamineStatusEnum.RECHECK.getStatus().equals(examineRecordLog.getExamineStatus())) {
                     //针对撤回 将审批人置为创建人(只有创建人有撤回权限)
                     examineUserId = examineRecordLog.getCreateUserId();
-                }else {
+                } else {
                     examineUserId = examineRecordLog.getExamineUserId();
                 }
                 if (map.containsKey(examineUserId)) {
@@ -117,7 +117,7 @@ public class ExamineRecordLogServiceImpl extends BaseServiceImpl<ExamineRecordLo
                 examineRecordLogVoS.add(examineRecordLogV0);
             }
         }
-        examineRecordLogVoS.add(0,recordLogVO);
+        examineRecordLogVoS.add(0, recordLogVO);
         return examineRecordLogVoS;
     }
 }

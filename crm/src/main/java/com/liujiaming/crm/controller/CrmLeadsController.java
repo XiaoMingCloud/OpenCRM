@@ -21,10 +21,6 @@ import com.liujiaming.crm.entity.VO.CrmInfoNumVO;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.service.CrmUploadExcelService;
 import com.liujiaming.crm.service.ICrmLeadsService;
-import com.liujiaming.crm.entity.BO.*;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -41,8 +37,8 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/crmLeads")
-@Api(tags = "线索模块接口")
-@SysLog(subModel = SubModelType.CRM_LEADS,logClass = CrmLeadsLog.class)
+/** 线索模块接口 **/
+@SysLog(subModel = SubModelType.CRM_LEADS, logClass = CrmLeadsLog.class)
 public class CrmLeadsController {
 
     @Autowired
@@ -52,11 +48,11 @@ public class CrmLeadsController {
     private CrmUploadExcelService uploadExcelService;
 
     @PostMapping("/queryById/{leadsId}")
-    @ApiOperation("根据ID查询")
-    public Result<CrmModel> queryById(@PathVariable("leadsId") @ApiParam(name = "id", value = "id") Integer leadsId) {
-        Integer number = crmLeadsService.lambdaQuery().eq(CrmLeads::getLeadsId,leadsId).count();
-        if (number == 0){
-            throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED,"线索");
+    /** 根据ID查询 **/
+    public Result<CrmModel> queryById(@PathVariable("leadsId")  Integer leadsId) {
+        Integer number = crmLeadsService.lambdaQuery().eq(CrmLeads::getLeadsId, leadsId).count();
+        if (number == 0) {
+            throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED, "线索");
         }
         CrmModel model = crmLeadsService.queryById(leadsId);
         return R.ok(model);
@@ -70,39 +66,39 @@ public class CrmLeadsController {
     }
 
     @PostMapping("/deleteByIds")
-    @ApiOperation("根据ID删除数据")
+    /** 根据ID删除数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds(@ApiParam(name = "ids", value = "id列表") @RequestBody List<Integer> ids) {
+    public Result deleteByIds( @RequestBody List<Integer> ids) {
         crmLeadsService.deleteByIds(ids);
         return R.ok();
     }
 
     @PostMapping("/transfer")
-    @ApiOperation("线索转客户功能")
+    /** 线索转客户功能 **/
     @SysLogHandler(behavior = BehaviorEnum.TRANSFER)
-    public Result transfer(@ApiParam(name = "ids", value = "id列表") @RequestBody List<Integer> ids) {
+    public Result transfer( @RequestBody List<Integer> ids) {
         crmLeadsService.transfer(ids);
         return R.ok();
     }
 
     @PostMapping("/downloadExcel")
-    @ApiOperation("下载导入模板")
+    /** 下载导入模板 **/
     public void downloadExcel(HttpServletResponse response) throws IOException {
         crmLeadsService.downloadExcel(response);
     }
 
     @PostMapping("/allExportExcel")
-    @ApiOperation("全部导出")
-    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT,object = "线索导出",detail = "全部导出")
+    /** 全部导出 **/
+    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "线索导出", detail = "全部导出")
     public void allExportExcel(@RequestBody CrmSearchBO search, HttpServletResponse response) {
         search.setPageType(0);
         crmLeadsService.exportExcel(response, search);
     }
 
     @PostMapping("/batchExportExcel")
-    @ApiOperation("选中导出")
-    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT,object = "线索导出",detail = "选中导出")
-    public void batchExportExcel(@RequestBody @ApiParam(name = "ids", value = "id列表") List<Integer> ids, HttpServletResponse response) {
+    /** 选中导出 **/
+    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "线索导出", detail = "选中导出")
+    public void batchExportExcel(@RequestBody  List<Integer> ids, HttpServletResponse response) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.LEADS.getType());
@@ -116,7 +112,7 @@ public class CrmLeadsController {
     }
 
     @PostMapping("/queryPageList")
-    @ApiOperation("查询列表页数据")
+    /** 查询列表页数据 **/
     public Result<BasePage<Map<String, Object>>> queryPageList(@RequestBody CrmSearchBO search) {
         search.setPageType(1);
         BasePage<Map<String, Object>> mapBasePage = crmLeadsService.queryPageList(search);
@@ -124,7 +120,7 @@ public class CrmLeadsController {
     }
 
     @PostMapping("/changeOwnerUser")
-    @ApiOperation("修改线索负责人")
+    /** 修改线索负责人 **/
     @SysLogHandler(behavior = BehaviorEnum.CHANGE_OWNER)
     public Result changeOwnerUser(@RequestBody CrmChangeOwnerUserBO crmChangeOwnerUserBO) {
         crmLeadsService.changeOwnerUser(crmChangeOwnerUserBO.getIds(), crmChangeOwnerUserBO.getOwnerUserId());
@@ -132,20 +128,20 @@ public class CrmLeadsController {
     }
 
 
-      //todo 搞明白这里
+    //todo 搞明白这里
     @PostMapping("/field")
-    @ApiOperation("查询新增线索所需字段")
-    public Result<List> queryLeadsField(@RequestParam(value = "type",required = false) String type) {
-        if (StrUtil.isNotEmpty(type)){
+    /** 查询新增线索所需字段 **/
+    public Result<List> queryLeadsField(@RequestParam(value = "type", required = false) String type) {
+        if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmLeadsService.queryField(null));
         }
         return R.ok(crmLeadsService.queryFormPositionField(null));
     }
 
     @PostMapping("/field/{id}")
-    @ApiOperation("查询修改数据所需信息")
-    public Result<List> queryField(@PathVariable("id") @ApiParam(name = "id", value = "id") Integer id,
-                                   @RequestParam(value = "type",required = false) String type) {
+    /** 查询修改数据所需信息 **/
+    public Result<List> queryField(@PathVariable("id")  Integer id,
+                                   @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmLeadsService.queryField(id));
         }
@@ -153,52 +149,52 @@ public class CrmLeadsController {
     }
 
     @PostMapping("/add")
-    @ApiOperation("保存数据")
-    @SysLogHandler(behavior = BehaviorEnum.SAVE,object = "#crmModel.entity[leadsName]",detail = "'新增了线索:' + #crmModel.entity[leadsName]")
+    /** 保存数据 **/
+    @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "#crmModel.entity[leadsName]", detail = "'新增了线索:' + #crmModel.entity[leadsName]")
     public Result add(@RequestBody CrmModelSaveBO crmModel) {
-        crmLeadsService.addOrUpdate(crmModel,false);
+        crmLeadsService.addOrUpdate(crmModel, false);
         return R.ok();
     }
 
     @PostMapping("/update")
-    @ApiOperation("修改数据")
+    /** 修改数据 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result update(@RequestBody CrmModelSaveBO crmModel) {
-        crmLeadsService.addOrUpdate(crmModel,false);
+        crmLeadsService.addOrUpdate(crmModel, false);
         return R.ok();
     }
 
     @PostMapping("/queryFileList")
-    @ApiOperation("查询附件列表")
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 查询附件列表 **/
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
         List<FileEntity> fileEntities = crmLeadsService.queryFileList(id);
         return R.ok(fileEntities);
     }
 
     @PostMapping("/num")
-    @ApiOperation("详情页数量展示")
-    public Result<CrmInfoNumVO> num(@RequestParam("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 详情页数量展示 **/
+    public Result<CrmInfoNumVO> num(@RequestParam("id")  Integer id) {
         CrmInfoNumVO num = crmLeadsService.num(id);
         return R.ok(num);
     }
 
     @PostMapping("/star/{id}")
-    @ApiOperation("线索标星")
-    public Result star(@PathVariable("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 线索标星 **/
+    public Result star(@PathVariable("id")  Integer id) {
         crmLeadsService.star(id);
         return R.ok();
     }
 
     @PostMapping("/information/{id}")
-    @ApiOperation("查询详情页信息")
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 查询详情页信息 **/
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer id) {
         List<CrmModelFiledVO> information = crmLeadsService.information(id);
         return R.ok(information);
     }
 
     @PostMapping("/uploadExcel")
-    @ApiOperation("导入线索")
-    @SysLogHandler(behavior = BehaviorEnum.EXCEL_IMPORT,object = "导入线索",detail = "导入线索")
+    /** 导入线索 **/
+    @SysLogHandler(behavior = BehaviorEnum.EXCEL_IMPORT, object = "导入线索", detail = "导入线索")
     public Result<Long> uploadExcel(@RequestParam("file") MultipartFile file, @RequestParam("repeatHandling") Integer repeatHandling) {
         UploadExcelBO uploadExcelBO = new UploadExcelBO();
         uploadExcelBO.setUserInfo(UserUtil.getUser());
@@ -210,7 +206,7 @@ public class CrmLeadsController {
     }
 
     @PostMapping("/updateInformation")
-    @ApiOperation("基本信息保存修改")
+    /** 基本信息保存修改 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result updateInformation(@RequestBody CrmUpdateInformationBO updateInformationBO) {
         crmLeadsService.updateInformation(updateInformationBO);

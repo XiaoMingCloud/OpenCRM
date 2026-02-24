@@ -1,7 +1,6 @@
 package com.liujiaming.oa.feign.service;
 
 import com.liujiaming.core.common.Result;
-import com.liujiaming.oa.constart.entity.BO.*;
 import com.liujiaming.oa.constart.entity.BO.OaTaskListBO;
 import com.liujiaming.oa.constart.entity.BO.WorkTaskLabelBO;
 import com.liujiaming.oa.constart.entity.VO.OaTaskListVO;
@@ -15,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
  * @author liujiaming
  */
 @Component
-@FeignClient(name = "work",fallbackFactory = IOaTaskServiceFallback.class)
+@FeignClient(name = "work", fallbackFactory = IOaTaskServiceFallback.class)
 public interface IOaTaskService {
 
     @PostMapping("/workTask/deleteWorkTaskLabel")

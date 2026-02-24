@@ -20,8 +20,8 @@ public interface CrmExamineMapper extends BaseMapper<CrmExamine> {
 
     BasePage<CrmQueryAllExamineVO> queryExaminePage(BasePage<Object> parse);
 
-    BasePage<JSONObject> myExamine(BasePage<Object> parse, @Param("data") CrmMyExamineBO crmMyExamineBO,@Param("isAdmin") boolean isAdmin,
+    BasePage<JSONObject> myExamine(BasePage<Object> parse, @Param("data") CrmMyExamineBO crmMyExamineBO, @Param("isAdmin") boolean isAdmin,
                                    @Param("userId") Long userId);
 
-    CrmExamine selectCrmExamineByUser(@Param("categoryType") Integer categoryType,@Param("isAdmin") boolean isAdmin, @Param("userId") Long userId, @Param("deptId") Integer deptId);
+    CrmExamine selectCrmExamineByUser(@Param("categoryType") Integer categoryType, @Param("isAdmin") boolean isAdmin, @Param("userId") Long userId, @Param("deptId") Integer deptId);
 }

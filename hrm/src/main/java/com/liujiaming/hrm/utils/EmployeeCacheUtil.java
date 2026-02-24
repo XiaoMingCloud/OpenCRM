@@ -19,23 +19,15 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class EmployeeCacheUtil {
     static EmployeeCacheUtil ME;
-
-    @PostConstruct
-    public void init() {
-        ME = this;
-    }
-
     @CreateCache(name = HrmCacheKey.HRM_EMPLOYEE_USER_CACHE, expire = 3, timeUnit = TimeUnit.DAYS)
     private Cache<Integer, Long> employeeUserIdCache;
-
     @CreateCache(name = HrmCacheKey.HRM_EMPLOYEE_MOBILE_CACHE, expire = 3, timeUnit = TimeUnit.DAYS)
     private Cache<Integer, String> employeeMobileCache;
-
     @Autowired
     private AdminService adminService;
-
     @Autowired
     private IHrmEmployeeService employeeService;
+
     /**
      * 根据员工ID获取系统用户id
      *
@@ -69,10 +61,15 @@ public class EmployeeCacheUtil {
         Integer key = employeeId;
         String mobile = ME.employeeMobileCache.get(key);
         if (mobile == null) {
-            mobile = ME.employeeService.lambdaQuery().select(HrmEmployee::getMobile).eq(HrmEmployee::getEmployeeId,employeeId).one().getMobile();
+            mobile = ME.employeeService.lambdaQuery().select(HrmEmployee::getMobile).eq(HrmEmployee::getEmployeeId, employeeId).one().getMobile();
             ME.employeeMobileCache.put(key, mobile);
         }
         return mobile;
+    }
+
+    @PostConstruct
+    public void init() {
+        ME = this;
     }
 
 

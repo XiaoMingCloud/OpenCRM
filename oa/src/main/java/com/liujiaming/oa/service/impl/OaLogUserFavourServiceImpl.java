@@ -46,7 +46,7 @@ public class OaLogUserFavourServiceImpl extends BaseServiceImpl<OaLogUserFavourM
     @Override
     public List<SimpleUser> queryFavourLogUserList(Integer logId) {
         List<OaLogUserFavour> logUserFavours = lambdaQuery().select(OaLogUserFavour::getUserId).eq(OaLogUserFavour::getLogId, logId).list();
-        if (CollUtil.isNotEmpty(logUserFavours)){
+        if (CollUtil.isNotEmpty(logUserFavours)) {
             List<Long> userIds = logUserFavours.stream().map(OaLogUserFavour::getUserId).collect(Collectors.toList());
             return UserCacheUtil.getSimpleUsers(userIds);
         }
@@ -62,9 +62,9 @@ public class OaLogUserFavourServiceImpl extends BaseServiceImpl<OaLogUserFavourM
     @Override
     public JSONObject userFavourOrCancel(boolean isFavour, Integer logId) {
         if (isFavour) {
-            if (!this.queryUserWhetherFavourLog(logId)){
+            if (!this.queryUserWhetherFavourLog(logId)) {
                 OaLog oaLog = oaLogService.getById(logId);
-                if(oaLog == null){
+                if (oaLog == null) {
                     throw new CrmException(OaCodeEnum.LOG_ALREADY_DELETE);
                 }
                 AdminMessageBO adminMessageBO = new AdminMessageBO();
@@ -80,12 +80,12 @@ public class OaLogUserFavourServiceImpl extends BaseServiceImpl<OaLogUserFavourM
                 oaLogUserFavour.setUserId(UserUtil.getUserId());
                 save(oaLogUserFavour);
             }
-        }else {
-            lambdaUpdate().eq(OaLogUserFavour::getLogId,logId).eq(OaLogUserFavour::getUserId,UserUtil.getUserId()).remove();
+        } else {
+            lambdaUpdate().eq(OaLogUserFavour::getLogId, logId).eq(OaLogUserFavour::getUserId, UserUtil.getUserId()).remove();
         }
         JSONObject object = new JSONObject();
-        object.put("favourUser",oaLogUserFavourService.queryFavourLogUserList(logId));
-        object.put("isFavour",isFavour);
+        object.put("favourUser", oaLogUserFavourService.queryFavourLogUserList(logId));
+        object.put("isFavour", isFavour);
         return object;
     }
 }

@@ -12,8 +12,6 @@ import com.liujiaming.crm.entity.PO.CrmExamine;
 import com.liujiaming.crm.entity.VO.CrmQueryAllExamineVO;
 import com.liujiaming.crm.entity.VO.CrmQueryExamineStepVO;
 import com.liujiaming.crm.service.ICrmExamineService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,7 +25,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/crmExamine")
-@Api(tags = "审批模块")
+/** 审批模块 **/
 public class CrmExamineController {
 
     @Autowired
@@ -35,24 +33,24 @@ public class CrmExamineController {
 
 
     @PostMapping("/saveExamine")
-    @ApiOperation("添加审批流程")
-    public Result saveExamine(@RequestBody CrmSaveExamineBO crmSaveExamineBO){
+    /** 添加审批流程 **/
+    public Result saveExamine(@RequestBody CrmSaveExamineBO crmSaveExamineBO) {
         examineService.saveExamine(crmSaveExamineBO);
         return Result.ok();
     }
 
 
     @PostMapping("/queryAllExamine")
-    @ApiOperation("查询所有未删除审批流程")
-    public Result<BasePage<CrmQueryAllExamineVO>> queryAllExamine(@RequestBody PageEntity pageEntity){
+    /** 查询所有未删除审批流程 **/
+    public Result<BasePage<CrmQueryAllExamineVO>> queryAllExamine(@RequestBody PageEntity pageEntity) {
         BasePage<CrmQueryAllExamineVO> page = examineService.queryAllExamine(pageEntity);
         return Result.ok(page);
     }
 
 
     @PostMapping("/queryExamineById/{examineId}")
-    @ApiOperation("根据id查询审批流程 examineId 审批流程id")
-    public Result<CrmQueryAllExamineVO> queryExamineById(@PathVariable String examineId){
+    /** 根据id查询审批流程 examineId 审批流程id **/
+    public Result<CrmQueryAllExamineVO> queryExamineById(@PathVariable String examineId) {
         CrmQueryAllExamineVO examineVO = examineService.queryExamineById(examineId);
         return Result.ok(examineVO);
     }
@@ -63,8 +61,8 @@ public class CrmExamineController {
      * status 审批状态 1启用 0禁用 2 删除
      */
     @PostMapping("/updateStatus")
-    @ApiOperation("停用或删除审批流程")
-    public Result updateStatus(@RequestBody CrmExamine crmExamine){
+    /** 停用或删除审批流程 **/
+    public Result updateStatus(@RequestBody CrmExamine crmExamine) {
         examineService.updateStatus(crmExamine);
         return Result.ok();
     }
@@ -74,22 +72,22 @@ public class CrmExamineController {
      * categoryType 1 合同 2 回款
      */
     @PostMapping("/queryExamineStep")
-    @ApiOperation("查询当前启用审核流程步骤")
-    public Result<CrmQueryExamineStepVO> queryExamineStep(@RequestBody CrmQueryExamineStepBO queryExamineStepBO){
+    /** 查询当前启用审核流程步骤 **/
+    public Result<CrmQueryExamineStepVO> queryExamineStep(@RequestBody CrmQueryExamineStepBO queryExamineStepBO) {
         CrmQueryExamineStepVO examineStepVO = examineService.queryExamineStep(queryExamineStepBO);
         return Result.ok(examineStepVO);
     }
 
     @PostMapping("/queryExamineStepIsExist")
-    @ApiOperation("查询当前启用审核流程是否存在")
-    public Result<Boolean> queryExamineStepIsExist(@RequestParam("categoryType") Integer categoryType){
+    /** 查询当前启用审核流程是否存在 **/
+    public Result<Boolean> queryExamineStepIsExist(@RequestParam("categoryType") Integer categoryType) {
         Boolean isExist = examineService.queryExamineStepByType(categoryType);
         return Result.ok(isExist);
     }
 
     @PostMapping("/myExamine")
-    @ApiOperation("办公审批列表接口")
-    public Result<BasePage<JSONObject>> myExamine(@RequestBody CrmMyExamineBO crmMyExamineBO){
+    /** 办公审批列表接口 **/
+    public Result<BasePage<JSONObject>> myExamine(@RequestBody CrmMyExamineBO crmMyExamineBO) {
         BasePage<JSONObject> page = examineService.myExamine(crmMyExamineBO);
         return Result.ok(page);
     }

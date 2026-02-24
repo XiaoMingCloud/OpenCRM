@@ -1,10 +1,8 @@
 package com.liujiaming.gateway.service;
 
-import org.springframework.http.HttpCookie;
-import org.springframework.util.MultiValueMap;
-
 /**
  * 统一鉴权service
+ *
  * @author liujiaming
  */
 public interface PermissionService {
@@ -28,6 +26,7 @@ public interface PermissionService {
 
     /**
      * 判断url是否不需要授权
+     *
      * @param url 请求url
      * @return true为不需要授权
      */

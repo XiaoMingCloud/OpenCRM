@@ -80,7 +80,7 @@ public class CrmReceivablesLog {
                 contentList.add(sysLogUtil.updateRecord(oldReceivablesMap, crmReceivablesMap, CrmTypeEnum.RECEIVABLES, crmReceivables.getNumber()));
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
                 String formType = record.getString("formType");
-                if(formType == null){
+                if (formType == null) {
                     return;
                 }
                 String oldFieldValue = crmReceivablesDataService.lambdaQuery().select(CrmReceivablesData::getValue).eq(CrmReceivablesData::getFieldId, record.getInteger("fieldId"))
@@ -98,7 +98,7 @@ public class CrmReceivablesLog {
                 }
                 String oldValue = StrUtil.isEmpty(oldFieldValue) ? "空" : oldFieldValue;
                 String detail = "将" + record.getString("name") + " 由" + oldValue + "修改为" + newValue + "。";
-                contentList.add(new Content(oldReceivables.getNumber(),detail,BehaviorEnum.UPDATE));
+                contentList.add(new Content(oldReceivables.getNumber(), detail, BehaviorEnum.UPDATE));
             }
         });
         return contentList;

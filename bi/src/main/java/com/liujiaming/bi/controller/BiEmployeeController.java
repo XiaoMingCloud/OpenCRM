@@ -5,23 +5,22 @@ import com.liujiaming.bi.service.BiEmployeeService;
 import com.liujiaming.core.common.Result;
 import com.liujiaming.core.feign.crm.entity.BiParams;
 import com.liujiaming.core.utils.ExcelParseUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 员工业绩分析模块
+ */
 @RestController
 @RequestMapping("/biEmployee")
-@Api(tags = "员工业绩分析模块")
 @Slf4j
 public class BiEmployeeController {
 
@@ -29,7 +28,9 @@ public class BiEmployeeController {
     private BiEmployeeService biEmployeeService;
 
 
-    @ApiOperation("合同数量分析")
+    /**
+     * 合同数量分析
+     **/
     @PostMapping("/contractNumStats")
     public Result<List<JSONObject>> contractNumStats(@RequestBody BiParams biParams) {
         biParams.setType("contractNum");
@@ -37,7 +38,9 @@ public class BiEmployeeController {
         return Result.ok(objectList);
     }
 
-    @ApiOperation("合同数量分析导出")
+    /**
+     * 合同数量分析导出
+     **/
     @PostMapping("/contractNumStatsExport")
     public void contractNumStatsExport(@RequestBody BiParams biParams) {
         biParams.setType("contractNum");
@@ -68,6 +71,7 @@ public class BiEmployeeController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "合同数量分析";
@@ -75,7 +79,9 @@ public class BiEmployeeController {
         }, dataList);
     }
 
-    @ApiOperation("合同金额分析")
+    /**
+     * 合同金额分析
+     **/
     @PostMapping("/contractMoneyStats")
     public Result<List<JSONObject>> contractMoneyStats(@RequestBody BiParams biParams) {
         biParams.setType("contractMoney");
@@ -83,7 +89,9 @@ public class BiEmployeeController {
         return Result.ok(objectList);
     }
 
-    @ApiOperation("合同金额分析导出")
+    /**
+     * 合同金额分析导出
+     **/
     @PostMapping("/contractMoneyStatsExport")
     public void contractMoneyStatsExport(@RequestBody BiParams biParams) {
         biParams.setType("contractMoney");
@@ -113,6 +121,7 @@ public class BiEmployeeController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "合同金额分析";
@@ -120,7 +129,9 @@ public class BiEmployeeController {
         }, dataList);
     }
 
-    @ApiOperation("回款金额分析")
+    /**
+     * 回款金额分析
+     **/
     @PostMapping("/receivablesMoneyStats")
     public Result<List<JSONObject>> receivablesMoneyStats(@RequestBody BiParams biParams) {
         biParams.setType("receivables");
@@ -128,7 +139,9 @@ public class BiEmployeeController {
         return Result.ok(objectList);
     }
 
-    @ApiOperation("回款金额分析导出")
+    /**
+     * 回款金额分析导出
+     **/
     @PostMapping("/receivablesMoneyStatsExport")
     public void receivablesMoneyStatsExport(@RequestBody BiParams biParams) {
         biParams.setType("receivables");
@@ -158,6 +171,7 @@ public class BiEmployeeController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "回款金额分析";
@@ -166,14 +180,18 @@ public class BiEmployeeController {
     }
 
 
-    @ApiOperation("合同汇总表")
+    /**
+     * 合同汇总表
+     **/
     @PostMapping("/totalContract")
     public Result<JSONObject> totalContract(@RequestBody BiParams biParams) {
         JSONObject jsonObject = biEmployeeService.totalContract(biParams);
         return Result.ok(jsonObject);
     }
 
-    @ApiOperation("合同汇总表导出")
+    /**
+     * 合同汇总表导出
+     **/
     @PostMapping("/totalContractExport")
     public void totalContractExport(@RequestBody BiParams biParams) {
         JSONObject record = biEmployeeService.totalContract(biParams);
@@ -188,6 +206,7 @@ public class BiEmployeeController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "合同汇总";
@@ -195,18 +214,22 @@ public class BiEmployeeController {
         }, dataList);
     }
 
-    @ApiOperation("发票统计")
+    /**
+     * 发票统计
+     **/
     @PostMapping("/invoiceStats")
     public Result<JSONObject> invoiceStats(@RequestBody BiParams biParams) {
         JSONObject jsonObject = biEmployeeService.invoiceStats(biParams);
         return Result.ok(jsonObject);
     }
 
-    @ApiOperation("发票统计导出")
+    /**
+     * 发票统计导出
+     **/
     @PostMapping("/invoiceStatsExport")
     public void invoiceStatsExport(@RequestBody BiParams biParams) {
         JSONObject jsonObject = biEmployeeService.invoiceStats(biParams);
-        List<JSONObject> recordList =jsonObject.getJSONArray("list").toJavaList(JSONObject.class);
+        List<JSONObject> recordList = jsonObject.getJSONArray("list").toJavaList(JSONObject.class);
         List<ExcelParseUtil.ExcelDataEntity> dataList = new ArrayList<>();
         dataList.add(ExcelParseUtil.toEntity("type", "日期"));
         dataList.add(ExcelParseUtil.toEntity("receivablesMoney", "回款金额（元）"));
@@ -218,6 +241,7 @@ public class BiEmployeeController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "发票统计";

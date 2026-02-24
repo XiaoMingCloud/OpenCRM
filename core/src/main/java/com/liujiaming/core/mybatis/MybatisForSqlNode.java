@@ -1,4 +1,3 @@
-
 package com.liujiaming.core.mybatis;
 
 import cn.hutool.core.util.StrUtil;
@@ -39,6 +38,10 @@ public class MybatisForSqlNode implements SqlNode {
         this.index = index;
         this.item = item;
         this.configuration = configuration;
+    }
+
+    private static String itemizeItem(String item, int i) {
+        return ITEM_PREFIX + item + "_" + i;
     }
 
     @Override
@@ -93,8 +96,24 @@ public class MybatisForSqlNode implements SqlNode {
         context.appendSql(close);
     }
 
-    private static String itemizeItem(String item, int i) {
-        return ITEM_PREFIX + item + "_" + i;
+    private Collection<Object> parseValue(Map<String, Object> bindings) {
+        Object value = OgnlCache.getValue(collectionExpression, bindings);
+        List<Object> list = new ArrayList<>();
+        if (value instanceof String) {
+            list.addAll(StrUtil.splitTrim((String) value, Const.SEPARATOR));
+        } else if (value instanceof Collection) {
+            list.addAll((Collection<?>) value);
+        } else if (value.getClass().isArray()) {
+            int size = Array.getLength(value);
+            for (int i = 0; i < size; i++) {
+                Object o = Array.get(value, i);
+                list.add(o);
+            }
+        }
+        if (list.size() == 0) {
+            list.add("0");
+        }
+        return list;
     }
 
     private static class FilteredDynamicContext extends DynamicContext {
@@ -144,26 +163,6 @@ public class MybatisForSqlNode implements SqlNode {
             return delegate.getUniqueNumber();
         }
 
-    }
-
-    private Collection<Object> parseValue(Map<String, Object> bindings) {
-        Object value = OgnlCache.getValue(collectionExpression, bindings);
-        List<Object> list = new ArrayList<>();
-        if (value instanceof String) {
-            list.addAll(StrUtil.splitTrim((String) value, Const.SEPARATOR));
-        } else if (value instanceof Collection) {
-            list.addAll((Collection<?>) value);
-        } else if (value.getClass().isArray()) {
-            int size = Array.getLength(value);
-            for (int i = 0; i < size; i++) {
-                Object o = Array.get(value, i);
-                list.add(o);
-            }
-        }
-        if (list.size() == 0) {
-            list.add("0");
-        }
-        return list;
     }
 
     private class PrefixedContext extends DynamicContext {

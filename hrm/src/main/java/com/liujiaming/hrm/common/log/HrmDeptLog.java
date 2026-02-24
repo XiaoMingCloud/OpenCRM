@@ -17,14 +17,14 @@ public class HrmDeptLog {
 
     private IHrmDeptService deptService = ApplicationContextHolder.getBean(IHrmDeptService.class);
 
-    public Content setDept(AddDeptBO addDeptBO){
+    public Content setDept(AddDeptBO addDeptBO) {
         HrmDept oldDept = deptService.getById(addDeptBO.getDeptId());
         List<String> list = sysLogUtil.updateRecord(BeanUtil.beanToMap(oldDept), BeanUtil.beanToMap(addDeptBO), "dept");
-        return new Content(addDeptBO.getName(), CollUtil.join(list,","), BehaviorEnum.UPDATE);
+        return new Content(addDeptBO.getName(), CollUtil.join(list, ","), BehaviorEnum.UPDATE);
     }
 
-    public Content deleteDeptById(String deptId){
+    public Content deleteDeptById(String deptId) {
         HrmDept dept = deptService.getById(deptId);
-        return new Content(dept.getName(), "删除了部门:"+dept.getName());
+        return new Content(dept.getName(), "删除了部门:" + dept.getName());
     }
 }

@@ -56,7 +56,7 @@ public class CrmContactsDataServiceImpl extends BaseServiceImpl<CrmContactsDataM
         Date date = new Date();
         for (CrmModelFiledVO obj : array) {
             CrmContactsData contactsData = BeanUtil.copyProperties(obj, CrmContactsData.class);
-            contactsData.setValue(fieldService.convertObjectValueToString(obj.getType(),obj.getValue(),contactsData.getValue()));
+            contactsData.setValue(fieldService.convertObjectValueToString(obj.getType(), obj.getValue(), contactsData.getValue()));
             contactsData.setName(obj.getFieldName());
             contactsData.setCreateTime(date);
             contactsData.setBatchId(batchId);
@@ -73,7 +73,7 @@ public class CrmContactsDataServiceImpl extends BaseServiceImpl<CrmContactsDataM
     @Override
     public void deleteByBatchId(List<String> batchId) {
         LambdaQueryWrapper<CrmContactsData> wrapper = new LambdaQueryWrapper<>();
-        wrapper.in(CrmContactsData::getBatchId,batchId);
+        wrapper.in(CrmContactsData::getBatchId, batchId);
         remove(wrapper);
     }
 }

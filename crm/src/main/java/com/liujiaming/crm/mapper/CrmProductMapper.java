@@ -16,9 +16,9 @@ public interface CrmProductMapper extends BaseMapper<CrmProduct> {
     /**
      * 通过id查询产品数据
      *
-     * @param id id
+     * @param id     id
      * @param userId 用户ID
      * @return data
      */
-    public CrmModel queryById(Integer id,Long userId);
+    public CrmModel queryById(Integer id, Long userId);
 }

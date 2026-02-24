@@ -50,7 +50,7 @@ public class AdminFileServiceImpl extends BaseServiceImpl<AdminFileMapper, Admin
      */
     @Override
     public UploadEntity upload(MultipartFile file, String batchId, String type, String isPublic) throws IOException {
-        if (StrUtil.isEmpty(isPublic)){
+        if (StrUtil.isEmpty(isPublic)) {
             isPublic = "0";
         }
         if (StrUtil.isEmpty(batchId)) {
@@ -77,7 +77,7 @@ public class AdminFileServiceImpl extends BaseServiceImpl<AdminFileMapper, Admin
 
     @Override
     public UploadEntity uploadBySingle(MultipartFile file, String batchId, String type, String isPublic) throws IOException {
-        if (StrUtil.isEmpty(isPublic)){
+        if (StrUtil.isEmpty(isPublic)) {
             isPublic = "0";
         }
         String fileName = FileUtil.getName(file.getOriginalFilename());

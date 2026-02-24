@@ -19,12 +19,12 @@ public class EsUpdateFieldBO {
 
     private String updateValue;
 
-	private Map<String, String> conditions;
+    private Map<String, String> conditions;
 
-	public EsUpdateFieldBO(String conditionField, String conditionValue, String updateField, String updateValue) {
-		this.conditionField = conditionField;
-		this.conditionValue = conditionValue;
-		this.updateField = updateField;
-		this.updateValue = updateValue;
-	}
+    public EsUpdateFieldBO(String conditionField, String conditionValue, String updateField, String updateValue) {
+        this.conditionField = conditionField;
+        this.conditionValue = conditionValue;
+        this.updateField = updateField;
+        this.updateValue = updateValue;
+    }
 }

@@ -13,7 +13,6 @@ import com.liujiaming.crm.entity.PO.CrmBusiness;
 import com.liujiaming.crm.entity.PO.CrmContacts;
 import com.liujiaming.crm.entity.VO.CrmInfoNumVO;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
-import com.liujiaming.crm.entity.BO.*;
 
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
@@ -36,7 +35,9 @@ public interface ICrmBusinessService extends BaseService<CrmBusiness> {
      * @return data
      */
     public List<CrmModelFiledVO> queryField(Integer id);
+
     public List<List<CrmModelFiledVO>> queryFormPositionField(Integer id);
+
     /**
      * 查询商机列表页数据
      *
@@ -70,7 +71,7 @@ public interface ICrmBusinessService extends BaseService<CrmBusiness> {
     /**
      * 修改商机负责人
      *
-     * @param changOwnerUserBO       data
+     * @param changOwnerUserBO data
      */
     public void changeOwnerUser(CrmChangeOwnerUserBO changOwnerUserBO);
 
@@ -84,6 +85,7 @@ public interface ICrmBusinessService extends BaseService<CrmBusiness> {
 
     /**
      * 查询商机下联系人
+     *
      * @param pageEntity entity
      * @return data
      */
@@ -91,6 +93,7 @@ public interface ICrmBusinessService extends BaseService<CrmBusiness> {
 
     /**
      * 查询商机详情信息
+     *
      * @param businessId 商机id
      * @return data
      */
@@ -98,6 +101,7 @@ public interface ICrmBusinessService extends BaseService<CrmBusiness> {
 
     /**
      * 标星
+     *
      * @param businessId 商机id
      */
     public void star(Integer businessId);
@@ -112,6 +116,7 @@ public interface ICrmBusinessService extends BaseService<CrmBusiness> {
 
     /**
      * 查询文件列表
+     *
      * @param businessId id
      * @return file
      */
@@ -119,18 +124,21 @@ public interface ICrmBusinessService extends BaseService<CrmBusiness> {
 
     /**
      * 设置首要联系人
-     * @param contactsBO  data
+     *
+     * @param contactsBO data
      */
     public void setContacts(CrmFirstContactsBO contactsBO);
 
     /**
      * 商机关联联系人
+     *
      * @param relevanceBusinessBO 业务对象
      */
     public void relateContacts(CrmRelevanceBusinessBO relevanceBusinessBO);
 
     /**
      * 商机解除+关联联系人
+     *
      * @param relevanceBusinessBO 业务对象
      */
     public void unrelateContacts(CrmRelevanceBusinessBO relevanceBusinessBO);

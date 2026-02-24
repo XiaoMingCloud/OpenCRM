@@ -17,10 +17,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-/**
- * @author houyi
- * @date 2019-01-23
- **/
 public class StartTokenServiceAppliction {
 
     private static final String APP_NAME = "StartTokenService";
@@ -34,6 +30,12 @@ public class StartTokenServiceAppliction {
     private static final String REMOTE_ADDRESS = "localhost";
     private static final String GROUP_ID = "SENTINEL_GROUP";
 
+    public static void main(String[] args) throws Exception {
+        StartTokenServiceAppliction clusterServer = new StartTokenServiceAppliction();
+        clusterServer.init();
+        clusterServer.start();
+    }
+
     /**
      * 初始化集群限流的Supplier
      * 这样如果后期集群限流的规则发生变更的话，系统可以自动感知到
@@ -44,7 +46,8 @@ public class StartTokenServiceAppliction {
             // 使用 Nacos 数据源作为配置中心，需要在 REMOTE_ADDRESS 上启动一个 Nacos 的服务
             ReadableDataSource<String, List<FlowRule>> ds = new NacosDataSource<>(REMOTE_ADDRESS, GROUP_ID,
                     namespace + FLOW_POSTFIX,
-                    source -> JSON.parseObject(source, new TypeReference<List<FlowRule>>() {}));
+                    source -> JSON.parseObject(source, new TypeReference<List<FlowRule>>() {
+                    }));
             return ds.getProperty();
         });
     }
@@ -59,7 +62,8 @@ public class StartTokenServiceAppliction {
             // 使用 Nacos 数据源作为配置中心，需要在 REMOTE_ADDRESS 上启动一个 Nacos 的服务
             ReadableDataSource<String, List<ParamFlowRule>> ds = new NacosDataSource<>(REMOTE_ADDRESS, GROUP_ID,
                     namespace + PARAM_FLOW_POSTFIX,
-                    source -> JSON.parseObject(source, new TypeReference<List<ParamFlowRule>>() {}));
+                    source -> JSON.parseObject(source, new TypeReference<List<ParamFlowRule>>() {
+                    }));
             return ds.getProperty();
         });
     }
@@ -72,7 +76,8 @@ public class StartTokenServiceAppliction {
         String namespaceSetDataId = "cluster-server-namespace-set";
         // 初始化一个配置 namespace 的 Nacos 数据源
         ReadableDataSource<String, Set<String>> namespaceDs = new NacosDataSource<>(REMOTE_ADDRESS, GROUP_ID,
-                namespaceSetDataId, source -> JSON.parseObject(source, new TypeReference<Set<String>>() {}));
+                namespaceSetDataId, source -> JSON.parseObject(source, new TypeReference<Set<String>>() {
+        }));
         ClusterServerConfigManager.registerNamespaceSetProperty(namespaceDs.getProperty());
     }
 
@@ -85,7 +90,8 @@ public class StartTokenServiceAppliction {
         // 初始化一个配置服务端通道配置的 Nacos 数据源
         ReadableDataSource<String, ServerTransportConfig> transportConfigDs = new NacosDataSource<>(REMOTE_ADDRESS,
                 GROUP_ID, serverTransportDataId,
-                source -> JSON.parseObject(source, new TypeReference<ServerTransportConfig>() {}));
+                source -> JSON.parseObject(source, new TypeReference<ServerTransportConfig>() {
+                }));
         ClusterServerConfigManager.registerServerTransportProperty(transportConfigDs.getProperty());
     }
 
@@ -93,7 +99,7 @@ public class StartTokenServiceAppliction {
      * 加载namespace的集合以及ServerTransportConfig
      * 最好还要再为他们每个都注册一个SentinelProperty，这样的话可以动态的修改这些配置项
      */
-    private void loadServerConfig(){
+    private void loadServerConfig() {
         // 加载namespace
         ClusterServerConfigManager.loadServerNamespaceSet(Collections.singleton(APP_NAME));
         // 加载ServerTransportConfig
@@ -130,13 +136,6 @@ public class StartTokenServiceAppliction {
         ClusterTokenServer tokenServer = new SentinelDefaultTokenServer();
         // 启动
         tokenServer.start();
-    }
-
-
-    public static void main(String[] args) throws Exception {
-        StartTokenServiceAppliction clusterServer = new StartTokenServiceAppliction();
-        clusterServer.init();
-        clusterServer.start();
     }
 
 }

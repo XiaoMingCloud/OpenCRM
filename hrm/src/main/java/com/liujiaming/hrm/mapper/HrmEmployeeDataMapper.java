@@ -12,12 +12,12 @@ import java.util.List;
  * 客户扩展字段数据表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmEmployeeDataMapper extends BaseMapper<HrmEmployeeData> {
 
-    Integer verifyUnique(@Param("fieldId") Integer fieldId,@Param("value") String value,@Param("employeeId") Integer employeeId);
+    Integer verifyUnique(@Param("fieldId") Integer fieldId, @Param("value") String value, @Param("employeeId") Integer employeeId);
 
     public List<JSONObject> queryFiledListByEmployeeId(@Param("employeeId") Integer employeeId);
 }

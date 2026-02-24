@@ -29,13 +29,14 @@ public class CrmContractProductServiceImpl extends BaseServiceImpl<CrmContractPr
      */
     @Override
     public void deleteByContractId(Integer... contractId) {
-        LambdaQueryWrapper<CrmContractProduct> wrapper=new LambdaQueryWrapper<>();
+        LambdaQueryWrapper<CrmContractProduct> wrapper = new LambdaQueryWrapper<>();
         wrapper.in(CrmContractProduct::getContractId, Arrays.asList(contractId));
         remove(wrapper);
     }
 
     /**
      * 根据合同ID查询合同产品关系表
+     *
      * @param contractId 合同ID
      */
     @Override

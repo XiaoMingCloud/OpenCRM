@@ -3,7 +3,6 @@ package com.liujiaming.authorization.common;
 import com.liujiaming.core.common.Const;
 
 /**
- * @author z
  * 默认常量配置
  */
 public class AuthorizationConst extends Const {

@@ -22,7 +22,7 @@ public interface BiEmployeeMapper {
 
     public JSONObject totalContract(BiTimeUtil.BiTimeEntity entity);
 
-    public JSONObject totalInvoice(@Param("startTime") Date startTime,@Param("endTime") Date endTime, @Param("userIds") List<Long> userIds);
+    public JSONObject totalInvoice(@Param("startTime") Date startTime, @Param("endTime") Date endTime, @Param("userIds") List<Long> userIds);
 
     public JSONObject invoiceStatsTable(Map<String, Object> map);
 }

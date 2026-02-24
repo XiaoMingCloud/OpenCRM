@@ -2,8 +2,6 @@ package com.liujiaming.crm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
 import com.liujiaming.core.feign.admin.entity.SimpleDept;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -24,46 +22,62 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_crm_business_type")
-@ApiModel(value="CrmBusinessType对象", description="商机状态组类别")
+/** CrmBusinessType对象 **/
 public class CrmBusinessType implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "type_id", type = IdType.AUTO)
     private Integer typeId;
 
-    @ApiModelProperty(value = "标识")
+    /**
+     * 标识
+     **/
     private String name;
 
-    @ApiModelProperty(value = "部门ID")
+    /**
+     * 部门ID
+     **/
     private String deptIds;
 
-    @ApiModelProperty(value = "部门列表")
+    /**
+     * 部门列表
+     **/
     @TableField(exist = false)
     private List<SimpleDept> deptList;
 
-    @ApiModelProperty(value = "创建人ID")
+    /**
+     * 创建人ID
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Long createUserId;
 
-    @ApiModelProperty(value = "创建人")
+    /**
+     * 创建人
+     **/
     @TableField(exist = false)
     private String createName;
 
-    @ApiModelProperty(value = "创建时间")
+    /**
+     * 创建时间
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
-    @ApiModelProperty(value = "更新时间")
+    /**
+     * 更新时间
+     **/
     @TableField(fill = FieldFill.UPDATE)
     private Date updateTime;
 
-    @ApiModelProperty(value = "0禁用1启用2删除")
+    /**
+     * 0禁用1启用2删除
+     **/
     private Integer status;
 
 
     @TableField(exist = false)
-    @ApiModelProperty(value = "商机阶段列表")
+    /** 商机阶段列表 **/
     private List<CrmBusinessStatus> statusList;
 
 

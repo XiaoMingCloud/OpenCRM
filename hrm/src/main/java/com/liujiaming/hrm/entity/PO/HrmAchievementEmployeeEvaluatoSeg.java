@@ -1,8 +1,6 @@
 package com.liujiaming.hrm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -16,37 +14,49 @@ import java.util.Date;
  * 员工绩效考核项评定表
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_hrm_achievement_employee_evaluato_seg")
-@ApiModel(value="HrmAchievementEmployeeEvaluatoSeg对象", description="员工绩效考核项评定表")
+/** HrmAchievementEmployeeEvaluatoSeg对象 **/
 public class HrmAchievementEmployeeEvaluatoSeg implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "employee_evaluato_seg_id", type = IdType.AUTO)
     private Integer employeeEvaluatoSegId;
 
-    @ApiModelProperty(value = "员工端考核id")
+    /**
+     * 员工端考核id
+     **/
     private Integer employeeAppraisalId;
 
-    @ApiModelProperty(value = "评定id")
+    /**
+     * 评定id
+     **/
     private Integer employeeEvaluatoId;
 
-    @ApiModelProperty(value = "考核项id")
+    /**
+     * 考核项id
+     **/
     private Integer segId;
 
-    @ApiModelProperty(value = "评定人id")
+    /**
+     * 评定人id
+     **/
     private Integer employeeId;
 
-    @ApiModelProperty(value = "评分")
+    /**
+     * 评分
+     **/
     private BigDecimal score;
 
-    @ApiModelProperty(value = "评语")
+    /**
+     * 评语
+     **/
     private String evaluate;
 
     private Integer status;
@@ -57,7 +67,9 @@ public class HrmAchievementEmployeeEvaluatoSeg implements Serializable {
     @TableField(fill = FieldFill.UPDATE)
     private Date updateTime;
 
-    @ApiModelProperty(value = "评定人")
+    /**
+     * 评定人
+     **/
     @TableField(exist = false)
     private String employeeName;
 

@@ -1,8 +1,6 @@
 package com.liujiaming.crm.entity.VO;
 
 import com.liujiaming.crm.entity.PO.CrmNumberSetting;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.ToString;
 
@@ -14,18 +12,26 @@ import java.util.List;
  */
 @ToString
 @Data
-@ApiModel("应用管理设置")
+/** 应用管理设置 **/
 public class CrmNumberSettingVO {
 
-    @ApiModelProperty(value = "主键ID", required = true)
+    /**
+     * 主键ID
+     **/
     private Integer settingId;
 
-    @ApiModelProperty(value = "状态", required = true, allowableValues = "0,1")
+    /**
+     * 状态
+     **/
     private Integer status;
 
-    @ApiModelProperty(value = "编号类型",required = true)
+    /**
+     * 编号类型
+     **/
     private String label;
 
-    @ApiModelProperty("规则集列表")
+    /**
+     * 规则集列表
+     **/
     private List<CrmNumberSetting> setting;
 }

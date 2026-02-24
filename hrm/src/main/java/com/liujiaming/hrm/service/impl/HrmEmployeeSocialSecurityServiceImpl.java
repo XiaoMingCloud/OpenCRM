@@ -6,13 +6,11 @@ import com.liujiaming.core.entity.BasePage;
 import com.liujiaming.core.servlet.BaseServiceImpl;
 import com.liujiaming.hrm.entity.BO.QuerySalaryListBO;
 import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.QuerySalaryListVO;
 import com.liujiaming.hrm.entity.VO.SalaryOptionHeadVO;
 import com.liujiaming.hrm.entity.VO.SalarySocialSecurityVO;
 import com.liujiaming.hrm.mapper.HrmEmployeeSocialSecurityMapper;
 import com.liujiaming.hrm.mapper.HrmSalaryMonthEmpRecordMapper;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,7 +24,7 @@ import java.util.Optional;
  * 员工公积金信息 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -57,29 +55,29 @@ public class HrmEmployeeSocialSecurityServiceImpl extends BaseServiceImpl<HrmEmp
     public SalarySocialSecurityVO salarySocialSecurityInformation(Integer employeeId) {
         HrmEmployeeSalaryCard employeeSalaryCard = salaryCardService.lambdaQuery().eq(HrmEmployeeSalaryCard::getEmployeeId, employeeId).last("limit 1").one();
         HrmEmployeeSocialSecurityInfo securityInfo = lambdaQuery().eq(HrmEmployeeSocialSecurityInfo::getEmployeeId, employeeId).last("limit 1").one();
-        if (securityInfo == null){
+        if (securityInfo == null) {
             securityInfo = new HrmEmployeeSocialSecurityInfo();
             securityInfo.setEmployeeId(employeeId);
             save(securityInfo);
         }
-        if (securityInfo.getSocialSecurityStartMonth() == null){
+        if (securityInfo.getSocialSecurityStartMonth() == null) {
             Optional<HrmInsuranceMonthEmpRecord> insuranceMonthEmpRecordOpt = insuranceMonthEmpRecordService.lambdaQuery()
-                    .eq(HrmInsuranceMonthEmpRecord::getEmployeeId,employeeId).orderByAsc(HrmInsuranceMonthEmpRecord::getCreateTime).last("limit 1")
+                    .eq(HrmInsuranceMonthEmpRecord::getEmployeeId, employeeId).orderByAsc(HrmInsuranceMonthEmpRecord::getCreateTime).last("limit 1")
                     .oneOpt();
-            if (insuranceMonthEmpRecordOpt.isPresent()){
+            if (insuranceMonthEmpRecordOpt.isPresent()) {
                 HrmInsuranceMonthEmpRecord insuranceMonthEmpRecord = insuranceMonthEmpRecordOpt.get();
-                String socialSecurityStartMonth = insuranceMonthEmpRecord.getYear()+"."+insuranceMonthEmpRecord.getMonth();
+                String socialSecurityStartMonth = insuranceMonthEmpRecord.getYear() + "." + insuranceMonthEmpRecord.getMonth();
                 securityInfo.setSocialSecurityStartMonth(socialSecurityStartMonth);
                 updateById(securityInfo);
             }
         }
-        if (securityInfo.getSchemeId() != null){
+        if (securityInfo.getSchemeId() != null) {
             HrmInsuranceScheme insuranceScheme = insuranceSchemeService.lambdaQuery().select(HrmInsuranceScheme::getSchemeName).eq(HrmInsuranceScheme::getSchemeId, securityInfo.getSchemeId()).last("limit 1").one();
-            if (insuranceScheme != null){
+            if (insuranceScheme != null) {
                 securityInfo.setSchemeName(insuranceScheme.getSchemeName());
             }
         }
-        return new SalarySocialSecurityVO(employeeSalaryCard,securityInfo);
+        return new SalarySocialSecurityVO(employeeSalaryCard, securityInfo);
     }
 
     @Override
@@ -104,20 +102,20 @@ public class HrmEmployeeSocialSecurityServiceImpl extends BaseServiceImpl<HrmEmp
 
     @Override
     public BasePage<QuerySalaryListVO> querySalaryList(QuerySalaryListBO querySalaryListBO) {
-        BasePage<QuerySalaryListVO> page = salaryMonthEmpRecordMapper.querySalaryRecord(querySalaryListBO.parse(),querySalaryListBO.getEmployeeId());
-        page.getList().forEach(record->{
+        BasePage<QuerySalaryListVO> page = salaryMonthEmpRecordMapper.querySalaryRecord(querySalaryListBO.parse(), querySalaryListBO.getEmployeeId());
+        page.getList().forEach(record -> {
             Integer sEmpRecordId = record.getSEmpRecordId();
             List<HrmSalaryMonthOptionValue> list = salaryMonthOptionValueService.lambdaQuery()
                     .in(HrmSalaryMonthOptionValue::getCode, Lists.newArrayList(210101, 230101, 240101))
                     .eq(HrmSalaryMonthOptionValue::getSEmpRecordId, sEmpRecordId).list();
             for (HrmSalaryMonthOptionValue salaryMonthOptionValue : list) {
-                if (salaryMonthOptionValue.getCode().equals(210101)){
+                if (salaryMonthOptionValue.getCode().equals(210101)) {
                     record.setShouldSalary(salaryMonthOptionValue.getValue());
                 }
-                if (salaryMonthOptionValue.getCode().equals(230101)){
+                if (salaryMonthOptionValue.getCode().equals(230101)) {
                     record.setPersonalTax(salaryMonthOptionValue.getValue());
                 }
-                if (salaryMonthOptionValue.getCode().equals(240101)){
+                if (salaryMonthOptionValue.getCode().equals(240101)) {
                     record.setRealSalary(salaryMonthOptionValue.getValue());
                 }
             }
@@ -133,15 +131,15 @@ public class HrmEmployeeSocialSecurityServiceImpl extends BaseServiceImpl<HrmEmp
         List<SalaryOptionHeadVO> salaryOptionHeadVOList = JSON.parseArray(optionHead, SalaryOptionHeadVO.class);
         List<HrmSalaryMonthOptionValue> list = salaryMonthOptionValueService.lambdaQuery().eq(HrmSalaryMonthOptionValue::getSEmpRecordId, sEmpRecordId).list();
         HashMap<Integer, String> codeMap = new HashMap<>();
-        list.forEach(value->{
-            codeMap.put(value.getCode(),value.getValue());
+        list.forEach(value -> {
+            codeMap.put(value.getCode(), value.getValue());
         });
-        salaryOptionHeadVOList.forEach(option->{
-            if (option.getCode().equals(1)){
+        salaryOptionHeadVOList.forEach(option -> {
+            if (option.getCode().equals(1)) {
                 option.setValue(salaryMonthEmpRecord.getNeedWorkDay().toString());
-            }else if (option.getCode().equals(2)){
+            } else if (option.getCode().equals(2)) {
                 option.setValue(salaryMonthEmpRecord.getActualWorkDay().toString());
-            }else {
+            } else {
                 option.setValue(codeMap.get(option.getCode()));
             }
         });

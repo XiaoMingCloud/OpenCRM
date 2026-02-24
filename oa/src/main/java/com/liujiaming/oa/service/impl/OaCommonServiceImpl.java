@@ -17,7 +17,6 @@ import com.liujiaming.oa.entity.PO.OaExamineSort;
 import com.liujiaming.oa.entity.PO.OaLog;
 import com.liujiaming.oa.mapper.OaExamineSortMapper;
 import com.liujiaming.oa.service.*;
-import com.liujiaming.oa.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -36,14 +35,13 @@ import java.util.stream.Collectors;
 public class OaCommonServiceImpl implements IOaCommonService {
 
 
+    private static final String INIT_AUTH_URL = "/adminConfig/moduleInitData";
     @Autowired
     private IOaAnnouncementService oaAnnouncementService;
-
     @Autowired
     private IOaCalendarTypeService oaCalendarTypeService;
     @Autowired
     private IOaCalendarTypeUserService oaCalendarTypeUserService;
-
     @Autowired
     private IOaEventService oaEventService;
     @Autowired
@@ -52,7 +50,6 @@ public class OaCommonServiceImpl implements IOaCommonService {
     private IOaEventRelationService oaEventRelationService;
     @Autowired
     private IOaEventUpdateRecordService oaEventUpdateRecordService;
-
     @Autowired
     private IOaExamineService oaExamineService;
     @Autowired
@@ -67,7 +64,6 @@ public class OaCommonServiceImpl implements IOaCommonService {
     private IOaExamineStepService oaExamineStepService;
     @Autowired
     private IOaExamineTravelService oaExamineTravelService;
-
     @Autowired
     private IOaLogService oaLogService;
     @Autowired
@@ -76,23 +72,17 @@ public class OaCommonServiceImpl implements IOaCommonService {
     private IOaLogRecordService oaLogRecordService;
     @Autowired
     private IOaLogRelationService oaLogRelationService;
-
     @Autowired
     private AdminFileService adminFileService;
-
     @Autowired
     private AdminMessageService adminMessageService;
-
     @Autowired
     private ExamineService examineService;
-
-
-
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean initOaData() {
-        if (!UserUtil.isAdmin()){
+        if (!UserUtil.isAdmin()) {
             if (this.verifyInitAuth()) {
                 throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
             }
@@ -101,7 +91,7 @@ public class OaCommonServiceImpl implements IOaCommonService {
         //初始化公告
         oaAnnouncementService.lambdaUpdate().remove();
         //删除附件
-        this.deleteFile(oaLogService,OaLog::getBatchId,OaLog::getBatchId);
+        this.deleteFile(oaLogService, OaLog::getBatchId, OaLog::getBatchId);
         oaLogService.lambdaUpdate().remove();
         oaLogBulletinService.lambdaUpdate().remove();
         oaLogRecordService.lambdaUpdate().remove();
@@ -110,11 +100,10 @@ public class OaCommonServiceImpl implements IOaCommonService {
         return true;
     }
 
-
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean initCalendarData() {
-        if (!UserUtil.isAdmin()){
+        if (!UserUtil.isAdmin()) {
             if (this.verifyInitAuth()) {
                 throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
             }
@@ -122,12 +111,12 @@ public class OaCommonServiceImpl implements IOaCommonService {
         log.info("开始初始化日程模块数据！");
         LambdaQueryWrapper<OaCalendarType> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         lambdaQueryWrapper.select(OaCalendarType::getTypeId);
-        lambdaQueryWrapper.eq(OaCalendarType::getType,2);
+        lambdaQueryWrapper.eq(OaCalendarType::getType, 2);
         List<OaCalendarType> oaCalendarTypes = oaCalendarTypeService.list(lambdaQueryWrapper);
         if (CollUtil.isNotEmpty(oaCalendarTypes)) {
             List<Integer> typeIds = oaCalendarTypes.stream().map(OaCalendarType::getTypeId).collect(Collectors.toList());
             oaCalendarTypeUserService.lambdaUpdate().in(OaCalendarTypeUser::getTypeId, typeIds).remove();
-            oaCalendarTypeService.lambdaUpdate().eq(OaCalendarType::getType,2).remove();
+            oaCalendarTypeService.lambdaUpdate().eq(OaCalendarType::getType, 2).remove();
         }
 
         oaEventService.lambdaUpdate().remove();
@@ -140,11 +129,10 @@ public class OaCommonServiceImpl implements IOaCommonService {
         return true;
     }
 
-
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean initOaExamineData() {
-        if (!UserUtil.isAdmin()){
+        if (!UserUtil.isAdmin()) {
             if (this.verifyInitAuth()) {
                 throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
             }
@@ -167,18 +155,17 @@ public class OaCommonServiceImpl implements IOaCommonService {
         return true;
     }
 
-
-
     /**
      * 删除附件
-     * @date 2024/11/20 15:41
+     *
      * @param baseService
      * @param resultColumn
      * @param queryColumn
      * @param mapper
      * @return void
+     * @date 2024/11/20 15:41
      **/
-    private <T> void deleteFile(BaseService<T> baseService, SFunction<T,String> resultColumn, Function<T,String> mapper){
+    private <T> void deleteFile(BaseService<T> baseService, SFunction<T, String> resultColumn, Function<T, String> mapper) {
         LambdaQueryWrapper<T> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         lambdaQueryWrapper.select(resultColumn);
         List<T> list = baseService.list(lambdaQueryWrapper);
@@ -189,17 +176,14 @@ public class OaCommonServiceImpl implements IOaCommonService {
         }
     }
 
-
-    private static final String INIT_AUTH_URL = "/adminConfig/moduleInitData";
-
-
     /**
      * 验证非管理员有无权限
-     * @date 2024/11/23 10:35
+     *
      * @param
      * @return boolean
+     * @date 2024/11/23 10:35
      **/
-    private boolean verifyInitAuth(){
+    private boolean verifyInitAuth() {
         boolean isNoAuth = false;
         Long userId = UserUtil.getUserId();
         String key = userId.toString();

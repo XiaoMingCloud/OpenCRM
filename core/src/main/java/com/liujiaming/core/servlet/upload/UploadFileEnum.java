@@ -23,13 +23,13 @@ public enum UploadFileEnum {
      */
     ALI_QNC(4);
 
+    private Integer config;
+
     private UploadFileEnum(Integer config) {
         this.config = config;
     }
 
-    private Integer config;
-
-    public Integer getConfig(){
+    public Integer getConfig() {
         return this.config;
     }
 }

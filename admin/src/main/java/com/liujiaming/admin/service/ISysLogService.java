@@ -10,7 +10,7 @@ import com.liujiaming.core.entity.BasePage;
  * 系统日志 服务类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-25
  */
 public interface ISysLogService {
@@ -23,6 +23,7 @@ public interface ISysLogService {
 
     /**
      * 查询登录日志列表
+     *
      * @param querySysLogBO
      * @return
      */

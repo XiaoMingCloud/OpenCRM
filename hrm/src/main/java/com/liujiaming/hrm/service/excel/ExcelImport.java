@@ -34,12 +34,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Slf4j
-public abstract class ExcelImport implements Runnable{
-
-    protected IHrmSalaryArchivesService archivesService = ApplicationContextHolder.getBean(IHrmSalaryArchivesService.class);
+public abstract class ExcelImport implements Runnable {
 
     protected static final int UPLOAD_EXCEL_EXIST_TIME = 7200;
-
+    protected IHrmSalaryArchivesService archivesService = ApplicationContextHolder.getBean(IHrmSalaryArchivesService.class);
     protected Redis redis = ApplicationContextHolder.getBean(Redis.class);
 
     protected AdminService adminService = ApplicationContextHolder.getBean(AdminService.class);
@@ -47,24 +45,33 @@ public abstract class ExcelImport implements Runnable{
     protected IHrmEmployeeService employeeService = ApplicationContextHolder.getBean(IHrmEmployeeService.class);
 
     protected UploadExcelBO uploadExcelBO;
-
+    protected List<List<Object>> errorList = new CopyOnWriteArrayList<>();
+    protected volatile AtomicInteger num = new AtomicInteger(0);
+    protected volatile AtomicInteger updateNum = new AtomicInteger(0);
     private String uploadPath = ApplicationContextHolder.getBean(UploadConfig.class).getLocal().getUploadPath().get("0");
 
-    protected List<List<Object>> errorList = new CopyOnWriteArrayList<>();
-
-    protected volatile AtomicInteger num = new AtomicInteger(0);
-
-    protected volatile AtomicInteger updateNum = new AtomicInteger(0);
-
+    protected static Date parseDate(String dateStr) {
+        Date date;
+        try {
+            date = DateUtil.parse(dateStr, "yyyy-MM-dd");
+        } catch (DateException e) {
+            try {
+                date = DateUtil.parse(dateStr, "yyyy.MM.dd");
+            } catch (DateException e1) {
+                date = DateUtil.parse(dateStr, "yyyy/MM/dd");
+            }
+        }
+        return date;
+    }
 
     public abstract void importExcel();
 
-    public UploadExcelBO getUploadExcelBO(){
+    public UploadExcelBO getUploadExcelBO() {
         return uploadExcelBO;
     }
 
     @Override
-    public  void run(){
+    public void run() {
         boolean exists = redis.exists(AdminCacheKey.UPLOAD_EXCEL_MESSAGE_PREFIX + getUploadExcelBO().getMessageId());
         if (!exists) {
             return;
@@ -114,20 +121,6 @@ public abstract class ExcelImport implements Runnable{
         FileUtil.del(getUploadExcelBO().getFilePath());
     }
 
-    protected static Date parseDate(String dateStr){
-        Date date;
-        try {
-            date = DateUtil.parse(dateStr,"yyyy-MM-dd");
-        }catch (DateException e){
-            try {
-                date = DateUtil.parse(dateStr, "yyyy.MM.dd");
-            }catch (DateException e1){
-                    date = DateUtil.parse(dateStr, "yyyy/MM/dd");
-            }
-        }
-        return date;
-    }
-
     /**
      * 获取临时文件路径,用完记得删除
      *
@@ -145,7 +138,7 @@ public abstract class ExcelImport implements Runnable{
         }
     }
 
-    protected String getValue(Object obj){
+    protected String getValue(Object obj) {
         return Optional.ofNullable(obj).map(o -> {
             String s = String.valueOf(o);
             if (StrUtil.isEmpty(s)) {

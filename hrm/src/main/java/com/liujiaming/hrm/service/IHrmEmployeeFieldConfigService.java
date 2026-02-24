@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmEmployeeFieldConfig;
  * 字段排序表 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmEmployeeFieldConfigService extends BaseService<HrmEmployeeFieldConfig> {

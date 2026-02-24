@@ -12,10 +12,6 @@ import com.liujiaming.crm.entity.BO.CrmAuditExamineBO;
 import com.liujiaming.crm.entity.BO.CrmExamineData;
 import com.liujiaming.crm.service.ICrmExamineLogService;
 import com.liujiaming.crm.service.ICrmExamineRecordService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiModelProperty;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,7 +28,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/crmExamineRecord")
-@Api(tags = "审批记录")
+/** 审批记录 **/
 public class CrmExamineRecordController {
 
     @Autowired
@@ -43,41 +39,42 @@ public class CrmExamineRecordController {
 
 
     @PostMapping("/saveExamineRecord")
-    @ApiModelProperty("/保存审批")
-    public Result<CrmExamineData> saveExamineRecord(@RequestBody CrmSaveExamineRecordBO examineRecordBO){
+    /** /保存审批 **/
+    public Result<CrmExamineData> saveExamineRecord(@RequestBody CrmSaveExamineRecordBO examineRecordBO) {
         CrmExamineData crmExamineData = examineRecordService.saveExamineRecord(examineRecordBO.getType(), examineRecordBO.getUserId(), examineRecordBO.getOwnerUserId(), examineRecordBO.getRecordId(), examineRecordBO.getStatus());
         return Result.ok(crmExamineData);
     }
 
     @PostMapping("/queryByRecordId")
-    @ApiModelProperty("/查询审批记录")
-    public Result<List<JSONObject>> queryByRecordId( @ApiParam("记录ID") @RequestParam("recordId") Integer recordId){
+    /** /查询审批记录 **/
+    public Result<List<JSONObject>> queryByRecordId( @RequestParam("recordId") Integer recordId) {
         return Result.ok(examineLogService.queryByRecordId(recordId));
     }
 
     @PostMapping("/queryExamineRecordList")
-    @ApiOperation("查询审批记录列表")
+    /** 查询审批记录列表 **/
     public Result<JSONObject> queryExamineRecordList(
-            @ApiParam("记录ID") @RequestParam("recordId") Integer recordId,
-            @ApiParam("负责人ID") @RequestParam("ownerUserId") Long ownerUserId) {
+             @RequestParam("recordId") Integer recordId,
+             @RequestParam("ownerUserId") Long ownerUserId) {
         JSONObject object = examineRecordService.queryExamineRecordList(recordId, ownerUserId);
         return Result.ok(object);
     }
 
     @PostMapping("/queryExamineLogList")
-    @ApiOperation("查询审批流程列表")
-    public Result<List<JSONObject>> queryExamineLogList(@ApiParam("负责人ID") @RequestParam(value = "ownerUserId",required = false) String ownerUserId,@ApiParam("记录ID") @RequestParam("recordId") Integer recordId) {
-        List<JSONObject> object = examineRecordService.queryExamineLogList(recordId,ownerUserId);
+    /** 查询审批流程列表 **/
+    public Result<List<JSONObject>> queryExamineLogList( @RequestParam(value = "ownerUserId", required = false) String ownerUserId,  @RequestParam("recordId") Integer recordId) {
+        List<JSONObject> object = examineRecordService.queryExamineLogList(recordId, ownerUserId);
         return Result.ok(object);
     }
 
     /**
      * 进行审批 通过，不通过 ，撤销
+     *
      * @param auditExamine
      * @return
      */
     @PostMapping("/auditExamine")
-    @ApiOperation("进行审批")
+    /** 进行审批 **/
     public Result auditExamine(@RequestBody CrmAuditExamineBO auditExamine) {
         examineRecordService.auditExamine(auditExamine.getRecordId(), auditExamine.getStatus(), auditExamine.getRemarks(), auditExamine.getId(), auditExamine.getNextUserId());
         return Result.ok();
@@ -93,13 +90,13 @@ public class CrmExamineRecordController {
 
     @PostMapping("/updateCheckStatusByNewExamine")
     @ApiExplain("修改状态")
-    public Result<Boolean> updateCheckStatusByNewExamine(@RequestBody ExamineConditionDataBO examineConditionDataBO){
+    public Result<Boolean> updateCheckStatusByNewExamine(@RequestBody ExamineConditionDataBO examineConditionDataBO) {
         return Result.ok(examineRecordService.updateCheckStatusByNewExamine(examineConditionDataBO));
     }
 
     @PostMapping("/addMessageForNewExamine")
     @ApiExplain("发送消息")
-    public Result addMessageForNewExamine(@RequestBody ExamineMessageBO examineMessageBO){
+    public Result addMessageForNewExamine(@RequestBody ExamineMessageBO examineMessageBO) {
         examineRecordService.addMessageForNewExamine(examineMessageBO);
         return Result.ok();
     }
@@ -107,7 +104,7 @@ public class CrmExamineRecordController {
 
     @PostMapping("/getCrmSimpleInfo")
     @ApiExplain("发送消息")
-    public Result<SimpleCrmInfo> getCrmSimpleInfo(@RequestBody ExamineConditionDataBO examineConditionDataBO){
+    public Result<SimpleCrmInfo> getCrmSimpleInfo(@RequestBody ExamineConditionDataBO examineConditionDataBO) {
         return Result.ok(examineRecordService.getCrmSimpleInfo(examineConditionDataBO));
     }
 }

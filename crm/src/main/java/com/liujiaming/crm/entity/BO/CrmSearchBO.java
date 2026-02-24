@@ -3,8 +3,6 @@ package com.liujiaming.crm.entity.BO;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.liujiaming.core.entity.PageEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -22,70 +20,48 @@ import java.util.List;
 @Data
 @Accessors(chain = true)
 @EqualsAndHashCode(callSuper = false)
-@ApiModel(value = " Crm高级筛选BO", description = "高级筛选表")
+/**  Crm高级筛选BO **/
 @ToString
 public class CrmSearchBO extends PageEntity implements Serializable {
 
-    @ApiModelProperty(value = "搜索条件")
+    /**
+     * 搜索条件
+     **/
     private String search;
 
-    @ApiModelProperty(value = "公海ID")
+    /**
+     * 公海ID
+     **/
     private Integer poolId;
 
-    @ApiModelProperty(value = "场景ID")
+    /**
+     * 场景ID
+     **/
     private Integer sceneId;
 
-    @ApiModelProperty(value = "type 类型和这个 CrmTypeEnum枚举类对应")
+    /**
+     * type 类型和这个 CrmTypeEnum枚举类对应
+     **/
     private Integer label;
 
-    @ApiModelProperty(value = "排序字段")
+    /**
+     * 排序字段
+     **/
     private String sortField;
 
-    @ApiModelProperty(value = "排序字段 1 倒序 2 正序")
+    /**
+     * 排序字段 1 倒序 2 正序
+     **/
     private Integer order;
 
-    @ApiModelProperty(value = "高级筛选列表")
+    /**
+     * 高级筛选列表
+     **/
     private List<Search> searchList = new ArrayList<>();
 
-    @Data
-    @ApiModel(value = "高级筛选子查询")
-    @Accessors(chain = true)
-    public static class Search implements Serializable {
-
-        @ApiModelProperty(value = "条件名字例如电话（telephone）地址（address）")
-        private String name;
-
-        @ApiModelProperty(value = "values的数据格式例如电话的文本(text)数据日期的(datetime)数据格式")
-        private String formType;
-
-        @ApiModelProperty(value = "判断条件 等于 不等于 包含 不包含等 对应FieldSearchEnum这个枚举类")
-        @JsonProperty("type")
-        private FieldSearchEnum searchEnum;
-
-        @ApiModelProperty(value = "es查询需要")
-        private transient Script script;
-
-        @ApiModelProperty(value = "值列表例如电话号码（['12363456783',]）")
-        private List<String> values = new ArrayList<>();
-
-        public Search(String name, String formType, FieldSearchEnum searchEnum, List<String> values) {
-            this.name = name;
-            this.formType = formType;
-            this.searchEnum = searchEnum;
-            this.values = values;
-        }
-
-        public Search(String name, String formType, FieldSearchEnum searchEnum) {
-            this.name = name;
-            this.formType = formType;
-            this.searchEnum = searchEnum;
-        }
-
-        public Search() {
-        }
-    }
-
-    @ApiModel(value = "字段搜索枚举")
+    /**
+     * 字段搜索枚举
+     **/
     public enum FieldSearchEnum {
         /**
          * 为空
@@ -154,6 +130,8 @@ public class CrmSearchBO extends PageEntity implements Serializable {
          */
         SCRIPT(-1);
 
+        private Integer type;
+
         FieldSearchEnum(Integer type) {
             this.type = type;
         }
@@ -168,8 +146,6 @@ public class CrmSearchBO extends PageEntity implements Serializable {
             return NULL;
         }
 
-        private Integer type;
-
         public Integer getType() {
             return type;
         }
@@ -181,6 +157,54 @@ public class CrmSearchBO extends PageEntity implements Serializable {
 
         public String valueOf(Integer type) {
             return type.toString() + ":" + name();
+        }
+    }
+
+    @Data
+    /** 高级筛选子查询 **/
+    @Accessors(chain = true)
+    public static class Search implements Serializable {
+
+        /**
+         * 条件名字例如电话（telephone）地址（address）
+         **/
+        private String name;
+
+        /**
+         * values的数据格式例如电话的文本(text)数据日期的(datetime)数据格式
+         **/
+        private String formType;
+
+        /**
+         * 判断条件 等于 不等于 包含 不包含等 对应FieldSearchEnum这个枚举类
+         **/
+        @JsonProperty("type")
+        private FieldSearchEnum searchEnum;
+
+        /**
+         * es查询需要
+         **/
+        private transient Script script;
+
+        /**
+         * 值列表例如电话号码（['12363456783',]）
+         **/
+        private List<String> values = new ArrayList<>();
+
+        public Search(String name, String formType, FieldSearchEnum searchEnum, List<String> values) {
+            this.name = name;
+            this.formType = formType;
+            this.searchEnum = searchEnum;
+            this.values = values;
+        }
+
+        public Search(String name, String formType, FieldSearchEnum searchEnum) {
+            this.name = name;
+            this.formType = formType;
+            this.searchEnum = searchEnum;
+        }
+
+        public Search() {
         }
     }
 

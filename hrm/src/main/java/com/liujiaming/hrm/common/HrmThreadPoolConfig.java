@@ -10,7 +10,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 public class HrmThreadPoolConfig {
 
     @Bean(name = "hrmThreadPoolExecutor")
-    public ThreadPoolTaskExecutor hrmThreadPoolExecutor(){
+    public ThreadPoolTaskExecutor hrmThreadPoolExecutor() {
         ThreadPoolTaskExecutor threadPoolTaskExecutor = new ThreadPoolTaskExecutor();
         threadPoolTaskExecutor.setCorePoolSize(20);
         threadPoolTaskExecutor.setMaxPoolSize(80);

@@ -60,22 +60,14 @@ public enum CrmTypeEnum {
     /**
      * NULL
      */
-    NULL(0,"");
-
-    CrmTypeEnum(Integer type, String remarks) {
-        this.type = type;
-        this.remarks = remarks;
-    }
+    NULL(0, "");
 
     private Integer type;
     private String remarks;
 
-    public String getRemarks() {
-        return remarks;
-    }
-
-    public Integer getType() {
-        return type;
+    CrmTypeEnum(Integer type, String remarks) {
+        this.type = type;
+        this.remarks = remarks;
     }
 
     public static CrmTypeEnum parse(Integer type) {
@@ -96,6 +88,14 @@ public enum CrmTypeEnum {
         return NULL;
     }
 
+    public String getRemarks() {
+        return remarks;
+    }
+
+    public Integer getType() {
+        return type;
+    }
+
     public String getIndex() {
         return "wk_single_" + name().toLowerCase();
     }
@@ -106,17 +106,18 @@ public enum CrmTypeEnum {
 
     /**
      * 获取主键ID
+     *
      * @param camelCase 是否驼峰
      * @return primaryKey
      */
     public String getPrimaryKey(boolean camelCase) {
         String name;
-        if(this == CrmTypeEnum.RETURN_VISIT){
+        if (this == CrmTypeEnum.RETURN_VISIT) {
             name = "visit";
-        }else {
+        } else {
             name = name().toLowerCase();
         }
-        if(camelCase){
+        if (camelCase) {
             return StrUtil.toCamelCase(name) + "Id";
         }
         return name + "_id";

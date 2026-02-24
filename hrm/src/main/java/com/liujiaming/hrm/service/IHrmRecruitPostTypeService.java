@@ -11,13 +11,14 @@ import java.util.List;
  * 职位类型 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmRecruitPostTypeService extends BaseService<HrmRecruitPostType> {
 
     /**
      * 查询职位类型列表
+     *
      * @return
      */
     @Cached(name = "queryPostType")

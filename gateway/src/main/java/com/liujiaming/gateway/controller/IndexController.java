@@ -22,7 +22,6 @@ public class IndexController {
 //    }
 
 
-
     //版本号
     @RequestMapping("/version")
     public Result<String> version() {

@@ -3,8 +3,6 @@ package com.liujiaming.work.entity.PO;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -23,23 +21,27 @@ import java.io.Serializable;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_work_user")
-@ApiModel(value="WorkUser对象", description="项目成员表")
 public class WorkUser implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    @ApiModelProperty(value = "项目ID")
+    /**
+     * 项目ID
+     **/
     private Integer workId;
 
-    @ApiModelProperty(value = "成员ID")
+    /**
+     * 成员ID
+     **/
     private Long userId;
 
-    @ApiModelProperty(value = "角色ID")
+    /**
+     * 角色ID
+     **/
     private Integer roleId;
-
 
 
 }

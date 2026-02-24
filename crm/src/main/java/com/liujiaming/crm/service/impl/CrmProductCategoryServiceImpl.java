@@ -36,6 +36,8 @@ public class CrmProductCategoryServiceImpl extends BaseServiceImpl<CrmProductCat
 
     @Autowired
     private ICrmProductService crmProductService;
+    @Autowired
+    private ElasticsearchRestTemplate elasticsearchRestTemplate;
 
     /**
      * 通过ID查询
@@ -48,9 +50,6 @@ public class CrmProductCategoryServiceImpl extends BaseServiceImpl<CrmProductCat
         return getById(id);
     }
 
-    @Autowired
-    private ElasticsearchRestTemplate elasticsearchRestTemplate;
-
     /**
      * 保存数据
      *
@@ -60,7 +59,7 @@ public class CrmProductCategoryServiceImpl extends BaseServiceImpl<CrmProductCat
     public void saveAndUpdate(CrmProductCategory productCategory) {
         if (productCategory.getCategoryId() != null) {
             updateById(productCategory);
-            ElasticUtil.batchUpdateEsData(elasticsearchRestTemplate.getClient(),"product",productCategory.getCategoryId().toString(),productCategory.getName());
+            ElasticUtil.batchUpdateEsData(elasticsearchRestTemplate.getClient(), "product", productCategory.getCategoryId().toString(), productCategory.getName());
         } else {
             save(productCategory);
         }
@@ -73,7 +72,7 @@ public class CrmProductCategoryServiceImpl extends BaseServiceImpl<CrmProductCat
      */
     @Override
     public void deleteById(Integer id) {
-        Integer num = crmProductService.lambdaQuery().eq(CrmProduct::getCategoryId, id).ne(CrmProduct::getStatus,3).count();
+        Integer num = crmProductService.lambdaQuery().eq(CrmProduct::getCategoryId, id).ne(CrmProduct::getStatus, 3).count();
         if (num > 0) {
             throw new CrmException(CrmCodeEnum.CRM_PRODUCT_CATEGORY_ERROR);
         }
@@ -113,7 +112,7 @@ public class CrmProductCategoryServiceImpl extends BaseServiceImpl<CrmProductCat
 
     @Override
     public String getProductCategoryName(int categoryId) {
-        return lambdaQuery().select(CrmProductCategory::getName).eq(CrmProductCategory::getCategoryId,categoryId).oneOpt()
+        return lambdaQuery().select(CrmProductCategory::getName).eq(CrmProductCategory::getCategoryId, categoryId).oneOpt()
                 .map(CrmProductCategory::getName).orElse("");
     }
 
@@ -133,17 +132,17 @@ public class CrmProductCategoryServiceImpl extends BaseServiceImpl<CrmProductCat
 
     @Override
     public List<Integer> queryId(List<Integer> list, Integer categoryId) {
-        if (categoryId == null){
+        if (categoryId == null) {
             return new ArrayList<>();
         }
-        if (list == null){
+        if (list == null) {
             list = new ArrayList<>();
         }
         list.add(categoryId);
         CrmProductCategory productCategory = getById(categoryId);
-        if (productCategory != null && productCategory.getPid() != 0){
-            queryId(list,productCategory.getPid());
-        }else {
+        if (productCategory != null && productCategory.getPid() != 0) {
+            queryId(list, productCategory.getPid());
+        } else {
             Collections.reverse(list);
         }
 

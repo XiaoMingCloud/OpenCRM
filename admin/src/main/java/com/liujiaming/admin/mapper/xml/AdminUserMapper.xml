@@ -2,9 +2,12 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.liujiaming.admin.mapper.AdminUserMapper">
     <select id="findByUsername" resultType="java.util.HashMap" parameterType="java.lang.String">
-        select a.*,(SELECT name FROM xiaomingcloud_admin_dept WHERE dept_id = a.dept_id) as deptName,(SELECT realname FROM xiaomingcloud_admin_user WHERE user_id=a.parent_id and is_del = 0) as parentName
+        select a.*,
+               (SELECT name FROM xiaomingcloud_admin_dept WHERE dept_id = a.dept_id)                      as deptName,
+               (SELECT realname FROM xiaomingcloud_admin_user WHERE user_id = a.parent_id and is_del = 0) as parentName
         FROM xiaomingcloud_admin_user as a
-        where a.username = #{username} and a.is_del = 0
+        where a.username = #{username}
+          and a.is_del = 0
     </select>
     <select id="queryUserList" resultType="com.liujiaming.admin.entity.VO.AdminUserVO">
         select a.realname,a.username,a.user_id,a.sex,a.mobile,a.email,e.name as
@@ -98,16 +101,25 @@
         </choose>
     </select>
     <select id="querySimpleUserByDeptId" resultType="com.liujiaming.admin.entity.VO.HrmSimpleUserVO">
-        select user_id,realname,img,post from xiaomingcloud_admin_user where  dept_id = #{deptId} and status != 0 and is_del = 0
+        select user_id, realname, img, post
+        from xiaomingcloud_admin_user
+        where dept_id = #{deptId}
+          and status != 0 and is_del = 0
     </select>
     <select id="querySimpleUserByDeptIdAndExamine" resultType="com.liujiaming.admin.entity.VO.HrmSimpleUserVO">
-        select user_id,realname,img,post from xiaomingcloud_admin_user where  dept_id = #{deptId} and status = 1 and is_del = 0
+        select user_id, realname, img, post
+        from xiaomingcloud_admin_user
+        where dept_id = #{deptId}
+          and status = 1
+          and is_del = 0
     </select>
     <select id="queryLoginUserInfo" resultType="com.liujiaming.core.entity.UserInfo">
-        select a.*,(SELECT name FROM xiaomingcloud_admin_dept WHERE dept_id = a.dept_id) as deptName,
-        (SELECT realname FROM xiaomingcloud_admin_user WHERE user_id=a.parent_id) as parentName
+        select a.*,
+               (SELECT name FROM xiaomingcloud_admin_dept WHERE dept_id = a.dept_id)       as deptName,
+               (SELECT realname FROM xiaomingcloud_admin_user WHERE user_id = a.parent_id) as parentName
         FROM xiaomingcloud_admin_user as a
-        where a.user_id = #{userId} and a.is_del = 0
+        where a.user_id = #{userId}
+          and a.is_del = 0
     </select>
     <select id="countUserByLabel" resultType="java.lang.Integer">
         select count(1)

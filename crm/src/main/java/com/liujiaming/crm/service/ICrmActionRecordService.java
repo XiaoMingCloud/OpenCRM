@@ -23,7 +23,7 @@ public interface ICrmActionRecordService extends BaseService<CrmActionRecord> {
      * 删除字段记录类型
      *
      * @param crmTypeEnum 类型
-     * @param ids     ids
+     * @param ids         ids
      */
     public void deleteActionRecord(CrmTypeEnum crmTypeEnum, List<Integer> ids);
 
@@ -45,7 +45,8 @@ public interface ICrmActionRecordService extends BaseService<CrmActionRecord> {
 
 
     /**
-     *查询字段的值
+     * 查询字段的值
+     *
      * @param kv
      * @return
      */

@@ -35,14 +35,15 @@ public interface ICrmLeadsService extends BaseService<CrmLeads> {
      * @param id 主键ID
      * @return data
      */
-    public  List<CrmModelFiledVO> queryField(Integer id);
+    public List<CrmModelFiledVO> queryField(Integer id);
 
     /**
      * 查询新增线索所需字段
+     *
      * @param id
      * @return
      */
-    public  List<List<CrmModelFiledVO>> queryFormPositionField(Integer id);
+    public List<List<CrmModelFiledVO>> queryFormPositionField(Integer id);
 
     /**
      * 根据search条件分页查询数据
@@ -54,6 +55,7 @@ public interface ICrmLeadsService extends BaseService<CrmLeads> {
 
 
     public List<SimpleCrmEntity> querySimpleEntity(List<Integer> ids);
+
     /**
      * 查询字段配置
      *
@@ -66,7 +68,7 @@ public interface ICrmLeadsService extends BaseService<CrmLeads> {
      * 保存或新增信息
      *
      * @param crmModel model
-     * @param isExcel 是否excel
+     * @param isExcel  是否excel
      */
     public void addOrUpdate(CrmModelSaveBO crmModel, boolean isExcel);
 
@@ -110,12 +112,14 @@ public interface ICrmLeadsService extends BaseService<CrmLeads> {
 
     /**
      * 标星
+     *
      * @param leads 线索id
      */
     public void star(Integer leads);
 
     /**
      * 查询详情页基本信息
+     *
      * @param leadsId id
      * @return data
      */
@@ -123,6 +127,7 @@ public interface ICrmLeadsService extends BaseService<CrmLeads> {
 
     /**
      * 查询详情页数量
+     *
      * @param leadsId id
      * @return data
      */
@@ -130,6 +135,7 @@ public interface ICrmLeadsService extends BaseService<CrmLeads> {
 
     /**
      * 查询文件列表
+     *
      * @param leadsId id
      * @return file
      */

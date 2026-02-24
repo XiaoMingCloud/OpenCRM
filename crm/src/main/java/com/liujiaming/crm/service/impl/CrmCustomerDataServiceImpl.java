@@ -56,7 +56,7 @@ public class CrmCustomerDataServiceImpl extends BaseServiceImpl<CrmCustomerDataM
         Date date = new Date();
         for (CrmModelFiledVO obj : array) {
             CrmCustomerData customerData = BeanUtil.copyProperties(obj, CrmCustomerData.class);
-            customerData.setValue(fieldService.convertObjectValueToString(obj.getType(),obj.getValue(),customerData.getValue()));
+            customerData.setValue(fieldService.convertObjectValueToString(obj.getType(), obj.getValue(), customerData.getValue()));
             customerData.setName(obj.getFieldName());
             customerData.setCreateTime(date);
             customerData.setBatchId(batchId);

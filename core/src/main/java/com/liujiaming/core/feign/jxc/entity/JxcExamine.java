@@ -1,8 +1,6 @@
 package com.liujiaming.core.feign.jxc.entity;
 
 import com.alibaba.fastjson.JSONObject;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.ToString;
 
@@ -12,16 +10,20 @@ import lombok.ToString;
  */
 @Data
 @ToString
-@ApiModel(value = "JxcExamine对象", description = "保存审核信息")
+/** JxcExamine对象 **/
 public class JxcExamine {
 
     private Integer categoryType;
 
-    @ApiModelProperty("审核类型")
+    /**
+     * 审核类型
+     **/
     private Integer examineType;
 
     private JSONObject examineObj;
 
-    @ApiModelProperty("负责人")
+    /**
+     * 负责人
+     **/
     private Long ownerUserId;
 }

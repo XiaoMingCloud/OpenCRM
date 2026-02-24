@@ -30,6 +30,7 @@ public interface CrmReceivablesPlanMapper extends BaseMapper<CrmReceivablesPlan>
 
     /**
      * 根据合同ID查询回款计划
+     *
      * @param contractId 合同ID
      * @return data
      */
@@ -37,10 +38,11 @@ public interface CrmReceivablesPlanMapper extends BaseMapper<CrmReceivablesPlan>
 
     /**
      * 根据合同ID查询回款计划
+     *
      * @param contractId 合同ID
      * @return data
      */
-    public BasePage<CrmReceivablesPlan> queryReceivablesPlanListByContractId(BasePage<JSONObject> page,@Param("contractId") Integer contractId);
+    public BasePage<CrmReceivablesPlan> queryReceivablesPlanListByContractId(BasePage<JSONObject> page, @Param("contractId") Integer contractId);
 
     /**
      * 批量修改状态

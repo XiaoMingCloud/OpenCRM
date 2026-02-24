@@ -1,8 +1,6 @@
 package com.liujiaming.hrm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -15,28 +13,34 @@ import java.util.Date;
  * 发工资条记录
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-03
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_hrm_salary_slip_record")
-@ApiModel(value="HrmSalarySlipRecord对象", description="发工资条记录")
+/** HrmSalarySlipRecord对象 **/
 public class HrmSalarySlipRecord implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    @ApiModelProperty(value = "每月薪资记录id")
+    /**
+     * 每月薪资记录id
+     **/
     private Integer sRecordId;
 
-    @ApiModelProperty(value = "薪资表总人数")
+    /**
+     * 薪资表总人数
+     **/
     private Integer salaryNum;
 
-    @ApiModelProperty(value = "发放人数")
+    /**
+     * 发放人数
+     **/
     private Integer payNum;
 
     private Integer year;

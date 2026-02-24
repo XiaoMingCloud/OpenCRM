@@ -26,6 +26,7 @@ public interface IAdminMessageService extends BaseService<AdminMessage> {
 
     /**
      * 查询消息列表
+     *
      * @param adminMessageBO 搜索对象
      * @return data
      */
@@ -33,6 +34,7 @@ public interface IAdminMessageService extends BaseService<AdminMessage> {
 
     /**
      * 查询每个类型未读消息数量
+     *
      * @return data
      */
     public AdminMessageVO queryUnreadCount();

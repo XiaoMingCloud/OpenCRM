@@ -15,7 +15,7 @@ import java.util.List;
  * 招聘职位表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmRecruitPostMapper extends BaseMapper<HrmRecruitPost> {
@@ -23,7 +23,7 @@ public interface HrmRecruitPostMapper extends BaseMapper<HrmRecruitPost> {
     RecruitPostVO queryById(Integer postId);
 
 
-    BasePage<RecruitPostVO> queryRecruitPostPageList(BasePage<RecruitPostVO> parse,@Param("data") QueryRecruitPostPageListBO queryRecruitPostPageListBO,
+    BasePage<RecruitPostVO> queryRecruitPostPageList(BasePage<RecruitPostVO> parse, @Param("data") QueryRecruitPostPageListBO queryRecruitPostPageListBO,
                                                      @Param("deptIds") Collection<Integer> deptIds);
 
     List<Integer> queryPostStatusList(@Param("deptIds") Collection<Integer> deptIds);

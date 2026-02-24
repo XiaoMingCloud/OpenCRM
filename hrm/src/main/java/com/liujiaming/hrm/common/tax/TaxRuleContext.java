@@ -13,18 +13,19 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 创建核算薪资Context:
- * @author hmb
+ *
+ * @author liujiaming
  */
 @Component
 public class TaxRuleContext {
 
     @Autowired
-    private final Map<String, AbstractTaxRuleStrategy> strategyMap = new  ConcurrentHashMap<>();
+    private final Map<String, AbstractTaxRuleStrategy> strategyMap = new ConcurrentHashMap<>();
 
     public List<HrmSalaryMonthOptionValue> getTaxRuleStrategyOptionValue(HrmSalaryMonthEmpRecord salaryMonthEmpRecord, HrmSalaryTaxRule taxRule,
-                                                                          Map<Integer, String> cumulativeTaxOfLastMonthData) {
+                                                                         Map<Integer, String> cumulativeTaxOfLastMonthData) {
         return strategyMap.get(TaxType.parse(taxRule.getTaxType()).name()).baseComputeSalary(salaryMonthEmpRecord)
-                .computeSalary(salaryMonthEmpRecord,taxRule,cumulativeTaxOfLastMonthData);
+                .computeSalary(salaryMonthEmpRecord, taxRule, cumulativeTaxOfLastMonthData);
     }
 
 }

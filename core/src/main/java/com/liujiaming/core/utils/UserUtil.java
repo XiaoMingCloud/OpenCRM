@@ -28,14 +28,13 @@ public class UserUtil {
         return threadLocal.get();
     }
 
+    public static void setUser(UserInfo adminUser) {
+        threadLocal.set(adminUser);
+    }
+
     public static Long getUserId() {
         UserInfo user = getUser();
         return Optional.ofNullable(user).orElse(new UserInfo()).getUserId();
-    }
-
-
-    public static void setUser(UserInfo adminUser) {
-        threadLocal.set(adminUser);
     }
 
     public static UserInfo setUser(Long userId) {
@@ -78,15 +77,17 @@ public class UserUtil {
         if (redis.exists(token)) {
             Integer time = Const.MAX_USER_EXIST_TIME;
             redis.expire(token, time);
-            redis.expire(getUserToken(userInfo.getLoginType(),userInfo.getUserId()), time);
+            redis.expire(getUserToken(userInfo.getLoginType(), userInfo.getUserId()), time);
         }
     }
 
-    /**保存新的登陆信息，排挤掉旧的
+    /**
+     * 保存新的登陆信息，排挤掉旧的
+     *
      * @param token    用户token
      * @param userInfo 用户登录信息
-     *  @Integer type  类型 1 PC 2 Model
      * @param type     type 1 PC登录 2 mobile登录
+     * @Integer type  类型 1 PC 2 Model
      */
     public static void userToken(String token, UserInfo userInfo, Integer type) {
         if (type == null) {
@@ -94,7 +95,7 @@ public class UserUtil {
         }
         userExit(userInfo.getUserId(), type, 1);
         Redis redis = BaseUtil.getRedis();
-        String userToken = getUserToken(type,userInfo.getUserId());
+        String userToken = getUserToken(type, userInfo.getUserId());
         //key(token) vale（userInfo）
         redis.setex(token, Const.MAX_USER_EXIST_TIME, userInfo);
         //key(WK:USER:TOKEN:type + ":" + userId.toString())  vale(token)
@@ -110,6 +111,7 @@ public class UserUtil {
 
     /**
      * 超级管理员的用户ID
+     *
      * @return
      */
     public static Long getSuperUser() {
@@ -122,13 +124,15 @@ public class UserUtil {
 
     /**
      * 判断是不是超级管理员
+     *
      * @return
-     */public static boolean isAdmin() {
+     */
+    public static boolean isAdmin() {
 
         UserInfo userInfo = getUser();
 
 
-        if (Objects.equals(userInfo,null)){
+        if (Objects.equals(userInfo, null)) {
 
         }
 
@@ -154,6 +158,7 @@ public class UserUtil {
 
     /**
      * 处理用户退出登陆逻辑的
+     *
      * @param userId
      * @param type
      */
@@ -170,6 +175,7 @@ public class UserUtil {
 
     /**
      * 处理用户退出登陆逻辑的
+     *
      * @param userId
      * @param type
      */
@@ -196,9 +202,10 @@ public class UserUtil {
 
     /**
      * 获取用户登录的token标识
+     *
      * @return key
      */
-    private static String getUserToken(Integer type,Long userId){
+    private static String getUserToken(Integer type, Long userId) {
         return Const.USER_TOKEN + ":" + type + ":" + userId.toString();
     }
 

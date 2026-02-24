@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
  * 绩效考核表模板 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -49,17 +49,17 @@ public class HrmAchievementTableServiceImpl extends BaseServiceImpl<HrmAchieveme
     public HrmAchievementTable setAchievementTable(SetAchievementTableBO setAchievementTableBO) {
         HrmAchievementTable hrmAchievementTable = BeanUtil.copyProperties(setAchievementTableBO, HrmAchievementTable.class);
         Integer count = achievementAppraisalService.lambdaQuery().eq(HrmAchievementAppraisal::getTableId, hrmAchievementTable.getTableId()).count();
-        if (count > 0){
+        if (count > 0) {
             //如果有考核使用,编辑等于新建,需要把老的标记为删除
             lambdaUpdate().set(HrmAchievementTable::getStatus, 0).eq(HrmAchievementTable::getTableId, hrmAchievementTable.getTableId()).update();
             hrmAchievementTable.setTableId(null);
             save(hrmAchievementTable);
-        }else {
+        } else {
             //如果没有考核管理直接更新并删除模板考核项
             List<Integer> segIdList = achievementSegService.lambdaQuery().select(HrmAchievementSeg::getSegId)
                     .eq(HrmAchievementSeg::getTableId, hrmAchievementTable.getTableId()).list()
                     .stream().map(HrmAchievementSeg::getSegId).collect(Collectors.toList());
-            achievementSegItemService.lambdaUpdate().in(HrmAchievementSegItem::getSegId,segIdList).remove();
+            achievementSegItemService.lambdaUpdate().in(HrmAchievementSegItem::getSegId, segIdList).remove();
             achievementSegService.removeByIds(segIdList);
             updateById(hrmAchievementTable);
         }
@@ -128,6 +128,6 @@ public class HrmAchievementTableServiceImpl extends BaseServiceImpl<HrmAchieveme
 
     @Override
     public List<HrmAchievementTable> queryAchievementTableList() {
-        return lambdaQuery().select(HrmAchievementTable::getTableId, HrmAchievementTable::getTableName, HrmAchievementTable::getType).eq(HrmAchievementTable::getStatus,1).list();
+        return lambdaQuery().select(HrmAchievementTable::getTableId, HrmAchievementTable::getTableName, HrmAchievementTable::getType).eq(HrmAchievementTable::getStatus, 1).list();
     }
 }

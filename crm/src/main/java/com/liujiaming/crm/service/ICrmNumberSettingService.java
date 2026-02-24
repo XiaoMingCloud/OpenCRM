@@ -19,6 +19,7 @@ import java.util.List;
 public interface ICrmNumberSettingService extends BaseService<CrmNumberSetting> {
     /**
      * 通过pid查询规则设置
+     *
      * @param pid pid
      * @return data
      */
@@ -26,26 +27,30 @@ public interface ICrmNumberSettingService extends BaseService<CrmNumberSetting> 
 
     /**
      * 通过pid删除规则设置
+     *
      * @param pid pid
      */
     public void deleteByPid(Integer pid);
 
     /**
      * 生成编号
+     *
      * @param config 配置
-     * @param date 时间
+     * @param date   时间
      * @return num
      */
     public String generateNumber(AdminConfig config, Date date);
 
     /**
      * 查询自动编号设置
+     *
      * @return data
      */
     public List<CrmNumberSettingVO> queryNumberSetting();
 
     /**
      * 查询发票自动编号设置
+     *
      * @return data
      */
     public AdminConfig queryInvoiceNumberSetting();
@@ -53,6 +58,7 @@ public interface ICrmNumberSettingService extends BaseService<CrmNumberSetting> 
 
     /**
      * 保存自动编号设置
+     *
      * @param numberSettingList 设置参数
      */
     public void setNumberSetting(List<CrmNumberSettingVO> numberSettingList);

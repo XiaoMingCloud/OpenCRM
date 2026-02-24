@@ -7,7 +7,7 @@ public enum TaxType {
     /**
      * 性别枚举
      */
-    SALARY_TAX_TYPE(1,"工资薪金"),REMUNERATION_TAX_TYPE(2,"劳务报酬"),NO_TAX_TYPE(3,"不计税");
+    SALARY_TAX_TYPE(1, "工资薪金"), REMUNERATION_TAX_TYPE(2, "劳务报酬"), NO_TAX_TYPE(3, "不计税");
 
     private int value;
     private String name;
@@ -17,9 +17,9 @@ public enum TaxType {
         this.name = name;
     }
 
-    public static TaxType  parse(int type){
-        for(TaxType value : TaxType.values()){
-            if(value.value == type){
+    public static TaxType parse(int type) {
+        for (TaxType value : TaxType.values()) {
+            if (value.value == type) {
                 return value;
             }
         }

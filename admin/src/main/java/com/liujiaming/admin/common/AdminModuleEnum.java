@@ -4,7 +4,6 @@ package com.liujiaming.admin.common;
  * @author liujiaming
  * 模块的枚举
  */
-
 public enum AdminModuleEnum {
 
     /**
@@ -56,14 +55,10 @@ public enum AdminModuleEnum {
 
     JXC("jxc");
 
-    private AdminModuleEnum(String value) {
-        this.value = value;
-    }
-
     private String value;
 
-    public String getValue() {
-        return this.value;
+    private AdminModuleEnum(String value) {
+        this.value = value;
     }
 
     public static String[] getValues() {
@@ -75,12 +70,16 @@ public enum AdminModuleEnum {
     }
 
     public static AdminModuleEnum parse(String module) {
-        for (AdminModuleEnum adminModuleEnum : AdminModuleEnum.values()){
-            if (adminModuleEnum.getValue().equals(module)){
+        for (AdminModuleEnum adminModuleEnum : AdminModuleEnum.values()) {
+            if (adminModuleEnum.getValue().equals(module)) {
                 return adminModuleEnum;
             }
         }
         return null;
+    }
+
+    public String getValue() {
+        return this.value;
     }
 
 }

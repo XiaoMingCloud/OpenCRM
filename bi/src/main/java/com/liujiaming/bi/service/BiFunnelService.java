@@ -9,6 +9,7 @@ import java.util.List;
 public interface BiFunnelService {
     /**
      * 销售漏斗
+     *
      * @param biParams params
      * @return data
      */
@@ -16,6 +17,7 @@ public interface BiFunnelService {
 
     /**
      * 新增商机分析图
+     *
      * @param biParams params
      * @return data
      */
@@ -23,6 +25,7 @@ public interface BiFunnelService {
 
     /**
      * 新增商机分析表
+     *
      * @param biParams params
      * @return data
      */
@@ -30,6 +33,7 @@ public interface BiFunnelService {
 
     /**
      * 商机转化率分析
+     *
      * @param biParams params
      * @return data
      */

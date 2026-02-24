@@ -23,12 +23,14 @@ public interface IHrmNotesService extends BaseService<HrmNotes> {
 
     /**
      * 添加备忘
+     *
      * @param notes
      */
     void addNotes(HrmNotes notes);
 
     /**
      * 查询备忘录列表
+     *
      * @param time
      * @param employeeIds
      * @return
@@ -37,6 +39,7 @@ public interface IHrmNotesService extends BaseService<HrmNotes> {
 
     /**
      * 查询备忘录状态
+     *
      * @param queryNotesStatusBO
      * @param employeeIds
      * @return

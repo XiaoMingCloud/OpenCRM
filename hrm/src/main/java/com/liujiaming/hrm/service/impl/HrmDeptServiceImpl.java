@@ -19,15 +19,14 @@ import com.liujiaming.hrm.entity.BO.QueryDeptListBO;
 import com.liujiaming.hrm.entity.BO.QueryEmployeeByDeptIdBO;
 import com.liujiaming.hrm.entity.PO.HrmDept;
 import com.liujiaming.hrm.entity.PO.HrmEmployee;
-import com.liujiaming.hrm.entity.VO.*;
-import com.liujiaming.hrm.mapper.HrmDeptMapper;
-import com.liujiaming.hrm.service.IHrmDeptService;
-import com.liujiaming.hrm.service.IHrmEmployeeService;
-import com.liujiaming.hrm.utils.EmployeeUtil;
 import com.liujiaming.hrm.entity.VO.DeptEmployeeVO;
 import com.liujiaming.hrm.entity.VO.DeptVO;
 import com.liujiaming.hrm.entity.VO.QueryEmployeeListByDeptIdVO;
 import com.liujiaming.hrm.entity.VO.SimpleHrmDeptVO;
+import com.liujiaming.hrm.mapper.HrmDeptMapper;
+import com.liujiaming.hrm.service.IHrmDeptService;
+import com.liujiaming.hrm.service.IHrmEmployeeService;
+import com.liujiaming.hrm.utils.EmployeeUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -40,7 +39,7 @@ import java.util.stream.Collectors;
  * 部门表 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Slf4j
@@ -58,6 +57,41 @@ public class HrmDeptServiceImpl extends BaseServiceImpl<HrmDeptMapper, HrmDept> 
 
     @Autowired
     private EmployeeUtil employeeUtil;
+
+    /**
+     * 树结构根据指定部门重组
+     *
+     * @param result      返回接过
+     * @param node        全部树结构
+     * @param findDeptIds 需要筛选的部门id
+     */
+    private static void filterNode(DeptVO result, DeptVO node, Set<Integer> findDeptIds) {
+        List<DeptVO> childList = node.getChildren();
+        if (findDeptIds.contains(node.getDeptId())) {
+            DeptVO newNode = BeanUtil.copyProperties(node, DeptVO.class);
+            newNode.setChildren(null);
+            if (CollUtil.isEmpty(result.getChildren())) {
+                result.setChildren(Lists.newArrayList(newNode));
+            } else {
+                List<DeptVO> childList1 = result.getChildren();
+                childList1.add(newNode);
+            }
+            findDeptIds.remove(node.getDeptId());
+            if (CollUtil.isEmpty(childList)) {
+                return;
+            }
+            for (DeptVO deptVO : childList) {
+                filterNode(newNode, deptVO, findDeptIds);
+            }
+        } else {
+            if (CollUtil.isEmpty(childList)) {
+                return;
+            }
+            for (DeptVO deptVO : childList) {
+                filterNode(result, deptVO, findDeptIds);
+            }
+        }
+    }
 
     @Override
     public void addOrUpdate(AddDeptBO addDeptBO) {
@@ -82,7 +116,7 @@ public class HrmDeptServiceImpl extends BaseServiceImpl<HrmDeptMapper, HrmDept> 
 
     @Override
     public List<DeptVO> queryTreeList(QueryDeptListBO queryDeptListBO) {
-        Integer dataAuthType = adminService.queryDataType(UserUtil.getUserId(),MenuIdConstant.DEPT_MENU_ID).getData();
+        Integer dataAuthType = adminService.queryDataType(UserUtil.getUserId(), MenuIdConstant.DEPT_MENU_ID).getData();
         List<DeptVO> deptVOList = new ArrayList<>();
         if (EmployeeHolder.isHrmAdmin() || dataAuthType.equals(DataAuthEnum.ALL.getValue())) {
             if ("tree".equals(queryDeptListBO.getType()) || queryDeptListBO.getType() == null) {
@@ -121,7 +155,7 @@ public class HrmDeptServiceImpl extends BaseServiceImpl<HrmDeptMapper, HrmDept> 
     private List<DeptVO> getDataAuthDeptList(QueryDeptListBO queryDeptListBO, Integer dataAuthType) {
         List<DeptVO> deptVOList = new ArrayList<>();
         Collection<Integer> employeeIds = employeeUtil.queryDataAuthEmpId(dataAuthType);
-        if (CollUtil.isEmpty(employeeIds)){
+        if (CollUtil.isEmpty(employeeIds)) {
             return deptVOList;
         }
         List<DeptVO> queryDept = deptMapper.queryDeptByEmpIds(employeeIds);
@@ -159,41 +193,6 @@ public class HrmDeptServiceImpl extends BaseServiceImpl<HrmDeptMapper, HrmDept> 
             }
             deptVOList = root.getChildren();
             return deptVOList;
-        }
-    }
-
-    /**
-     * 树结构根据指定部门重组
-     *
-     * @param result      返回接过
-     * @param node        全部树结构
-     * @param findDeptIds 需要筛选的部门id
-     */
-    private static void filterNode(DeptVO result, DeptVO node, Set<Integer> findDeptIds) {
-        List<DeptVO> childList = node.getChildren();
-        if (findDeptIds.contains(node.getDeptId())) {
-            DeptVO newNode = BeanUtil.copyProperties(node, DeptVO.class);
-            newNode.setChildren(null);
-            if (CollUtil.isEmpty(result.getChildren())) {
-                result.setChildren(Lists.newArrayList(newNode));
-            } else {
-                List<DeptVO> childList1 = result.getChildren();
-                childList1.add(newNode);
-            }
-            findDeptIds.remove(node.getDeptId());
-            if (CollUtil.isEmpty(childList)) {
-                return;
-            }
-            for (DeptVO deptVO : childList) {
-                filterNode(newNode, deptVO, findDeptIds);
-            }
-        } else {
-            if (CollUtil.isEmpty(childList)) {
-                return;
-            }
-            for (DeptVO deptVO : childList) {
-                filterNode(result, deptVO, findDeptIds);
-            }
         }
     }
 
@@ -248,7 +247,7 @@ public class HrmDeptServiceImpl extends BaseServiceImpl<HrmDeptMapper, HrmDept> 
 
     @Override
     public SimpleHrmDeptVO querySimpleDept(Integer deptId) {
-        if(deptId==null){ 
+        if (deptId == null) {
             return new SimpleHrmDeptVO();
         }
         HrmDept hrmDept = lambdaQuery().select(HrmDept::getDeptId, HrmDept::getName).eq(HrmDept::getDeptId, deptId).one();
@@ -266,7 +265,7 @@ public class HrmDeptServiceImpl extends BaseServiceImpl<HrmDeptMapper, HrmDept> 
 
     @Override
     public void deleteDeptById(String deptId) {
-        Integer empCount = employeeService.lambdaQuery().in(HrmEmployee::getEntryStatus,1,3).eq(HrmEmployee::getDeptId, deptId).eq(HrmEmployee::getIsDel, 0).count();
+        Integer empCount = employeeService.lambdaQuery().in(HrmEmployee::getEntryStatus, 1, 3).eq(HrmEmployee::getDeptId, deptId).eq(HrmEmployee::getIsDel, 0).count();
         if (empCount > 0) {
             throw new CrmException(HrmCodeEnum.THERE_ARE_EMPLOYEES_UNDER_THE_DEPARTMENT);
         }

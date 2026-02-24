@@ -28,16 +28,17 @@ import java.util.*;
 public class HrmFieldExtendServiceImpl extends BaseServiceImpl<HrmFieldExtendMapper, HrmFieldExtend> implements IHrmFieldExtendService {
     @Autowired
     private FieldService fieldService;
+
     @Override
     public List<HrmFieldExtend> queryHrmFieldExtend(Integer parentFieldId) {
         List<HrmFieldExtend> fieldExtends = lambdaQuery().eq(HrmFieldExtend::getParentFieldId, parentFieldId).list();
-        fieldExtends.forEach(fieldExtend -> recordToFormType(fieldExtend,FieldEnum.parse(fieldExtend.getType())));
+        fieldExtends.forEach(fieldExtend -> recordToFormType(fieldExtend, FieldEnum.parse(fieldExtend.getType())));
         return fieldExtends;
     }
 
     @Override
     public boolean saveOrUpdateHrmFieldExtend(List<HrmFieldExtend> hrmFieldExtendList, Integer parentFieldId, boolean isUpdate) {
-        if (parentFieldId == null){
+        if (parentFieldId == null) {
             return false;
         }
         if (isUpdate) {
@@ -64,7 +65,7 @@ public class HrmFieldExtendServiceImpl extends BaseServiceImpl<HrmFieldExtendMap
 
     @Override
     public boolean deleteHrmFieldExtend(Integer parentFieldId) {
-        return  lambdaUpdate().eq(HrmFieldExtend::getParentFieldId,parentFieldId).remove();
+        return lambdaUpdate().eq(HrmFieldExtend::getParentFieldId, parentFieldId).remove();
     }
 
     private void recordToFormType(HrmFieldExtend record, FieldEnum typeEnum) {
@@ -73,15 +74,15 @@ public class HrmFieldExtendServiceImpl extends BaseServiceImpl<HrmFieldExtendMap
             case CHECKBOX:
                 record.setDefaultValue(StrUtil.splitTrim((CharSequence) record.getDefaultValue(), Const.SEPARATOR));
             case SELECT:
-                if(Objects.equals(record.getRemark(),FieldEnum.OPTIONS_TYPE.getFormType())) {
+                if (Objects.equals(record.getRemark(), FieldEnum.OPTIONS_TYPE.getFormType())) {
                     LinkedHashMap<String, Object> optionsData = JSON.parseObject(record.getOptions(), LinkedHashMap.class);
                     record.setOptionsData(optionsData);
                     record.setSetting(new ArrayList<>(optionsData.keySet()));
-                }else {
+                } else {
                     if (CollUtil.isEmpty(record.getSetting())) {
                         try {
                             String dtStr = Optional.ofNullable(record.getOptions()).orElse("").toString();
-                            List<Object> jsonArrayList = JSON.parseObject(dtStr,List.class);
+                            List<Object> jsonArrayList = JSON.parseObject(dtStr, List.class);
                             record.setSetting(jsonArrayList);
                         } catch (Exception e) {
                             record.setSetting(new ArrayList<>(StrUtil.splitTrim(record.getOptions(), Const.SEPARATOR)));

@@ -27,6 +27,7 @@ import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.concurrent.*;
@@ -40,9 +41,34 @@ public class ActionRecordUtil {
      * 定义了一个静态的线程池
      */
     static final ExecutorService THREAD_POOL = new ThreadPoolExecutor(10, 20, 5L, TimeUnit.SECONDS, new LinkedBlockingDeque<>(2048), new ThreadPoolExecutor.AbortPolicy());
+    /**
+     * 属性kv
+     */
+    public static Map<Integer, Dict> propertiesMap = new HashMap<>();
+
+    static {
+        propertiesMap.put(CrmTypeEnum.LEADS.getType(), Dict.create().set("leadsName", "线索名称").set("address", "地址").set("mobile", "手机").set("nextTime", "下次联系时间").set("remark", "备注").set("email", "邮箱").set("telephone", "电话"));
+        propertiesMap.put(CrmTypeEnum.CUSTOMER.getType(), Dict.create().set("customerName", "客户名称").set("address", "省市区").set("location", "详细地址").set("mobile", "手机").set("nextTime", "下次联系时间").set("remark", "备注").set("telephone", "电话").set("website", "网址"));
+        propertiesMap.put(CrmTypeEnum.CONTACTS.getType(), Dict.create().set("name", "姓名").set("customerId", "客户姓名").set("mobile", "手机").set("nextTime", "下次联系时间").set("remark", "备注").set("telephone", "电话").set("email", "电子邮箱").set("post", "职务").set("address", "地址"));
+        propertiesMap.put(CrmTypeEnum.BUSINESS.getType(), Dict.create().set("businessName", "商机名称").set("customerId", "客户姓名").set("money", "商机金额").set("dealDate", "预计成交日期").set("remark", "备注").set("typeId", "商机状态组").set("statusId", "商机阶段").set("totalPrice", "总金额").set("discountRate", "整单折扣（%）"));
+        propertiesMap.put(CrmTypeEnum.CONTRACT.getType(), Dict.create().set("num", "合同编号").set("name", "合同名称").set("customerId", "客户名称").set("contactsId", "客户签约人").set("businessId", "商机名称").set("orderDate", "下单时间").set("money", "合同金额").set("startTime", "合同开始时间").set("endTime", "合同结束时间").set("companyUserId", "公司签约人").set("remark", "备注").set("totalPrice", "总金额").set("discountRate", "整单折扣（%）"));
+        propertiesMap.put(CrmTypeEnum.RECEIVABLES.getType(), Dict.create().set("number", "回款编号").set("customerId", "客户姓名").set("contractId", "合同编号").set("returnTime", "回款日期").set("money", "回款金额").set("receivablesPlanId", "期数").set("remark", "备注"));
+        propertiesMap.put(CrmTypeEnum.RECEIVABLES_PLAN.getType(), Dict.create().set("money", "计划回款金额").set("return_date", "计划回款日期").set("return_type", "计划回款方式").set("remind", "提前几天提醒").set("remark", "备注"));
+        propertiesMap.put(CrmTypeEnum.PRODUCT.getType(), Dict.create().set("name", "产品名称").set("categoryId", "产品类型").set("num", "产品编码").set("price", "价格").set("description", "产品描述"));
+        propertiesMap.put(CrmTypeEnum.MARKETING.getType(), Dict.create().set("marketingName", "活动名称").set("crmType", "关联对象").set("relationUserId", "参与人员").set("marketingType", "活动类型").set("startTime", "开始时间").set("endTime", "截止时间").set("browse", "浏览数").set("submitNum", "提交数").set("marketingMoney", "活动预算").set("address", "活动地址").set("synopsis", "活动简介"));
+        propertiesMap.put(CrmTypeEnum.RETURN_VISIT.getType(), Dict.create().set("visitNumber", "回访编号").set("visitTime", "回访时间").set("ownerUserId", "回访人").set("customerId", "客户名称").set("contractId", "合同编号").set("contactsId", "联系人"));
+        propertiesMap.put(CrmTypeEnum.INVOICE.getType(), Dict.create().set("invoiceApplyNumber", "发票申请编号").set("customerId", "客户名称").set("contractId", "合同编号").set("invoiceMoney", "开票金额").set("invoiceDate", "开票日期").set("invoiceType", "开票类型").set("remark", "备注").set("titleType", "抬头类型").set("invoiceTitle", "开票抬头").set("taxNumber", "纳税识别号").set("depositBank", "开户银行").set("depositAccount", "开户账户").set("depositAddress", "开票地址").set("contactsName", "联系人名称").set("contactsTelephone", "联系方式").set("contactsAddress", "邮寄地址"));
+    }
+
+    /**
+     * 使用线程安全的List
+     */
+    private List<String> textList = new CopyOnWriteArrayList<>();
+    @Autowired
+    private ICrmCustomerService crmCustomerService;
 
     @SuppressWarnings("unchecked")
-    public static Object parseValue(Object value, Integer type,boolean isNeedStr) {
+    public static Object parseValue(Object value, Integer type, boolean isNeedStr) {
         if (ObjectUtil.isEmpty(value) && !type.equals(FieldEnum.DETAIL_TABLE.getType())) {
             return isNeedStr ? "空" : "";
         }
@@ -69,37 +95,37 @@ public class ActionRecordUtil {
             }
             case DATE_INTERVAL: {
                 if (value instanceof Collection) {
-                    value = StrUtil.join(Const.SEPARATOR,value);
+                    value = StrUtil.join(Const.SEPARATOR, value);
                 }
                 return isNeedStr ? value.toString() : value;
             }
             case SINGLE_USER:
             case USER:
-                List<String> ids = StrUtil.splitTrim(value.toString(),Const.SEPARATOR);
+                List<String> ids = StrUtil.splitTrim(value.toString(), Const.SEPARATOR);
                 return ids.stream().map(id -> UserCacheUtil.getUserName(Long.valueOf(id))).collect(Collectors.joining(Const.SEPARATOR));
             case STRUCTURE:
-                List<String> deptIds = StrUtil.splitTrim(value.toString(),Const.SEPARATOR);
+                List<String> deptIds = StrUtil.splitTrim(value.toString(), Const.SEPARATOR);
                 return deptIds.stream().map(id -> UserCacheUtil.getDeptName(Integer.valueOf(id))).collect(Collectors.joining(Const.SEPARATOR));
             case DETAIL_TABLE: {
-                if(value == null) {
+                if (value == null) {
                     value = new ArrayList<>();
                 }
-                if(value instanceof String){
-                    if("".equals(value)) {
+                if (value instanceof String) {
+                    if ("".equals(value)) {
                         value = new ArrayList<>();
                     } else {
                         value = JSON.parseArray((String) value);
                     }
                 }
-                List<Map<String,Object>> list = new ArrayList<>();
+                List<Map<String, Object>> list = new ArrayList<>();
                 JSONArray array = new JSONArray((List<Object>) value);
                 for (int i = 0; i < array.size(); i++) {
                     JSONArray objects = array.getJSONArray(i);
                     for (int j = 0; j < objects.size(); j++) {
-                        Map <String,Object> map = new HashMap<>();
+                        Map<String, Object> map = new HashMap<>();
                         JSONObject data = objects.getJSONObject(j);
-                        map.put("name",data.get("name"));
-                        map.put("value",parseValue(data.get("value"),data.getInteger("type"),false));
+                        map.put("name", data.get("name"));
+                        map.put("value", parseValue(data.get("value"), data.getInteger("type"), false));
                         list.add(map);
                     }
                 }
@@ -112,82 +138,25 @@ public class ActionRecordUtil {
     }
 
     @SuppressWarnings("unchecked")
-    public static void parseDetailTable(Object oldFieldValue,Object newFieldValue,String name,Integer type,List<String> textList){
-        List<Map<String,Object>> oldFieldValues = (List<Map<String, Object>>) ActionRecordUtil.parseValue(oldFieldValue,type,false);
-        List<Map<String,Object>> newFieldValues = (List<Map<String, Object>>) ActionRecordUtil.parseValue(newFieldValue,type,false);
+    public static void parseDetailTable(Object oldFieldValue, Object newFieldValue, String name, Integer type, List<String> textList) {
+        List<Map<String, Object>> oldFieldValues = (List<Map<String, Object>>) ActionRecordUtil.parseValue(oldFieldValue, type, false);
+        List<Map<String, Object>> newFieldValues = (List<Map<String, Object>>) ActionRecordUtil.parseValue(newFieldValue, type, false);
         int size = oldFieldValues.size() >= newFieldValues.size() ? oldFieldValues.size() : newFieldValues.size();
         for (int i = 0; i < size; i++) {
-            Object oldValue = oldFieldValues.size() > i ? oldFieldValues.get(i).get("value") :"";
-            Object newValue = newFieldValues.size() > i ? newFieldValues.get(i).get("value") :"";
-            if (!Objects.equals(oldValue,newValue)) {
-                Map<String,Object> map = oldFieldValues.size() >= newFieldValues.size() ? oldFieldValues.get(i) : newFieldValues.get(i);
-                textList.add("将" + name +" "+ map.get("name") + " 由" + oldValue + "修改为" + newValue + "。");
+            Object oldValue = oldFieldValues.size() > i ? oldFieldValues.get(i).get("value") : "";
+            Object newValue = newFieldValues.size() > i ? newFieldValues.get(i).get("value") : "";
+            if (!Objects.equals(oldValue, newValue)) {
+                Map<String, Object> map = oldFieldValues.size() >= newFieldValues.size() ? oldFieldValues.get(i) : newFieldValues.get(i);
+                textList.add("将" + name + " " + map.get("name") + " 由" + oldValue + "修改为" + newValue + "。");
             }
         }
     }
-
-    public static class ActionRecordTask implements Runnable {
-        private static final Integer BATCH_NUMBER = 1;
-        private List<CrmActionRecord> SQL_LIST = new ArrayList<>(1);
-        private UserInfo userInfo;
-
-        public ActionRecordTask(CrmActionRecord actionRecord) {
-            if (actionRecord != null) {
-                SQL_LIST.add(actionRecord);
-            }
-            userInfo = UserUtil.getUser();
-        }
-
-        @Override
-        public void run() {
-            if (SQL_LIST.size() >= BATCH_NUMBER) {
-                List<CrmActionRecord> list = new ArrayList<>(SQL_LIST);
-                //底层已经做过size为0的判断，此处不再限制
-                try {
-                    UserUtil.setUser(userInfo);
-                    ApplicationContextHolder.getBean(ICrmActionRecordService.class).save(list.get(0));
-                } catch (Exception e) {
-                    e.printStackTrace();
-                } finally {
-                    UserUtil.removeUser();
-                    SQL_LIST.clear();
-                }
-            }
-        }
-    }
-
-
-    /**
-     * 属性kv
-     */
-    public static Map<Integer, Dict> propertiesMap = new HashMap<>();
-
-    static {
-        propertiesMap.put(CrmTypeEnum.LEADS.getType(), Dict.create().set("leadsName", "线索名称").set("address", "地址").set("mobile", "手机").set("nextTime", "下次联系时间").set("remark", "备注").set("email", "邮箱").set("telephone", "电话"));
-        propertiesMap.put(CrmTypeEnum.CUSTOMER.getType(), Dict.create().set("customerName", "客户名称").set("address", "省市区").set("location", "详细地址").set("mobile", "手机").set("nextTime", "下次联系时间").set("remark", "备注").set("telephone", "电话").set("website", "网址"));
-        propertiesMap.put(CrmTypeEnum.CONTACTS.getType(), Dict.create().set("name", "姓名").set("customerId", "客户姓名").set("mobile", "手机").set("nextTime", "下次联系时间").set("remark", "备注").set("telephone", "电话").set("email", "电子邮箱").set("post", "职务").set("address", "地址"));
-        propertiesMap.put(CrmTypeEnum.BUSINESS.getType(), Dict.create().set("businessName", "商机名称").set("customerId", "客户姓名").set("money", "商机金额").set("dealDate", "预计成交日期").set("remark", "备注").set("typeId", "商机状态组").set("statusId", "商机阶段").set("totalPrice", "总金额").set("discountRate", "整单折扣（%）"));
-        propertiesMap.put(CrmTypeEnum.CONTRACT.getType(), Dict.create().set("num", "合同编号").set("name", "合同名称").set("customerId", "客户名称").set("contactsId", "客户签约人").set("businessId", "商机名称").set("orderDate", "下单时间").set("money", "合同金额").set("startTime", "合同开始时间").set("endTime", "合同结束时间").set("companyUserId", "公司签约人").set("remark", "备注").set("totalPrice", "总金额").set("discountRate", "整单折扣（%）"));
-        propertiesMap.put(CrmTypeEnum.RECEIVABLES.getType(), Dict.create().set("number", "回款编号").set("customerId", "客户姓名").set("contractId", "合同编号").set("returnTime", "回款日期").set("money", "回款金额").set("receivablesPlanId", "期数").set("remark", "备注"));
-        propertiesMap.put(CrmTypeEnum.RECEIVABLES_PLAN.getType(), Dict.create().set("money", "计划回款金额").set("return_date", "计划回款日期").set("return_type", "计划回款方式").set("remind", "提前几天提醒").set("remark", "备注"));
-        propertiesMap.put(CrmTypeEnum.PRODUCT.getType(), Dict.create().set("name", "产品名称").set("categoryId", "产品类型").set("num", "产品编码").set("price", "价格").set("description", "产品描述"));
-        propertiesMap.put(CrmTypeEnum.MARKETING.getType(), Dict.create().set("marketingName", "活动名称").set("crmType", "关联对象").set("relationUserId", "参与人员").set("marketingType", "活动类型").set("startTime", "开始时间").set("endTime", "截止时间").set("browse", "浏览数").set("submitNum", "提交数").set("marketingMoney", "活动预算").set("address", "活动地址").set("synopsis", "活动简介"));
-        propertiesMap.put(CrmTypeEnum.RETURN_VISIT.getType(), Dict.create().set("visitNumber", "回访编号").set("visitTime", "回访时间").set("ownerUserId", "回访人").set("customerId", "客户名称").set("contractId", "合同编号").set("contactsId", "联系人"));
-        propertiesMap.put(CrmTypeEnum.INVOICE.getType(), Dict.create().set("invoiceApplyNumber", "发票申请编号").set("customerId", "客户名称").set("contractId", "合同编号").set("invoiceMoney", "开票金额").set("invoiceDate", "开票日期").set("invoiceType", "开票类型").set("remark", "备注").set("titleType", "抬头类型").set("invoiceTitle", "开票抬头").set("taxNumber", "纳税识别号").set("depositBank", "开户银行").set("depositAccount", "开户账户").set("depositAddress", "开票地址").set("contactsName", "联系人名称").set("contactsTelephone", "联系方式").set("contactsAddress", "邮寄地址"));
-    }
-
-
-    /**
-     * 使用线程安全的List
-     */
-    private List<String> textList = new CopyOnWriteArrayList<>();
-
 
     /**
      * 更新记录
      *
-     * @param oldObj  之前对象
-     * @param newObj  新对象
+     * @param oldObj      之前对象
+     * @param newObj      新对象
      * @param crmTypeEnum 类型
      */
     @SuppressWarnings("unchecked")
@@ -234,6 +203,7 @@ public class ActionRecordUtil {
 
     /**
      * 自定义字段更新记录
+     *
      * @param newFieldList
      * @param kv
      */
@@ -250,11 +220,11 @@ public class ActionRecordUtil {
                     if (ObjectUtil.isEmpty(oldField.getValue()) && ObjectUtil.isEmpty(newField.getValue())) {
                         continue;
                     }
-                    if(Objects.equals(FieldEnum.parse(oldField.getType()),FieldEnum.DETAIL_TABLE)){
-                        parseDetailTable(oldField.getValue(),newField.getValue(),oldField.getName(),oldField.getType(),textList);
-                    }else{
-                        String oldFieldValue = (String) ActionRecordUtil.parseValue(oldField.getValue(),oldField.getType(),true);
-                        String newFieldValue = (String) ActionRecordUtil.parseValue(newField.getValue(),newField.getType(),true);
+                    if (Objects.equals(FieldEnum.parse(oldField.getType()), FieldEnum.DETAIL_TABLE)) {
+                        parseDetailTable(oldField.getValue(), newField.getValue(), oldField.getName(), oldField.getType(), textList);
+                    } else {
+                        String oldFieldValue = (String) ActionRecordUtil.parseValue(oldField.getValue(), oldField.getType(), true);
+                        String newFieldValue = (String) ActionRecordUtil.parseValue(newField.getValue(), newField.getType(), true);
                         if (!oldFieldValue.equals(newFieldValue)) {
                             textList.add("将" + oldField.getName() + " 由" + oldFieldValue + "修改为" + newFieldValue + "。");
                         }
@@ -286,16 +256,16 @@ public class ActionRecordUtil {
                         oldValue = Convert.toBigDecimal(oldValue, new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
                         newValue = Convert.toBigDecimal(newValue, new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
                     }
-                    if (newKey.equals(oldKey) && !Objects.equals(oldValue,newValue)) {
+                    if (newKey.equals(oldKey) && !Objects.equals(oldValue, newValue)) {
                         switch (oldKey) {
                             case "companyUserId":
                                 if (!"空".equals(newValue)) {
-                                    newValue = StrUtil.splitTrim(newValue.toString(),Const.SEPARATOR)
-                                            .stream().map(id-> UserCacheUtil.getUserName(TypeUtils.castToLong(id))).collect(Collectors.joining(Const.SEPARATOR));
+                                    newValue = StrUtil.splitTrim(newValue.toString(), Const.SEPARATOR)
+                                            .stream().map(id -> UserCacheUtil.getUserName(TypeUtils.castToLong(id))).collect(Collectors.joining(Const.SEPARATOR));
                                 }
                                 if (!"空".equals(oldValue)) {
-                                    oldValue = StrUtil.splitTrim(oldValue.toString(),Const.SEPARATOR)
-                                            .stream().map(id-> UserCacheUtil.getUserName(TypeUtils.castToLong(id))).collect(Collectors.joining(Const.SEPARATOR));
+                                    oldValue = StrUtil.splitTrim(oldValue.toString(), Const.SEPARATOR)
+                                            .stream().map(id -> UserCacheUtil.getUserName(TypeUtils.castToLong(id))).collect(Collectors.joining(Const.SEPARATOR));
                                 }
                                 break;
                             case "customerId":
@@ -400,16 +370,16 @@ public class ActionRecordUtil {
     public void publicContentRecord(CrmTypeEnum crmTypeEnum, BehaviorEnum behaviorEnum, Integer actionId, String name, JSONObject record, String value) {
         List<String> textList = new ArrayList<>();
         FieldEnum fieldEnum = FieldEnum.parse(record.getInteger("type"));
-        if(fieldEnum == FieldEnum.DETAIL_TABLE){
-            parseDetailTable(value,record.get("value"),record.getString("name"),fieldEnum.getType(),textList);
+        if (fieldEnum == FieldEnum.DETAIL_TABLE) {
+            parseDetailTable(value, record.get("value"), record.getString("name"), fieldEnum.getType(), textList);
         } else {
-            String oldFieldValue = (String) ActionRecordUtil.parseValue(value,fieldEnum.getType(),true);
-            String newFieldValue = (String) ActionRecordUtil.parseValue(record.get("value"),fieldEnum.getType(),true);
+            String oldFieldValue = (String) ActionRecordUtil.parseValue(value, fieldEnum.getType(), true);
+            String newFieldValue = (String) ActionRecordUtil.parseValue(record.get("value"), fieldEnum.getType(), true);
             if (!oldFieldValue.equals(newFieldValue)) {
                 textList.add("将" + record.getString("name") + " 由" + oldFieldValue + "修改为" + newFieldValue + "。");
             }
         }
-        if(textList.size() == 0){
+        if (textList.size() == 0) {
             return;
         }
         CrmActionRecord actionRecord = new CrmActionRecord();
@@ -449,9 +419,6 @@ public class ActionRecordUtil {
         ActionRecordTask actionRecordTask = new ActionRecordTask(crmActionRecord);
         THREAD_POOL.execute(actionRecordTask);
     }
-
-    @Autowired
-    private ICrmCustomerService crmCustomerService;
 
     /**
      * 添加(锁定/解锁)记录
@@ -530,7 +497,6 @@ public class ActionRecordUtil {
         ActionRecordTask actionRecordTask = new ActionRecordTask(crmActionRecord);
         THREAD_POOL.execute(actionRecordTask);
     }
-
 
     /**
      * 添加分配客户记录
@@ -789,5 +755,35 @@ public class ActionRecordUtil {
         actionRecord.setObject(name);
         ActionRecordTask actionRecordTask = new ActionRecordTask(actionRecord);
         THREAD_POOL.execute(actionRecordTask);
+    }
+
+    public static class ActionRecordTask implements Runnable {
+        private static final Integer BATCH_NUMBER = 1;
+        private List<CrmActionRecord> SQL_LIST = new ArrayList<>(1);
+        private UserInfo userInfo;
+
+        public ActionRecordTask(CrmActionRecord actionRecord) {
+            if (actionRecord != null) {
+                SQL_LIST.add(actionRecord);
+            }
+            userInfo = UserUtil.getUser();
+        }
+
+        @Override
+        public void run() {
+            if (SQL_LIST.size() >= BATCH_NUMBER) {
+                List<CrmActionRecord> list = new ArrayList<>(SQL_LIST);
+                //底层已经做过size为0的判断，此处不再限制
+                try {
+                    UserUtil.setUser(userInfo);
+                    ApplicationContextHolder.getBean(ICrmActionRecordService.class).save(list.get(0));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                } finally {
+                    UserUtil.removeUser();
+                    SQL_LIST.clear();
+                }
+            }
+        }
     }
 }

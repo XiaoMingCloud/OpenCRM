@@ -132,7 +132,7 @@ public class AdminMessageServiceImpl extends BaseServiceImpl<AdminMessageMapper,
             case CRM_BUSINESS_REMOVE_TEAM:
             case CRM_CUSTOMER_REMOVE_TEAM:
             case CRM_CONTRACT_REMOVE_TEAM:
-                addCrmTeamMessage(messageEnum, adminMessageBO.getTypeId(), adminMessageBO.getTitle(), adminMessageBO.getUserId(),adminMessageBO.getIds());
+                addCrmTeamMessage(messageEnum, adminMessageBO.getTypeId(), adminMessageBO.getTitle(), adminMessageBO.getUserId(), adminMessageBO.getIds());
                 break;
             case OA_EXAMINE_NOTICE:
                 addOaExamineNotice(messageEnum, adminMessageBO.getTitle(), adminMessageBO.getTypeId(), adminMessageBO.getUserId(), adminMessageBO.getIds());
@@ -396,9 +396,9 @@ public class AdminMessageServiceImpl extends BaseServiceImpl<AdminMessageMapper,
 
     @Override
     public void deleteEventMessage(Integer eventId) {
-        lambdaUpdate().eq(AdminMessage::getLabel,AdminMessageEnum.OA_EVENT_MESSAGE.getLabel())
-                .eq(AdminMessage::getType,AdminMessageEnum.OA_EVENT_MESSAGE.getType())
-                .apply("create_time < now()").eq(AdminMessage::getTypeId,eventId).remove();
+        lambdaUpdate().eq(AdminMessage::getLabel, AdminMessageEnum.OA_EVENT_MESSAGE.getLabel())
+                .eq(AdminMessage::getType, AdminMessageEnum.OA_EVENT_MESSAGE.getType())
+                .apply("create_time < now()").eq(AdminMessage::getTypeId, eventId).remove();
     }
 
     @Override
@@ -408,7 +408,7 @@ public class AdminMessageServiceImpl extends BaseServiceImpl<AdminMessageMapper,
 
     @Override
     public void deleteByLabel(Integer label) {
-        lambdaUpdate().eq(AdminMessage::getLabel,label).remove();
+        lambdaUpdate().eq(AdminMessage::getLabel, label).remove();
     }
 
 
@@ -426,7 +426,7 @@ public class AdminMessageServiceImpl extends BaseServiceImpl<AdminMessageMapper,
 
     @Override
     public void clear(Integer label) {
-        LambdaUpdateChainWrapper<AdminMessage> wrapper =lambdaUpdate();
+        LambdaUpdateChainWrapper<AdminMessage> wrapper = lambdaUpdate();
         wrapper.eq(AdminMessage::getIsRead, 1);
         wrapper.eq(AdminMessage::getRecipientUser, UserUtil.getUserId());
         if (label != null) {

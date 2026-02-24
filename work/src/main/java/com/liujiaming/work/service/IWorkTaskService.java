@@ -7,7 +7,6 @@ import com.liujiaming.work.entity.VO.MyTaskVO;
 import com.liujiaming.work.entity.VO.OaTaskListVO;
 import com.liujiaming.work.entity.VO.TaskDetailVO;
 import com.liujiaming.work.entity.VO.TaskInfoVO;
-import com.liujiaming.work.entity.BO.*;
 
 import java.util.List;
 import java.util.Map;
@@ -30,6 +29,7 @@ public interface IWorkTaskService extends BaseService<WorkTask> {
 
     /**
      * 在项目下新建项目的任务
+     *
      * @param workTask
      */
     public void saveWorkTask(WorkTask workTask);
@@ -68,6 +68,7 @@ public interface IWorkTaskService extends BaseService<WorkTask> {
 
     /**
      * 删除任务
+     *
      * @param taskId
      */
     public void deleteWorkTask(Integer taskId);
@@ -76,6 +77,7 @@ public interface IWorkTaskService extends BaseService<WorkTask> {
 
     /**
      * 查看回收站任务列表
+     *
      * @return
      */
     public List<TaskInfoVO> queryTrashList();

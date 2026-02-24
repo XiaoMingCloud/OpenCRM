@@ -22,8 +22,8 @@
         FROM xiaomingcloud_crm_customer as a
         LEFT JOIN xiaomingcloud_crm_customer_data as b on a.batch_id=b.batch_id
         and b.`name`= (select field_name from xiaomingcloud_crm_field where label = 2 and field_name = 'industry')
-        where a.status !=3 and   a.owner_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        where a.status !=3 and a.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         <choose>
@@ -49,7 +49,8 @@
                 and QUARTER(a.create_time)=QUARTER(now()) AND YEAR(a.create_time)=YEAR(NOW())
             </when>
             <when test="type == 8">
-                and QUARTER(a.create_time)=QUARTER(DATE_SUB(now(),interval 1 QUARTER)) and YEAR(DATE_SUB(a.create_time,interval 1 QUARTER)) = YEAR(DATE_SUB(NOW(),interval 1 QUARTER))
+                and QUARTER(a.create_time)=QUARTER(DATE_SUB(now(),interval 1 QUARTER)) and
+                YEAR(DATE_SUB(a.create_time,interval 1 QUARTER)) = YEAR(DATE_SUB(NOW(),interval 1 QUARTER))
             </when>
             <when test="type == 9">
                 and YEAR(a.create_time)=YEAR(NOW())
@@ -58,8 +59,8 @@
                 and YEAR(a.create_time)=YEAR(date_sub(now(),interval 1 year))
             </when>
             <when test="type == 11">
-                and  TO_DAYS(a.create_time) &gt;= TO_DAYS(#{startTime})
-                and  TO_DAYS(a.create_time) &lt;= TO_DAYS(#{endTime})
+                and TO_DAYS(a.create_time) &gt;= TO_DAYS(#{startTime})
+                and TO_DAYS(a.create_time) &lt;= TO_DAYS(#{endTime})
             </when>
         </choose>
         GROUP BY IFNULL(b.value,'')
@@ -71,8 +72,8 @@
         FROM xiaomingcloud_crm_customer as a
         LEFT JOIN xiaomingcloud_crm_customer_data as b on a.batch_id=b.batch_id
         and b.`name`= (select field_name from xiaomingcloud_crm_field where label = 2 and field_name = 'level')
-        where a.status !=3 and  a.owner_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        where a.status !=3 and a.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         <choose>
@@ -98,7 +99,8 @@
                 and QUARTER(a.create_time)=QUARTER(now()) AND YEAR(a.create_time)=YEAR(NOW())
             </when>
             <when test="type == 8">
-                and QUARTER(a.create_time)=QUARTER(DATE_SUB(now(),interval 1 QUARTER)) and YEAR(DATE_SUB(a.create_time,interval 1 QUARTER)) = YEAR(DATE_SUB(NOW(),interval 1 QUARTER))
+                and QUARTER(a.create_time)=QUARTER(DATE_SUB(now(),interval 1 QUARTER)) and
+                YEAR(DATE_SUB(a.create_time,interval 1 QUARTER)) = YEAR(DATE_SUB(NOW(),interval 1 QUARTER))
             </when>
             <when test="type == 9">
                 and YEAR(a.create_time)=YEAR(NOW())
@@ -107,8 +109,8 @@
                 and YEAR(a.create_time)=YEAR(date_sub(now(),interval 1 year))
             </when>
             <when test="type == 11">
-                and  TO_DAYS(a.create_time) &gt;= TO_DAYS(#{startTime})
-                and  TO_DAYS(a.create_time) &lt;= TO_DAYS(#{endTime})
+                and TO_DAYS(a.create_time) &gt;= TO_DAYS(#{startTime})
+                and TO_DAYS(a.create_time) &lt;= TO_DAYS(#{endTime})
             </when>
         </choose>
         GROUP BY IFNULL(b.value,'')
@@ -120,8 +122,8 @@
         FROM xiaomingcloud_crm_customer as a
         LEFT JOIN xiaomingcloud_crm_customer_data as b on a.batch_id=b.batch_id
         and b.`name`= (select field_name from xiaomingcloud_crm_field where label = 2 and field_name = 'source')
-        where a.status !=3 and  a.owner_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        where a.status !=3 and a.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         <choose>
@@ -147,7 +149,8 @@
                 and QUARTER(a.create_time)=QUARTER(now()) AND YEAR(a.create_time)=YEAR(NOW())
             </when>
             <when test="type == 8">
-                and QUARTER(a.create_time)=QUARTER(DATE_SUB(now(),interval 1 QUARTER)) and YEAR(DATE_SUB(a.create_time,interval 1 QUARTER)) = YEAR(DATE_SUB(NOW(),interval 1 QUARTER))
+                and QUARTER(a.create_time)=QUARTER(DATE_SUB(now(),interval 1 QUARTER)) and
+                YEAR(DATE_SUB(a.create_time,interval 1 QUARTER)) = YEAR(DATE_SUB(NOW(),interval 1 QUARTER))
             </when>
             <when test="type == 9">
                 and YEAR(a.create_time)=YEAR(NOW())
@@ -156,14 +159,15 @@
                 and YEAR(a.create_time)=YEAR(date_sub(now(),interval 1 year))
             </when>
             <when test="type == 11">
-                and  TO_DAYS(a.create_time) &gt;= TO_DAYS(#{startTime})
-                and  TO_DAYS(a.create_time) &lt;= TO_DAYS(#{endTime})
+                and TO_DAYS(a.create_time) &gt;= TO_DAYS(#{startTime})
+                and TO_DAYS(a.create_time) &lt;= TO_DAYS(#{endTime})
             </when>
         </choose>
         GROUP BY IFNULL(b.value,'')
     </select>
     <select id="contractProductRanKing" resultType="com.alibaba.fastjson.JSONObject">
-        select IFNULL(SUM(c.num), 0) AS num, a.`name` AS categoryName, b.`name` AS productName, a.category_id, b.product_id
+        select IFNULL(SUM(c.num), 0) AS num, a.`name` AS categoryName, b.`name` AS productName, a.category_id,
+        b.product_id
         from xiaomingcloud_crm_product_category as a
         JOIN xiaomingcloud_crm_product as b ON a.category_id = b.category_id
         JOIN xiaomingcloud_crm_contract_product as c ON b.product_id = c.product_id
@@ -171,7 +175,7 @@
         WHERE
         d.check_status = 1
         and d.owner_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         <choose>
@@ -197,7 +201,8 @@
                 and QUARTER(d.order_date)=QUARTER(now()) AND YEAR(d.order_date)=YEAR(NOW())
             </when>
             <when test="type == 8">
-                and QUARTER(d.order_date)=QUARTER(DATE_SUB(now(),interval 1 QUARTER)) and YEAR(DATE_SUB(d.order_date,interval 1 QUARTER)) = YEAR(DATE_SUB(NOW(),interval 1 QUARTER))
+                and QUARTER(d.order_date)=QUARTER(DATE_SUB(now(),interval 1 QUARTER)) and
+                YEAR(DATE_SUB(d.order_date,interval 1 QUARTER)) = YEAR(DATE_SUB(NOW(),interval 1 QUARTER))
             </when>
             <when test="type == 9">
                 and YEAR(d.order_date)=YEAR(NOW())
@@ -206,20 +211,21 @@
                 and YEAR(d.order_date)=YEAR(date_sub(now(),interval 1 year))
             </when>
             <when test="type == 11">
-                and  TO_DAYS(d.order_date) &gt;= TO_DAYS(#{startTime})
-                and  TO_DAYS(d.order_date) &lt;= TO_DAYS(#{endTime})
+                and TO_DAYS(d.order_date) &gt;= TO_DAYS(#{startTime})
+                and TO_DAYS(d.order_date) &lt;= TO_DAYS(#{endTime})
             </when>
         </choose>
         GROUP BY a.category_id
     </select>
     <select id="contractRanKing" resultType="com.alibaba.fastjson.JSONObject">
-        SELECT IFNULL(SUM(cct.money), 0) as money,cau.realname,cau.user_id,cau.img,cct.owner_user_id,cad.name as structureName
+        SELECT IFNULL(SUM(cct.money), 0) as money,cau.realname,cau.user_id,cau.img,cct.owner_user_id,cad.name as
+        structureName
         FROM xiaomingcloud_crm_contract as cct
         LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.owner_user_id
         left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status in (1,10)
-        and  cct.owner_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        and cct.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(order_date,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -233,8 +239,8 @@
         LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.owner_user_id
         left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status in (1,10)
-        and  cct.owner_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        and cct.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(return_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -248,8 +254,8 @@
         LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.owner_user_id
         left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status != 7
-        and  cct.owner_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        and cct.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(order_date,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -264,8 +270,8 @@
         LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.owner_user_id
         left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE check_status = 1
-        and  cct.owner_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        and cct.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(order_date,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -281,7 +287,7 @@
         left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE cct.status != 3 and
         cct.owner_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(cct.create_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -295,7 +301,7 @@
         LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.create_user_id
         left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE cct.create_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(cct.create_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -346,23 +352,23 @@
         left JOIN xiaomingcloud_admin_user cau on cau.user_id = v.create_user_id
         inner JOIN xiaomingcloud_admin_dept cad ON cad.dept_id = cau.dept_id
         WHERE cau.user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         GROUP BY cau.user_id
         order by count desc
     </select>
     <select id="recordCountRanKing" resultType="com.alibaba.fastjson.JSONObject">
-        SELECT count(1)  as `count`,cau.realname,cau.user_id,cau.img,ccr.create_user_id,cad.name as structureName
+        SELECT count(1) as `count`,cau.realname,cau.user_id,cau.img,ccr.create_user_id,cad.name as structureName
         FROM
         xiaomingcloud_crm_activity as ccr
         LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = ccr.create_user_id
         left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         left join xiaomingcloud_crm_customer c on ccr.activity_type_id = c.customer_id
         WHERE if(ccr.activity_type = 2,c.status != 3,1=1)
-        and ccr.type = 1  and
+        and ccr.type = 1 and
         ccr.create_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and DATE_FORMAT(ccr.create_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -379,7 +385,7 @@
         left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         WHERE a.type = 3 and
         coe.create_user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and coe.examine_status = 1
@@ -388,21 +394,23 @@
         ORDER BY count DESC
     </select>
     <select id="contractRanKing1" resultType="com.alibaba.fastjson.JSONObject">
-        SELECT IFNULL(SUM(cct.money), 0) as money,(TRUNCATE ( IFNULL((IFNULL(SUM(cct.money), 0)/SUM(achievement)),0)*100 ,2)) as rate,
+        SELECT IFNULL(SUM(cct.money), 0) as money,(TRUNCATE ( IFNULL((IFNULL(SUM(cct.money), 0)/SUM(achievement)),0)*100
+        ,2)) as rate,
         cau.realname,cau.user_id,cau.img,cct.owner_user_id,cad.name as structureName
         FROM
         (select sum(money) as money, owner_user_id from xiaomingcloud_crm_contract where check_status in ('1','10')
-        and  owner_user_id in
-        <foreach collection="data.userIds" item="item"  open="(" close=")" separator=",">
+        and owner_user_id in
+        <foreach collection="data.userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
-        and DATE_FORMAT(order_date,'${data.sqlDateFormat}') between #{data.beginTime} and #{data.finalTime} group by owner_user_id) as cct
+        and DATE_FORMAT(order_date,'${data.sqlDateFormat}') between #{data.beginTime} and #{data.finalTime} group by
+        owner_user_id) as cct
         LEFT JOIN xiaomingcloud_admin_user as cau on cau.user_id = cct.owner_user_id
         left join xiaomingcloud_admin_dept as cad on cad.dept_id = cau.dept_id
         left join ( select sum(x.achievement) as achievement,x.user_id from (
-        <foreach collection="monthMap" item="x" separator="union all" >
+        <foreach collection="monthMap" item="x" separator="union all">
             select ${x.month} as achievement,obj_id as user_id from xiaomingcloud_crm_achievement where obj_id in
-            <foreach collection="data.userIds" item="item"  open="(" close=")" separator=",">
+            <foreach collection="data.userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>
             and year = #{x.year} and type = 3 and status = 1

@@ -16,11 +16,12 @@ public class TaskJob {
 
     /**
      * 更新任务
+     *
      * @return
      */
 
     @XxlJob("TaskJob")
-    public ReturnT<String> TaskJobHandler(String param){
+    public ReturnT<String> TaskJobHandler(String param) {
         workService.updateTaskJob();
         return ReturnT.SUCCESS;
     }

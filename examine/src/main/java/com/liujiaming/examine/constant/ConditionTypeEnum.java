@@ -20,14 +20,10 @@ public enum ConditionTypeEnum {
     EQUALS(11),
     ;
 
-    private ConditionTypeEnum(Integer type) {
-        this.type = type;
-    }
-
     private Integer type;
 
-    public Integer getType() {
-        return type;
+    private ConditionTypeEnum(Integer type) {
+        this.type = type;
     }
 
     public static ConditionTypeEnum valueOf(Integer type) {
@@ -37,5 +33,9 @@ public enum ConditionTypeEnum {
             }
         }
         throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
+    }
+
+    public Integer getType() {
+        return type;
     }
 }

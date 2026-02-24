@@ -26,7 +26,7 @@ import java.util.List;
  * hrm员工操作记录表 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -34,11 +34,11 @@ public class HrmActionRecordServiceImpl extends BaseServiceImpl<HrmActionRecordM
 
 
     @Autowired
-    private  AdminService adminService;
+    private AdminService adminService;
 
     @Override
     public boolean saveRecord(HrmActionTypeEnum actionTypeEnum, HrmActionBehaviorEnum behaviorEnum, List<String> content, Integer typeId) {
-        if (CollUtil.isEmpty(content)){
+        if (CollUtil.isEmpty(content)) {
             return true;
         }
         HrmActionRecord hrmActionRecord = new HrmActionRecord();
@@ -56,7 +56,7 @@ public class HrmActionRecordServiceImpl extends BaseServiceImpl<HrmActionRecordM
                 .eq(HrmActionRecord::getTypeId, queryRecordListBO.getTypeId())
                 .orderByDesc(HrmActionRecord::getCreateTime).list();
         List<QueryRecordListVO> recordListVOS = TransferUtil.transferList(list, QueryRecordListVO.class);
-        recordListVOS.forEach(record->{
+        recordListVOS.forEach(record -> {
             Result<UserInfo> userInfoResult = adminService.getUserInfo(record.getCreateUserId());
             UserInfo userInfo = userInfoResult.getData();
             record.setRealname(userInfo.getRealname());

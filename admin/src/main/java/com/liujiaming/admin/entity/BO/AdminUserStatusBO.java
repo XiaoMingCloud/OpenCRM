@@ -1,7 +1,5 @@
 package com.liujiaming.admin.entity.BO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.ToString;
 
@@ -13,16 +11,22 @@ import java.util.List;
  */
 @Data
 @ToString
-@ApiModel("用户状态修改BO")
+/** 用户状态修改BO **/
 public class AdminUserStatusBO {
 
-    @ApiModelProperty("ids")
+    /**
+     * ids
+     **/
     private List<Long> ids;
 
-    @ApiModelProperty("状态")
+    /**
+     * 状态
+     **/
     private Integer status;
 
-    @ApiModelProperty("密码")
+    /**
+     * 密码
+     **/
     private String password;
 
 }

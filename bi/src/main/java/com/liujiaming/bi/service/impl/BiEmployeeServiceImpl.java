@@ -90,10 +90,10 @@ public class BiEmployeeServiceImpl implements BiEmployeeService {
         Map<String, Object> map = record.toMap();
         map.put("timeList", timeList);
         List<JSONObject> recordList = biEmployeeMapper.totalContractTable(map);
-        if (recordList.size() == 0){
+        if (recordList.size() == 0) {
 
         }
-        BiPatch.supplementJsonList(recordList,"type",timeList, "contractNum","contractMoney","receivablesMoney");
+        BiPatch.supplementJsonList(recordList, "type", timeList, "contractNum", "contractMoney", "receivablesMoney");
         recordList.sort(Comparator.comparing(jsonObject -> jsonObject.getString("type")));
         return total.fluentPut("list", recordList);
     }
@@ -110,17 +110,17 @@ public class BiEmployeeServiceImpl implements BiEmployeeService {
         biParams.setMenuId(menuId);
         Integer year = biParams.getYear();
         BiTimeUtil.BiTimeEntity record = BiTimeUtil.analyzeType(biParams);
-        DateTime dateTime = DateUtil.beginOfYear(DateUtil.parse(year.toString(),"yyyy"));
-        JSONObject total = biEmployeeMapper.totalInvoice(dateTime,DateUtil.endOfYear(dateTime), record.getUserIds());
-        Map<String,Object> map = new HashMap<>();
-        map.put("userIds",record.getUserIds());
-        List<JSONObject > objectList = new ArrayList<>(12);
+        DateTime dateTime = DateUtil.beginOfYear(DateUtil.parse(year.toString(), "yyyy"));
+        JSONObject total = biEmployeeMapper.totalInvoice(dateTime, DateUtil.endOfYear(dateTime), record.getUserIds());
+        Map<String, Object> map = new HashMap<>();
+        map.put("userIds", record.getUserIds());
+        List<JSONObject> objectList = new ArrayList<>(12);
         DateTime offset = DateUtil.beginOfMonth(dateTime);
         for (int i = 1; i <= 12; i++) {
-            map.put("startTime",DateUtil.beginOfMonth(offset));
-            map.put("endTime",DateUtil.endOfMonth(offset));
+            map.put("startTime", DateUtil.beginOfMonth(offset));
+            map.put("endTime", DateUtil.endOfMonth(offset));
             JSONObject object = biEmployeeMapper.invoiceStatsTable(map);
-            object.put("type",offset.toString("yyyy-MM"));
+            object.put("type", offset.toString("yyyy-MM"));
             objectList.add(object);
             offset = offset.offset(DateField.MONTH, 1);
         }

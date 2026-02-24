@@ -8,8 +8,6 @@ import com.liujiaming.core.common.R;
 import com.liujiaming.core.common.Result;
 import com.liujiaming.core.feign.crm.entity.BiParams;
 import com.liujiaming.core.utils.ExcelParseUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,9 +20,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 办公分析接口
+ */
 @RestController
 @RequestMapping("/biWork")
-@Api(tags = "办公分析接口")
 @Slf4j
 public class BiWorkController {
 
@@ -32,7 +32,9 @@ public class BiWorkController {
     private BiWorkService biWorkService;
 
 
-    @ApiOperation("查询日志统计信息")
+    /**
+     * 查询日志统计信息
+     **/
     @PostMapping("/logStatistics")
     public Result<List<JSONObject>> logStatistics(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biWorkService.logStatistics(biParams);
@@ -40,7 +42,9 @@ public class BiWorkController {
     }
 
 
-    @ApiOperation("查询日志统计信息导出")
+    /**
+     * 查询日志统计信息导出
+     **/
     @PostMapping("/logStatisticsExport")
     public void logStatisticsExport(@RequestBody BiParams biParams) throws IOException {
         List<JSONObject> recordList = biWorkService.logStatistics(biParams);
@@ -54,6 +58,7 @@ public class BiWorkController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "日志统计";
@@ -61,7 +66,9 @@ public class BiWorkController {
         }, dataList);
     }
 
-    @ApiOperation("查询审批统计信息")
+    /**
+     * 查询审批统计信息
+     **/
     @PostMapping("/examineStatistics")
     public Result<JSONObject> examineStatistics(@RequestBody BiParams biParams) {
         JSONObject object = biWorkService.examineStatistics(biParams);
@@ -69,13 +76,15 @@ public class BiWorkController {
     }
 
 
-    @ApiOperation("查询审批统计信息导出")
+    /**
+     * 查询审批统计信息导出
+     **/
     @PostMapping("/examineStatisticsExport")
     public void examineStatisticsExport(@RequestBody BiParams biParams) throws IOException {
         JSONObject object = biWorkService.examineStatistics(biParams);
         List<JSONObject> userList = object.getJSONArray("userList").toJavaList(JSONObject.class);
         List<JSONObject> categoryList = object.getJSONArray("categoryList").toJavaList(JSONObject.class);
-        userList.forEach(user->{
+        userList.forEach(user -> {
             user.remove("img");
             user.remove("userId");
             user.remove("username");
@@ -90,6 +99,7 @@ public class BiWorkController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "审批分析";
@@ -100,11 +110,14 @@ public class BiWorkController {
 
     /**
      * 查询审批详情
+     *
      * @author liujiaming
      */
-    @ApiOperation("查询审批详情")
+    /**
+     * 查询审批详情
+     **/
     @PostMapping("/examineInfo")
-    public Result<BiPageVO<JSONObject>> examineInfo(@RequestBody BiParamVO biParamVO){
+    public Result<BiPageVO<JSONObject>> examineInfo(@RequestBody BiParamVO biParamVO) {
         return R.ok(biWorkService.examineInfo(biParamVO));
     }
 }

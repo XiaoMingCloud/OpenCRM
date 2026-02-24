@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmEmployeeTrainingExperience;
  * 培训经历 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmEmployeeTrainingExperienceService extends BaseService<HrmEmployeeTrainingExperience> {

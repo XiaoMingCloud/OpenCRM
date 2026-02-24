@@ -38,7 +38,7 @@ public interface OaExamineMapper extends BaseMapper<OaExamine> {
 
     List<JSONObject> queryTravelExamineList(@Param("examineIdList") List<Integer> examineIdList);
 
-    List<JSONObject> queryCustomExamineList(@Param("examineIdList") List<Integer> examineIdList,@Param("batchIds") List<String> batchIdList, @Param("fieldMap") List<OaExamineField> fields);
+    List<JSONObject> queryCustomExamineList(@Param("examineIdList") List<Integer> examineIdList, @Param("batchIds") List<String> batchIdList, @Param("fieldMap") List<OaExamineField> fields);
 
     List<JSONObject> queryExamineList(@Param("examineIdList") List<Integer> examineIdList);
 

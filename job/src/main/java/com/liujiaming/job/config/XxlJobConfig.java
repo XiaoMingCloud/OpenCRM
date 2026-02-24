@@ -10,8 +10,6 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  * xxl-job config
- *
- * @author xuxueli 2017-04-28
  */
 @Configuration
 public class XxlJobConfig {
@@ -39,7 +37,7 @@ public class XxlJobConfig {
     private int logRetentionDays;
 
     /*
-    * 创建一个执行器对象*/
+     * 创建一个执行器对象*/
     @Bean
     public XxlJobSpringExecutor xxlJobExecutor() {
         logger.info(">>>>>>>>>>> xxl-job config init.");
@@ -57,19 +55,19 @@ public class XxlJobConfig {
 
     /**
      * 针对多网卡、容器内部署等情况，可借助 "spring-cloud-commons" 提供的 "InetUtils" 组件灵活定制注册IP；
-     *
-     *      1、引入依赖：
-     *          <dependency>
-     *             <groupId>org.springframework.cloud</groupId>
-     *             <artifactId>spring-cloud-commons</artifactId>
-     *             <version>${version}</version>
-     *         </dependency>
-     *
-     *      2、配置文件，或者容器启动变量
-     *          spring.cloud.inetutils.preferred-networks: 'xxx.xxx.xxx.'
-     *
-     *      3、获取IP
-     *          String ip_ = inetUtils.findFirstNonLoopbackHostInfo().getIpAddress();
+     * <p>
+     * 1、引入依赖：
+     * <dependency>
+     * <groupId>org.springframework.cloud</groupId>
+     * <artifactId>spring-cloud-commons</artifactId>
+     * <version>${version}</version>
+     * </dependency>
+     * <p>
+     * 2、配置文件，或者容器启动变量
+     * spring.cloud.inetutils.preferred-networks: 'xxx.xxx.xxx.'
+     * <p>
+     * 3、获取IP
+     * String ip_ = inetUtils.findFirstNonLoopbackHostInfo().getIpAddress();
      */
 
     @Bean

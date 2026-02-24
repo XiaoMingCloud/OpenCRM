@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
  * 工资条模板项 服务实现类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-03
  */
 @Service
@@ -62,7 +62,7 @@ public class HrmSalarySlipTemplateOptionServiceImpl extends BaseServiceImpl<HrmS
             List<HrmSalarySlipTemplateOption> templateOptions1 = new ArrayList<>();
             //明细项
             List<HrmSalarySlipTemplateOption> templateOptions2 = new ArrayList<>();
-            List<HrmSalaryOption> optionList1 = salaryOptionService.lambdaQuery().in(HrmSalaryOption::getCode, 210101, 230101,240101).list();
+            List<HrmSalaryOption> optionList1 = salaryOptionService.lambdaQuery().in(HrmSalaryOption::getCode, 210101, 230101, 240101).list();
             for (int i = 0; i < optionList1.size(); i++) {
                 HrmSalaryOption option = optionList1.get(i);
                 HrmSalarySlipTemplateOption templateOption = new HrmSalarySlipTemplateOption();
@@ -71,7 +71,7 @@ public class HrmSalarySlipTemplateOptionServiceImpl extends BaseServiceImpl<HrmS
                 templateOption.setType(2);
                 templateOption.setCode(option.getCode());
                 templateOption.setIsHide(0);
-                templateOption.setSort(i+1);
+                templateOption.setSort(i + 1);
                 templateOptions1.add(templateOption);
             }
             for (int i = 0; i < optionList2.size(); i++) {
@@ -82,7 +82,7 @@ public class HrmSalarySlipTemplateOptionServiceImpl extends BaseServiceImpl<HrmS
                 templateOption.setType(2);
                 templateOption.setCode(option.getCode());
                 templateOption.setIsHide(0);
-                templateOption.setSort(i+1);
+                templateOption.setSort(i + 1);
                 templateOptions2.add(templateOption);
             }
             salarySlipTemplateOption1.setOptionList(templateOptions1);
@@ -108,7 +108,7 @@ public class HrmSalarySlipTemplateOptionServiceImpl extends BaseServiceImpl<HrmS
             }).collect(Collectors.toList());
             Map<Integer, List<HrmSalarySlipTemplateOption>> optionListMap = list.stream().filter(option -> option.getPid() != 0).collect(Collectors.groupingBy(HrmSalarySlipTemplateOption::getPid));
             List<HrmSalarySlipTemplateOption> collect = list.stream().filter(option -> option.getPid() == 0).peek(option -> option.setOptionList(optionListMap.get(option.getId()))).collect(Collectors.toList());
-            if (CollUtil.isNotEmpty(newTemplateOptions)){
+            if (CollUtil.isNotEmpty(newTemplateOptions)) {
                 HrmSalarySlipTemplateOption newTemplateOption = new HrmSalarySlipTemplateOption();
                 newTemplateOption.setTemplateId(templateId);
                 newTemplateOption.setName("未分类科目");

@@ -18,7 +18,7 @@ import org.springframework.stereotype.Service;
  * 工资条 服务实现类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-03
  */
 @Service
@@ -35,8 +35,8 @@ public class HrmSalarySlipServiceImpl extends BaseServiceImpl<HrmSalarySlipMappe
     public BasePage<QuerySalarySlipListVO> querySalarySlipList(QuerySalarySlipListBO querySalarySlipListBO) {
         BasePage<QuerySalarySlipListVO> page = salarySlipMapper.querySalarySlipList(querySalarySlipListBO.parse(), querySalarySlipListBO, EmployeeHolder.getEmployeeId());
         page.getList().forEach(slip -> {
-            if (slip.getReadStatus() == 0){
-                lambdaUpdate().set(HrmSalarySlip::getReadStatus,1).eq(HrmSalarySlip::getId,slip.getId()).update();
+            if (slip.getReadStatus() == 0) {
+                lambdaUpdate().set(HrmSalarySlip::getReadStatus, 1).eq(HrmSalarySlip::getId, slip.getId()).update();
             }
             slip.setSalarySlipOptionList(slipRecordService.querySlipDetail(slip.getId()));
         });

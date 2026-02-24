@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmSalarySlipTemplateOption;
  * 工资条模板项 Mapper 接口
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-03
  */
 public interface HrmSalarySlipTemplateOptionMapper extends BaseMapper<HrmSalarySlipTemplateOption> {

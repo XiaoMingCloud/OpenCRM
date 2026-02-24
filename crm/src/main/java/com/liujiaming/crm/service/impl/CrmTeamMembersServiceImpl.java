@@ -23,8 +23,6 @@ import com.liujiaming.crm.entity.PO.*;
 import com.liujiaming.crm.entity.VO.CrmMembersSelectVO;
 import com.liujiaming.crm.mapper.CrmTeamMembersMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.elasticsearch.action.bulk.BulkRequest;
 import org.elasticsearch.action.update.UpdateRequest;
@@ -61,11 +59,15 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
 
     @Autowired
     private ElasticsearchRestTemplate restTemplate;
+    @Autowired
+    private DataSourceTransactionManager dataSourceTransactionManager;
+    @Autowired
+    private TransactionDefinition transactionDefinition;
 
     /**
      * 获取团队成员
      *
-     * @param crmTypeEnum     对应类型
+     * @param crmTypeEnum 对应类型
      * @param typeId      对应类型ID
      * @param ownerUserId 负责人ID
      * @return data
@@ -75,7 +77,7 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
         List<CrmMembersSelectVO> selectVOS = new ArrayList<>();
         if (ownerUserId != null) {
             List<Long> authUserList = AuthUtil.queryAuthUserList(crmTypeEnum, CrmAuthEnum.READ);
-            Integer num = lambdaQuery().eq(CrmTeamMembers::getType,crmTypeEnum.getType()).eq(CrmTeamMembers::getTypeId,typeId).eq(CrmTeamMembers::getUserId,UserUtil.getUserId()).count();
+            Integer num = lambdaQuery().eq(CrmTeamMembers::getType, crmTypeEnum.getType()).eq(CrmTeamMembers::getTypeId, typeId).eq(CrmTeamMembers::getUserId, UserUtil.getUserId()).count();
             if (!authUserList.contains(ownerUserId) && num == 0) {
                 throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
             }
@@ -108,7 +110,7 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
     /**
      * 添加团队成员
      *
-     * @param crmTypeEnum         对应类型
+     * @param crmTypeEnum     对应类型
      * @param crmMemberSaveBO data
      */
     @Override
@@ -120,7 +122,7 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
     /**
      * 删除团队成员
      *
-     * @param crmTypeEnum         对应类型
+     * @param crmTypeEnum     对应类型
      * @param crmMemberSaveBO data
      */
     @Override
@@ -160,7 +162,7 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
      * 退出团队
      *
      * @param crmTypeEnum 对应类型
-     * @param typeId  对应类型ID
+     * @param typeId      对应类型ID
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -173,9 +175,9 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
      * 添加单条团队成员数据
      *
      * @param crmTypeEnum 对应类型
-     * @param typeId  对应类型ID
-     * @param userId  用户ID
-     * @param power   读写类型
+     * @param typeId      对应类型ID
+     * @param userId      用户ID
+     * @param power       读写类型
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -184,9 +186,9 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
           添加单条数据前先尝试删除，防止出现多余的数据
          */
         lambdaUpdate()
-                .eq(CrmTeamMembers::getUserId,userId)
-                .eq(CrmTeamMembers::getTypeId,typeId)
-                .eq(CrmTeamMembers::getType,crmTypeEnum.getType())
+                .eq(CrmTeamMembers::getUserId, userId)
+                .eq(CrmTeamMembers::getTypeId, typeId)
+                .eq(CrmTeamMembers::getType, crmTypeEnum.getType())
                 .remove();
         CrmTeamMembers crmTeamMembers = new CrmTeamMembers();
         crmTeamMembers.setUserId(userId);
@@ -196,13 +198,13 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
         crmTeamMembers.setExpiresTime(expiresTime);
         save(crmTeamMembers);
         addTermMessage(crmTypeEnum, typeId, name, userId, 1);
-        updateEsField(crmTypeEnum,Collections.singletonList(typeId),Collections.singletonList(userId),false);
+        updateEsField(crmTypeEnum, Collections.singletonList(typeId), Collections.singletonList(userId), false);
     }
 
     /**
      * 查询团队成员数量
      *
-     * @param crmTypeEnum     对应类型
+     * @param crmTypeEnum 对应类型
      * @param typeId      对应类型ID
      * @param ownerUserId 用户ID
      */
@@ -214,12 +216,6 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
         return ownerUserId != null ? count + 1 : count;
     }
 
-    @Autowired
-    private DataSourceTransactionManager dataSourceTransactionManager;
-
-    @Autowired
-    private TransactionDefinition transactionDefinition;
-
     /**
      * 删除过期的团队成员数据
      */
@@ -227,12 +223,12 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
     public void removeOverdueTeamMembers() {
         List<CrmTeamMembers> teamMembers = lambdaQuery().lt(CrmTeamMembers::getExpiresTime, new Date()).list();
         Map<Integer, List<CrmTeamMembers>> listMap = teamMembers.stream().collect(Collectors.groupingBy(CrmTeamMembers::getType));
-        listMap.forEach((type,typeIds)->{
+        listMap.forEach((type, typeIds) -> {
             BulkRequest bulkRequest = new BulkRequest();
             Map<Integer, List<CrmTeamMembers>> typeIdMap = typeIds.stream().collect(Collectors.groupingBy(CrmTeamMembers::getTypeId));
             CrmTypeEnum crmTypeEnum = CrmTypeEnum.parse(type);
-            typeIdMap.forEach((typeId,memberIds)->{
-                UpdateRequest request = new UpdateRequest(crmTypeEnum.getIndex(),"_doc",typeId.toString());
+            typeIdMap.forEach((typeId, memberIds) -> {
+                UpdateRequest request = new UpdateRequest(crmTypeEnum.getIndex(), "_doc", typeId.toString());
                 List<Long> ids = memberIds.stream().map(CrmTeamMembers::getUserId).collect(Collectors.toList());
                 request.script(new Script(ScriptType.INLINE, "painless", "ctx._source.teamMemberIds.removeAll(params.value)", Collections.singletonMap("value", ids)));
                 bulkRequest.add(request);
@@ -240,8 +236,8 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
             TransactionStatus transactionStatus = null;
             try {
                 transactionStatus = dataSourceTransactionManager.getTransaction(transactionDefinition);
-                lambdaUpdate().in(CrmTeamMembers::getId,typeIds.stream().map(CrmTeamMembers::getId).collect(Collectors.toList())).remove();
-                restTemplate.getClient().bulk(bulkRequest,RequestOptions.DEFAULT);
+                lambdaUpdate().in(CrmTeamMembers::getId, typeIds.stream().map(CrmTeamMembers::getId).collect(Collectors.toList())).remove();
+                restTemplate.getClient().bulk(bulkRequest, RequestOptions.DEFAULT);
                 dataSourceTransactionManager.commit(transactionStatus);
             } catch (IOException e) {
                 dataSourceTransactionManager.rollback(transactionStatus);
@@ -263,13 +259,13 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
             List<Long> memberIds = new ArrayList<>(crmMemberSaveBO.getMemberIds());
             LambdaQueryWrapper<CrmTeamMembers> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(CrmTeamMembers::getUserId).eq(CrmTeamMembers::getType, crmTypeEnum.getType())
-                    .eq(CrmTeamMembers::getTypeId, id).in(CrmTeamMembers::getUserId,memberIds);
+                    .eq(CrmTeamMembers::getTypeId, id).in(CrmTeamMembers::getUserId, memberIds);
             List<Long> userIds = listObjs(wrapper, TypeUtils::castToLong);
-            if(userIds.size() > 0) {
+            if (userIds.size() > 0) {
                 lambdaUpdate()
-                        .set(CrmTeamMembers::getPower,crmMemberSaveBO.getPower())
-                        .set(CrmTeamMembers::getExpiresTime,crmMemberSaveBO.getExpiresTime())
-                        .in(CrmTeamMembers::getUserId,userIds).update();
+                        .set(CrmTeamMembers::getPower, crmMemberSaveBO.getPower())
+                        .set(CrmTeamMembers::getExpiresTime, crmMemberSaveBO.getExpiresTime())
+                        .in(CrmTeamMembers::getUserId, userIds).update();
                 memberIds.removeAll(userIds);
             }
             Object[] objects = getTypeName(crmTypeEnum, id);
@@ -277,7 +273,7 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
                 continue;
             }
             memberIds.removeIf(memberId -> Objects.equals(objects[0], memberId));
-            if(memberIds.size() == 0) {
+            if (memberIds.size() == 0) {
                 continue;
             }
             for (Long memberId : memberIds) {
@@ -291,7 +287,7 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
                 teamMembers.add(crmTeamMembers);
                 addTermMessage(crmTypeEnum, id, (String) objects[1], memberId, 1);
             }
-            if (memberIds.size() > 0){
+            if (memberIds.size() > 0) {
                 actionRecordUtil.addMemberActionRecord(crmTypeEnum, id, memberIds, (String) objects[1]);
             }
             updateEsField(crmTypeEnum, Collections.singletonList(id), memberIds, false);
@@ -329,10 +325,10 @@ public class CrmTeamMembersServiceImpl extends BaseServiceImpl<CrmTeamMembersMap
      * 发送通知
      *
      * @param crmTypeEnum 对应crm
-     * @param typeId  对应crm类型ID
-     * @param title   标题 即对应类型名称
-     * @param userId  用户ID
-     * @param type    1 新增 2 移除 3 退出
+     * @param typeId      对应crm类型ID
+     * @param title       标题 即对应类型名称
+     * @param userId      用户ID
+     * @param type        1 新增 2 移除 3 退出
      */
     private void addTermMessage(CrmTypeEnum crmTypeEnum, Integer typeId, String title, Long userId, Integer type) {
         String enumName = "CRM_" + crmTypeEnum.name();

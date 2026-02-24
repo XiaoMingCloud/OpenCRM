@@ -1,7 +1,6 @@
 package com.liujiaming.hrm.entity.VO;
 
 import com.liujiaming.hrm.entity.PO.HrmEmployeeQuitInfo;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -11,9 +10,13 @@ import java.util.List;
 @AllArgsConstructor
 public class PostInformationVO {
 
-    @ApiModelProperty("岗位基本信息")
+    /**
+     * 岗位基本信息
+     **/
     private List<InformationFieldVO> information;
 
-    @ApiModelProperty("离职信息")
+    /**
+     * 离职信息
+     **/
     private HrmEmployeeQuitInfo employeeQuitInfo;
 }

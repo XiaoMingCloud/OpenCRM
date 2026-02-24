@@ -96,8 +96,18 @@ public class BasePage<T> implements IPage<T> {
         return this.list;
     }
 
+    @Override
+    public BasePage<T> setRecords(List<T> records) {
+        this.list = records;
+        return this;
+    }
+
     public List<T> getList() {
         return this.list;
+    }
+
+    public void setList(List<T> list) {
+        this.list = list;
     }
 
     public long getTotalRow() {
@@ -119,9 +129,12 @@ public class BasePage<T> implements IPage<T> {
         return this.pageSize;
     }
 
-
     public long getPageNumber() {
         return this.pageNumber;
+    }
+
+    public void setPageNumber(long pageNumber) {
+        this.pageNumber = pageNumber;
     }
 
     public boolean isFirstPage() {
@@ -130,20 +143,6 @@ public class BasePage<T> implements IPage<T> {
 
     public boolean isLastPage() {
         return getTotal() == 0 || this.pageNumber == getTotalPage();
-    }
-
-    public void setPageNumber(long pageNumber) {
-        this.pageNumber = pageNumber;
-    }
-
-    public void setList(List<T> list) {
-        this.list = list;
-    }
-
-    @Override
-    public BasePage<T> setRecords(List<T> records) {
-        this.list = records;
-        return this;
     }
 
     @Override

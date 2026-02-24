@@ -22,7 +22,7 @@ public interface CrmContactsMapper extends BaseMapper<CrmContacts> {
     /**
      * 通过id查询联系人数据
      *
-     * @param id id
+     * @param id     id
      * @param userId 用户ID
      * @return data
      */
@@ -30,9 +30,10 @@ public interface CrmContactsMapper extends BaseMapper<CrmContacts> {
 
     /**
      * 查询详情页数量
+     *
      * @param map map
      */
-    public CrmInfoNumVO queryNum(Map<String,Object> map);
+    public CrmInfoNumVO queryNum(Map<String, Object> map);
 
-    BasePage<Map<String, Object>> queryBusiness(BasePage<Object> parse,@Param("contactsId") Integer contactsId);
+    BasePage<Map<String, Object>> queryBusiness(BasePage<Object> parse, @Param("contactsId") Integer contactsId);
 }

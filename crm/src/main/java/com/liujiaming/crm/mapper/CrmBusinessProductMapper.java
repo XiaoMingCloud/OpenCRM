@@ -17,6 +17,7 @@ import java.util.List;
 public interface CrmBusinessProductMapper extends BaseMapper<CrmBusinessProduct> {
     /**
      * 查询商机下产品
+     *
      * @param businessId 商机ID
      * @return data
      */

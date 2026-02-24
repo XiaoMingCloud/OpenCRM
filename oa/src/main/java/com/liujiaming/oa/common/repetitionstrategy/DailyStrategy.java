@@ -13,7 +13,8 @@ import java.util.List;
 
 /**
  * 每天重复策略
- * @author hmb
+ *
+ * @author liujiaming
  */
 @Component("Daily")
 public class DailyStrategy extends AbstractRepetitionStrategy {
@@ -30,13 +31,13 @@ public class DailyStrategy extends AbstractRepetitionStrategy {
             //前端传的开始时间向前推移相应的时间差  好计算前几天的日程
             long startTime1 = startTime - DAY_TIME * betweenDay;
             //计算开始次数和结束次数
-            int betweenStartDay = (int) DateUtil.between( startDate,new Date(startTime1), DateUnit.DAY,false);
-            int betweenEndDay = (int) DateUtil.between( startDate,new Date(endTime), DateUnit.DAY,false);
-            if (betweenEndDay < 0){
+            int betweenStartDay = (int) DateUtil.between(startDate, new Date(startTime1), DateUnit.DAY, false);
+            int betweenEndDay = (int) DateUtil.between(startDate, new Date(endTime), DateUnit.DAY, false);
+            if (betweenEndDay < 0) {
                 continue;
             }
             //开始时间大于前端传来的开始时间  次数就从零开始
-            if (betweenStartDay < 0){
+            if (betweenStartDay < 0) {
                 betweenStartDay = 0;
             }
             //计算次数（当前时间-日程开始时间）/循环频率 + 1 =次数
@@ -46,10 +47,10 @@ public class DailyStrategy extends AbstractRepetitionStrategy {
                 int offset = repeatRate * i;
                 DateTime offStartTime = DateUtil.offsetDay(oaEvent.getStartTime(), offset);
                 DateTime offEndTime = DateUtil.offsetDay(oaEvent.getEndTime(), offset);
-                if (offEndTime.getTime() < startTime){
+                if (offEndTime.getTime() < startTime) {
                     continue;
                 }
-                if (isContinue(oaEvent,offStartTime,endDate)){
+                if (isContinue(oaEvent, offStartTime, endDate)) {
                     continue;
                 }
                 OaEventDTO oaEventDTO = transfer(oaEvent);
@@ -63,7 +64,7 @@ public class DailyStrategy extends AbstractRepetitionStrategy {
 
     @Override
     protected Date processCountTime(Date startTime, int offset) {
-        return DateUtil.offsetDay(startTime,offset);
+        return DateUtil.offsetDay(startTime, offset);
     }
 
 

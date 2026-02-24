@@ -3,6 +3,9 @@
 <mapper namespace="com.liujiaming.hrm.mapper.HrmSalaryChangeTemplateMapper">
 
     <select id="queryChangeSalaryOption" resultType="com.liujiaming.hrm.entity.VO.ChangeSalaryOptionVO">
-        select code,name from xiaomingcloud_hrm_salary_option where parent_code between 10 and 90 order by code
+        select code, name
+        from xiaomingcloud_hrm_salary_option
+        where parent_code between 10 and 90
+        order by code
     </select>
 </mapper>

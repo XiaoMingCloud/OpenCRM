@@ -1,8 +1,6 @@
 package com.liujiaming.hrm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -15,14 +13,14 @@ import java.util.Date;
  * 员工薪资卡信息
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_hrm_employee_salary_card")
-@ApiModel(value = "HrmEmployeeSalaryCard对象", description = "员工薪资卡信息")
+/** HrmEmployeeSalaryCard对象 **/
 public class HrmEmployeeSalaryCard implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -32,16 +30,24 @@ public class HrmEmployeeSalaryCard implements Serializable {
 
     private Integer employeeId;
 
-    @ApiModelProperty(value = "工资卡卡号")
+    /**
+     * 工资卡卡号
+     **/
     private String salaryCardNum;
 
-    @ApiModelProperty(value = "开户城市")
+    /**
+     * 开户城市
+     **/
     private String accountOpeningCity;
 
-    @ApiModelProperty(value = "银行名称")
+    /**
+     * 银行名称
+     **/
     private String bankName;
 
-    @ApiModelProperty(value = "工资卡开户行")
+    /**
+     * 工资卡开户行
+     **/
     private String openingBank;
 
     @TableField(fill = FieldFill.INSERT)

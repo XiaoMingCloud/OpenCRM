@@ -17,20 +17,20 @@ public class AdminUserLog {
 
     public Content usernameEdit(Integer id, String username, String password) {
         AdminUser adminUser = adminUserService.getById(id);
-        return new Content(adminUser.getRealname(),"重置账号密码:"+adminUser.getRealname());
+        return new Content(adminUser.getRealname(), "重置账号密码:" + adminUser.getRealname());
     }
 
     public List<Content> setUserStatus(AdminUserStatusBO adminUserStatusBO) {
         List<Content> contentList = new ArrayList<>();
         String detail;
-        if (adminUserStatusBO.getStatus() == 1){
+        if (adminUserStatusBO.getStatus() == 1) {
             detail = "启用了";
-        }else {
+        } else {
             detail = "禁用了";
         }
         for (Long id : adminUserStatusBO.getIds()) {
             String userName = UserCacheUtil.getUserName(id);
-            contentList.add(new Content(userName,detail+userName, BehaviorEnum.UPDATE));
+            contentList.add(new Content(userName, detail + userName, BehaviorEnum.UPDATE));
         }
         return contentList;
     }
@@ -39,7 +39,7 @@ public class AdminUserLog {
         List<Content> contentList = new ArrayList<>();
         for (Long id : adminUserStatusBO.getIds()) {
             String userName = UserCacheUtil.getUserName(id);
-            contentList.add(new Content(userName,"重置了密码:"+userName, BehaviorEnum.UPDATE));
+            contentList.add(new Content(userName, "重置了密码:" + userName, BehaviorEnum.UPDATE));
         }
         return contentList;
     }

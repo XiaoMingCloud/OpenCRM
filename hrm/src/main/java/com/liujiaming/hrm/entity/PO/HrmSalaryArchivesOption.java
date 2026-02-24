@@ -1,8 +1,6 @@
 package com.liujiaming.hrm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -11,33 +9,41 @@ import java.io.Serializable;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-06
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_hrm_salary_archives_option")
-@ApiModel(value="HrmSalaryArchivesOption对象", description="")
+/** HrmSalaryArchivesOption对象 **/
 public class HrmSalaryArchivesOption implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty(value = "员工id")
+    /**
+     * 员工id
+     **/
     private Integer employeeId;
 
     private Integer isPro;
 
-    @ApiModelProperty(value = "薪资项code")
+    /**
+     * 薪资项code
+     **/
     private Integer code;
 
-    @ApiModelProperty(value = "薪资项名称")
+    /**
+     * 薪资项名称
+     **/
     private String name;
 
-    @ApiModelProperty(value = "薪资")
+    /**
+     * 薪资
+     **/
     private String value;
 
 

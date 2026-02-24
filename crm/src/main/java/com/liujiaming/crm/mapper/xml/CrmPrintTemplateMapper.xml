@@ -2,12 +2,15 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.liujiaming.crm.mapper.CrmPrintTemplateMapper">
     <delete id="removePrintRecord">
-        delete from xiaomingcloud_crm_print_record where template_id = #{templateId}
+        delete
+        from xiaomingcloud_crm_print_record
+        where template_id = #{templateId}
     </delete>
     <select id="queryPrintRecord" resultType="com.liujiaming.crm.entity.PO.CrmPrintRecord">
-        select a.*,c.template_name
+        select a.*, c.template_name
         from xiaomingcloud_crm_print_record as a
-        left join xiaomingcloud_crm_print_template as c on a.template_id = c.template_id
-        where a.crm_type = #{crmType} and type_id = #{typeId}
+                 left join xiaomingcloud_crm_print_template as c on a.template_id = c.template_id
+        where a.crm_type = #{crmType}
+          and type_id = #{typeId}
     </select>
 </mapper>

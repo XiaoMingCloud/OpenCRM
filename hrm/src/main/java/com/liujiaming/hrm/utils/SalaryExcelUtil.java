@@ -7,7 +7,7 @@ import org.apache.poi.xssf.usermodel.*;
 import java.awt.Color;
 
 /**
- * @author hmb
+ * @author liujiaming
  */
 public final class SalaryExcelUtil {
 
@@ -15,10 +15,11 @@ public final class SalaryExcelUtil {
 
     /**
      * 创建单元格并填充值
-     * @param wb 工作边
-     * @param row 行
+     *
+     * @param wb     工作边
+     * @param row    行
      * @param column 列
-     * @param value 需要填充的值
+     * @param value  需要填充的值
      */
     public static void createHeadCell(XSSFWorkbook wb, Row row, int column, String value) {
         Cell cell = row.createCell(column);

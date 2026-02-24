@@ -56,7 +56,7 @@ public class CrmContractDataServiceImpl extends BaseServiceImpl<CrmContractDataM
         Date date = new Date();
         for (CrmModelFiledVO obj : array) {
             CrmContractData crmContractData = BeanUtil.copyProperties(obj, CrmContractData.class);
-            crmContractData.setValue(fieldService.convertObjectValueToString(obj.getType(),obj.getValue(),crmContractData.getValue()));
+            crmContractData.setValue(fieldService.convertObjectValueToString(obj.getType(), obj.getValue(), crmContractData.getValue()));
             crmContractData.setName(obj.getFieldName());
             crmContractData.setCreateTime(date);
             crmContractData.setBatchId(batchId);
@@ -73,7 +73,7 @@ public class CrmContractDataServiceImpl extends BaseServiceImpl<CrmContractDataM
     @Override
     public void deleteByBatchId(List<String> batchId) {
         LambdaQueryWrapper<CrmContractData> wrapper = new LambdaQueryWrapper<>();
-        wrapper.in(CrmContractData::getBatchId,batchId);
+        wrapper.in(CrmContractData::getBatchId, batchId);
         remove(wrapper);
     }
 }

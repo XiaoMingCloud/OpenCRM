@@ -17,6 +17,6 @@ public class RabbitMQSender {
 
     public void sendMessage(String message) {
         rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "es.routing.key", message);
-        log.info("发送消息"+message);
+        log.info("发送消息" + message);
     }
 }

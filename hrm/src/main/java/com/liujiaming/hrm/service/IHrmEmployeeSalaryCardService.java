@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmEmployeeSalaryCard;
  * 员工薪资卡信息 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmEmployeeSalaryCardService extends BaseService<HrmEmployeeSalaryCard> {

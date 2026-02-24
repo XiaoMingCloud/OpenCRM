@@ -3,7 +3,6 @@ package com.liujiaming.crm.entity.PO;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -22,10 +21,10 @@ import java.io.Serializable;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_crm_product_category")
-@ApiModel(value="CrmProductCategory对象", description="产品分类表")
+/** CrmProductCategory对象 **/
 public class CrmProductCategory implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "category_id", type = IdType.AUTO)
     private Integer categoryId;
@@ -33,7 +32,6 @@ public class CrmProductCategory implements Serializable {
     private String name;
 
     private Integer pid;
-
 
 
 }

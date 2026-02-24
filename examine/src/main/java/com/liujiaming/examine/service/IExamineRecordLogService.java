@@ -18,15 +18,17 @@ public interface IExamineRecordLogService extends BaseService<ExamineRecordLog> 
 
     /**
      * 查询当前审批层级是否还有其他同级审批
+     *
      * @param batchId 批次ID
-     * @param sort 当前排序
+     * @param sort    当前排序
      * @return log
      */
-    public ExamineRecordLog queryNextExamineRecordLog(String batchId,Integer sort,Integer logId);
+    public ExamineRecordLog queryNextExamineRecordLog(String batchId, Integer sort, Integer logId);
 
 
     /**
      * 查询指定的审批历史数据
+     *
      * @param examineLogId
      * @return log
      */
@@ -34,6 +36,7 @@ public interface IExamineRecordLogService extends BaseService<ExamineRecordLog> 
 
     /**
      * 获取完整审批历史记录
+     *
      * @param recordId
      * @param ownerUserId
      * @return log

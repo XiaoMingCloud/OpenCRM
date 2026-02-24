@@ -46,7 +46,7 @@ public class CrmBusinessLog {
     public Content update(CrmBusinessSaveBO crmModel) {
         CrmBusiness crmBusiness = BeanUtil.copyProperties(crmModel.getEntity(), CrmBusiness.class);
         sysLogUtil.updateRecord(crmModel.getField(), Dict.create().set("batchId", crmBusiness.getBatchId()).set("dataTableName", "xiaomingcloud_crm_business_data"));
-        return sysLogUtil.updateRecord(BeanUtil.beanToMap(crmBusinessService.getById(crmBusiness.getBusinessId())), BeanUtil.beanToMap(crmBusiness), CrmTypeEnum.BUSINESS,crmBusiness.getBusinessName());
+        return sysLogUtil.updateRecord(BeanUtil.beanToMap(crmBusinessService.getById(crmBusiness.getBusinessId())), BeanUtil.beanToMap(crmBusiness), CrmTypeEnum.BUSINESS, crmBusiness.getBusinessName());
     }
 
     public List<Content> deleteByIds(List<Integer> ids) {
@@ -122,7 +122,7 @@ public class CrmBusinessLog {
                 contentList.add(sysLogUtil.updateRecord(oldBusinessMap, crmBusinessMap, CrmTypeEnum.BUSINESS, crmBusiness.getBusinessName()));
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
                 String formType = record.getString("formType");
-                if(formType == null){
+                if (formType == null) {
                     return;
                 }
                 String oldFieldValue = crmBusinessDataService.lambdaQuery().select(CrmBusinessData::getValue).eq(CrmBusinessData::getFieldId, record.getInteger("fieldId"))

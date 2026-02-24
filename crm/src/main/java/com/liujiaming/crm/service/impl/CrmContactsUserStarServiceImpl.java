@@ -34,7 +34,7 @@ public class CrmContactsUserStarServiceImpl extends BaseServiceImpl<CrmContactsU
 
     @Override
     public List<Integer> starList(Long userId) {
-        return lambdaQuery().select(CrmContactsUserStar::getContactsId).eq(CrmContactsUserStar::getUserId,userId).list()
+        return lambdaQuery().select(CrmContactsUserStar::getContactsId).eq(CrmContactsUserStar::getUserId, userId).list()
                 .stream().map(CrmContactsUserStar::getContactsId).collect(Collectors.toList());
     }
 }

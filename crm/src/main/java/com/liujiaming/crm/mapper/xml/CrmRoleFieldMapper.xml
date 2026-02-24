@@ -4,25 +4,25 @@
 
     <select id="queryRoleFieldList" resultType="com.liujiaming.crm.entity.PO.CrmRoleField">
         SELECT
-            a.*,
-            b.type
+        a.*,
+        b.type
         FROM
-            xiaomingcloud_crm_role_field as a
-            LEFT JOIN xiaomingcloud_crm_field as b on a.field_id = b.field_id
+        xiaomingcloud_crm_role_field as a
+        LEFT JOIN xiaomingcloud_crm_field as b on a.field_id = b.field_id
         WHERE
         a.role_id = #{roleId} and a.label = #{label}
     </select>
 
     <select id="queryMaskFieldList" resultType="com.liujiaming.crm.entity.PO.CrmRoleField">
         SELECT
-            a.field_name,
-            max( a.mask_type ) AS mask_type,
-            b.type
+        a.field_name,
+        max( a.mask_type ) AS mask_type,
+        b.type
         FROM
-            xiaomingcloud_crm_role_field as a
-            JOIN xiaomingcloud_crm_field as b on a.field_id = b.field_id
+        xiaomingcloud_crm_role_field as a
+        JOIN xiaomingcloud_crm_field as b on a.field_id = b.field_id
         WHERE
-            a.mask_type >= #{maskType} and a.label = #{label}
+        a.mask_type >= #{maskType} and a.label = #{label}
         GROUP BY field_name
     </select>
 </mapper>

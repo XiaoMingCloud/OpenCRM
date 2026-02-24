@@ -15,11 +15,10 @@ import java.util.*;
  * 招聘候选人表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmRecruitCandidateMapper extends BaseMapper<HrmRecruitCandidate> {
-
 
 
     BasePage<CandidatePageListVO> queryPageList(BasePage<CandidatePageListVO> parse, @Param("data") QueryCandidatePageListBO queryCandidatePageListBO,
@@ -27,9 +26,9 @@ public interface HrmRecruitCandidateMapper extends BaseMapper<HrmRecruitCandidat
 
     CandidatePageListVO getById(String candidateId);
 
-    List<Map<String,Object>> queryRecruitListByTime(@Param("time") Date time,@Param("deptIds") Collection<Integer> deptIds);
+    List<Map<String, Object>> queryRecruitListByTime(@Param("time") Date time, @Param("deptIds") Collection<Integer> deptIds);
 
-    List<Map<String,Object>> queryDataAuthCandidateStatus(@Param("deptIds") Collection<Integer> deptIds);
+    List<Map<String, Object>> queryDataAuthCandidateStatus(@Param("deptIds") Collection<Integer> deptIds);
 
-    Set<String> queryRecruitStatusList(@Param("data") QueryNotesStatusBO queryNotesStatusBO,@Param("deptIds") Collection<Integer> deptIds);
+    Set<String> queryRecruitStatusList(@Param("data") QueryNotesStatusBO queryNotesStatusBO, @Param("deptIds") Collection<Integer> deptIds);
 }

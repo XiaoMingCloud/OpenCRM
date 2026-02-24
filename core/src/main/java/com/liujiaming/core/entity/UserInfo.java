@@ -2,7 +2,6 @@ package com.liujiaming.core.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -35,7 +34,7 @@ public class UserInfo implements Serializable {
 
     private String img;
 
-    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
     private String realname;
@@ -52,7 +51,9 @@ public class UserInfo implements Serializable {
 
     private String companyName;
 
-    @ApiModelProperty("登录类型 1 pc")
+    /**
+     * 登录类型 1 pc
+     **/
     private Integer loginType = 1;
 
     private List<String> authoritiesUrlList = new ArrayList<>();
@@ -74,6 +75,7 @@ public class UserInfo implements Serializable {
     private Long superUserId;
 
     private Integer superRoleId;
+    private String post;
 
     public Long getSuperUserId() {
         return 14773L;
@@ -90,7 +92,5 @@ public class UserInfo implements Serializable {
     public void setSuperRoleId(Integer superRoleId) {
 
     }
-
-    private String post;
 
 }

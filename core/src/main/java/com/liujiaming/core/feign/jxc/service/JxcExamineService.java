@@ -2,7 +2,6 @@ package com.liujiaming.core.feign.jxc.service;
 
 
 import com.liujiaming.core.common.Result;
-
 import com.liujiaming.core.feign.crm.entity.ExamineField;
 import com.liujiaming.core.feign.jxc.entity.JxcExamine;
 import com.liujiaming.core.feign.jxc.entity.JxcState;
@@ -16,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 
-@FeignClient(name = "jxc",contextId = "jxcExamine",fallbackFactory = JxcExamineServiceFalllback.class)
+@FeignClient(name = "jxc", contextId = "jxcExamine", fallbackFactory = JxcExamineServiceFalllback.class)
 public interface JxcExamineService {
     @PostMapping("/jxcExamine/examine")
     Result examine(@RequestParam("label") Integer label, @RequestParam("state") Integer state, @RequestParam("id") Integer id);
@@ -28,10 +27,10 @@ public interface JxcExamineService {
     Result examineMessage(@RequestBody JxcExamine jxcExamine);
 
     @PostMapping("/jxcExamine/queryJxcById")
-    Result<JxcState> queryJxcById(@RequestParam("label") Integer label,@RequestParam("id") Integer id);
+    Result<JxcState> queryJxcById(@RequestParam("label") Integer label, @RequestParam("id") Integer id);
 
     @PostMapping("/jxcExamine/initJxcData")
-    Result<Boolean> initJxcData() ;
+    Result<Boolean> initJxcData();
 
     @PostMapping("/jxcExamine/queryExamineField")
     Result<List<ExamineField>> queryExamineField(@RequestParam("label") Integer label);

@@ -19,7 +19,7 @@ public class CrmBusinessStatusServiceImpl extends BaseServiceImpl<CrmBusinessSta
 
     @Override
     public String getBusinessStatusName(int statusId) {
-        return lambdaQuery().select(CrmBusinessStatus::getName).eq(CrmBusinessStatus::getStatusId,statusId).oneOpt()
+        return lambdaQuery().select(CrmBusinessStatus::getName).eq(CrmBusinessStatus::getStatusId, statusId).oneOpt()
                 .map(CrmBusinessStatus::getName).orElse("");
     }
 }

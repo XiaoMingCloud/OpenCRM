@@ -17,14 +17,16 @@ public interface IWorkTaskCommentService extends BaseService<WorkTaskComment> {
 
     /**
      * 查询评论列表
+     *
      * @param typeId typeId
-     * @param type type
+     * @param type   type
      * @return data
      */
     public List<WorkTaskComment> queryCommentList(Integer typeId, Integer type);
 
     /**
      * 新增评论
+     *
      * @param taskComment taskComment
      */
     public void setComment(WorkTaskComment taskComment);

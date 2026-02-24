@@ -112,10 +112,10 @@ public class AdminDeptServiceImpl extends BaseServiceImpl<AdminDeptMapper, Admin
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
         }
         lambdaUpdate()
-                .set(AdminDept::getName,adminDeptBO.getName())
-                .set(AdminDept::getPid,adminDeptBO.getPid())
-                .set(AdminDept::getOwnerUserId,adminDeptBO.getOwnerUserId())
-                .eq(AdminDept::getDeptId,adminDept.getDeptId())
+                .set(AdminDept::getName, adminDeptBO.getName())
+                .set(AdminDept::getPid, adminDeptBO.getPid())
+                .set(AdminDept::getOwnerUserId, adminDeptBO.getOwnerUserId())
+                .eq(AdminDept::getDeptId, adminDept.getDeptId())
                 .update();
         deptCache.remove(adminDeptBO.getDeptId());
     }
@@ -147,7 +147,7 @@ public class AdminDeptServiceImpl extends BaseServiceImpl<AdminDeptMapper, Admin
      */
     @Override
     public String getNameByDeptId(Integer deptId) {
-        if (deptCache.get(deptId) != null){
+        if (deptCache.get(deptId) != null) {
             return deptCache.get(deptId);
         }
         AdminDept adminDept = query().select("name").eq("dept_id", deptId).one();

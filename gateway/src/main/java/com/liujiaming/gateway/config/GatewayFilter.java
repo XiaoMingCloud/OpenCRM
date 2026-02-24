@@ -47,7 +47,7 @@ public class GatewayFilter implements GlobalFilter, Ordered {
         });
         //验证url是否需要权限
         boolean isAuth = permissionService.ignoreAuthentication(url);
-        if (isAuth){
+        if (isAuth) {
             return chain.filter(exchange);
         }
         return chain.filter(exchange);
@@ -82,7 +82,6 @@ public class GatewayFilter implements GlobalFilter, Ordered {
 //        }
 //        return chain.filter(exchange);
     }
-
 
 
     /**

@@ -4,16 +4,16 @@
     <select id="totalCustomerStats" resultType="com.alibaba.fastjson.JSONObject">
         select t.type,count(t.customer_id) as customerNum,count(t.dealCustomer) as dealCustomerNum
         from (
-            select DATE_FORMAT(a.create_time, #{sqlDateFormat}) as type,
-            if(a.deal_status ='1',1,null) as dealCustomer,
-            a.customer_id
-            from xiaomingcloud_crm_customer as a
-            where DATE_FORMAT(a.create_time, #{sqlDateFormat}) between #{beginTime} and #{finalTime}
-            and a.owner_user_id in
-            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
-                #{item}
-            </foreach>
-            and a.status != 3
+        select DATE_FORMAT(a.create_time, #{sqlDateFormat}) as type,
+        if(a.deal_status ='1',1,null) as dealCustomer,
+        a.customer_id
+        from xiaomingcloud_crm_customer as a
+        where DATE_FORMAT(a.create_time, #{sqlDateFormat}) between #{beginTime} and #{finalTime}
+        and a.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        and a.status != 3
         ) as t
         group by t.type
     </select>
@@ -35,7 +35,8 @@
             and owner_user_id = ${x} and check_status = 1
             ) as receivablesMoney
             from xiaomingcloud_crm_customer as a
-            where DATE_FORMAT(create_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime} and owner_user_id = ${x} and a.status != 3
+            where DATE_FORMAT(create_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime} and owner_user_id =
+            ${x} and a.status != 3
         </foreach>
     </select>
 
@@ -122,7 +123,7 @@
         </foreach>
     </select>
 
-    
+
     <select id="customerRecordInfo" resultType="com.alibaba.fastjson.JSONObject">
         select
         cau.realname,
@@ -166,7 +167,7 @@
         ) as v
         left JOIN xiaomingcloud_admin_user cau on cau.user_id = v.create_user_id
         WHERE cau.user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         GROUP BY cau.user_id
@@ -210,9 +211,11 @@
         <foreach collection="timeList" item="x" separator=",">
             TRUNCATE(
             IFNULL(
-            SUM(CASE WHEN CAST(DATE_FORMAT(create_time, #{sqlDateFormat}) AS UNSIGNED) = #{x} AND deal_status = 1 THEN 1 ELSE 0 END)
+            SUM(CASE WHEN CAST(DATE_FORMAT(create_time, #{sqlDateFormat}) AS UNSIGNED) = #{x} AND deal_status = 1 THEN 1
+            ELSE 0 END)
             * 100 /
-            NULLIF(SUM(CASE WHEN CAST(DATE_FORMAT(create_time, #{sqlDateFormat}) AS UNSIGNED) = #{x} THEN 1 ELSE 0 END), 0),
+            NULLIF(SUM(CASE WHEN CAST(DATE_FORMAT(create_time, #{sqlDateFormat}) AS UNSIGNED) = #{x} THEN 1 ELSE 0 END),
+            0),
             0), 2
             ) AS #{x}
         </foreach>
@@ -296,16 +299,16 @@
         AVG(TIMESTAMPDIFF(DAY, t.create_time, t.deal_time)) as cycle,
         count(t.customer_id) AS customerNum
         FROM (
-            SELECT DATE_FORMAT( create_time, #{sqlDateFormat} ) AS type, create_time, deal_time,customer_id
-            FROM xiaomingcloud_crm_customer
-            WHERE
-            STATUS != 3
-            AND (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
-            AND deal_status = 1
-            AND owner_user_id IN
-            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
-                #{item}
-            </foreach>
+        SELECT DATE_FORMAT( create_time, #{sqlDateFormat} ) AS type, create_time, deal_time,customer_id
+        FROM xiaomingcloud_crm_customer
+        WHERE
+        STATUS != 3
+        AND (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
+        AND deal_status = 1
+        AND owner_user_id IN
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
         ) t
         GROUP BY t.type
     </select>
@@ -313,7 +316,8 @@
     <select id="employeeCycleInfo" resultType="com.alibaba.fastjson.JSONObject">
         <foreach collection="userIds" item="x" separator="union all">
             select a.realname,
-            (TRUNCATE(IF(AVG(TIMESTAMPDIFF(DAY,b.create_time,b.deal_time)) &gt;= 0,AVG(TIMESTAMPDIFF(DAY,b.create_time,b.deal_time)),0),1)) as cycle,
+            (TRUNCATE(IF(AVG(TIMESTAMPDIFF(DAY,b.create_time,b.deal_time)) &gt;=
+            0,AVG(TIMESTAMPDIFF(DAY,b.create_time,b.deal_time)),0),1)) as cycle,
             count(distinct b.customer_id) as customerNum
             from xiaomingcloud_admin_user as a left join xiaomingcloud_crm_customer as b on a.user_id = b.owner_user_id
             where b.status != 3 and DATE_FORMAT(b.create_time,'${sqlDateFormat}') between #{beginTime} and #{finalTime}
@@ -324,7 +328,8 @@
     <select id="districtCycle" resultType="com.alibaba.fastjson.JSONObject">
         <foreach collection="districts" item="x" separator="union all">
             select '${x}' as type,
-            (TRUNCATE(IF(AVG(TIMESTAMPDIFF(DAY,create_time,deal_time)) &gt;= 0,AVG(TIMESTAMPDIFF(DAY,create_time,deal_time)),0),1)) as cycle,
+            (TRUNCATE(IF(AVG(TIMESTAMPDIFF(DAY,create_time,deal_time)) &gt;=
+            0,AVG(TIMESTAMPDIFF(DAY,create_time,deal_time)),0),1)) as cycle,
             count(customer_id) as customerNum
             from xiaomingcloud_crm_customer
             where DATE_FORMAT(create_time,'${entity.sqlDateFormat}') between #{entity.beginTime} and #{entity.finalTime}
@@ -339,11 +344,14 @@
     <select id="productCycle" resultType="com.alibaba.fastjson.JSONObject">
         <foreach collection="productList" item="x" separator="union all">
             select '${x.name}' as productName,
-            (TRUNCATE(IF(AVG(TIMESTAMPDIFF(DAY,a.create_time,a.deal_time)) &gt;= 0,AVG(TIMESTAMPDIFF(DAY,a.create_time,a.deal_time)),0),1)) as cycle,
+            (TRUNCATE(IF(AVG(TIMESTAMPDIFF(DAY,a.create_time,a.deal_time)) &gt;=
+            0,AVG(TIMESTAMPDIFF(DAY,a.create_time,a.deal_time)),0),1)) as cycle,
             count(distinct a.customer_id) as customerNum
-            from xiaomingcloud_crm_customer as a left join xiaomingcloud_crm_contract as b on a.customer_id = b.customer_id
+            from xiaomingcloud_crm_customer as a left join xiaomingcloud_crm_contract as b on a.customer_id =
+            b.customer_id
             left join xiaomingcloud_crm_contract_product as c on b.contract_id = c.contract_id
-            where DATE_FORMAT(a.create_time,'${entity.sqlDateFormat}') between #{entity.beginTime} and #{entity.finalTime}
+            where DATE_FORMAT(a.create_time,'${entity.sqlDateFormat}') between #{entity.beginTime} and
+            #{entity.finalTime}
             and a.deal_status = 1 and a.owner_user_id in
             <foreach collection="entity.userIds" item="item" open="(" close=")" separator=",">
                 #{item}
@@ -390,7 +398,7 @@
     </select>
     <select id="queryFirstCustomerCreteTime" resultType="java.lang.String">
         SELECT
-            DATE_FORMAT( t.create_time, '%Y' ) AS time
+        DATE_FORMAT( t.create_time, '%Y' ) AS time
         FROM
         ( SELECT min( create_time ) AS create_time FROM xiaomingcloud_crm_customer ) t
     </select>

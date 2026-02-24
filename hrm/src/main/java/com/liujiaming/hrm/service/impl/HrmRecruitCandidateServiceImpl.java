@@ -26,7 +26,6 @@ import com.liujiaming.hrm.service.IHrmRecruitCandidateService;
 import com.liujiaming.hrm.service.IHrmRecruitInterviewService;
 import com.liujiaming.hrm.service.actionrecord.impl.CandidateActionRecordServiceImpl;
 import com.liujiaming.hrm.utils.EmployeeUtil;
-import com.liujiaming.hrm.entity.BO.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,7 +38,7 @@ import java.util.*;
  * 招聘候选人表 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -69,7 +68,7 @@ public class HrmRecruitCandidateServiceImpl extends BaseServiceImpl<HrmRecruitCa
         page.getList().forEach(obj -> {
             SimpleUser data = UserCacheUtil.getSimpleUser(obj.getCreateUserId());
             obj.setCreateUserName(data.getRealname());
-            if(obj.getStatus()< CandidateStatusEnum.ARRANGE_AN_INTERVIEW.getValue()){
+            if (obj.getStatus() < CandidateStatusEnum.ARRANGE_AN_INTERVIEW.getValue()) {
                 obj.setInterviewEmployeeId(null);
                 obj.setOtherInterviewEmployeeIds(null);
                 obj.setInterviewTime(null);
@@ -77,10 +76,10 @@ public class HrmRecruitCandidateServiceImpl extends BaseServiceImpl<HrmRecruitCa
                 obj.setOtherInterviewEmployeeName(null);
                 obj.setStageNum(0);
             }
-            Optional<HrmRecruitInterview> hrmInterview = recruitInterviewService.lambdaQuery().eq(HrmRecruitInterview::getCandidateId,obj.getCandidateId()).orderByDesc(HrmRecruitInterview::getCreateTime).last("limit 1").oneOpt();
-            if(hrmInterview.isPresent()){
+            Optional<HrmRecruitInterview> hrmInterview = recruitInterviewService.lambdaQuery().eq(HrmRecruitInterview::getCandidateId, obj.getCandidateId()).orderByDesc(HrmRecruitInterview::getCreateTime).last("limit 1").oneOpt();
+            if (hrmInterview.isPresent()) {
                 obj.setInterviewResult(hrmInterview.get().getResult());
-            }else {
+            } else {
                 obj.setInterviewResult(1);
             }
         });
@@ -92,9 +91,11 @@ public class HrmRecruitCandidateServiceImpl extends BaseServiceImpl<HrmRecruitCa
         return recruitCandidateMapper.getById(candidateId);
     }
 
-    /**新建招聘候选人
+    /**
+     * 新建招聘候选人
      * TODO
      *  通知到招聘负责人和面试官
+     *
      * @param hrmRecruitCandidate
      */
     @Override
@@ -193,7 +194,7 @@ public class HrmRecruitCandidateServiceImpl extends BaseServiceImpl<HrmRecruitCa
                 .set(HrmRecruitCandidate::getStatus, CandidateStatusEnum.OBSOLETE.getValue())
                 .in(HrmRecruitCandidate::getCandidateId, eliminateCandidateBO.getCandidateIds())
                 .update();
-        employeeService.lambdaUpdate().set(HrmEmployee::getIsDel, 1).in(HrmEmployee::getCandidateId,eliminateCandidateBO.getCandidateIds()).update();
+        employeeService.lambdaUpdate().set(HrmEmployee::getIsDel, 1).in(HrmEmployee::getCandidateId, eliminateCandidateBO.getCandidateIds()).update();
         candidateActionRecordService.eliminateCandidateBORecord(eliminateCandidateBO);
     }
 

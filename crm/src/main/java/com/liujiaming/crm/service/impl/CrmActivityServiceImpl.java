@@ -33,9 +33,6 @@ import com.liujiaming.crm.entity.PO.*;
 import com.liujiaming.crm.entity.VO.CrmActivityVO;
 import com.liujiaming.crm.mapper.CrmActivityMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.constant.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import org.elasticsearch.action.update.UpdateRequest;
 import org.elasticsearch.client.RequestOptions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,6 +63,10 @@ public class CrmActivityServiceImpl extends BaseServiceImpl<CrmActivityMapper, C
 
     @Autowired
     private AdminFileService adminFileService;
+    @Autowired
+    private AdminService adminService;
+    @Autowired
+    private ElasticsearchRestTemplate elasticsearchRestTemplate;
 
     /**
      * 删除活动记录
@@ -120,9 +121,6 @@ public class CrmActivityServiceImpl extends BaseServiceImpl<CrmActivityMapper, C
     public void addActivity(Integer type, CrmActivityEnum activityEnum, Integer activityTypeId) {
         addActivity(type, activityEnum, activityTypeId, "");
     }
-
-    @Autowired
-    private AdminService adminService;
 
     @Override
     public CrmActivityVO getCrmActivityPageList(CrmActivityBO crmActivity) {
@@ -211,27 +209,24 @@ public class CrmActivityServiceImpl extends BaseServiceImpl<CrmActivityMapper, C
         return listObjs(wrapper, Object::toString);
     }
 
-    @Autowired
-    private ElasticsearchRestTemplate elasticsearchRestTemplate;
-
-
     @Override
     public void updateNextTime(CrmActivity crmActivity) {
-        updateNextTime(crmActivity,false);
+        updateNextTime(crmActivity, false);
     }
+
     /**
      * 更新下次联系时间
      *
      * @param crmActivity activity
      */
-    private void updateNextTime(CrmActivity crmActivity,Boolean isDel) {
+    private void updateNextTime(CrmActivity crmActivity, Boolean isDel) {
         Date laseTime = new Date();
         Date nextTime = crmActivity.getNextTime();
         Integer followup = 1;
         String lastContent = crmActivity.getContent();
-        if (isDel){
+        if (isDel) {
             laseTime = crmActivity.getCreateTime();
-            if (StrUtil.isEmpty(crmActivity.getContent())){
+            if (StrUtil.isEmpty(crmActivity.getContent())) {
                 followup = 0;
             }
         }
@@ -239,53 +234,53 @@ public class CrmActivityServiceImpl extends BaseServiceImpl<CrmActivityMapper, C
         Integer activityTypeId = crmActivity.getActivityTypeId();
         if (activityType.equals(CrmTypeEnum.LEADS.getType())) {
             CrmLeads crmLeads = ApplicationContextHolder.getBean(ICrmLeadsService.class).getById(activityTypeId);
-            if (isDel && StrUtil.isEmpty(crmActivity.getContent())){
+            if (isDel && StrUtil.isEmpty(crmActivity.getContent())) {
                 laseTime = crmLeads.getCreateTime();
             }
             ApplicationContextHolder.getBean(ICrmLeadsService.class).lambdaUpdate()
-                    .set(CrmLeads::getLastTime,laseTime).set(CrmLeads::getFollowup,followup)
-                    .set(CrmLeads::getLastContent,lastContent).set(CrmLeads::getNextTime,nextTime)
-                    .set(CrmLeads::getUpdateTime,new Date())
-                    .eq(CrmLeads::getLeadsId,activityTypeId).update();
+                    .set(CrmLeads::getLastTime, laseTime).set(CrmLeads::getFollowup, followup)
+                    .set(CrmLeads::getLastContent, lastContent).set(CrmLeads::getNextTime, nextTime)
+                    .set(CrmLeads::getUpdateTime, new Date())
+                    .eq(CrmLeads::getLeadsId, activityTypeId).update();
         } else if (activityType.equals(CrmTypeEnum.CUSTOMER.getType())) {
             CrmCustomer customer = ApplicationContextHolder.getBean(ICrmCustomerService.class).getById(activityTypeId);
-            if (isDel && StrUtil.isEmpty(crmActivity.getContent())){
+            if (isDel && StrUtil.isEmpty(crmActivity.getContent())) {
                 laseTime = customer.getCreateTime();
             }
             ApplicationContextHolder.getBean(ICrmCustomerService.class).lambdaUpdate()
-                    .set(CrmCustomer::getLastTime,laseTime).set(CrmCustomer::getFollowup,followup)
-                    .set(CrmCustomer::getLastContent,lastContent).set(CrmCustomer::getNextTime,nextTime)
-                    .set(CrmCustomer::getUpdateTime,new Date())
-                    .eq(CrmCustomer::getCustomerId,activityTypeId).update();
+                    .set(CrmCustomer::getLastTime, laseTime).set(CrmCustomer::getFollowup, followup)
+                    .set(CrmCustomer::getLastContent, lastContent).set(CrmCustomer::getNextTime, nextTime)
+                    .set(CrmCustomer::getUpdateTime, new Date())
+                    .eq(CrmCustomer::getCustomerId, activityTypeId).update();
         } else if (activityType.equals(CrmTypeEnum.BUSINESS.getType())) {
             CrmBusiness business = ApplicationContextHolder.getBean(ICrmBusinessService.class).getById(activityTypeId);
-            if (isDel && StrUtil.isEmpty(crmActivity.getContent())){
+            if (isDel && StrUtil.isEmpty(crmActivity.getContent())) {
                 laseTime = business.getCreateTime();
             }
             ApplicationContextHolder.getBean(ICrmBusinessService.class).lambdaUpdate()
-                    .set(CrmBusiness::getLastTime,laseTime).set(CrmBusiness::getFollowup,followup)
-                    .set(CrmBusiness::getNextTime,nextTime)
-                    .set(CrmBusiness::getUpdateTime,new Date())
-                    .eq(CrmBusiness::getBusinessId,activityTypeId).update();
+                    .set(CrmBusiness::getLastTime, laseTime).set(CrmBusiness::getFollowup, followup)
+                    .set(CrmBusiness::getNextTime, nextTime)
+                    .set(CrmBusiness::getUpdateTime, new Date())
+                    .eq(CrmBusiness::getBusinessId, activityTypeId).update();
         } else if (activityType.equals(CrmTypeEnum.CONTACTS.getType())) {
             CrmContacts contacts = ApplicationContextHolder.getBean(ICrmContactsService.class).getById(activityTypeId);
-            if (isDel && StrUtil.isEmpty(crmActivity.getContent())){
+            if (isDel && StrUtil.isEmpty(crmActivity.getContent())) {
                 laseTime = contacts.getCreateTime();
             }
             ApplicationContextHolder.getBean(ICrmContactsService.class).lambdaUpdate()
-                    .set(CrmContacts::getLastTime,laseTime)
-                    .set(CrmContacts::getNextTime,nextTime)
-                    .set(CrmContacts::getUpdateTime,new Date())
-                    .eq(CrmContacts::getContactsId,activityTypeId).update();
+                    .set(CrmContacts::getLastTime, laseTime)
+                    .set(CrmContacts::getNextTime, nextTime)
+                    .set(CrmContacts::getUpdateTime, new Date())
+                    .eq(CrmContacts::getContactsId, activityTypeId).update();
         } else if (activityType.equals(CrmTypeEnum.CONTRACT.getType())) {
             CrmContract contract = ApplicationContextHolder.getBean(ICrmContractService.class).getById(activityTypeId);
-            if (isDel && StrUtil.isEmpty(crmActivity.getContent())){
+            if (isDel && StrUtil.isEmpty(crmActivity.getContent())) {
                 laseTime = contract.getCreateTime();
             }
             ApplicationContextHolder.getBean(ICrmContractService.class).lambdaUpdate()
-                    .set(CrmContract::getLastTime,laseTime)
-                    .set(CrmContract::getUpdateTime,new Date())
-                    .eq(CrmContract::getContractId,activityTypeId).update();
+                    .set(CrmContract::getLastTime, laseTime)
+                    .set(CrmContract::getUpdateTime, new Date())
+                    .eq(CrmContract::getContractId, activityTypeId).update();
         }
         String index = CrmTypeEnum.parse(activityType).getIndex();
         UpdateRequest updateRequest = new UpdateRequest(index, "_doc", activityTypeId.toString());
@@ -296,7 +291,7 @@ public class CrmActivityServiceImpl extends BaseServiceImpl<CrmActivityMapper, C
         map.put("updateTime", DateUtil.formatDateTime(new Date()));
         if (nextTime != null) {
             map.put("nextTime", DateUtil.formatDateTime(nextTime));
-        }else {
+        } else {
             map.put("nextTime", null);
         }
         updateRequest.doc(map);
@@ -404,11 +399,11 @@ public class CrmActivityServiceImpl extends BaseServiceImpl<CrmActivityMapper, C
     @Override
     public void deleteCrmActivityRecord(Integer activityId) {
         CrmActivity crmActivity = getById(activityId);
-        if(crmActivity == null) {
+        if (crmActivity == null) {
             return;
         }
         List<Long> longs = AuthUtil.queryAuthUserList(null, CrmAuthEnum.DELETE);
-        if (!longs.contains(crmActivity.getCreateUserId())){
+        if (!longs.contains(crmActivity.getCreateUserId())) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
         }
         if (crmActivity.getType() != 1) {
@@ -421,11 +416,11 @@ public class CrmActivityServiceImpl extends BaseServiceImpl<CrmActivityMapper, C
                 .ne(CrmActivity::getActivityId, activityId).orderByDesc(CrmActivity::getCreateTime).last("limit 1").oneOpt();
         if (lastRecordOpt.isPresent()) {
             CrmActivity lastRecord = lastRecordOpt.get();
-            updateNextTime(lastRecord,true);
-        }else {
+            updateNextTime(lastRecord, true);
+        } else {
             crmActivity.setContent("");
             crmActivity.setNextTime(null);
-            updateNextTime(crmActivity,true);
+            updateNextTime(crmActivity, true);
         }
         removeById(activityId);
     }
@@ -433,11 +428,11 @@ public class CrmActivityServiceImpl extends BaseServiceImpl<CrmActivityMapper, C
     @Override
     public CrmActivity updateActivityRecord(CrmActivity crmActivity) {
         CrmActivity activity = getById(crmActivity.getActivityId());
-        if(activity == null){
-            throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED,"跟进记录");
+        if (activity == null) {
+            throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED, "跟进记录");
         }
         List<Long> longs = AuthUtil.queryAuthUserList(null, CrmAuthEnum.EDIT);
-        if (!longs.contains(activity.getCreateUserId())){
+        if (!longs.contains(activity.getCreateUserId())) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
         }
         updateById(crmActivity);

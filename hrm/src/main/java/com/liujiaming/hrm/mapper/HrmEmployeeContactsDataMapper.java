@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Param;
  * 客户扩展字段数据表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmEmployeeContactsDataMapper extends BaseMapper<HrmEmployeeContactsData> {

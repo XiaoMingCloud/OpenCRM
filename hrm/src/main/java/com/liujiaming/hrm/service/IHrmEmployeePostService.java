@@ -12,13 +12,14 @@ import com.liujiaming.hrm.entity.VO.PostInformationVO;
  * 员工证书 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmEmployeePostService extends BaseService<HrmEmployeeCertificate> {
 
     /**
      * 岗位信息
+     *
      * @param employeeId
      * @return
      */
@@ -26,24 +27,28 @@ public interface IHrmEmployeePostService extends BaseService<HrmEmployeeCertific
 
     /**
      * 修改岗位信息
+     *
      * @param updateInformationBO
      */
     void updatePostInformation(UpdateInformationBO updateInformationBO);
 
     /**
      * 办理离职
+     *
      * @param quitInfo
      */
     void addOrUpdateLeaveInformation(HrmEmployeeQuitInfo quitInfo);
 
     /**
      * 取消离职
+     *
      * @param deleteLeaveInformationBO
      */
     void deleteLeaveInformation(DeleteLeaveInformationBO deleteLeaveInformationBO);
 
     /**
      * 岗位档案信息
+     *
      * @return
      */
     PostInformationVO postArchives();

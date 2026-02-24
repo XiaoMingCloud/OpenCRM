@@ -2,6 +2,7 @@ package com.liujiaming.core.common.cache;
 
 /**
  * 知识库缓存key
+ *
  * @author liujiaming
  */
 public interface KmCacheKey {

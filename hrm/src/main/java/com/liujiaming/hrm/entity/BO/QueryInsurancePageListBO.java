@@ -1,7 +1,6 @@
 package com.liujiaming.hrm.entity.BO;
 
 import com.liujiaming.core.entity.PageEntity;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,18 +8,28 @@ import lombok.Setter;
 @Setter
 public class QueryInsurancePageListBO extends PageEntity {
 
-    @ApiModelProperty("每月社保记录id")
+    /**
+     * 每月社保记录id
+     **/
     private Integer iRecordId;
 
-    @ApiModelProperty("员工名称")
+    /**
+     * 员工名称
+     **/
     private String employeeName;
 
-    @ApiModelProperty("参保方案id")
+    /**
+     * 参保方案id
+     **/
     private Integer schemeId;
 
-    @ApiModelProperty("参保城市")
+    /**
+     * 参保城市
+     **/
     private String city;
 
-    @ApiModelProperty("0 停保 1 参保")
+    /**
+     * 0 停保 1 参保
+     **/
     private Integer status;
 }

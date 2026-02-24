@@ -5,8 +5,6 @@ import com.liujiaming.core.common.Result;
 import com.liujiaming.hrm.entity.BO.SetTaxRuleBO;
 import com.liujiaming.hrm.entity.PO.HrmSalaryTaxRule;
 import com.liujiaming.hrm.service.IHrmSalaryTaxRuleService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -25,7 +23,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/hrmSalaryTaxRule")
-@Api(tags = "薪资管理-计税规则")
+/** 薪资管理-计税规则 **/
 public class HrmSalaryTaxRuleController {
 
     @Autowired
@@ -35,18 +33,19 @@ public class HrmSalaryTaxRuleController {
     /**
      * 查询计税规则列表
      * 计税规则和新建薪资组的时候用到
+     *
      * @return
      */
     @PostMapping("/queryTaxRuleList")
-    @ApiOperation("查询计税规则列表")
-    public Result<List<HrmSalaryTaxRule>> queryTaxRuleList(){
+    /** 查询计税规则列表 **/
+    public Result<List<HrmSalaryTaxRule>> queryTaxRuleList() {
         List<HrmSalaryTaxRule> list = salaryTaxRuleService.queryTaxRuleList();
         return Result.ok(list);
     }
 
     @PostMapping("/setTaxRule")
-    @ApiOperation("修改计税规则")
-    public Result setTaxRule(@RequestBody SetTaxRuleBO setTaxRuleBO){
+    /** 修改计税规则 **/
+    public Result setTaxRule(@RequestBody SetTaxRuleBO setTaxRuleBO) {
         salaryTaxRuleService.setTaxRule(setTaxRuleBO);
         return Result.ok();
     }

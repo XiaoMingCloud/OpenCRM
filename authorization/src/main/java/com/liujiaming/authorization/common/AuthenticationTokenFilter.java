@@ -37,7 +37,7 @@ public class AuthenticationTokenFilter extends OncePerRequestFilter implements O
         response.setContentType(Const.DEFAULT_CONTENT_TYPE);
         if (StrUtil.isNotEmpty(token)) {
             Object user = redis.get(token);
-            if(user instanceof UserInfo){
+            if (user instanceof UserInfo) {
                 AuthorizationUser authorizationUser = AuthorizationUser.toAuthorizationUser((UserInfo) user);
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(authorizationUser, null, new ArrayList<>());
                 SecurityContextHolder.getContext().setAuthentication(authentication);

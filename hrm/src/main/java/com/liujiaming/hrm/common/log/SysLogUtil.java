@@ -17,19 +17,18 @@ public class SysLogUtil {
 
     private static Map<String, Dict> propertiesMap = new HashMap<>();
 
-    @Autowired
-    private IHrmDeptService deptService;
-
-    @Autowired
-    private IHrmEmployeeService employeeService;
-
     static {
         propertiesMap.put("dept", Dict.create().set("pid", "上级组织").set("deptType", "部门类型")
                 .set("name", "组织名称").set("code", "组织编号").set("mainEmployeeId", "组织负责人").set("leaderEmployeeId", "分管领导"));
-        propertiesMap.put("",Dict.create().set("candidateName", "候选人名称").set("mobile", "手机").set("sex", "性别").set("age", "年龄")
+        propertiesMap.put("", Dict.create().set("candidateName", "候选人名称").set("mobile", "手机").set("sex", "性别").set("age", "年龄")
                 .set("postId", "职位").set("workTime", "工作年限").set("education", "学历").set("graduateSchool", "毕业院校").set("latestWorkPlace", "最近工作单位")
                 .set("channelId", "招聘渠道").set("remark", "备注"));
     }
+
+    @Autowired
+    private IHrmDeptService deptService;
+    @Autowired
+    private IHrmEmployeeService employeeService;
 
     public List<String> updateRecord(Map<String, Object> oldColumns, Map<String, Object> newColumns, String type) {
         Dict properties = propertiesMap.get(type);
@@ -61,7 +60,7 @@ public class SysLogUtil {
                 if (StrUtil.isEmpty(newValue)) {
                     newValue = defaultValue;
                 }
-                if (!Objects.equals(oldValue,newValue)) {
+                if (!Objects.equals(oldValue, newValue)) {
                     if ("dept".equals(type)) {
                         if ("pid".equals(oldFieldKey)) {
                             if (!"空".equals(oldValue)) {
@@ -85,7 +84,7 @@ public class SysLogUtil {
                                     newValue = "部门";
                                 }
                             }
-                        }else if ("mainEmployeeId".equals(oldFieldKey) || "leaderEmployeeId".equals(oldFieldKey)){
+                        } else if ("mainEmployeeId".equals(oldFieldKey) || "leaderEmployeeId".equals(oldFieldKey)) {
                             if (!"空".equals(oldValue)) {
                                 oldValue = employeeService.getById(Integer.parseInt(oldValue)).getEmployeeName();
                             }

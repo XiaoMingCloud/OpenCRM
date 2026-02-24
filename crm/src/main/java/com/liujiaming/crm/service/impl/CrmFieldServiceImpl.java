@@ -32,9 +32,6 @@ import com.liujiaming.crm.entity.VO.CrmFieldSortVO;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.mapper.CrmFieldMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.entity.BO.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.elasticsearch.action.search.SearchType;
 import org.elasticsearch.index.query.BoolQueryBuilder;
@@ -91,6 +88,14 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
 
     @Autowired
     private ICrmFieldExtendService crmFieldExtendService;
+    @Autowired
+    private ICrmLeadsService crmLeadsService;
+    @Autowired
+    private ICrmCustomerService customerService;
+    @Autowired
+    private ICrmCustomerPoolRelationService customerPoolRelationService;
+    @Autowired
+    private ICrmCustomerPoolService customerPoolService;
 
     /**
      * 查询自定义字段列表
@@ -148,7 +153,7 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
                     fieldNameArr = new String[]{"customer_id", "contract_id", "number", "receivables_plan_id"};
                 } else if (crmField.getLabel().equals(CrmTypeEnum.RETURN_VISIT.getType())) {
                     fieldNameArr = new String[]{"customer_id", "contract_id"};
-                }else if (crmField.getLabel().equals(CrmTypeEnum.INVOICE.getType())) {
+                } else if (crmField.getLabel().equals(CrmTypeEnum.INVOICE.getType())) {
                     fieldNameArr = new String[]{"invoice_id", "invoice_apply_number"};
                 }
                 List<String> keyList = Arrays.asList(fieldNameArr);
@@ -160,14 +165,14 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
                 }
             }
             //判断数字格式限制的小数位数是否正确
-            if(fieldService.equalsByType(crmField.getType(),FieldEnum.NUMBER,FieldEnum.FLOATNUMBER,FieldEnum.PERCENT)){
-                if (!fieldService.verifyStrForNumRestrict(crmField.getMaxNumRestrict(),crmField.getMinNumRestrict())){
+            if (fieldService.equalsByType(crmField.getType(), FieldEnum.NUMBER, FieldEnum.FLOATNUMBER, FieldEnum.PERCENT)) {
+                if (!fieldService.verifyStrForNumRestrict(crmField.getMaxNumRestrict(), crmField.getMinNumRestrict())) {
                     throw new CrmException(CrmCodeEnum.THE_FIELD_NUM_RESTRICT_ERROR);
                 }
             }
             //判断明细表格的数据是否正确
-            if (FieldEnum.DETAIL_TABLE.getType().equals(crmField.getType())){
-                if (CollUtil.isEmpty(crmField.getFieldExtendList())){
+            if (FieldEnum.DETAIL_TABLE.getType().equals(crmField.getType())) {
+                if (CollUtil.isEmpty(crmField.getFieldExtendList())) {
                     throw new CrmException(CrmCodeEnum.THE_FIELD_DETAIL_TABLE_FORMAT_ERROR);
                 }
             }
@@ -185,17 +190,17 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
             String s = Integer.toBinaryString(field.getOperating());
             String num = s.length() < 8 ? cover.substring(s.length()) + s : s;
             char i = num.charAt(1);
-            if (i==0) {
+            if (i == 0) {
                 throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
             }
         }
         //不在上面循环,避免一些不可恢复的数据
         for (CrmField field : removeFieldList) {
-            if(!Objects.equals(0,field.getFieldType())) {
+            if (!Objects.equals(0, field.getFieldType())) {
                 continue;
             }
             //删除自定义字段
-            if (FieldEnum.DETAIL_TABLE.getType().equals(field.getType())){
+            if (FieldEnum.DETAIL_TABLE.getType().equals(field.getType())) {
                 crmFieldExtendService.deleteCrmFieldExtend(field.getFieldId());
             }
             removeById(field.getFieldId());
@@ -240,13 +245,13 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
                     break;
             }
         }
-        if(CrmTypeEnum.RECEIVABLES.getType().equals(label)){
+        if (CrmTypeEnum.RECEIVABLES.getType().equals(label)) {
             CrmField returnTypeField = null;
             for (CrmField crmField : crmFieldBO.getData()) {
                 //当回款的回款方式字段修改时，同步修改回款计划的回款方式
-                if("return_type".equals(crmField.getFieldName())){
+                if ("return_type".equals(crmField.getFieldName())) {
                     //必定存在
-                    returnTypeField = lambdaQuery().eq(CrmField::getFieldName,"return_type").eq(CrmField::getLabel,CrmTypeEnum.RECEIVABLES_PLAN.getType()).one();
+                    returnTypeField = lambdaQuery().eq(CrmField::getFieldName, "return_type").eq(CrmField::getLabel, CrmTypeEnum.RECEIVABLES_PLAN.getType()).one();
                     returnTypeField.setName(crmField.getName());
                     returnTypeField.setInputTips(crmField.getInputTips());
                     returnTypeField.setIsNull(crmField.getIsNull());
@@ -257,7 +262,7 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
                     returnTypeField.setPrecisions(crmField.getPrecisions());
                 }
             }
-            if(returnTypeField != null) {
+            if (returnTypeField != null) {
                 crmFieldBO.getData().add(returnTypeField);
             }
         }
@@ -265,14 +270,14 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
         AtomicInteger sort = new AtomicInteger(0);
         crmFieldBO.getData().forEach(field -> {
             //回款计划的回款方式字段不允许编辑,编辑回款的回款方式字段时，同步修改回款计划的
-            if("return_type".equals(field.getFieldName()) && CrmTypeEnum.RECEIVABLES_PLAN.getType().equals(label)){
+            if ("return_type".equals(field.getFieldName()) && CrmTypeEnum.RECEIVABLES_PLAN.getType().equals(label)) {
                 return;
             }
             field.setSorting(sort.getAndIncrement());
-            if (ObjectUtil.isEmpty(field.getDefaultValue())){
+            if (ObjectUtil.isEmpty(field.getDefaultValue())) {
                 field.setDefaultValue("");
-            }else {
-                boolean isNeedHandle = fieldService.equalsByType(field.getType(),FieldEnum.AREA,FieldEnum.AREA_POSITION,FieldEnum.CURRENT_POSITION);
+            } else {
+                boolean isNeedHandle = fieldService.equalsByType(field.getType(), FieldEnum.AREA, FieldEnum.AREA_POSITION, FieldEnum.CURRENT_POSITION);
                 if (isNeedHandle) {
                     field.setDefaultValue(JSON.toJSONString(field.getDefaultValue()));
                 }
@@ -285,8 +290,8 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
             crmFieldSortQueryWrapper.select("user_id").eq("label", label).groupBy("user_id");
             List<Long> userIdList = crmFieldSortService.listObjs(crmFieldSortQueryWrapper, obj -> Long.valueOf(obj.toString()));
             if (field.getFieldId() != null) {
-                if (FieldEnum.DETAIL_TABLE.getType().equals(field.getType())){
-                    crmFieldExtendService.saveOrUpdateCrmFieldExtend(field.getFieldExtendList(),field.getFieldId(),true);
+                if (FieldEnum.DETAIL_TABLE.getType().equals(field.getType())) {
+                    crmFieldExtendService.saveOrUpdateCrmFieldExtend(field.getFieldExtendList(), field.getFieldId(), true);
                 }
                 updateById(field);
                 UpdateWrapper<CrmRoleField> updateWrapper = new UpdateWrapper<>();
@@ -303,7 +308,7 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
                     crmFieldSortService.lambdaUpdate().eq(CrmFieldSort::getFieldId, field.getFieldId()).remove();
                 } else {
                     Integer count = crmFieldSortService.lambdaQuery().eq(CrmFieldSort::getFieldId, field.getFieldId()).count();
-                    if (count == 0 && Objects.equals(label,field.getLabel())) {
+                    if (count == 0 && Objects.equals(label, field.getLabel())) {
                         crmFieldSortService.lambdaUpdate().eq(CrmFieldSort::getFieldId, field.getFieldId()).remove();
                         userIdList.forEach(userId -> {
                             CrmFieldSort fieldSort = new CrmFieldSort();
@@ -326,13 +331,13 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
                 String nextFieldName = crmFieldConfigService.getNextFieldName(label, field.getType(), listObjs(wrapper, Object::toString), Const.AUTH_DATA_RECURSION_NUM, true);
                 field.setFieldName(nextFieldName);
                 save(field);
-                if (FieldEnum.DETAIL_TABLE.getType().equals(field.getType())){
-                    crmFieldExtendService.saveOrUpdateCrmFieldExtend(field.getFieldExtendList(),field.getFieldId(),false);
+                if (FieldEnum.DETAIL_TABLE.getType().equals(field.getType())) {
+                    crmFieldExtendService.saveOrUpdateCrmFieldExtend(field.getFieldExtendList(), field.getFieldId(), false);
                 }
 
                 crmRoleFieldService.saveRoleField(field);
                 if (field.getIsHidden() == 0) {
-                    if(!Objects.equals(label,field.getLabel())){
+                    if (!Objects.equals(label, field.getLabel())) {
                         return;
                     }
                     userIdList.forEach(userId -> {
@@ -377,9 +382,9 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
     }
 
     @Override
-    public List<List<CrmField>> queryFormPositionFieldList(Integer label, boolean isQueryHide){
-        List<CrmField> fieldList = list(label,isQueryHide);
-        return fieldService.convertFormPositionFieldList(fieldList,CrmField::getXAxis,CrmField::getYAxis, CrmField::getSorting);
+    public List<List<CrmField>> queryFormPositionFieldList(Integer label, boolean isQueryHide) {
+        List<CrmField> fieldList = list(label, isQueryHide);
+        return fieldService.convertFormPositionFieldList(fieldList, CrmField::getXAxis, CrmField::getYAxis, CrmField::getSorting);
     }
 
     /**
@@ -417,11 +422,11 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
         fieldSortVOList.forEach(fieldSort -> {
             if ("website".equals(fieldSort.getFieldName())) {
                 fieldSort.setFormType(FieldEnum.WEBSITE.getFormType());
-            }else {
+            } else {
                 fieldSort.setFormType(FieldEnum.parse(fieldSort.getType()).getFormType());
             }
         });
-        fieldSortVOList.removeIf(fieldSort -> fieldService.equalsByType(fieldSort.getType(),FieldEnum.DESC_TEXT,FieldEnum.DETAIL_TABLE));
+        fieldSortVOList.removeIf(fieldSort -> fieldService.equalsByType(fieldSort.getType(), FieldEnum.DESC_TEXT, FieldEnum.DETAIL_TABLE));
         return fieldSortVOList;
     }
 
@@ -447,7 +452,7 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
     @Override
     public void setFieldConfig(CrmFieldSortBO fieldSort) {
         Long userId = UserUtil.getUserId();
-        crmFieldSortService.lambdaUpdate().eq(CrmFieldSort::getLabel,fieldSort.getLabel()).eq(CrmFieldSort::getUserId,userId).remove();
+        crmFieldSortService.lambdaUpdate().eq(CrmFieldSort::getLabel, fieldSort.getLabel()).eq(CrmFieldSort::getUserId, userId).remove();
         List<CrmFieldSort> fieldSortList = crmFieldSortService.queryAllFieldSortList(fieldSort.getLabel(), userId);
         List<CrmFieldSort> noHideFields = fieldSort.getNoHideFields();
         List<CrmFieldSort> hideFields = fieldSort.getHideFields();
@@ -478,7 +483,7 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
         //查出自定义字段，查看顺序表是否存在该字段，没有则插入，设为隐藏
         List<CrmFieldSort> fieldList = crmFieldSortService.lambdaQuery().eq(CrmFieldSort::getLabel, label).eq(CrmFieldSort::getUserId, UserUtil.getUserId())
                 .select(CrmFieldSort::getId, CrmFieldSort::getName, CrmFieldSort::getFieldName, CrmFieldSort::getIsHide)
-                .notIn(CrmFieldSort::getType,Arrays.asList(8,50))
+                .notIn(CrmFieldSort::getType, Arrays.asList(8, 50))
                 .orderByAsc(CrmFieldSort::getSort).list();
         List<CrmRoleField> roleFields = crmRoleFieldService.queryUserFieldAuth(label, 2);
         List<String> nameList = roleFields.stream().map(crmRoleField -> {
@@ -525,7 +530,6 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
         return new JSONObject().fluentPut("poolConfig", count > 1 ? 0 : 1).fluentPut("value", collect.get(0)).fluentPut("hideValue", collect.get(1));
     }
 
-
     /**
      * 查询字段信息
      *
@@ -535,14 +539,14 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
     @Override
     public List<CrmModelFiledVO> queryField(CrmModel crmModel) {
         List<CrmRoleField> roleFieldList = crmRoleFieldService.queryUserFieldAuth(crmModel.getLabel(), 1);
-        Map<String, CrmRoleField> levelMap = roleFieldList.stream().collect(Collectors.toMap(crmRoleField->StrUtil.toCamelCase(crmRoleField.getFieldName()), Function.identity()));
+        Map<String, CrmRoleField> levelMap = roleFieldList.stream().collect(Collectors.toMap(crmRoleField -> StrUtil.toCamelCase(crmRoleField.getFieldName()), Function.identity()));
         QueryWrapper<CrmField> wrapper = new QueryWrapper<>();
         wrapper.eq("label", crmModel.getLabel()).eq("is_hidden", 0).orderByAsc("sorting");
         List<CrmField> crmFieldList = list(wrapper);
         crmFieldList.removeIf(field -> {
             String fieldName = StrUtil.toCamelCase(field.getFieldName());
             //不是admin用户，并且字段授权为不可查询
-            return !UserUtil.isAdmin() && levelMap.containsKey(fieldName) && Objects.equals(1,levelMap.get(fieldName).getAuthLevel());
+            return !UserUtil.isAdmin() && levelMap.containsKey(fieldName) && Objects.equals(1, levelMap.get(fieldName).getAuthLevel());
         });
         List<CrmModelFiledVO> fieldList = crmFieldList.stream().map(field -> {
             CrmModelFiledVO crmModelFiled = BeanUtil.copyProperties(field, CrmModelFiledVO.class);
@@ -560,8 +564,8 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
                     crmModelFiled.setValue(null);
                 } else {
                     Object dataValue = fieldService.convertValueByFormType(value, typeEnum);
-                    if(roleField != null && Objects.equals(2,roleField.getMaskType())) {
-                        dataValue = crmRoleFieldService.parseValue(crmModelFiled.getType(),dataValue);
+                    if (roleField != null && Objects.equals(2, roleField.getMaskType())) {
+                        dataValue = crmRoleFieldService.parseValue(crmModelFiled.getType(), dataValue);
                         //设置字段掩码后字段不可编辑
                         crmModelFiled.setAuthLevel(2);
                     }
@@ -578,7 +582,7 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
             if (status == 1) {
                 for (CrmModelFiledVO field : fieldList) {
                     String fieldName = field.getFieldName();
-                    boolean b = Arrays.asList("num","number","visitNumber","invoiceApplyNumber").contains(fieldName);
+                    boolean b = Arrays.asList("num", "number", "visitNumber", "invoiceApplyNumber").contains(fieldName);
                     if (b && field.getFieldType() == 1) {
                         field.setAutoGeneNumber(1);
                     } else {
@@ -586,7 +590,7 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
                     }
                 }
             }
-        }else if (crmTypeEnum == CrmTypeEnum.PRODUCT){
+        } else if (crmTypeEnum == CrmTypeEnum.PRODUCT) {
             boolean isWithStatus = false;
             Long userId = UserUtil.getUserId();
             String key = userId.toString();
@@ -596,15 +600,15 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
             }
             if (isWithStatus) {
                 for (CrmModelFiledVO field : fieldList) {
-                    if ( "status".equals(field.getFieldName())) {
+                    if ("status".equals(field.getFieldName())) {
                         field.setAuthLevel(2);
                         break;
                     }
                 }
             }
-        }else if(crmTypeEnum == CrmTypeEnum.CUSTOMER){
+        } else if (crmTypeEnum == CrmTypeEnum.CUSTOMER) {
             fieldList.forEach(field -> {
-                if ("website".equals(field.getFieldName())){
+                if ("website".equals(field.getFieldName())) {
                     field.setFormType(FieldEnum.WEBSITE.getFormType());
                 }
             });
@@ -612,12 +616,10 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
         return fieldList;
     }
 
-
-
     @Override
     public List<List<CrmModelFiledVO>> queryFormPositionFieldVO(CrmModel crmModel) {
         List<CrmModelFiledVO> crmModelFiledVOList = queryField(crmModel);
-        return fieldService.convertFormPositionFieldList(crmModelFiledVOList,CrmModelFiledVO::getXAxis,CrmModelFiledVO::getYAxis,CrmModelFiledVO::getSorting);
+        return fieldService.convertFormPositionFieldList(crmModelFiledVOList, CrmModelFiledVO::getXAxis, CrmModelFiledVO::getYAxis, CrmModelFiledVO::getSorting);
     }
 
     @Override
@@ -627,19 +629,6 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
         List<CrmField> crmFieldList = list(wrapper);
         return crmFieldList.stream().map(field -> BeanUtil.copyProperties(field, CrmModelFiledVO.class)).collect(Collectors.toList());
     }
-
-    @Autowired
-    private ICrmLeadsService crmLeadsService;
-
-    @Autowired
-    private ICrmCustomerService customerService;
-
-    @Autowired
-    private ICrmCustomerPoolRelationService customerPoolRelationService;
-
-    @Autowired
-    private ICrmCustomerPoolService customerPoolService;
-
 
     @Override
     public CrmFieldVerifyBO verify(CrmFieldVerifyBO verifyBO) {
@@ -695,8 +684,8 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
         } else {
             BoolQueryBuilder queryBuilder = QueryBuilders.boolQuery();
             queryBuilder.filter(QueryBuilders.termQuery(StrUtil.toCamelCase(field.getFieldName()), verifyBO.getValue().trim()));
-            if(StrUtil.isNotEmpty(verifyBO.getBatchId())){
-                queryBuilder.mustNot(QueryBuilders.termQuery("batchId",verifyBO.getBatchId()));
+            if (StrUtil.isNotEmpty(verifyBO.getBatchId())) {
+                queryBuilder.mustNot(QueryBuilders.termQuery("batchId", verifyBO.getBatchId()));
             }
             NativeSearchQuery searchQuery = new NativeSearchQueryBuilder()
                     .withQuery(queryBuilder)
@@ -729,22 +718,22 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
                 record.setDefaultValue(StrUtil.splitTrim((CharSequence) record.getDefaultValue(), Const.SEPARATOR));
                 record.setValue(StrUtil.splitTrim((CharSequence) record.getValue(), Const.SEPARATOR));
             case SELECT:
-                if(Objects.equals(record.getRemark(),FieldEnum.OPTIONS_TYPE.getFormType())) {
+                if (Objects.equals(record.getRemark(), FieldEnum.OPTIONS_TYPE.getFormType())) {
                     if (CollUtil.isEmpty(record.getOptionsData())) {
                         JSONObject optionsData = JSON.parseObject(record.getOptions());
                         record.setOptionsData(optionsData);
                         record.setSetting(new ArrayList<>(optionsData.keySet()));
                     }
-                }else {
+                } else {
                     if (CollUtil.isEmpty(record.getSetting())) {
                         record.setSetting(new ArrayList<>(StrUtil.splitTrim(record.getOptions(), Const.SEPARATOR)));
                     }
                 }
                 break;
             case DATE_INTERVAL:
-                record.setDefaultValue(StrUtil.split((String)record.getDefaultValue(), Const.SEPARATOR));
-                if (record.getValue() instanceof String){
-                    record.setValue(StrUtil.split((String)record.getValue(), Const.SEPARATOR));
+                record.setDefaultValue(StrUtil.split((String) record.getDefaultValue(), Const.SEPARATOR));
+                if (record.getValue() instanceof String) {
+                    record.setValue(StrUtil.split((String) record.getValue(), Const.SEPARATOR));
                 }
                 break;
             case USER:
@@ -781,11 +770,11 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
             case CHECKBOX:
                 record.setDefaultValue(StrUtil.splitTrim((CharSequence) record.getDefaultValue(), Const.SEPARATOR));
             case SELECT:
-                if(Objects.equals(record.getRemark(),FieldEnum.OPTIONS_TYPE.getFormType())) {
+                if (Objects.equals(record.getRemark(), FieldEnum.OPTIONS_TYPE.getFormType())) {
                     JSONObject optionsData = JSON.parseObject(record.getOptions());
                     record.setOptionsData(optionsData);
                     record.setSetting(new ArrayList<>(optionsData.keySet()));
-                }else {
+                } else {
                     record.setSetting(StrUtil.splitTrim(record.getOptions(), Const.SEPARATOR));
                 }
                 break;
@@ -851,7 +840,7 @@ public class CrmFieldServiceImpl extends BaseServiceImpl<CrmFieldMapper, CrmFiel
 
     @Override
     public List<ExamineField> queryExamineField(Integer label) {
-        List<CrmField> crmFields = lambdaQuery().eq(CrmField::getIsNull,1).in(CrmField::getType, 3, 5, 6, 9).eq(CrmField::getLabel, (Objects.equals(1, label) ? 6 : 7)).list();
+        List<CrmField> crmFields = lambdaQuery().eq(CrmField::getIsNull, 1).in(CrmField::getType, 3, 5, 6, 9).eq(CrmField::getLabel, (Objects.equals(1, label) ? 6 : 7)).list();
         crmFields.forEach(field -> {
             recordToFormType2(field, FieldEnum.parse(field.getType()));
         });

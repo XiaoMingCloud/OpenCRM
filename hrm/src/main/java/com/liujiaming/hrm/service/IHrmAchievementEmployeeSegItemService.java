@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmAchievementEmployeeSegItem;
  * 员工考核项选项 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmAchievementEmployeeSegItemService extends BaseService<HrmAchievementEmployeeSegItem> {

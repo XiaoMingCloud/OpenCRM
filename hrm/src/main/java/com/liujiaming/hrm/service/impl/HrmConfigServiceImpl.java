@@ -1,4 +1,5 @@
 package com.liujiaming.hrm.service.impl;
+
 import com.liujiaming.core.servlet.BaseServiceImpl;
 import com.liujiaming.hrm.entity.PO.HrmConfig;
 import com.liujiaming.hrm.mapper.HrmConfigMapper;
@@ -12,7 +13,7 @@ import java.util.List;
  * 人力资源配置表 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-13
  */
 @Service
@@ -24,6 +25,6 @@ public class HrmConfigServiceImpl extends BaseServiceImpl<HrmConfigMapper, HrmCo
 
     @Override
     public List<HrmConfig> queryListByType(Integer type) {
-        return lambdaQuery().eq(HrmConfig::getType,type).orderByAsc(HrmConfig::getCreateTime).list();
+        return lambdaQuery().eq(HrmConfig::getType, type).orderByAsc(HrmConfig::getCreateTime).list();
     }
 }

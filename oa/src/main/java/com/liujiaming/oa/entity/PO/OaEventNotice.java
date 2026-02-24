@@ -3,8 +3,6 @@ package com.liujiaming.oa.entity.PO;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -23,18 +21,22 @@ import java.io.Serializable;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_oa_event_notice")
-@ApiModel(value="OaEventNotice对象", description="日程提醒设置表")
+/** OaEventNotice对象 **/
 public class OaEventNotice implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    @ApiModelProperty(value = "日程ID")
+    /**
+     * 日程ID
+     **/
     private Integer eventId;
 
-    @ApiModelProperty(value = "1分钟 2小时 3天")
+    /**
+     * 1分钟 2小时 3天
+     **/
     private Integer type;
 
     private Integer value;

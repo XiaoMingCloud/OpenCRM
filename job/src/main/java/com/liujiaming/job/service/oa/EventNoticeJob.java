@@ -18,6 +18,7 @@ public class EventNoticeJob {
 
     @Autowired
     private Redis redis;
+
     /**
      * 定时器日程提醒
      */

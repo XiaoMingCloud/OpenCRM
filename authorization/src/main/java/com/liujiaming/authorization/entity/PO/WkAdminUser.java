@@ -1,26 +1,19 @@
 package com.liujiaming.authorization.entity.PO;
 
 import com.alibaba.fastjson.JSON;
-import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import java.time.LocalDateTime;
-import java.io.Serializable;
-
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.liujiaming.core.entity.UserInfo;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 import org.springframework.beans.BeanUtils;
 
-/**
- * <p>
- * 用户表
- * </p>
- *
- * @author author
- * @since 2024-09-21
- */
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
+
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
@@ -82,7 +75,7 @@ public class WkAdminUser implements Serializable {
     private String email;
 
     /**
-     * 0 未选择 1 男 2 女 
+     * 0 未选择 1 男 2 女
      */
     private Integer sex;
 
@@ -130,7 +123,7 @@ public class WkAdminUser implements Serializable {
 
     public UserInfo toUserInfo() {
         UserInfo userInfo = new UserInfo();
-        BeanUtils.copyProperties(this,userInfo);
+        BeanUtils.copyProperties(this, userInfo);
         return userInfo;
     }
 }

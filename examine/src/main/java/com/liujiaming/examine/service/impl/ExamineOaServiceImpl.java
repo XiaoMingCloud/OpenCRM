@@ -40,7 +40,7 @@ public class ExamineOaServiceImpl implements ExamineModuleService {
 
     @Override
     public List<ExamineField> queryExamineField(Integer label, Integer categoryId) {
-        if (categoryId == null){
+        if (categoryId == null) {
             return new ArrayList<>();
         }
         List<ExamineField> examineFields = oaService.queryExamineField(categoryId).getData();
@@ -68,10 +68,10 @@ public class ExamineOaServiceImpl implements ExamineModuleService {
     }
 
     @Override
-    public Map<String, Object> getConditionMap(Integer label, Integer typeId,Integer recordId) {
+    public Map<String, Object> getConditionMap(Integer label, Integer typeId, Integer recordId) {
         ExamineRecord record = examineRecordService.getById(recordId);
-        if (record == null){
-            log.error("没有找到对应的审核记录！查找的记录id为{}",recordId);
+        if (record == null) {
+            log.error("没有找到对应的审核记录！查找的记录id为{}", recordId);
             return new HashMap<>(2);
         }
         ExamineConditionDataBO examineConditionDataBO = new ExamineConditionDataBO();
@@ -80,8 +80,8 @@ public class ExamineOaServiceImpl implements ExamineModuleService {
         Long examineId = record.getExamineId();
         examineConditionDataBO.setCategoryId(examineId.intValue());
         List<String> fieldList = new ArrayList<>();
-        List<ExamineFlowConditionDataVO> conditionDataVoS = examineService.previewFiledName(label,recordId,null);
-        if (conditionDataVoS != null){
+        List<ExamineFlowConditionDataVO> conditionDataVoS = examineService.previewFiledName(label, recordId, null);
+        if (conditionDataVoS != null) {
             fieldList = conditionDataVoS.stream().map(ExamineFlowConditionDataVO::getFieldName).collect(Collectors.toList());
             fieldList.removeIf(StrUtil::isEmpty);
         }

@@ -17,7 +17,7 @@ import java.util.Map;
 
 /**
  * <p>
- *  服务类
+ * 服务类
  * </p>
  *
  * @author liujiaming
@@ -45,13 +45,15 @@ public interface ICrmReturnVisitService extends BaseService<CrmReturnVisit> {
 
     /**
      * 修改回访提醒设置
+     *
      * @param status 状态
-     * @param value 值
+     * @param value  值
      */
-    public void updateReturnVisitRemindConfig(Integer status,Integer value);
+    public void updateReturnVisitRemindConfig(Integer status, Integer value);
 
     /**
      * 查询回访提醒设置
+     *
      * @return data
      */
     public AdminConfig queryReturnVisitRemindConfig();

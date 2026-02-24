@@ -25,6 +25,7 @@ public interface IHrmInsuranceMonthEmpRecordService extends BaseService<HrmInsur
 
     /**
      * 查询每月员工社保列表
+     *
      * @param queryEmpInsuranceMonthBO
      * @return
      */
@@ -32,6 +33,7 @@ public interface IHrmInsuranceMonthEmpRecordService extends BaseService<HrmInsur
 
     /**
      * 查询员工社保详情
+     *
      * @param iempRecordId
      * @return
      */
@@ -39,24 +41,28 @@ public interface IHrmInsuranceMonthEmpRecordService extends BaseService<HrmInsur
 
     /**
      * 停止参保
+     *
      * @param ids
      */
     void stop(List<Integer> ids);
 
     /**
      * 修改参保方案项目
+     *
      * @param updateInsuranceProjectBO
      */
     void updateInsuranceProject(UpdateInsuranceProjectBO updateInsuranceProjectBO);
 
     /**
      * 添加参保人员
+     *
      * @param addInsuranceEmpBO
      */
     void addInsuranceEmp(AddInsuranceEmpBO addInsuranceEmpBO);
 
     /**
      * 查询本月没有参保人员
+     *
      * @param iRecordId
      * @return
      */
@@ -64,12 +70,14 @@ public interface IHrmInsuranceMonthEmpRecordService extends BaseService<HrmInsur
 
     /**
      * 批量修改参保方案项目
+     *
      * @param updateInsuranceProjectBO
      */
     void batchUpdateInsuranceProject(UpdateInsuranceProjectBO updateInsuranceProjectBO);
 
     /**
      * 我的社保
+     *
      * @param recordListBO
      * @return
      */

@@ -15,10 +15,10 @@ import org.springframework.context.annotation.ComponentScan;
 @SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})
 @EnableDiscoveryClient
 @EnableFeignClients(basePackageClasses = {CoreApplication.class, JobApplication.class})
-@ComponentScan(basePackageClasses = {CoreApplication.class,JobApplication.class})
+@ComponentScan(basePackageClasses = {CoreApplication.class, JobApplication.class})
 @EnableCreateCacheAnnotation
 public class JobApplication {
-	public static void main(String[] args) {
-		SpringApplication.run(JobApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(JobApplication.class, args);
+    }
 }

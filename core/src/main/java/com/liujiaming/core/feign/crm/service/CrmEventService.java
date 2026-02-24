@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 import java.util.Map;
 
-@FeignClient(name = "crm",contextId = "crmEvent",fallbackFactory= CrmEventServiceFallback.class)
+@FeignClient(name = "crm", contextId = "crmEvent", fallbackFactory = CrmEventServiceFallback.class)
 public interface CrmEventService {
 
     @PostMapping("/crmEvent/endContract")

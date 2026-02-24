@@ -16,12 +16,13 @@ public class TransferUtil {
 
     /**
      * list转换
+     *
      * @param source      源list
      * @param targetClass 转换class
      * @return
      */
     public static <S, T> List<T> transferList(List<S> source, Class<T> targetClass) {
-        if (CollUtil.isEmpty(source)){
+        if (CollUtil.isEmpty(source)) {
             return new ArrayList<>();
         }
         return source.stream().map(s -> BeanUtil.copyProperties(s, targetClass)).collect(Collectors.toList());

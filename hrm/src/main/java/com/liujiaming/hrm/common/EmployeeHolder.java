@@ -13,26 +13,27 @@ public class EmployeeHolder {
         return employeeInfoThreadLocal.get();
     }
 
+    public static void setEmployeeInfo(EmployeeInfo employeeInfo) {
+        employeeInfoThreadLocal.set(employeeInfo);
+    }
+
     public static Integer getEmployeeId() {
-        if (employeeInfoThreadLocal.get() != null){
+        if (employeeInfoThreadLocal.get() != null) {
             return employeeInfoThreadLocal.get().getEmployeeId();
-        }else {
+        } else {
             return -1;
         }
     }
 
     /**
      * 是否是人资管理角色
+     *
      * @return
      */
     public static boolean isHrmAdmin() {
         EmployeeInfo employeeInfo = employeeInfoThreadLocal.get();
         AdminRole role = employeeInfo.getRole();
         return UserUtil.isAdmin() || (role != null && role.getLabel() == 91);
-    }
-
-    public static void setEmployeeInfo(EmployeeInfo employeeInfo) {
-        employeeInfoThreadLocal.set(employeeInfo);
     }
 
     public static void remove() {

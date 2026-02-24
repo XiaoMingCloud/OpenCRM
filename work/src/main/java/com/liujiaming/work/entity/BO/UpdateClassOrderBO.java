@@ -1,7 +1,5 @@
 package com.liujiaming.work.entity.BO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.List;
@@ -9,12 +7,19 @@ import java.util.List;
 /**
  * @author liujiaming
  */
+
+/**
+ * 移动任务列表参数
+ **/
 @Data
-@ApiModel("移动任务列表参数")
 public class UpdateClassOrderBO {
-    @ApiModelProperty("项目成员")
+    /**
+     * 项目成员
+     **/
     private Integer workId;
 
-    @ApiModelProperty("任务列表id数组")
+    /**
+     * 任务列表id数组
+     **/
     private List<Integer> classIds;
 }

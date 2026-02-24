@@ -17,7 +17,7 @@ public class Const implements Serializable {
     /**
      * 默认分隔符
      */
-    public static final String SEPARATOR =",";
+    public static final String SEPARATOR = ",";
 
     /**
      * 查询数据权限递归次数,可以通过继承这个类修改

@@ -25,7 +25,7 @@ import java.util.List;
 @Component
 @Slf4j
 @Order(10)
-public class EmployeeAspect{
+public class EmployeeAspect {
 
     @Autowired
     private IHrmEmployeeService employeeService;
@@ -38,14 +38,14 @@ public class EmployeeAspect{
         try {
             UserInfo user = UserUtil.getUser();
             EmployeeInfo employeeInfo = employeeService.queryEmployeeInfoByMobile(user.getUsername());
-            if (employeeInfo == null){
+            if (employeeInfo == null) {
                 employeeInfo = new EmployeeInfo();
             }
             AdminRole adminRole;
-            if (UserUtil.isAdmin()){
+            if (UserUtil.isAdmin()) {
                 adminRole = new AdminRole();
                 adminRole.setLabel(91);
-            }else {
+            } else {
                 List<AdminRole> roles = adminService.queryRoleByRoleTypeAndUserId(9).getData();
                 adminRole = roles.stream().min(Comparator.comparingInt(AdminRole::getLabel)).orElse(null);
             }

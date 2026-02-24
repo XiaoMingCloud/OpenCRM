@@ -13,11 +13,12 @@
         <if test="data.customerLevelSetting == 2">
             left join xiaomingcloud_crm_customer_data as c on a.batch_id = c.batch_id and c.name = 'level'
         </if>
-        where (to_days(now()) - to_days(if(a.last_time > a.receive_time,a.last_time,a.receive_time))) > #{data.limitDay} and a.status = 1
+        where (to_days(now()) - to_days(if(a.last_time > a.receive_time,a.last_time,a.receive_time))) > #{data.limitDay}
+        and a.status = 1
         <choose>
             <when test="data.ids != null and data.ids.size() >0">
                 and a.owner_user_id in
-                <foreach collection="data.ids" index="index" item="id" separator="," open="(" close=")" >
+                <foreach collection="data.ids" index="index" item="id" separator="," open="(" close=")">
                     #{id}
                 </foreach>
             </when>
@@ -37,7 +38,8 @@
     </select>
     <select id="putInPoolByBusiness" resultType="java.lang.Integer">
         select a.customer_id
-        from xiaomingcloud_crm_customer as a left join xiaomingcloud_crm_business as b on a.customer_id = b.customer_id and b.status = 1
+        from xiaomingcloud_crm_customer as a left join xiaomingcloud_crm_business as b on a.customer_id = b.customer_id
+        and b.status = 1
         <if test="data.customerLevelSetting != 1">
             left join xiaomingcloud_crm_customer_data as c on a.batch_id = c.batch_id and c.name = 'level'
         </if>
@@ -45,7 +47,7 @@
         <choose>
             <when test="data.ids != null and data.ids.size() >0">
                 and a.owner_user_id in
-                <foreach collection="data.ids" index="index" item="id" separator="," open="(" close=")" >
+                <foreach collection="data.ids" index="index" item="id" separator="," open="(" close=")">
                     #{id}
                 </foreach>
             </when>
@@ -64,13 +66,13 @@
         select a.customer_id
         from xiaomingcloud_crm_customer as a
         <if test="data.customerLevelSetting != 1">
-        left join xiaomingcloud_crm_customer_data as c on a.batch_id = c.batch_id and c.name = 'level'
+            left join xiaomingcloud_crm_customer_data as c on a.batch_id = c.batch_id and c.name = 'level'
         </if>
         where (to_days(now()) - to_days(a.receive_time)) > #{data.limitDay} and a.status = 1 and a.deal_status = 0
         <choose>
             <when test="data.ids != null and data.ids.size() >0">
                 and a.owner_user_id in
-                <foreach collection="data.ids" index="index" item="id" separator="," open="(" close=")" >
+                <foreach collection="data.ids" index="index" item="id" separator="," open="(" close=")">
                     #{id}
                 </foreach>
             </when>

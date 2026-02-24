@@ -44,34 +44,33 @@ public class UploadConfig {
         private String endpoint;
         private String accessKeyId;
         private String accessKeySecret;
-        private Map<String,String> bucketName;
+        private Map<String, String> bucketName;
         private String publicUrl;
 
     }
 
     @Data
-    public static class CosConfig{
+    public static class CosConfig {
         private String region;
         private String secretId;
         private String secretKey;
-        private Map<String,String> bucketName;
+        private Map<String, String> bucketName;
         private String publicUrl;
     }
 
     @Data
-    public static class QncConfig{
+    public static class QncConfig {
         private String accessKey;
         private String secretKey;
-        private Map<String,String> bucketName;
+        private Map<String, String> bucketName;
         private String publicUrl;
         private String privateUrl;
     }
 
 
-
     @Data
     public static class LocalConfig {
-        private Map<String,String> uploadPath;
+        private Map<String, String> uploadPath;
         private String publicUrl;
     }
 

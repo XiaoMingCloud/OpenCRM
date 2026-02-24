@@ -10,7 +10,7 @@ import java.util.List;
  * 员工合同 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmEmployeeContractMapper extends BaseMapper<HrmEmployeeContract> {

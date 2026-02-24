@@ -12,7 +12,7 @@ public enum SexEnum {
     /**
      * 性别枚举
      */
-    UNFILLED(-1,"未填写"),MAN(1,"男"),WOMAN(2,"女");
+    UNFILLED(-1, "未填写"), MAN(1, "男"), WOMAN(2, "女");
 
     private int value;
     private String name;
@@ -22,9 +22,9 @@ public enum SexEnum {
         this.name = name;
     }
 
-    public static String  parseName(int type){
-        for(SexEnum value : SexEnum.values()){
-            if(value.value == type){
+    public static String parseName(int type) {
+        for (SexEnum value : SexEnum.values()) {
+            if (value.value == type) {
                 return value.name;
             }
         }
@@ -32,21 +32,21 @@ public enum SexEnum {
     }
 
 
-    public static int  valueOfType(String name){
-        for(SexEnum value : SexEnum.values()){
-            if(value.name.equals(name)){
+    public static int valueOfType(String name) {
+        for (SexEnum value : SexEnum.values()) {
+            if (value.name.equals(name)) {
                 return value.value;
             }
         }
         return -1;
     }
 
-    public static List<Map<String,Object>> parseMap(){
-        List<Map<String,Object>> mapList = new ArrayList<>();
-        for(SexEnum value : SexEnum.values()){
-            Map<String,Object> map = new HashMap<>();
-            map.put("name",value.name);
-            map.put("value",value.value);
+    public static List<Map<String, Object>> parseMap() {
+        List<Map<String, Object>> mapList = new ArrayList<>();
+        for (SexEnum value : SexEnum.values()) {
+            Map<String, Object> map = new HashMap<>();
+            map.put("name", value.name);
+            map.put("value", value.value);
             mapList.add(map);
         }
         return mapList;

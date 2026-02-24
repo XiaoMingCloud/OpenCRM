@@ -1,7 +1,6 @@
 package com.liujiaming.core.common.log;
 
 /**
- *
  * 操作行为的枚举
  */
 public enum BehaviorEnum {
@@ -58,14 +57,6 @@ public enum BehaviorEnum {
         this.name = name;
     }
 
-    public int getType() {
-        return type;
-    }
-
-    public String getName() {
-        return name;
-    }
-
     public static BehaviorEnum parse(int type) {
         for (BehaviorEnum Enum : BehaviorEnum.values()) {
             if (Enum.getType() == type) {
@@ -73,5 +64,13 @@ public enum BehaviorEnum {
             }
         }
         return NULL;
+    }
+
+    public int getType() {
+        return type;
+    }
+
+    public String getName() {
+        return name;
     }
 }

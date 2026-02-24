@@ -16,5 +16,5 @@ import java.util.List;
  * @since 2024-05-15
  */
 public interface WorkTaskLogMapper extends BaseMapper<WorkTaskLog> {
-    List<WorkTaskLogVO> queryTaskLog(@Param("taskId")Integer taskId);
+    List<WorkTaskLogVO> queryTaskLog(@Param("taskId") Integer taskId);
 }

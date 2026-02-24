@@ -50,13 +50,14 @@ public class BiPatch {
 
     /**
      * 自定义时间取年份或对应表名
-     * @date 2024/9/17 18:46
+     *
      * @param beginTime
      * @param finalTime
      * @param isTableName
      * @return java.util.List<java.lang.String>
+     * @date 2024/9/17 18:46
      **/
-    public static List<String> getYearsOrTableNameList(Integer beginTime, Integer finalTime,boolean isTableName) {
+    public static List<String> getYearsOrTableNameList(Integer beginTime, Integer finalTime, boolean isTableName) {
         List<String> list = new ArrayList<>();
         if (beginTime == null || finalTime == null) {
             log.error("beginTime or finalTime must not be null !");

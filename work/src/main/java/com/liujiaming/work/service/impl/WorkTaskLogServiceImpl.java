@@ -26,6 +26,7 @@ import java.util.List;
 public class WorkTaskLogServiceImpl extends BaseServiceImpl<WorkTaskLogMapper, WorkTaskLog> implements IWorkTaskLogService {
     /**
      * 保存任务日志
+     *
      * @param workTaskLog
      */
     @Override
@@ -38,7 +39,7 @@ public class WorkTaskLogServiceImpl extends BaseServiceImpl<WorkTaskLogMapper, W
     @Override
     public List<WorkTaskLogVO> queryTaskLog(Integer taskId) {
         WorkAuthUtil workAuthUtil = ApplicationContextHolder.getBean(WorkAuthUtil.class);
-        if (!workAuthUtil.isWorkAuth(taskId)){
+        if (!workAuthUtil.isWorkAuth(taskId)) {
             throw new CrmException(WorkCodeEnum.WORK_AUTH_ERROR);
         }
         return getBaseMapper().queryTaskLog(taskId);

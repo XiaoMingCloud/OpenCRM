@@ -57,6 +57,7 @@ public class AdminMenuServiceImpl extends BaseServiceImpl<AdminMenuMapper, Admin
 
     /**
      * 根据角色类型查询菜单
+     *
      * @param typeEnum type
      * @return data
      */
@@ -71,7 +72,7 @@ public class AdminMenuServiceImpl extends BaseServiceImpl<AdminMenuMapper, Admin
             case CUSTOMER_MANAGER: {
                 realm = "crm";
                 AdminMenuVO bi = queryMenuListByRealm("bi");
-                List<AdminMenuVO> biList = getMenuList(bi.getMenuId(), "oa","jxc");
+                List<AdminMenuVO> biList = getMenuList(bi.getMenuId(), "oa", "jxc");
                 bi.setChildMenu(biList);
                 object.put("bi", bi);
                 break;
@@ -82,8 +83,8 @@ public class AdminMenuServiceImpl extends BaseServiceImpl<AdminMenuMapper, Admin
             case OA: {
                 realm = "oa";
                 AdminMenuVO bi = queryMenuListByRealm("bi");
-                String[] realmArr = new String[]{"achievement", "business", "customer", "contract", "product", "portrait", "ranking", "call","jxc"};
-                List<AdminMenuVO> biList = getMenuList(bi.getMenuId(),realmArr);
+                String[] realmArr = new String[]{"achievement", "business", "customer", "contract", "product", "portrait", "ranking", "call", "jxc"};
+                List<AdminMenuVO> biList = getMenuList(bi.getMenuId(), realmArr);
                 bi.setChildMenu(biList);
                 object.put("bi", bi);
                 break;
@@ -96,8 +97,8 @@ public class AdminMenuServiceImpl extends BaseServiceImpl<AdminMenuMapper, Admin
                 break;
             case JXC:
                 AdminMenuVO bi = queryMenuListByRealm("bi");
-                String[] realmArr = new String[]{"achievement", "business", "customer", "contract", "product", "portrait", "ranking", "call","oa"};
-                List<AdminMenuVO> biList = getMenuList(bi.getMenuId(),realmArr);
+                String[] realmArr = new String[]{"achievement", "business", "customer", "contract", "product", "portrait", "ranking", "call", "oa"};
+                List<AdminMenuVO> biList = getMenuList(bi.getMenuId(), realmArr);
                 bi.setChildMenu(biList);
                 object.put("bi", bi);
                 realm = "jxc";
@@ -109,7 +110,7 @@ public class AdminMenuServiceImpl extends BaseServiceImpl<AdminMenuMapper, Admin
         AdminMenuVO data = queryMenuListByRealm(realm);
         List<AdminMenuVO> menuList = getMenuList(data.getMenuId());
         data.setChildMenu(menuList);
-        object.put("data",data);
+        object.put("data", data);
         return object;
     }
 
@@ -136,6 +137,6 @@ public class AdminMenuServiceImpl extends BaseServiceImpl<AdminMenuMapper, Admin
 
     @Override
     public Integer queryMenuId(String realm1, String realm2, String realm3) {
-        return getBaseMapper().queryMenuId(realm1,realm2,realm3);
+        return getBaseMapper().queryMenuId(realm1, realm2, realm3);
     }
 }

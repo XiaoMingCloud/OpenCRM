@@ -1,7 +1,6 @@
 package com.liujiaming.core.common;
 
 /**
- *
  * 默认响应类，所有返回消息需要继承这个类
  */
 public interface ResultCode {

@@ -1,8 +1,6 @@
 package com.liujiaming.oa.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -22,34 +20,47 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_oa_event_relation")
-@ApiModel(value="OaEventRelation对象", description="日程关联业务表")
+/** OaEventRelation对象 **/
 public class OaEventRelation implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty(value = "日程关联业务表")
+    /**
+     * 日程关联业务表
+     **/
     @TableId(value = "eventrelation_id", type = IdType.AUTO)
     private Integer eventrelationId;
 
-    @ApiModelProperty(value = "日程ID")
+    /**
+     * 日程ID
+     **/
     private Integer eventId;
 
-    @ApiModelProperty(value = "客户IDs")
+    /**
+     * 客户IDs
+     **/
     private String customerIds;
 
-    @ApiModelProperty(value = "联系人IDs")
+    /**
+     * 联系人IDs
+     **/
     private String contactsIds;
 
-    @ApiModelProperty(value = "商机IDs")
+    /**
+     * 商机IDs
+     **/
     private String businessIds;
 
-    @ApiModelProperty(value = "合同IDs")
+    /**
+     * 合同IDs
+     **/
     private String contractIds;
 
-    @ApiModelProperty(value = "创建时间")
+    /**
+     * 创建时间
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
-
 
 
 }

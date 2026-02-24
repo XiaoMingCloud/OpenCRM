@@ -1,8 +1,6 @@
 package com.liujiaming.crm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -22,34 +20,45 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_crm_customer_pool_field_style")
-@ApiModel(value="CrmCustomerPoolFieldStyle对象", description="公海列表页字段样式表")
+/** CrmCustomerPoolFieldStyle对象 **/
 public class CrmCustomerPoolFieldStyle implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    @ApiModelProperty(value = "公海id")
+    /**
+     * 公海id
+     **/
     private Integer poolId;
 
-    @ApiModelProperty(value = "字段宽度")
+    /**
+     * 字段宽度
+     **/
     private Integer style;
 
-    @ApiModelProperty(value = "字段名称")
+    /**
+     * 字段名称
+     **/
     private String fieldName;
 
-    @ApiModelProperty(value = "用户id")
+    /**
+     * 用户id
+     **/
     private Long userId;
 
-    @ApiModelProperty(value = "创建时间")
+    /**
+     * 创建时间
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
-    @ApiModelProperty(value = "更新时间")
+    /**
+     * 更新时间
+     **/
     @TableField(fill = FieldFill.UPDATE)
     private Date updateTime;
-
 
 
 }

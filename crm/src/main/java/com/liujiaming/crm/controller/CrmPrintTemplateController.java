@@ -22,8 +22,6 @@ import com.liujiaming.crm.entity.PO.CrmPrintRecord;
 import com.liujiaming.crm.entity.PO.CrmPrintTemplate;
 import com.liujiaming.crm.entity.VO.CrmPrintFieldVO;
 import com.liujiaming.crm.service.ICrmPrintTemplateService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -45,7 +43,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/crmPrint")
-@Api(tags = "打印模板")
+/** 打印模板 **/
 @Slf4j
 @SysLog(logClass = CrmPrintTemplateLog.class)
 public class CrmPrintTemplateController {
@@ -53,67 +51,85 @@ public class CrmPrintTemplateController {
     @Autowired
     private ICrmPrintTemplateService printTemplateService;
 
-    @ApiOperation("查询打印模板列表")
+    /**
+     * 查询打印模板列表
+     **/
     @PostMapping("/queryPrintTemplateList")
     public Result<BasePage<CrmPrintTemplate>> queryPrintTemplateList(@RequestBody CrmPrintTemplateBO printTemplateBO) {
         BasePage<CrmPrintTemplate> adminPrintTemplateBasePage = printTemplateService.queryPrintTemplateList(printTemplateBO);
         return Result.ok(adminPrintTemplateBasePage);
     }
 
-    @ApiOperation("跟进ID查询打印模板")
+    /**
+     * 跟进ID查询打印模板
+     **/
     @PostMapping("/queryPrintTemplateById")
     public Result<CrmPrintTemplate> queryPrintTemplateById(@RequestParam("templateId") Integer templateId) {
         CrmPrintTemplate byId = printTemplateService.getById(templateId);
         return Result.ok(byId);
     }
 
-    @ApiOperation("新增模板")
+    /**
+     * 新增模板
+     **/
     @PostMapping("/addPrintTemplate")
-    @SysLogHandler(applicationName = "admin",subModel = SubModelType.ADMIN_CUSTOMER_MANAGEMENT,behavior = BehaviorEnum.SAVE,object = "#adminPrintTemplate.templateName",detail = "'新增了打印模板:'+#adminPrintTemplate.templateName")
+    @SysLogHandler(applicationName = "admin", subModel = SubModelType.ADMIN_CUSTOMER_MANAGEMENT, behavior = BehaviorEnum.SAVE, object = "#adminPrintTemplate.templateName", detail = "'新增了打印模板:'+#adminPrintTemplate.templateName")
     public Result addPrintTemplate(@RequestBody CrmPrintTemplate adminPrintTemplate) {
         adminPrintTemplate.setUpdateTime(new Date());
         printTemplateService.save(adminPrintTemplate);
         return Result.ok();
     }
 
-    @ApiOperation("修改模板")
+    /**
+     * 修改模板
+     **/
     @PostMapping("/updatePrintTemplate")
-    @SysLogHandler(applicationName = "admin",subModel = SubModelType.ADMIN_CUSTOMER_MANAGEMENT,behavior = BehaviorEnum.UPDATE,object = "#adminPrintTemplate.templateName",detail = "'修改了打印模板:'+#adminPrintTemplate.templateName")
+    @SysLogHandler(applicationName = "admin", subModel = SubModelType.ADMIN_CUSTOMER_MANAGEMENT, behavior = BehaviorEnum.UPDATE, object = "#adminPrintTemplate.templateName", detail = "'修改了打印模板:'+#adminPrintTemplate.templateName")
     public Result updatePrintTemplate(@RequestBody CrmPrintTemplate adminPrintTemplate) {
         printTemplateService.updateById(adminPrintTemplate);
         return Result.ok();
     }
 
-    @ApiOperation("删除模板")
+    /**
+     * 删除模板
+     **/
     @PostMapping("/deletePrintTemplate")
-    @SysLogHandler(applicationName = "admin",subModel = SubModelType.ADMIN_CUSTOMER_MANAGEMENT,behavior = BehaviorEnum.DELETE)
+    @SysLogHandler(applicationName = "admin", subModel = SubModelType.ADMIN_CUSTOMER_MANAGEMENT, behavior = BehaviorEnum.DELETE)
     public Result deletePrintTemplate(@RequestParam("templateId") Integer templateId) {
         printTemplateService.deletePrintTemplate(templateId);
         return Result.ok();
     }
 
-    @ApiOperation("查询字段")
+    /**
+     * 查询字段
+     **/
     @PostMapping("/queryFields")
     public Result<CrmPrintFieldVO> queryFields(@RequestParam("type") Integer type) {
         CrmPrintFieldVO crmPrintFieldVO = printTemplateService.queryFields(type);
         return Result.ok(crmPrintFieldVO);
     }
 
-    @ApiOperation("打印")
+    /**
+     * 打印
+     **/
     @PostMapping("/print")
     public Result<String> print(@RequestParam("templateId") Integer templateId, @RequestParam("id") Integer id) {
         String print = printTemplateService.print(templateId, id);
         return Result.ok(print);
     }
 
-    @ApiOperation("预览")
+    /**
+     * 预览
+     **/
     @PostMapping("/preview")
     public Result<String> preview(@RequestParam("content") String content, @RequestParam("type") String type) {
         String s = printTemplateService.preview(content, type);
         return Result.ok(s);
     }
 
-    @ApiOperation("下载文件")
+    /**
+     * 下载文件
+     **/
     @RequestMapping("/down")
     @LoginFromCookie
     public void down(@RequestParam("type") Integer type, @RequestParam("key") String key, HttpServletResponse response) {
@@ -134,7 +150,9 @@ public class CrmPrintTemplateController {
         ServletUtil.write(response, Result.ok().toJSONString(), "text/plain");
     }
 
-    @ApiOperation("iframe")
+    /**
+     * iframe
+     **/
     @RequestMapping("/preview.pdf")
     @LoginFromCookie
     public void preview(String key, HttpServletResponse response) {
@@ -149,9 +167,9 @@ public class CrmPrintTemplateController {
                 try {
                     in = FileUtil.getInputStream(file);
                     response.setContentType("application/pdf");
-                    IoUtil.copy(in,response.getOutputStream());
+                    IoUtil.copy(in, response.getOutputStream());
                 } catch (Exception ex) {
-                    log.error("导出错误",ex);
+                    log.error("导出错误", ex);
                 } finally {
                     IoUtil.close(in);
                     IoUtil.close(out);
@@ -162,29 +180,37 @@ public class CrmPrintTemplateController {
         ServletUtil.write(response, Result.ok().toJSONString(), "text/plain");
     }
 
-    @ApiOperation("复制模板")
+    /**
+     * 复制模板
+     **/
     @PostMapping("/copyTemplate")
-    @SysLogHandler(applicationName = "admin",subModel = SubModelType.ADMIN_CUSTOMER_MANAGEMENT,behavior = BehaviorEnum.COPY)
+    @SysLogHandler(applicationName = "admin", subModel = SubModelType.ADMIN_CUSTOMER_MANAGEMENT, behavior = BehaviorEnum.COPY)
     public Result copyTemplate(@RequestParam("templateId") Integer templateId) {
         printTemplateService.copyTemplate(templateId);
         return Result.ok();
     }
 
-    @ApiOperation("保存打印记录")
+    /**
+     * 保存打印记录
+     **/
     @PostMapping("/savePrintRecord")
     public Result savePrintRecord(@RequestBody CrmPrintRecord crmPrintRecord) {
         printTemplateService.savePrintRecord(crmPrintRecord);
         return Result.ok();
     }
 
-    @ApiOperation("查询打印记录")
+    /**
+     * 查询打印记录
+     **/
     @PostMapping("/queryPrintRecord")
     public Result<List<CrmPrintRecord>> queryPrintRecord(@RequestParam("crmType") Integer crmType, @RequestParam("typeId") Integer typeId) {
         List<CrmPrintRecord> crmPrintRecords = printTemplateService.queryPrintRecord(crmType, typeId);
         return Result.ok(crmPrintRecords);
     }
 
-    @ApiOperation("查询打印记录")
+    /**
+     * 查询打印记录
+     **/
     @PostMapping("/queryPrintRecordById")
     public Result<CrmPrintRecord> queryPrintRecordById(@RequestParam("recordId") Integer recordId) {
         CrmPrintRecord crmPrintRecord = printTemplateService.queryPrintRecordById(recordId);

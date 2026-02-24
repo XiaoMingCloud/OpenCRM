@@ -44,21 +44,21 @@ public class HrmAttendanceClockServiceImpl extends BaseServiceImpl<HrmAttendance
     @Override
     public BasePage<QueryAttendancePageVO> queryPageList(QueryAttendancePageBO attendancePageBO) {
         Collection<Integer> employeeIds = employeeUtil.queryDataAuthEmpIdByMenuId(MenuIdConstant.ATTENDANCE_MENU_ID);
-        return getBaseMapper().queryPageList(attendancePageBO.parse(),attendancePageBO,employeeIds);
+        return getBaseMapper().queryPageList(attendancePageBO.parse(), attendancePageBO, employeeIds);
     }
 
     @Override
     public List<HrmAttendanceClock> queryClockListByTime(Date time, Collection<Integer> employeeIds) {
-        return getBaseMapper().queryClockListByTime(time,employeeIds);
+        return getBaseMapper().queryClockListByTime(time, employeeIds);
     }
 
     @Override
     public Set<String> queryClockStatusList(QueryNotesStatusBO queryNotesStatusBO, Collection<Integer> employeeIds) {
-        return getBaseMapper().queryClockStatusList(queryNotesStatusBO,employeeIds);
+        return getBaseMapper().queryClockStatusList(queryNotesStatusBO, employeeIds);
     }
 
     @Override
     public BasePage<QueryAttendancePageVO> queryMyPageList(PageEntity pageEntity) {
-        return getBaseMapper().queryMyPageList(pageEntity.parse(),EmployeeHolder.getEmployeeId());
+        return getBaseMapper().queryMyPageList(pageEntity.parse(), EmployeeHolder.getEmployeeId());
     }
 }

@@ -26,10 +26,8 @@ import java.net.URLEncoder;
 @Slf4j
 public class QncFileServiceImpl implements FileService {
 
-    private UploadConfig.QncConfig config;
-
     private static final String JOIN_STR = "-";
-
+    private UploadConfig.QncConfig config;
     private Auth clint;
 
     public QncFileServiceImpl(UploadConfig.QncConfig config) {

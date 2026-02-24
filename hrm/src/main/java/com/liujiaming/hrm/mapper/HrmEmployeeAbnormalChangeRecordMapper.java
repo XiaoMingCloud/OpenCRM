@@ -13,12 +13,12 @@ import java.util.List;
  * 员工异常表动记录表（薪资列表统计需要） Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-06-08
  */
 public interface HrmEmployeeAbnormalChangeRecordMapper extends BaseMapper<HrmEmployeeAbnormalChangeRecord> {
 
     List<HrmEmployeeAbnormalChangeRecord> queryListByDate(@Param("startTime") Date startTime, @Param("endTime") Date endTime, @Param("employeeIds") Collection<Integer> employeeIds, @Param("type") Integer type);
 
-    List<HrmEmployeeAbnormalChangeRecord> queryListByDate1(@Param("year") int year, @Param("month") int monthValue, @Param("type") Integer type,@Param("employeeIds") Collection<Integer> employeeIds);
+    List<HrmEmployeeAbnormalChangeRecord> queryListByDate1(@Param("year") int year, @Param("month") int monthValue, @Param("type") Integer type, @Param("employeeIds") Collection<Integer> employeeIds);
 }

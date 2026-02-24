@@ -13,13 +13,11 @@ import com.liujiaming.hrm.entity.BO.QueryEmpInsuranceMonthBO;
 import com.liujiaming.hrm.entity.BO.QueryInsuranceRecordListBO;
 import com.liujiaming.hrm.entity.BO.UpdateInsuranceProjectBO;
 import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.EmpInsuranceByIdVO;
 import com.liujiaming.hrm.entity.VO.QueryEmpInsuranceMonthVO;
 import com.liujiaming.hrm.entity.VO.SimpleHrmEmployeeVO;
 import com.liujiaming.hrm.mapper.HrmInsuranceMonthEmpRecordMapper;
 import com.liujiaming.hrm.mapper.HrmInsuranceSchemeMapper;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -79,7 +77,7 @@ public class HrmInsuranceMonthEmpRecordServiceImpl extends BaseServiceImpl<HrmIn
         EmpInsuranceByIdVO empInsuranceByIdVO = new EmpInsuranceByIdVO();
         HrmInsuranceMonthEmpRecord insuranceMonthEmpRecord = getById(iempRecordId);
         HrmInsuranceScheme scheme = schemeService.getById(insuranceMonthEmpRecord.getSchemeId());
-        if (scheme == null){
+        if (scheme == null) {
             return empInsuranceByIdVO;
         }
         empInsuranceByIdVO.setSchemeId(scheme.getSchemeId());
@@ -148,15 +146,15 @@ public class HrmInsuranceMonthEmpRecordServiceImpl extends BaseServiceImpl<HrmIn
             projectRecordList.add(hrmInsuranceMonthEmpProjectRecord);
         }
         empProjectRecordService.saveBatch(projectRecordList);
-        Map<String,Object> map =  empProjectRecordService.queryProjectCount(iEmpRecordId);
+        Map<String, Object> map = empProjectRecordService.queryProjectCount(iEmpRecordId);
         HrmInsuranceMonthEmpRecord empRecord = getById(iEmpRecordId);
-        BeanUtil.fillBeanWithMap(map,empRecord,true);
+        BeanUtil.fillBeanWithMap(map, empRecord, true);
         empRecord.setSchemeId(schemeId);
         updateById(empRecord);
         Optional<HrmEmployeeSocialSecurityInfo> socialSecurityInfoOpt = socialSecurityService.lambdaQuery().eq(HrmEmployeeSocialSecurityInfo::getEmployeeId, empRecord.getEmployeeId()).oneOpt();
-        if (socialSecurityInfoOpt.isPresent()){
-            socialSecurityService.lambdaUpdate().set(HrmEmployeeSocialSecurityInfo::getSchemeId,schemeId).eq(HrmEmployeeSocialSecurityInfo::getEmployeeId,empRecord.getEmployeeId()).update();
-        }else {
+        if (socialSecurityInfoOpt.isPresent()) {
+            socialSecurityService.lambdaUpdate().set(HrmEmployeeSocialSecurityInfo::getSchemeId, schemeId).eq(HrmEmployeeSocialSecurityInfo::getEmployeeId, empRecord.getEmployeeId()).update();
+        } else {
             HrmEmployeeSocialSecurityInfo hrmEmployeeSocialSecurityInfo = new HrmEmployeeSocialSecurityInfo();
             hrmEmployeeSocialSecurityInfo.setEmployeeId(empRecord.getEmployeeId());
             hrmEmployeeSocialSecurityInfo.setSchemeId(schemeId);
@@ -172,23 +170,23 @@ public class HrmInsuranceMonthEmpRecordServiceImpl extends BaseServiceImpl<HrmIn
             Optional<HrmInsuranceMonthEmpRecord> insuranceMonthEmpRecordOpt = lambdaQuery().eq(HrmInsuranceMonthEmpRecord::getEmployeeId, employeeId)
                     .eq(HrmInsuranceMonthEmpRecord::getIRecordId, iRecordId)
                     .oneOpt();
-            if (insuranceMonthEmpRecordOpt.isPresent()){
+            if (insuranceMonthEmpRecordOpt.isPresent()) {
                 HrmInsuranceMonthEmpRecord monthEmpRecord = insuranceMonthEmpRecordOpt.get();
-                empProjectRecordService.lambdaUpdate().eq(HrmInsuranceMonthEmpProjectRecord::getIEmpRecordId,monthEmpRecord.getIEmpRecordId()).remove();
+                empProjectRecordService.lambdaUpdate().eq(HrmInsuranceMonthEmpProjectRecord::getIEmpRecordId, monthEmpRecord.getIEmpRecordId()).remove();
                 Optional<HrmEmployeeSocialSecurityInfo> socialSecurityInfoOpt = socialSecurityService.lambdaQuery().eq(HrmEmployeeSocialSecurityInfo::getEmployeeId, employeeId).oneOpt();
-                if (socialSecurityInfoOpt.isPresent() && socialSecurityInfoOpt.get().getSchemeId() != null){
+                if (socialSecurityInfoOpt.isPresent() && socialSecurityInfoOpt.get().getSchemeId() != null) {
                     Integer schemeId = socialSecurityInfoOpt.get().getSchemeId();
                     List<HrmInsuranceProject> insuranceProjectList = projectService.lambdaQuery().eq(HrmInsuranceProject::getSchemeId, schemeId).list();
                     List<HrmInsuranceMonthEmpProjectRecord> monthEmpProjectRecordList = TransferUtil.transferList(insuranceProjectList, HrmInsuranceMonthEmpProjectRecord.class);
-                    monthEmpProjectRecordList.forEach(monthEmpProjectRecord->{
+                    monthEmpProjectRecordList.forEach(monthEmpProjectRecord -> {
                         monthEmpProjectRecord.setIEmpRecordId(monthEmpRecord.getIEmpRecordId());
                     });
                     empProjectRecordService.saveBatch(monthEmpProjectRecordList);
                     monthEmpRecord.setStatus(1);
                     monthEmpRecord.setSchemeId(schemeId);
                     Map<String, Object> stringObjectMap = insuranceSchemeMapper.queryInsuranceSchemeCountById(schemeId);
-                    BeanUtil.fillBeanWithMap(stringObjectMap,monthEmpRecord,true);
-                }else {
+                    BeanUtil.fillBeanWithMap(stringObjectMap, monthEmpRecord, true);
+                } else {
                     monthEmpRecord.setIRecordId(iRecordId);
                     monthEmpRecord.setEmployeeId(employeeId);
                     monthEmpRecord.setYear(monthRecord.getYear());
@@ -200,7 +198,7 @@ public class HrmInsuranceMonthEmpRecordServiceImpl extends BaseServiceImpl<HrmIn
                     monthEmpRecord.setStatus(1);
                 }
                 return monthEmpRecord;
-            }else {
+            } else {
                 HrmInsuranceMonthEmpRecord monthEmpRecord = new HrmInsuranceMonthEmpRecord();
                 monthEmpRecord.setIRecordId(iRecordId);
                 monthEmpRecord.setEmployeeId(employeeId);
@@ -215,20 +213,20 @@ public class HrmInsuranceMonthEmpRecordServiceImpl extends BaseServiceImpl<HrmIn
             }
         }).collect(Collectors.toList());
         saveOrUpdateBatch(collect);
-        monthRecord.setNum(addInsuranceEmpBO.getEmployeeIds().size()+monthRecord.getNum());
+        monthRecord.setNum(addInsuranceEmpBO.getEmployeeIds().size() + monthRecord.getNum());
         monthRecordService.updateById(monthRecord);
     }
 
     @Override
     public List<SimpleHrmEmployeeVO> queryNoInsuranceEmp(Integer iRecordId) {
         HrmInsuranceMonthRecord monthRecord = monthRecordService.getById(iRecordId);
-        DateTime dateTime = DateUtil.parseDate(monthRecord.getYear() +"-"+ monthRecord.getMonth() +"-"+ "01");
-        return monthEmpRecordMapper.queryNoInsuranceEmp(iRecordId,DateUtil.endOfMonth(dateTime));
+        DateTime dateTime = DateUtil.parseDate(monthRecord.getYear() + "-" + monthRecord.getMonth() + "-" + "01");
+        return monthEmpRecordMapper.queryNoInsuranceEmp(iRecordId, DateUtil.endOfMonth(dateTime));
     }
 
     @Override
     public void batchUpdateInsuranceProject(UpdateInsuranceProjectBO updateInsuranceProjectBO) {
-        updateInsuranceProjectBO.getIEmpRecordIds().forEach(iEmpRecordId->{
+        updateInsuranceProjectBO.getIEmpRecordIds().forEach(iEmpRecordId -> {
             updateInsuranceProjectBO.setIEmpRecordId(iEmpRecordId);
             updateInsuranceProject(updateInsuranceProjectBO);
         });
@@ -236,9 +234,9 @@ public class HrmInsuranceMonthEmpRecordServiceImpl extends BaseServiceImpl<HrmIn
 
     @Override
     public BasePage<HrmInsuranceMonthEmpRecord> myInsurancePageList(QueryInsuranceRecordListBO recordListBO) {
-        return lambdaQuery().eq(HrmInsuranceMonthEmpRecord::getYear,recordListBO.getYear())
+        return lambdaQuery().eq(HrmInsuranceMonthEmpRecord::getYear, recordListBO.getYear())
                 .eq(HrmInsuranceMonthEmpRecord::getEmployeeId, EmployeeHolder.getEmployeeId())
-                .orderByDesc(HrmInsuranceMonthEmpRecord::getYear,HrmInsuranceMonthEmpRecord::getMonth)
+                .orderByDesc(HrmInsuranceMonthEmpRecord::getYear, HrmInsuranceMonthEmpRecord::getMonth)
                 .page(recordListBO.parse());
     }
 }

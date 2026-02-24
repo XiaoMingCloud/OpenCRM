@@ -22,7 +22,7 @@
             </foreach>) as lastMonth,
             (select count(contract_id)
             from xiaomingcloud_crm_contract
-            where DATE_FORMAt(order_date,'%Y%m') = ${x-100} and check_status = 1  and owner_user_id in
+            where DATE_FORMAt(order_date,'%Y%m') = ${x-100} and check_status = 1 and owner_user_id in
             <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>) as lastYear
@@ -86,7 +86,7 @@
             </foreach>) as lastMonth,
             (select IFNULL(SUM(money),0)
             from xiaomingcloud_crm_receivables
-            where DATE_FORMAt(return_time,'%Y%m') = ${x-100} and check_status in (1,10)  and owner_user_id in
+            where DATE_FORMAt(return_time,'%Y%m') = ${x-100} and check_status in (1,10) and owner_user_id in
             <foreach collection="userIds" item="item" open="(" close=")" separator=",">
                 #{item}
             </foreach>) as lastYear
@@ -98,22 +98,22 @@
         </foreach>
     </select>
     <select id="totalContractTable" resultType="com.alibaba.fastjson.JSONObject">
-            select type,
-            count(contract_id) as contractNum,
-            IFNULL(SUM(IFNULL(money,0)),0) as contractMoney,
-            IFNULL(SUM(receivablesMoney),0) as receivablesMoney
-            from
-            (select DATE_FORMAT( a.order_date, '%Y%m' )  type,a.contract_id,a.money,
-            (select SUM(money)
-            from xiaomingcloud_crm_receivables as b
-            where b.contract_id = a.contract_id and b.check_status = 1) as receivablesMoney
-            from xiaomingcloud_crm_contract as a
-            where DATE_FORMAT(a.order_date,#{sqlDateFormat} between #{beginTime} and #{finalTime})
-            and a.check_status = 1 and a.owner_user_id in
-            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
-                #{item}
-            </foreach>
-            ) as x GROUP BY x.type
+        select type,
+        count(contract_id) as contractNum,
+        IFNULL(SUM(IFNULL(money,0)),0) as contractMoney,
+        IFNULL(SUM(receivablesMoney),0) as receivablesMoney
+        from
+        (select DATE_FORMAT( a.order_date, '%Y%m' ) type,a.contract_id,a.money,
+        (select SUM(money)
+        from xiaomingcloud_crm_receivables as b
+        where b.contract_id = a.contract_id and b.check_status = 1) as receivablesMoney
+        from xiaomingcloud_crm_contract as a
+        where DATE_FORMAT(a.order_date,#{sqlDateFormat} between #{beginTime} and #{finalTime})
+        and a.check_status = 1 and a.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        ) as x GROUP BY x.type
     </select>
     <select id="totalContract" resultType="com.alibaba.fastjson.JSONObject">
         select count(contract_id) as contractNum,
@@ -136,28 +136,32 @@
 
     <select id="totalInvoice" resultType="com.alibaba.fastjson.JSONObject">
         SELECT
-            (
-            SELECT IFNULL(sum(b.invoice_money),0) FROM xiaomingcloud_crm_invoice as b WHERE b.check_status in (1,10) and b.real_invoice_date BETWEEN #{startTime} and #{endTime}
-            and b.owner_user_id in
-            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
-                #{item}
-            </foreach>
-             ) as invoiceMoney,
-            (
-            SELECT IFNULL(sum(c.money),0) FROM xiaomingcloud_crm_receivables as c WHERE c.check_status in (1,10) and c.return_time BETWEEN #{startTime} and #{endTime}
-            and c.owner_user_id in
-            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
-                #{item}
-            </foreach>
-            ) as receivablesMoney
+        (
+        SELECT IFNULL(sum(b.invoice_money),0) FROM xiaomingcloud_crm_invoice as b WHERE b.check_status in (1,10) and
+        b.real_invoice_date BETWEEN #{startTime} and #{endTime}
+        and b.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        ) as invoiceMoney,
+        (
+        SELECT IFNULL(sum(c.money),0) FROM xiaomingcloud_crm_receivables as c WHERE c.check_status in (1,10) and
+        c.return_time BETWEEN #{startTime} and #{endTime}
+        and c.owner_user_id in
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        ) as receivablesMoney
     </select>
     <select id="invoiceStatsTable" resultType="com.alibaba.fastjson.JSONObject">
-        SELECT invoice.invoiceMoney as invoiceMoney,invoice.invoiceMoney - invoice.receivablesMoney as invoiceNoReceivables,
-        receivables.receivablesMoney as receivablesMoney,receivables.receivablesMoney - receivables.invoiceMoney as receivablesNoInvoice
+        SELECT invoice.invoiceMoney as invoiceMoney,invoice.invoiceMoney - invoice.receivablesMoney as
+        invoiceNoReceivables,
+        receivables.receivablesMoney as receivablesMoney,receivables.receivablesMoney - receivables.invoiceMoney as
+        receivablesNoInvoice
         FROM (
         SELECT
-        ifnull(sum(a.invoice_money),0)  as invoiceMoney,
-        ifnull(sum(b.money),0)  as receivablesMoney
+        ifnull(sum(a.invoice_money),0) as invoiceMoney,
+        ifnull(sum(b.money),0) as receivablesMoney
         FROM
         xiaomingcloud_crm_invoice as a
         LEFT JOIN xiaomingcloud_crm_receivables as b on a.contract_id = b.contract_id and b.check_status in (1,10)
@@ -168,8 +172,8 @@
         </foreach>
         ) as invoice,(
         SELECT
-        ifnull(sum(a.money),0)  as receivablesMoney,
-        ifnull(sum(b.invoice_money),0)  as invoiceMoney
+        ifnull(sum(a.money),0) as receivablesMoney,
+        ifnull(sum(b.invoice_money),0) as invoiceMoney
         FROM
         xiaomingcloud_crm_receivables as a
         LEFT JOIN xiaomingcloud_crm_invoice as b on a.contract_id = b.contract_id

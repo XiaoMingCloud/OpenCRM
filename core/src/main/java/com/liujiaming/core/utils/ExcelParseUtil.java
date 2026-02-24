@@ -22,12 +22,19 @@ import java.util.stream.Collectors;
 public class ExcelParseUtil {
 
     /**
+     * 不支持导入的字段
+     */
+    private static final List<Integer> typeList = Arrays.asList(FieldEnum.FILE.getType(), FieldEnum.CHECKBOX.getType(), FieldEnum.USER.getType(), FieldEnum.STRUCTURE.getType(),
+            FieldEnum.AREA.getType(), FieldEnum.AREA_POSITION.getType(), FieldEnum.CURRENT_POSITION.getType(), FieldEnum.DATE_INTERVAL.getType(), FieldEnum.BOOLEAN_VALUE.getType(),
+            FieldEnum.HANDWRITING_SIGN.getType(), FieldEnum.DESC_TEXT.getType(), FieldEnum.DETAIL_TABLE.getType(), FieldEnum.CALCULATION_FUNCTION.getType()
+    );
+
+    /**
      * 统一导出数据模板
      */
     public static void exportExcel(List<? extends Map<String, Object>> dataList, ExcelParseService excelParseService, List<?> list) {
         exportExcel(dataList, excelParseService, list, BaseUtil.getResponse());
     }
-
 
     /**
      * 统一导出数据模板
@@ -101,13 +108,13 @@ public class ExcelParseUtil {
      * 统一下载导入模板
      */
     public static void importExcel(ExcelParseService excelParseService, List<?> list) {
-        importExcel(excelParseService, list, BaseUtil.getResponse(),null);
+        importExcel(excelParseService, list, BaseUtil.getResponse(), null);
     }
 
     /**
      * 统一下载导入模板
      */
-    public static void importExcel(ExcelParseService excelParseService, List<?> list, HttpServletResponse response,String module) {
+    public static void importExcel(ExcelParseService excelParseService, List<?> list, HttpServletResponse response, String module) {
         List<ExcelDataEntity> dataEntities = excelParseService.parseData(list, true);
         try (ExcelWriter writer = ExcelUtil.getWriter(excelParseService.isXlsx())) {
             //因为重复合并单元格会导致样式丢失，所以先获取全部字段一次合并
@@ -158,8 +165,8 @@ public class ExcelParseUtil {
                 }
                 //选择类型增加下拉框
                 if (CollUtil.isNotEmpty(dataEntity.getSetting())) {
-                    String[] array = dataEntity.getSetting().stream().map(data->{
-                        if(data instanceof JSONObject && ((JSONObject) data).containsKey("name")){
+                    String[] array = dataEntity.getSetting().stream().map(data -> {
+                        if (data instanceof JSONObject && ((JSONObject) data).containsKey("name")) {
                             return ((JSONObject) data).getString("name");
                         }
                         return data.toString();
@@ -179,6 +186,23 @@ public class ExcelParseUtil {
             log.error("下载" + excelParseService.getExcelName() + "导入模板错误", e);
         }
 
+    }
+
+    /**
+     * 删除不支持导入的字段
+     *
+     * @return true为不支持导入
+     */
+    public static boolean removeFieldByType(Integer type) {
+        return typeList.contains(type);
+    }
+
+    public static ExcelDataEntity toEntity(String fieldName, String name) {
+        return new ExcelDataEntity(fieldName, name, FieldEnum.TEXT.getType());
+    }
+
+    public static ExcelDataEntity toEntity(String fieldName, String name, Integer type) {
+        return new ExcelDataEntity(fieldName, name, type);
     }
 
     @Data
@@ -210,7 +234,7 @@ public class ExcelParseUtil {
     }
 
     /**
-     *excel处理的抽象
+     * excel处理的抽象
      */
 
     public static abstract class ExcelParseService {
@@ -275,13 +299,13 @@ public class ExcelParseUtil {
         }
 
         public String getMergeContent(String module) {
-           if (module != null && module.equals("user")){
+            if (module != null && module.equals("user")) {
                 return "注意事项：\n" +
                         "1、表头标“*”的红色字体为必填项\n" +
                         "2、手机号：目前只支持中国大陆的11位手机号码；且手机号不允许重复\n" +
                         "3、登录密码：密码由6-20位字母、数字组成\n" +
                         "4、部门：上下级部门间用\"/\"隔开，且从最上级部门开始，例如“上海分公司/市场部/市场一部”。如出现相同的部门，则默认导入组织架构中顺序靠前的部门\n";
-            }else {
+            } else {
                 return "注意事项：\n" +
                         "1、表头标“*”的红色字体为必填项\n" +
                         "2、日期时间：推荐格式为2024-02-02 13:13:13\n" +
@@ -293,31 +317,5 @@ public class ExcelParseUtil {
         }
 
 
-    }
-
-    /**
-     * 不支持导入的字段
-     */
-    private static final List<Integer> typeList = Arrays.asList(FieldEnum.FILE.getType(), FieldEnum.CHECKBOX.getType(), FieldEnum.USER.getType(), FieldEnum.STRUCTURE.getType(),
-            FieldEnum.AREA.getType(), FieldEnum.AREA_POSITION.getType(), FieldEnum.CURRENT_POSITION.getType(), FieldEnum.DATE_INTERVAL.getType(), FieldEnum.BOOLEAN_VALUE.getType(),
-            FieldEnum.HANDWRITING_SIGN.getType(), FieldEnum.DESC_TEXT.getType(), FieldEnum.DETAIL_TABLE.getType(), FieldEnum.CALCULATION_FUNCTION.getType()
-    );
-
-
-    /**
-     * 删除不支持导入的字段
-     *
-     * @return true为不支持导入
-     */
-    public static boolean removeFieldByType(Integer type) {
-        return typeList.contains(type);
-    }
-
-    public static ExcelDataEntity toEntity(String fieldName, String name) {
-        return new ExcelDataEntity(fieldName,name,FieldEnum.TEXT.getType());
-    }
-
-    public static ExcelDataEntity toEntity(String fieldName, String name, Integer type) {
-        return new ExcelDataEntity(fieldName,name,type);
     }
 }

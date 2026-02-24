@@ -3,7 +3,8 @@
 <mapper namespace="com.liujiaming.hrm.mapper.HrmSalaryOptionMapper">
 
     <select id="querySalaryOptionTemplateList" resultType="com.liujiaming.hrm.entity.PO.HrmSalaryOptionTemplate">
-        select a.*,ifnull(b.is_open,0) as isOpen from xiaomingcloud_hrm_salary_option_template a
-        left join xiaomingcloud_hrm_salary_option b on a.code = b.code
+        select a.*, ifnull(b.is_open, 0) as isOpen
+        from xiaomingcloud_hrm_salary_option_template a
+                 left join xiaomingcloud_hrm_salary_option b on a.code = b.code
     </select>
 </mapper>

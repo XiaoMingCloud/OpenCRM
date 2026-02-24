@@ -13,9 +13,6 @@ import com.liujiaming.work.common.log.WorkTaskLog;
 import com.liujiaming.work.entity.BO.*;
 import com.liujiaming.work.entity.PO.WorkTask;
 import com.liujiaming.work.service.IWorkTaskService;
-import com.liujiaming.work.entity.BO.*;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,90 +33,91 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/workTask")
-@Api(tags = "任务")
+/** 任务 **/
 @Slf4j
-@SysLog(subModel = SubModelType.WORK_TASK,logClass = WorkTaskLog.class)
+@SysLog(subModel = SubModelType.WORK_TASK, logClass = WorkTaskLog.class)
 public class WorkTaskController {
     @Autowired
     private IWorkTaskService workTaskService;
 
     @PostMapping("/myTask")
-    @ApiOperation("工作台我的任务")
-    public Result myTask(@RequestBody WorkTaskNameBO workTaskNameBO){
-        return R.ok(workTaskService.myTask(workTaskNameBO,false));
+    /** 工作台我的任务 **/
+    public Result myTask(@RequestBody WorkTaskNameBO workTaskNameBO) {
+        return R.ok(workTaskService.myTask(workTaskNameBO, false));
     }
 
     /**
      * 任务框可以随意拖动的
+     *
      * @param updateTaskClassBo
      * @return
      */
     @PostMapping("/updateTop")
-    @ApiOperation("工作台移动任务")
-    public Result updateTop(@RequestBody UpdateTaskTopBo updateTaskClassBo){
+    /** 工作台移动任务 **/
+    public Result updateTop(@RequestBody UpdateTaskTopBo updateTaskClassBo) {
         workTaskService.updateTop(updateTaskClassBo);
         return R.ok();
     }
 
     @PostMapping("/saveWorkTask")
-    @ApiOperation("在项目下新建项目任务")
-    @SysLogHandler(behavior = BehaviorEnum.SAVE,object = "#workTask.name",detail = "'新建了任务:'+#workTask.name")
-    public Result saveWorkTask(@RequestBody WorkTask workTask){
+    /** 在项目下新建项目任务 **/
+    @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "#workTask.name", detail = "'新建了任务:'+#workTask.name")
+    public Result saveWorkTask(@RequestBody WorkTask workTask) {
         workTaskService.saveWorkTask(workTask);
         return R.ok();
     }
 
 
     @PostMapping("/updateWorkTask")
-    @ApiOperation("编辑项目任务")
-    public Result<Boolean> updateWorkTask(@RequestBody WorkTask workTask){
-        return R.ok( workTaskService.updateWorkTask(workTask));
+    /** 编辑项目任务 **/
+    public Result<Boolean> updateWorkTask(@RequestBody WorkTask workTask) {
+        return R.ok(workTaskService.updateWorkTask(workTask));
     }
 
     @PostMapping("/setWorkTaskStatus")
-    @ApiOperation("设置项目任务状态")
+    /** 设置项目任务状态 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
-    public Result setWorkTaskStatus(@RequestBody WorkTaskStatusBO workTaskStatusBO){
+    public Result setWorkTaskStatus(@RequestBody WorkTaskStatusBO workTaskStatusBO) {
         workTaskService.setWorkTaskStatus(workTaskStatusBO);
         return R.ok();
     }
 
     @PostMapping("/setWorkTaskTitle")
-    @ApiOperation("设置项目任务标题")
+    /** 设置项目任务标题 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
-    public Result setWorkTaskTitle(@RequestBody WorkTaskNameBO workTaskNameBO){
+    public Result setWorkTaskTitle(@RequestBody WorkTaskNameBO workTaskNameBO) {
         workTaskService.setWorkTaskTitle(workTaskNameBO);
         return R.ok();
     }
 
     @PostMapping("/setWorkTaskDescription")
-    @ApiOperation("设置项目任务描述")
+    /** 设置项目任务描述 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
-    public Result setWorkTaskDescription(@RequestBody WorkTaskDescriptionBO workTaskDescriptionBO){
+    public Result setWorkTaskDescription(@RequestBody WorkTaskDescriptionBO workTaskDescriptionBO) {
         workTaskService.setWorkTaskDescription(workTaskDescriptionBO);
         return R.ok();
     }
 
     @PostMapping("/setWorkTaskMainUser")
-    @ApiOperation("设置项目任务负责人")
+    /** 设置项目任务负责人 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
-    public Result setWorkTaskMainUser(@RequestBody WorkTaskUserBO workTaskUserBO){
+    public Result setWorkTaskMainUser(@RequestBody WorkTaskUserBO workTaskUserBO) {
         workTaskService.setWorkTaskMainUser(workTaskUserBO);
         return R.ok();
     }
 
     @PostMapping("/setWorkTaskOwnerUser")
-    @ApiOperation("设置项目任务参与人")
+    /** 设置项目任务参与人 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
-    public Result setWorkTaskOwnerUser(@RequestBody WorkTaskOwnerUserBO workTaskOwnerUserBO){
+    public Result setWorkTaskOwnerUser(@RequestBody WorkTaskOwnerUserBO workTaskOwnerUserBO) {
         workTaskService.setWorkTaskOwnerUser(workTaskOwnerUserBO);
         return R.ok();
     }
 
     @PostMapping("/setWorkTaskTime")
-    @ApiOperation("设置项目任务开始结束时间")
+    /** 设置项目任务开始结束时间 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
-    public Result setWorkTaskTime(@RequestBody WorkTask workTask){
+    public Result setWorkTaskTime(@RequestBody WorkTask workTask) {
         workTaskService.setWorkTaskTime(workTask);
         return R.ok();
     }
@@ -127,146 +125,149 @@ public class WorkTaskController {
 
     /**
      * 给任务设置标签
+     *
      * @param workTaskLabelsBO
      * @return
      */
     @PostMapping("/setWorkTaskLabel")
-    @ApiOperation("给任务设置标签")
+    /** 给任务设置标签 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
-    public Result setWorkTaskLabel(@RequestBody WorkTaskLabelsBO workTaskLabelsBO){
+    public Result setWorkTaskLabel(@RequestBody WorkTaskLabelsBO workTaskLabelsBO) {
         workTaskService.setWorkTaskLabel(workTaskLabelsBO);
         return R.ok();
     }
 
     @PostMapping("/setWorkTaskPriority")
-    @ApiOperation("设置项目任务优先级")
+    /** 设置项目任务优先级 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
-    public Result setWorkTaskPriority(@RequestBody WorkTaskPriorityBO workTaskPriorityBO){
+    public Result setWorkTaskPriority(@RequestBody WorkTaskPriorityBO workTaskPriorityBO) {
         workTaskService.setWorkTaskPriority(workTaskPriorityBO);
         return R.ok();
     }
 
     @PostMapping("/addWorkChildTask")
-    @ApiOperation("添加项目子任务")
+    /** 添加项目子任务 **/
     @SysLogHandler(behavior = BehaviorEnum.SAVE)
-    public Result<WorkTask> addWorkChildTask(@RequestBody WorkTask workTask){
+    public Result<WorkTask> addWorkChildTask(@RequestBody WorkTask workTask) {
         WorkTask task = workTaskService.addWorkChildTask(workTask);
         return R.ok(task);
     }
 
     @PostMapping("/updateWorkChildTask")
-    @ApiOperation("编辑项目子任务")
-    public Result updateWorkChildTask(@RequestBody WorkTask workTask){
+    /** 编辑项目子任务 **/
+    public Result updateWorkChildTask(@RequestBody WorkTask workTask) {
         workTaskService.updateWorkChildTask(workTask);
         return R.ok();
     }
 
     @PostMapping("/setWorkChildTaskStatus")
-    @ApiOperation("设置项目子任务状态")
-    public Result setWorkChildTaskStatus(@RequestBody WorkTaskStatusBO workTaskStatusBO){
+    /** 设置项目子任务状态 **/
+    public Result setWorkChildTaskStatus(@RequestBody WorkTaskStatusBO workTaskStatusBO) {
         workTaskService.setWorkChildTaskStatus(workTaskStatusBO);
         return R.ok();
     }
 
     @PostMapping("/deleteWorkTaskOwnerUser")
-    @ApiOperation("删除项目子任务负责人")
-    public Result deleteWorkTaskOwnerUser(@RequestBody WorkTaskUserBO workTaskUserBO){
+    /** 删除项目子任务负责人 **/
+    public Result deleteWorkTaskOwnerUser(@RequestBody WorkTaskUserBO workTaskUserBO) {
         workTaskService.deleteWorkTaskOwnerUser(workTaskUserBO);
         return R.ok();
     }
 
     @PostMapping("/deleteWorkTaskLabel")
-    @ApiOperation("删除项目任务标签")
+    /** 删除项目任务标签 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
-    public Result deleteWorkTaskLabel(@RequestBody WorkTaskLabelBO workTaskLabelBO){
+    public Result deleteWorkTaskLabel(@RequestBody WorkTaskLabelBO workTaskLabelBO) {
         workTaskService.deleteWorkTaskLabel(workTaskLabelBO);
         return R.ok();
     }
 
-    /**（任务审批模块）
+    /**
+     * （任务审批模块）
      * 根据任务id查询任务详情
+     *
      * @param taskId
      * @return
      */
     @PostMapping("/queryTaskInfo/{taskId}")
-    @ApiOperation("根据任务id查询任务详情")
-    public Result queryTaskInfo(@PathVariable Integer taskId){
+    /** 根据任务id查询任务详情 **/
+    public Result queryTaskInfo(@PathVariable Integer taskId) {
         return R.ok(workTaskService.queryTaskInfo(taskId));
     }
 
     @PostMapping("/queryTrashTaskInfo")
-    @ApiOperation("查询回收站任务详情")
-    public Result queryTrashTaskInfo(@RequestParam("taskId") Integer taskId){
+    /** 查询回收站任务详情 **/
+    public Result queryTrashTaskInfo(@RequestParam("taskId") Integer taskId) {
         return R.ok(workTaskService.queryTrashTaskInfo(taskId));
     }
 
     @PostMapping("/deleteWorkTask/{taskId}")
-    @ApiOperation("删除任务")
+    /** 删除任务 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteWorkTask(@PathVariable Integer taskId){
+    public Result deleteWorkTask(@PathVariable Integer taskId) {
         workTaskService.deleteWorkTask(taskId);
         return R.ok();
     }
 
     @PostMapping("/deleteWorkChildTask/{taskId}")
-    @ApiOperation("删除子任务")
+    /** 删除子任务 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteWorkChildTask(@PathVariable Integer taskId){
+    public Result deleteWorkChildTask(@PathVariable Integer taskId) {
         workTaskService.deleteWorkTask(taskId);
         return R.ok();
     }
 
     @PostMapping("/archiveByTaskId/{taskId}")
-    @ApiOperation("归档任务")
+    /** 归档任务 **/
     @SysLogHandler(behavior = BehaviorEnum.ARCHIVE)
-    public Result archiveByTaskId(@PathVariable Integer taskId){
+    public Result archiveByTaskId(@PathVariable Integer taskId) {
         workTaskService.archiveByTaskId(taskId);
         return R.ok();
     }
 
     @PostMapping("/uploadWorkTaskFile")
-    @ApiOperation("上传任务附件")
-    public Result uploadWorkTaskFile(){
+    /** 上传任务附件 **/
+    public Result uploadWorkTaskFile() {
         return R.ok();
     }
 
     @PostMapping("/archiveByTaskId")
-    @ApiOperation("删除任务附件")
-    public Result deleteWorkTaskFile(){
+    /** 删除任务附件 **/
+    public Result deleteWorkTaskFile() {
         return R.ok();
     }
 
     @PostMapping("/queryTrashList")
-    @ApiOperation("查看回收站任务列表")
-    public Result queryTrashList(){
+    /** 查看回收站任务列表 **/
+    public Result queryTrashList() {
         return R.ok(workTaskService.queryTrashList());
     }
 
     @PostMapping("/deleteTask/{taskId}")
-    @ApiOperation("彻底删除任务")
+    /** 彻底删除任务 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteTask(@PathVariable Integer taskId){
+    public Result deleteTask(@PathVariable Integer taskId) {
         workTaskService.deleteTask(taskId);
         return R.ok();
     }
 
     @PostMapping("/restore/{taskId}")
-    @ApiOperation("还原任务")
+    /** 还原任务 **/
     @SysLogHandler(behavior = BehaviorEnum.RESTORE)
-    public Result restore(@PathVariable Integer taskId){
+    public Result restore(@PathVariable Integer taskId) {
         workTaskService.restore(taskId);
         return R.ok();
     }
 
     @PostMapping("/queryTaskList")
-    @ApiOperation("查看oa任务列表")
-    public Result queryTaskList(@RequestBody OaTaskListBO oaTaskListBO){
+    /** 查看oa任务列表 **/
+    public Result queryTaskList(@RequestBody OaTaskListBO oaTaskListBO) {
         return R.ok(workTaskService.queryTaskList(oaTaskListBO));
     }
 
     @PostMapping("/workBenchTaskExport")
-    @ApiOperation("导出工作台任务")
-    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT,object = "导出工作台任务",detail = "导出工作台任务")
+    /** 导出工作台任务 **/
+    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "导出工作台任务", detail = "导出工作台任务")
     public void workBenchTaskExport(HttpServletResponse response) {
         List<Map<String, Object>> list = workTaskService.workBenchTaskExport();
         ExcelWriter writer = ExcelUtil.getWriter();
@@ -319,14 +320,15 @@ public class WorkTaskController {
 
     /**
      * 更新任务 供远程调用
+     *
      * @return
      */
     @PostMapping("/updateTaskJob")
-    public Result updateTaskJob(){
+    public Result updateTaskJob() {
         //当任务的结束时间小于当前时间 而且还没有完成的话，就改成延期的任务了
         workTaskService.lambdaUpdate()
-                .set(WorkTask::getStatus,2)
-                .eq(WorkTask::getStatus,1).apply("stop_time < now()").update();
+                .set(WorkTask::getStatus, 2)
+                .eq(WorkTask::getStatus, 1).apply("stop_time < now()").update();
         return Result.ok();
     }
 

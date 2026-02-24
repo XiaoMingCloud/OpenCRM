@@ -43,14 +43,10 @@ public enum ExamineTypeEnum {
      */
     MANAGER(6);
 
-    private ExamineTypeEnum(Integer type) {
-        this.type = type;
-    }
-
     private Integer type;
 
-    public Integer getType() {
-        return type;
+    private ExamineTypeEnum(Integer type) {
+        this.type = type;
     }
 
     public static ExamineTypeEnum valueOf(Integer type) {
@@ -60,6 +56,10 @@ public enum ExamineTypeEnum {
             }
         }
         throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
+    }
+
+    public Integer getType() {
+        return type;
     }
 
     public String getServerName() {

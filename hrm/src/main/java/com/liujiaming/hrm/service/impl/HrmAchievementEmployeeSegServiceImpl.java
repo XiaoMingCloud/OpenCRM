@@ -20,7 +20,7 @@ import java.util.List;
  * 员工绩效考核项 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -39,16 +39,16 @@ public class HrmAchievementEmployeeSegServiceImpl extends BaseServiceImpl<HrmAch
     public List<HrmAchievementEmployeeSeg> queryAppraisalSeg(Integer employeeAppraisalId) {
         List<HrmAchievementEmployeeSeg> hrmAchievementEmployeeSegList = lambdaQuery()
                 .eq(HrmAchievementEmployeeSeg::getEmployeeAppraisalId, employeeAppraisalId).orderByAsc(HrmAchievementEmployeeSeg::getSort).list();
-        hrmAchievementEmployeeSegList.forEach(employeeSeg->{
+        hrmAchievementEmployeeSegList.forEach(employeeSeg -> {
             //考核子项
             List<HrmAchievementEmployeeSegItem> employeeSegItems = employeeSegItemService.lambdaQuery()
-                    .eq(HrmAchievementEmployeeSegItem::getSegId,employeeSeg.getSegId()).orderByAsc(HrmAchievementEmployeeSegItem::getSort).list();
+                    .eq(HrmAchievementEmployeeSegItem::getSegId, employeeSeg.getSegId()).orderByAsc(HrmAchievementEmployeeSegItem::getSort).list();
             employeeSeg.setItems(employeeSegItems);
             //考核项评定结果
-            List<HrmAchievementEmployeeEvaluatoSeg> evaluatoSegList = employeeEvaluatoSegService.lambdaQuery().eq(HrmAchievementEmployeeEvaluatoSeg::getSegId,employeeSeg.getSegId())
-                    .eq(HrmAchievementEmployeeEvaluatoSeg::getEmployeeAppraisalId,employeeAppraisalId)
+            List<HrmAchievementEmployeeEvaluatoSeg> evaluatoSegList = employeeEvaluatoSegService.lambdaQuery().eq(HrmAchievementEmployeeEvaluatoSeg::getSegId, employeeSeg.getSegId())
+                    .eq(HrmAchievementEmployeeEvaluatoSeg::getEmployeeAppraisalId, employeeAppraisalId)
                     .orderByAsc(HrmAchievementEmployeeEvaluatoSeg::getUpdateTime).list();
-            evaluatoSegList.forEach(evaluatoSeg->{
+            evaluatoSegList.forEach(evaluatoSeg -> {
                 String employeeName = employeeService.lambdaQuery().select(HrmEmployee::getEmployeeName).eq(HrmEmployee::getEmployeeId, evaluatoSeg.getEmployeeId()).last("limit 1").one().getEmployeeName();
                 evaluatoSeg.setEmployeeName(employeeName);
             });

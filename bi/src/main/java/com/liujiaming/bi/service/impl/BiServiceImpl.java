@@ -54,13 +54,13 @@ public class BiServiceImpl implements BiService {
         timeEntity.setPage(page).setLimit(biParams.getLimit());
         JSONObject object = biMapper.queryProductSellCount(timeEntity);
         Integer count = object.getInteger("count");
-        if(count == 0){
+        if (count == 0) {
             BasePage<ProductStatisticsVO> basePage = new BasePage<>();
             basePage.setExtraData(object);
             return basePage;
         }
         List<ProductStatisticsVO> productSell = biMapper.queryProductSell(timeEntity);
-        BasePage<ProductStatisticsVO> basePage = new BasePage<>(biParams.getPage(),biParams.getLimit(),count);
+        BasePage<ProductStatisticsVO> basePage = new BasePage<>(biParams.getPage(), biParams.getLimit(), count);
         basePage.setList(productSell);
         basePage.setExtraData(object);
         return basePage;
@@ -68,6 +68,7 @@ public class BiServiceImpl implements BiService {
 
     /**
      * 产品销售情况导出excel
+     *
      * @param biParams
      * @return
      */

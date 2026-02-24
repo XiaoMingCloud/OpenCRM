@@ -1,6 +1,5 @@
 package com.liujiaming.core.feign.examine.entity;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.List;
@@ -12,15 +11,23 @@ import java.util.List;
 @Data
 public class ExamineGeneralBO {
 
-    @ApiModelProperty("流程ID")
+    /**
+     * 流程ID
+     **/
     private Integer flowId;
 
-    @ApiModelProperty("用户列表")
+    /**
+     * 用户列表
+     **/
     private List<Long> userList;
 
-    @ApiModelProperty("部门列表")
+    /**
+     * 部门列表
+     **/
     private List<Integer> deptList;
 
-    @ApiModelProperty("角色列表")
+    /**
+     * 角色列表
+     **/
     private List<Integer> roleList;
 }

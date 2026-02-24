@@ -13,13 +13,14 @@ import java.util.Map;
  * 员工附件表 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmEmployeeFileService extends BaseService<HrmEmployeeFile> {
 
     /**
      * 查询员工总体附件
+     *
      * @param employeeId
      * @return
      */
@@ -27,6 +28,7 @@ public interface IHrmEmployeeFileService extends BaseService<HrmEmployeeFile> {
 
     /**
      * 根据附件类型查询附件详情
+     *
      * @param queryFileBySubTypeBO
      * @return
      */
@@ -34,12 +36,14 @@ public interface IHrmEmployeeFileService extends BaseService<HrmEmployeeFile> {
 
     /**
      * 添加附件
+     *
      * @param addFileBO
      */
     void addFile(AddFileBO addFileBO);
 
     /**
      * 删除附件
+     *
      * @param employeeFileId
      */
     void deleteFile(Integer employeeFileId);

@@ -10,7 +10,7 @@
         a.id_type,
         a.id_number,
         a.sex,
-        date_format(a.date_of_birth, '%Y-%m-%d')          as date_of_birth,
+        date_format(a.date_of_birth, '%Y-%m-%d') as date_of_birth,
         a.birthday,
         a.email,
         a.age,
@@ -19,14 +19,14 @@
         a.native_place,
         a.address,
         a.highest_education,
-        date_format(a.entry_time, '%Y-%m-%d')             as entry_time,
+        date_format(a.entry_time, '%Y-%m-%d') as entry_time,
         a.probation,
         a.entry_status,
-        date_format(a.become_time, '%Y-%m-%d')            as become_time,
+        date_format(a.become_time, '%Y-%m-%d') as become_time,
         a.job_number,
         d.dept_id,
-        d.name                                            as dept_name,
-        c.employee_name                                   as parent_name,
+        d.name as dept_name,
+        c.employee_name as parent_name,
         a.parent_id,
         a.post,
         a.post_level,
@@ -44,7 +44,7 @@
         g.accumulation_fund_num,
         g.social_security_num,
         g.scheme_id,
-        h.value                                           as channelName,
+        h.value as channelName,
         f.contract_type,
         f.contract_num,
         f.start_time,
@@ -93,13 +93,22 @@
 
     </select>
     <select id="queryEmployeeInfoByMobile" resultType="com.liujiaming.hrm.entity.VO.EmployeeInfo">
-        select a.employee_id,a.employee_name,a.mobile,a.sex,a.age,a.job_number,
-               a.dept_id,b.name as deptName,a.parent_id,c.employee_name as parnetName,
+        select a.employee_id,
+               a.employee_name,
+               a.mobile,
+               a.sex,
+               a.age,
+               a.job_number,
+               a.dept_id,
+               b.name          as deptName,
+               a.parent_id,
+               c.employee_name as parnetName,
                a.post
         from xiaomingcloud_hrm_employee a
-        left join xiaomingcloud_hrm_dept b on a.dept_id = b.dept_id
-        left join xiaomingcloud_hrm_employee c on a.parent_id = c.employee_id
-        where a.mobile = #{mobile} and a.is_del = 0
+                 left join xiaomingcloud_hrm_dept b on a.dept_id = b.dept_id
+                 left join xiaomingcloud_hrm_employee c on a.parent_id = c.employee_id
+        where a.mobile = #{mobile}
+          and a.is_del = 0
     </select>
     <select id="queryNoPaySalaryEmployee" resultType="java.util.Map">
         select employee_id, employee_name, job_number, a.dept_id,b.name as deptName, post, status, entry_time
@@ -119,25 +128,39 @@
                     ${record.fieldName} = #{record.value}
                 </when>
                 <when test="record.value != null">
-                    employee_id in (SELECT batch_id FROM `xiaomingcloud_hrm_employee_data` WHERE field_id= #{record.fieldId} and
+                    employee_id in (SELECT batch_id FROM `xiaomingcloud_hrm_employee_data` WHERE field_id=
+                    #{record.fieldId} and
                     value= #{record.value})
                 </when>
             </choose>
         </foreach>
     </select>
     <select id="queryToInByMonth" resultType="java.lang.Integer">
-        select employee_id from xiaomingcloud_hrm_employee where year(entry_time) = #{year}
-         and month(entry_time) = #{month} and entry_status = 2 and is_del = 0
+        select employee_id
+        from xiaomingcloud_hrm_employee
+        where year (entry_time) = #{year}
+          and month (entry_time) = #{month}
+          and entry_status = 2
+          and is_del = 0
     </select>
     <select id="queryToLeaveByMonth" resultType="java.lang.Integer">
-        select a.employee_id from xiaomingcloud_hrm_employee a
-        left join xiaomingcloud_hrm_employee_quit_info b on a.employee_id = b.employee_id
-        where year(b.plan_quit_time) = #{year} and month(b.plan_quit_time) = #{month} and a.entry_status = 3 and a.is_del = 0
+        select a.employee_id
+        from xiaomingcloud_hrm_employee a
+                 left join xiaomingcloud_hrm_employee_quit_info b on a.employee_id = b.employee_id
+        where year (b.plan_quit_time) = #{year}
+          and month (b.plan_quit_time) = #{month}
+          and a.entry_status = 3
+          and a.is_del = 0
     </select>
     <select id="queryToCorrectCount" resultType="java.lang.Integer">
-        select employee_id from xiaomingcloud_hrm_employee where status = 2 and
-        year(become_time) = year(now()) and month(become_time) = month(now()) and is_del = 0
-         group by employee_id
+        select employee_id
+        from xiaomingcloud_hrm_employee
+        where status = 2 and
+            year (
+            become_time) = year (now())
+          and month (become_time) = month (now())
+          and is_del = 0
+        group by employee_id
     </select>
     <select id="queryBirthdayEmp" resultType="java.lang.Integer">
         select employee_id from xiaomingcloud_hrm_employee where ((
@@ -152,8 +175,10 @@
         )) and is_del = 0 and entry_status != 4
     </select>
     <select id="queryBirthdayListByTime" resultType="com.liujiaming.hrm.entity.PO.HrmEmployee">
-        select employee_id,age,employee_name from xiaomingcloud_hrm_employee where ((birthday_type = 1 and birthday = #{solarBirthday})
-        or (birthday_type = 2 and birthday = #{lunarBirthday}) and entry_status in(1,3)) and is_del = 0 and entry_status != 4
+        select employee_id,age,employee_name from xiaomingcloud_hrm_employee where ((birthday_type = 1 and birthday =
+        #{solarBirthday})
+        or (birthday_type = 2 and birthday = #{lunarBirthday}) and entry_status in(1,3)) and is_del = 0 and entry_status
+        != 4
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">
                 and employee_id in
@@ -167,7 +192,8 @@
         </choose>
     </select>
     <select id="queryEntryEmpListByTime" resultType="com.liujiaming.hrm.entity.PO.HrmEmployee">
-        select employee_id,employee_name from xiaomingcloud_hrm_employee where to_days(entry_time) = to_days(#{time}) and is_del = 0
+        select employee_id,employee_name from xiaomingcloud_hrm_employee where to_days(entry_time) = to_days(#{time})
+        and is_del = 0
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">
                 and employee_id in
@@ -181,7 +207,8 @@
         </choose>
     </select>
     <select id="queryBecomeEmpListByTime" resultType="com.liujiaming.hrm.entity.PO.HrmEmployee">
-        select employee_id,employee_name from xiaomingcloud_hrm_employee where to_days(become_time) = to_days(#{time}) and is_del = 0
+        select employee_id,employee_name from xiaomingcloud_hrm_employee where to_days(become_time) = to_days(#{time})
+        and is_del = 0
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">
                 and employee_id in
@@ -239,7 +266,7 @@
     </select>
     <select id="queryEntryStatusList" resultType="java.lang.String">
         select date_format(entry_time,'%Y-%m-%d') from xiaomingcloud_hrm_employee where
-            entry_time between #{data.startTime} and #{data.endTime}  and is_del = 0
+        entry_time between #{data.startTime} and #{data.endTime} and is_del = 0
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">
                 and employee_id in
@@ -255,7 +282,7 @@
     </select>
     <select id="queryBecomeStatusList" resultType="java.lang.String">
         select date_format(become_time,'%Y-%m-%d') from xiaomingcloud_hrm_employee where
-        become_time between #{data.startTime} and #{data.endTime}  and is_del = 0
+        become_time between #{data.startTime} and #{data.endTime} and is_del = 0
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">
                 and employee_id in
@@ -272,7 +299,7 @@
     <select id="queryLeaveStatusList" resultType="java.lang.String">
         select date_format(b.plan_quit_time,'%Y-%m-%d') from xiaomingcloud_hrm_employee a
         inner join xiaomingcloud_hrm_employee_quit_info b on a.employee_id = b.employee_id
-        where b.plan_quit_time between #{data.startTime} and #{data.endTime}  and is_del = 0
+        where b.plan_quit_time between #{data.startTime} and #{data.endTime} and is_del = 0
         <choose>
             <when test="employeeIds != null and employeeIds.size >0">
                 and a.employee_id in
@@ -361,7 +388,8 @@
                     group by employee_id having max(create_time))
                 </when>
                 <when test="data.employeeSurvey == 5">
-                    and a.employee_id in (select employee_id from xiaomingcloud_hrm_employee where year(entry_time) = year(now())
+                    and a.employee_id in (select employee_id from xiaomingcloud_hrm_employee where year(entry_time) =
+                    year(now())
                     and month(entry_time) = month(now()) and entry_status = 2)
                 </when>
                 <when test="data.employeeSurvey == 6">
@@ -390,7 +418,8 @@
                     group by employee_id)
                 </when>
                 <when test="data.toDoRemind == 5">
-                    and a.employee_id in (select employee_id from xiaomingcloud_hrm_employee where year(entry_time) = year(now())
+                    and a.employee_id in (select employee_id from xiaomingcloud_hrm_employee where year(entry_time) =
+                    year(now())
                     and month(entry_time) = month(now()) and entry_status = 2)
                 </when>
                 <when test="data.toDoRemind == 6">

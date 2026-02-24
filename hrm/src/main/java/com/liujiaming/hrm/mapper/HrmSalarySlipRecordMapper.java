@@ -19,16 +19,16 @@ import java.util.List;
  * 发工资条记录 Mapper 接口
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-03
  */
 public interface HrmSalarySlipRecordMapper extends BaseMapper<HrmSalarySlipRecord> {
 
-    BasePage<SlipEmployeeVO> querySlipEmployeePageList(BasePage<SlipEmployeeVO> page, @Param("sRecordId") Integer sRecordId,@Param("data") QuerySlipEmployeePageListBO slipEmployeePageListBO);
+    BasePage<SlipEmployeeVO> querySlipEmployeePageList(BasePage<SlipEmployeeVO> page, @Param("sRecordId") Integer sRecordId, @Param("data") QuerySlipEmployeePageListBO slipEmployeePageListBO);
 
-    BasePage<QuerySendRecordListVO> querySendRecordList(BasePage<QuerySendRecordListVO> page,@Param("data") QuerySendRecordListBO querySendRecordListBO);
+    BasePage<QuerySendRecordListVO> querySendRecordList(BasePage<QuerySendRecordListVO> page, @Param("data") QuerySendRecordListBO querySendRecordListBO);
 
-    BasePage<QuerySendDetailListVO> querySendDetailList(BasePage<QuerySendDetailListVO> page,@Param("data") QuerySendDetailListBO querySendRecordListBO);
+    BasePage<QuerySendDetailListVO> querySendDetailList(BasePage<QuerySendDetailListVO> page, @Param("data") QuerySendDetailListBO querySendRecordListBO);
 
-    List<Integer> querySlipEmployeeIds(@Param("sRecordId") Integer sRecordId,@Param("data") SendSalarySlipBO sendSalarySlipBO);
+    List<Integer> querySlipEmployeeIds(@Param("sRecordId") Integer sRecordId, @Param("data") SendSalarySlipBO sendSalarySlipBO);
 }

@@ -20,7 +20,7 @@ import java.util.List;
 public interface WorkTaskLabelMapper extends BaseMapper<WorkTaskLabel> {
     List<WorkTaskLabelOrderVO> getLabelList();
 
-    List<TaskInfoVO> getTaskList(@Param("labelId")Integer labelId, @Param("userId")Long userId);
+    List<TaskInfoVO> getTaskList(@Param("labelId") Integer labelId, @Param("userId") Long userId);
 
-    List<WorkTaskByLabelVO> getWorkList(@Param("labelId")Integer labelId, @Param("userId")Long userId);
+    List<WorkTaskByLabelVO> getWorkList(@Param("labelId") Integer labelId, @Param("userId") Long userId);
 }

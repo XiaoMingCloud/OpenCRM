@@ -10,8 +10,6 @@ import com.liujiaming.core.servlet.upload.FileEntity;
 import com.liujiaming.work.entity.BO.*;
 import com.liujiaming.work.entity.PO.Work;
 import com.liujiaming.work.entity.VO.*;
-import com.liujiaming.work.entity.BO.*;
-import com.liujiaming.work.entity.VO.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -29,6 +27,7 @@ import java.util.Map;
 public interface IWorkService extends BaseService<Work> {
     /**
      * 新建项目
+     *
      * @param work
      * @return
      */
@@ -36,8 +35,8 @@ public interface IWorkService extends BaseService<Work> {
 
 
     /*
-    * 编辑更新项目
-    * */
+     * 编辑更新项目
+     * */
     public Work updateWork(Work work);
 
     public WorkInfoVo queryById(Integer workId);
@@ -88,6 +87,7 @@ public interface IWorkService extends BaseService<Work> {
 
     /**
      * 查询可导出任务
+     *
      * @param workId 项目ID
      * @return data
      */

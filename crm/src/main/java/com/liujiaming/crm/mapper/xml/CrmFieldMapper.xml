@@ -45,7 +45,7 @@
         JOIN xiaomingcloud_crm_${tableName} AS b ON a.batch_id = b.batch_id
         JOIN xiaomingcloud_crm_field as c on a.field_id = c.field_id
         WHERE
-        a.id &gt; #{lastId}  and value is not null
+        a.id &gt; #{lastId} and value is not null
         LIMIT 10000
     </select>
     <select id="queryCustomerFieldDuplicateByFixed" resultType="java.lang.Integer">

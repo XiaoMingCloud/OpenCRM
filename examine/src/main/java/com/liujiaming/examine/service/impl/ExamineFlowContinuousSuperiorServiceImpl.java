@@ -88,17 +88,17 @@ public class ExamineFlowContinuousSuperiorServiceImpl extends BaseServiceImpl<Ex
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
         }
         List<Long> userList;
-        if (userInfo.getParentId() == null || userInfo.getParentId() == 0){
+        if (userInfo.getParentId() == null || userInfo.getParentId() == 0) {
             userList = new ArrayList<>();
             examineUserBO.setType(3);
-        }else {
+        } else {
             userList = queryUser(userInfoList, continuousSuperior.getMaxLevel(), continuousSuperior.getRoleId(), userInfo.getParentId());
             /*
              相当于多人依次审批
             */
             examineUserBO.setType(1);
         }
-        examineUserBO.setUserList(handleUserList(userList,examineFlow.getExamineId()));
+        examineUserBO.setUserList(handleUserList(userList, examineFlow.getExamineId()));
         return examineUserBO;
     }
 
@@ -125,10 +125,10 @@ public class ExamineFlowContinuousSuperiorServiceImpl extends BaseServiceImpl<Ex
     @SuppressWarnings("unchecked")
     public ExamineFlowVO createFlowInfo(ExamineFlow examineFlow, Map<String, Object> map, List<UserInfo> userInfoList, Long ownerUserId) {
         UserInfo userInfo = null;
-        if (ownerUserId != null){
+        if (ownerUserId != null) {
             userInfo = adminService.getUserInfo(ownerUserId).getData();
         }
-        if(userInfo == null){
+        if (userInfo == null) {
             userInfo = adminService.getUserInfo(UserUtil.getUserId()).getData();
         }
         ExamineFlowVO examineFlowVO = new ExamineFlowVO();
@@ -142,12 +142,12 @@ public class ExamineFlowContinuousSuperiorServiceImpl extends BaseServiceImpl<Ex
         Integer examineErrorHandling = examineFlow.getExamineErrorHandling();
         examineFlowVO.setExamineErrorHandling(examineErrorHandling);
         List<Long> queryUser;
-        if (userInfo.getParentId() == null || userInfo.getParentId() == 0){
+        if (userInfo.getParentId() == null || userInfo.getParentId() == 0) {
             queryUser = new ArrayList<>();
-        }else {
+        } else {
             queryUser = queryUser(userInfoList, continuousSuperior.getMaxLevel(), continuousSuperior.getRoleId(), userInfo.getParentId());
         }
-        queryUser = handleUserList(queryUser,examineFlow.getExamineId());
+        queryUser = handleUserList(queryUser, examineFlow.getExamineId());
         examineFlowVO.setType(continuousSuperior.getType());
         examineFlowVO.setFlowId(examineFlow.getFlowId());
         examineFlowVO.setName(examineFlow.getName());
@@ -156,7 +156,7 @@ public class ExamineFlowContinuousSuperiorServiceImpl extends BaseServiceImpl<Ex
         List<SimpleUser> userList = new ArrayList<>();
         for (Long userId : queryUser) {
             for (UserInfo info : userInfoList) {
-                if(info.getUserId().equals(userId)){
+                if (info.getUserId().equals(userId)) {
                     userList.add(toSimPleUser(info));
                     break;
                 }

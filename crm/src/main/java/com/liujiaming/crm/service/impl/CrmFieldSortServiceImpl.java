@@ -52,7 +52,7 @@ public class CrmFieldSortServiceImpl extends BaseServiceImpl<CrmFieldSortMapper,
     }
 
     @Override
-    public List<CrmFieldSort> queryAllFieldSortList(Integer label,Long userId) {
+    public List<CrmFieldSort> queryAllFieldSortList(Integer label, Long userId) {
         List<CrmField> crmFieldList = crmFieldService.list(label, false);
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.parse(label);
         switch (crmTypeEnum) {
@@ -91,10 +91,10 @@ public class CrmFieldSortServiceImpl extends BaseServiceImpl<CrmFieldSortMapper,
             case RECEIVABLES_PLAN:
                 crmFieldList.add(new CrmField("num", "期数", FieldEnum.TEXT));
                 crmFieldList.add(new CrmField("ownerUserName", "负责人", FieldEnum.TEXT));
-                crmFieldList.add(new CrmField("realReceivedMoney", "实际回款金额",FieldEnum.FLOATNUMBER));
-                crmFieldList.add(new CrmField("realReturnDate", "实际回款时间",FieldEnum.DATETIME));
-                crmFieldList.add(new CrmField("unreceivedMoney", "未回款金额",FieldEnum.FLOATNUMBER));
-                crmFieldList.add(new CrmField("receivedStatus", "回款状态",FieldEnum.SELECT));
+                crmFieldList.add(new CrmField("realReceivedMoney", "实际回款金额", FieldEnum.FLOATNUMBER));
+                crmFieldList.add(new CrmField("realReturnDate", "实际回款时间", FieldEnum.DATETIME));
+                crmFieldList.add(new CrmField("unreceivedMoney", "未回款金额", FieldEnum.FLOATNUMBER));
+                crmFieldList.add(new CrmField("receivedStatus", "回款状态", FieldEnum.SELECT));
                 break;
             case LEADS:
                 crmFieldList.add(new CrmField("lastTime", "最后跟进时间", FieldEnum.DATE));
@@ -126,7 +126,7 @@ public class CrmFieldSortServiceImpl extends BaseServiceImpl<CrmFieldSortMapper,
             default:
                 break;
         }
-        if (!CrmTypeEnum.RECEIVABLES_PLAN.getType().equals(label)&&!CrmTypeEnum.RETURN_VISIT.getType().equals(label)) {
+        if (!CrmTypeEnum.RECEIVABLES_PLAN.getType().equals(label) && !CrmTypeEnum.RETURN_VISIT.getType().equals(label)) {
             crmFieldList.add(new CrmField("ownerDeptName", "所属部门", FieldEnum.TEXT));
         }
         crmFieldList.add(new CrmField("updateTime", "更新时间", FieldEnum.DATETIME));
@@ -157,7 +157,7 @@ public class CrmFieldSortServiceImpl extends BaseServiceImpl<CrmFieldSortMapper,
      * @param userId 用户ID
      */
     private void saveUserFieldSort(Integer label, Long userId) {
-        List<CrmFieldSort> fieldSortList = queryAllFieldSortList(label,userId);
+        List<CrmFieldSort> fieldSortList = queryAllFieldSortList(label, userId);
         saveBatch(fieldSortList, Const.BATCH_SAVE_SIZE);
     }
 
@@ -165,7 +165,7 @@ public class CrmFieldSortServiceImpl extends BaseServiceImpl<CrmFieldSortMapper,
         if ("contract_id".equals(fieldName)) {
             return "contractNum";
         }
-        if ("receivables_plan_id".equals(fieldName)){
+        if ("receivables_plan_id".equals(fieldName)) {
             return "planNum";
         }
         if (fieldName.endsWith("_id")) {

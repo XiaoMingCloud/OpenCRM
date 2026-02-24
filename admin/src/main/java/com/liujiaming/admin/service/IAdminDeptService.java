@@ -22,6 +22,7 @@ public interface IAdminDeptService extends BaseService<AdminDept> {
 
     /**
      * 查询部门树
+     *
      * @param queryBO 上级ID
      * @return data
      */
@@ -29,6 +30,7 @@ public interface IAdminDeptService extends BaseService<AdminDept> {
 
     /**
      * 查询部门下属部门
+     *
      * @param parentId 上级ID
      * @return data
      */
@@ -36,6 +38,7 @@ public interface IAdminDeptService extends BaseService<AdminDept> {
 
     /**
      * 新增部门
+     *
      * @param adminDeptBO 部门信息
      */
     public void addDept(AdminDeptBO adminDeptBO);
@@ -43,18 +46,21 @@ public interface IAdminDeptService extends BaseService<AdminDept> {
 
     /**
      * 修改部门
+     *
      * @param adminDeptBO 部门信息
      */
     public void setDept(AdminDeptBO adminDeptBO);
 
     /**
      * 删除部门
+     *
      * @param deptId 部门ID
      */
     public void deleteDept(Integer deptId);
 
     /**
      * 根据部门ID获取部门名称
+     *
      * @param deptId 部门ID
      * @return data
      */

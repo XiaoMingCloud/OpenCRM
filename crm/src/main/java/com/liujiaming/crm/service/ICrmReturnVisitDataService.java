@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * <p>
- *  服务类
+ * 服务类
  * </p>
  *
  * @author liujiaming
@@ -18,7 +18,8 @@ import java.util.List;
 public interface ICrmReturnVisitDataService extends BaseService<CrmReturnVisitData> {
     /**
      * 保存自定义字段数据
-     * @param array array
+     *
+     * @param array   array
      * @param batchId batchId
      */
     void saveData(List<CrmModelFiledVO> array, String batchId);

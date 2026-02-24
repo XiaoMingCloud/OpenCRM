@@ -30,10 +30,10 @@ public class CrmContactsBusinessServiceImpl extends BaseServiceImpl<CrmContactsB
     public void save(Integer business, Integer contactsId) {
         lambdaUpdate().eq(CrmContactsBusiness::getBusinessId, business).eq(CrmContactsBusiness::getContactsId, contactsId).remove();
 //        if (count == 0){
-            CrmContactsBusiness contactsBusiness = new CrmContactsBusiness();
-            contactsBusiness.setBusinessId(business);
-            contactsBusiness.setContactsId(contactsId);
-            save(contactsBusiness);
+        CrmContactsBusiness contactsBusiness = new CrmContactsBusiness();
+        contactsBusiness.setBusinessId(business);
+        contactsBusiness.setContactsId(contactsId);
+        save(contactsBusiness);
 //        }
 
     }

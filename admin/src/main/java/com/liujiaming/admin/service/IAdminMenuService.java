@@ -36,6 +36,7 @@ public interface IAdminMenuService extends BaseService<AdminMenu> {
 
     /**
      * 根据类型查询菜单
+     *
      * @param typeEnum type
      * @return data
      */

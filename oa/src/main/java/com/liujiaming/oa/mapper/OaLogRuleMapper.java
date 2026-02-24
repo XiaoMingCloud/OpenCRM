@@ -5,7 +5,7 @@ import com.liujiaming.oa.entity.PO.OaLogRule;
 
 /**
  * <p>
- *  Mapper 接口
+ * Mapper 接口
  * </p>
  *
  * @author liujiaming

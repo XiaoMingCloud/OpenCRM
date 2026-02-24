@@ -22,7 +22,6 @@ import com.liujiaming.oa.entity.PO.OaExamineField;
 import com.liujiaming.oa.entity.VO.ExamineVO;
 import com.liujiaming.oa.service.IOaExamineFieldService;
 import com.liujiaming.oa.service.IOaExamineService;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -56,12 +55,16 @@ public class OaExamineController {
     @Autowired
     private ExamineService examineService;
 
-    /**（任务吧审批模块）
+    /**
+     * （任务吧审批模块）
      * 我发出去的审批（status=“”全部，status=0待审批 ，status=1审批通过，status=2审批拒绝）
+     *
      * @param examinePageBO
      * @return
      */
-    @ApiOperation("我发出去的审批")
+    /**
+     * 我发出去的审批
+     **/
     @PostMapping("/myInitiate")
     public Result<BasePage<ExamineVO>> myInitiate(@RequestBody ExaminePageBO examinePageBO) {
         BasePage<ExamineVO> page = oaExamineService.myInitiate(examinePageBO);
@@ -69,7 +72,9 @@ public class OaExamineController {
     }
 
 
-    @ApiOperation("我审批的")
+    /**
+     * 我审批的
+     **/
     @PostMapping("/myOaExamine")
     public Result<BasePage<ExamineVO>> myOaExamine(@RequestBody ExaminePageBO examinePageBO) {
         BasePage<ExamineVO> page = oaExamineService.myOaExamine(examinePageBO);
@@ -84,9 +89,11 @@ public class OaExamineController {
     }
 
 
-    @ApiOperation("查询审批详情或比编辑字段")
+    /**
+     * 查询审批详情或比编辑字段
+     **/
     @PostMapping("/getField")
-    public Result<List> getField(@RequestBody GetExamineFieldBO getExamineFieldBO){
+    public Result<List> getField(@RequestBody GetExamineFieldBO getExamineFieldBO) {
         if (StrUtil.isNotEmpty(getExamineFieldBO.getType())) {
             return Result.ok(oaExamineService.getField(getExamineFieldBO));
         }
@@ -95,81 +102,79 @@ public class OaExamineController {
 
 
     @PostMapping("/setOaExamine")
-    @ApiOperation("创建审批")
-    public Result setOaExamine(@RequestBody JSONObject jsonObject){
+    /** 创建审批 **/
+    public Result setOaExamine(@RequestBody JSONObject jsonObject) {
         oaExamineService.setOaExamine(jsonObject);
         return Result.ok();
     }
 
 
     @PostMapping("/auditExamine")
-    @ApiOperation("通过/拒绝审批")
-    public Result auditExamine(@RequestBody AuditExamineBO auditExamineBO){
+    /** 通过/拒绝审批 **/
+    public Result auditExamine(@RequestBody AuditExamineBO auditExamineBO) {
         oaExamineService.oaExamine(auditExamineBO);
         return Result.ok();
     }
 
 
     @PostMapping("/queryOaExamineInfo/{examineId}")
-    @ApiOperation("查询审批详情")
-    public Result<ExamineVO> queryOaExamineInfo(@PathVariable String examineId){
+    /** 查询审批详情 **/
+    public Result<ExamineVO> queryOaExamineInfo(@PathVariable String examineId) {
         ExamineVO examineVO = oaExamineService.queryOaExamineInfo(examineId);
         return Result.ok(examineVO);
     }
 
 
     @PostMapping("/queryExamineRecordList")
-    @ApiOperation("查询审批步骤")
-    public Result<JSONObject> queryExamineRecordList(@RequestParam("recordId") String recordId){
+    /** 查询审批步骤 **/
+    public Result<JSONObject> queryExamineRecordList(@RequestParam("recordId") String recordId) {
         JSONObject jsonObject = oaExamineService.queryExamineRecordList(recordId);
         return Result.ok(jsonObject);
     }
 
 
     @PostMapping("/queryExamineLogList")
-    @ApiOperation("查询审批历史")
-    public Result<List<JSONObject>> queryExamineLogList(@RequestParam("recordId") Integer recordId){
+    /** 查询审批历史 **/
+    public Result<List<JSONObject>> queryExamineLogList(@RequestParam("recordId") Integer recordId) {
         List<JSONObject> jsonObjects = oaExamineService.queryExamineLogList(recordId);
         return Result.ok(jsonObjects);
     }
 
 
     @PostMapping("/deleteOaExamine")
-    @ApiOperation("删除审批")
-    public Result deleteOaExamine(@RequestParam("examineId") Integer examineId){
+    /** 删除审批 **/
+    public Result deleteOaExamine(@RequestParam("examineId") Integer examineId) {
         oaExamineService.deleteOaExamine(examineId);
         return Result.ok();
     }
 
     /**
-     * @author hmb
+     * @author liujiaming
      * 查询审批步骤
      */
     @PostMapping("/queryExaminStep")
-    @ApiOperation("查询审批步骤")
-    public Result<OaExamineCategory> queryExaminStep(@RequestParam("categoryId") String categoryId){
+    /** 查询审批步骤 **/
+    public Result<OaExamineCategory> queryExaminStep(@RequestParam("categoryId") String categoryId) {
         OaExamineCategory examineCategory = oaExamineService.queryExaminStep(categoryId);
         return Result.ok(examineCategory);
     }
-
-
 
 
     /**
      * 导出
      */
     @PostMapping("/export")
-    @ApiOperation("查询审批步骤")
-    public void export(@RequestBody ExamineExportBO examineExportBO,HttpServletResponse response) {
+    /** 查询审批步骤 **/
+    public void export(@RequestBody ExamineExportBO examineExportBO, HttpServletResponse response) {
         Integer categoryId = examineExportBO.getCategoryId();
         ExamineInfoVo examineInfoVo = examineService.queryExamineById(Long.valueOf(categoryId)).getData();
         examineExportBO.setCategoryId(examineInfoVo.getExamineInitId().intValue());
         Integer type = examineInfoVo.getOaType();
         List<OaExamineField> fieldList = new ArrayList<>();
         if (type == 0) {
-            fieldList = examineFieldService.lambdaQuery().eq(OaExamineField::getExamineCategoryId,categoryId).list();
+            fieldList = examineFieldService.lambdaQuery().eq(OaExamineField::getExamineCategoryId, categoryId).list();
         }
-        List<Map<String, Object>> list = oaExamineService.export(examineExportBO,examineInfoVo,fieldList);
+        List<Map<String, Object>> list = oaExamineService.export(examineExportBO, examineInfoVo, fieldList);
 
         List<ExcelParseUtil.ExcelDataEntity> dataList = new ArrayList<>();
         dataList.add(ExcelParseUtil.toEntity("category", "审批类型"));
@@ -241,6 +246,7 @@ public class OaExamineController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "日志";
@@ -249,42 +255,46 @@ public class OaExamineController {
     }
 
     @PostMapping("/transfer")
-    @ApiOperation("转换审批")
-    public Result<List<ExamineVO>> transfer(@RequestBody List<ExamineVO> recordList){
+    /** 转换审批 **/
+    public Result<List<ExamineVO>> transfer(@RequestBody List<ExamineVO> recordList) {
         List<ExamineVO> transfer = oaExamineService.transfer(recordList);
         return Result.ok(transfer);
     }
 
 
-
-    @ApiOperation("查询字段")
+    /**
+     * 查询字段
+     **/
     @PostMapping("/queryExamineField")
-    public Result<List<ExamineField>> queryExamineField(@RequestParam("categoryId") Integer categoryId){
+    public Result<List<ExamineField>> queryExamineField(@RequestParam("categoryId") Integer categoryId) {
         List<OaExamineField> oaExamineFields = examineFieldService.queryField(categoryId);
         List<ExamineField> examineFields = new ArrayList<>();
         oaExamineFields.forEach(oaExamineField -> {
-            boolean isNeed = Objects.equals(oaExamineField.getIsNull(),1) && ListUtil.toList(3,5,6,9).contains(oaExamineField.getType());
-            if (isNeed){
+            boolean isNeed = Objects.equals(oaExamineField.getIsNull(), 1) && ListUtil.toList(3, 5, 6, 9).contains(oaExamineField.getType());
+            if (isNeed) {
                 examineFields.add(BeanUtil.copyProperties(oaExamineField, ExamineField.class));
             }
         });
         return Result.ok(examineFields);
     }
 
-    @ApiOperation("查询条件字段")
+    /**
+     * 查询条件字段
+     **/
     @PostMapping("/queryConditionData")
-    public Result<Map<String, Object>> getDataMapForNewExamine(@RequestBody ExamineConditionDataBO examineConditionDataBO){
+    public Result<Map<String, Object>> getDataMapForNewExamine(@RequestBody ExamineConditionDataBO examineConditionDataBO) {
         return Result.ok(oaExamineService.getDataMapForNewExamine(examineConditionDataBO));
     }
 
     /**
      * 通过 NewExamine 更新检查状态
+     *
      * @param examineConditionDataBO
      * @return
      */
     @PostMapping("/updateCheckStatusByNewExamine")
-    @ApiOperation("通过 NewExamine 更新检查状态")
-    public Result<Boolean> updateCheckStatusByNewExamine(@RequestBody ExamineConditionDataBO examineConditionDataBO){
+    /** 通过 NewExamine 更新检查状态 **/
+    public Result<Boolean> updateCheckStatusByNewExamine(@RequestBody ExamineConditionDataBO examineConditionDataBO) {
         return Result.ok(oaExamineService.updateCheckStatusByNewExamine(examineConditionDataBO));
     }
 }

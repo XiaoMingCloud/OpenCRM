@@ -5,7 +5,8 @@
         select count(*) from ${tableName} where ${conditions}
     </select>
     <select id="queryReadFollowRecord" resultType="java.lang.Integer">
-        select count(1) from xiaomingcloud_admin_user_role as a inner join xiaomingcloud_admin_role_menu as b on a.role_id = b.role_id
+        select count(1) from xiaomingcloud_admin_user_role as a inner join xiaomingcloud_admin_role_menu as b on
+        a.role_id = b.role_id
         inner join xiaomingcloud_admin_role_menu as d on a.role_id = d.role_id
         where b.menu_id = #{a} and d.menu_id = #{b} and a.user_id = #{userId}
     </select>

@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmEmployeeCandidate;
  * 员工候选人关联表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmEmployeeCandidateMapper extends BaseMapper<HrmEmployeeCandidate> {

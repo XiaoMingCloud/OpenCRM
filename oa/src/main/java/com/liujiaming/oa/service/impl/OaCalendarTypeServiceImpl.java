@@ -63,6 +63,7 @@ public class OaCalendarTypeServiceImpl extends BaseServiceImpl<OaCalendarTypeMap
 
     /**
      * 添加或修改日程类型
+     *
      * @param oaCalendarType
      */
     @Override
@@ -79,6 +80,7 @@ public class OaCalendarTypeServiceImpl extends BaseServiceImpl<OaCalendarTypeMap
 
     /**
      * 根据id删除日程类型
+     *
      * @param typeId
      */
 
@@ -86,22 +88,23 @@ public class OaCalendarTypeServiceImpl extends BaseServiceImpl<OaCalendarTypeMap
     public void deleteType(Integer typeId) {
         List<Integer> eventIds = eventService.lambdaQuery().select(OaEvent::getEventId)
                 .eq(OaEvent::getTypeId, typeId).list().stream().map(OaEvent::getEventId).collect(Collectors.toList());
-        if (CollUtil.isNotEmpty(eventIds)){
-            eventUpdateRecordService.lambdaUpdate().in(OaEventUpdateRecord::getEventId,eventIds).remove();
+        if (CollUtil.isNotEmpty(eventIds)) {
+            eventUpdateRecordService.lambdaUpdate().in(OaEventUpdateRecord::getEventId, eventIds).remove();
         }
-        eventService.lambdaUpdate().eq(OaEvent::getTypeId,typeId).remove();
-        calendarTypeUserService.lambdaUpdate().eq(OaCalendarTypeUser::getTypeId,typeId).remove();
+        eventService.lambdaUpdate().eq(OaEvent::getTypeId, typeId).remove();
+        calendarTypeUserService.lambdaUpdate().eq(OaCalendarTypeUser::getTypeId, typeId).remove();
         removeById(typeId);
     }
 
     /**
      * 查询日程类型列表
+     *
      * @return
      */
     @Override
     public List<OaCalendarType> queryTypeList() {
-        return lambdaQuery().select(OaCalendarType::getTypeId,OaCalendarType::getTypeName,OaCalendarType::getColor)
-                .eq(OaCalendarType::getType,2).list();
+        return lambdaQuery().select(OaCalendarType::getTypeId, OaCalendarType::getTypeName, OaCalendarType::getColor)
+                .eq(OaCalendarType::getType, 2).list();
     }
 
     @Override
@@ -111,21 +114,21 @@ public class OaCalendarTypeServiceImpl extends BaseServiceImpl<OaCalendarTypeMap
         }
         List<OaCalendarType> oaCalendarTypeList = list();
         List<Integer> typeIds = calendarTypeUserService.lambdaQuery().select(OaCalendarTypeUser::getTypeId)
-                .eq(OaCalendarTypeUser::getUserId,userId).list()
+                .eq(OaCalendarTypeUser::getUserId, userId).list()
                 .stream().map(OaCalendarTypeUser::getTypeId).collect(Collectors.toList());
-        if (CollUtil.isEmpty(typeIds)){
+        if (CollUtil.isEmpty(typeIds)) {
             List<OaCalendarTypeUser> typeUserList = new ArrayList<>();
             Long finalUserId = userId;
-            oaCalendarTypeList.forEach(type->{
+            oaCalendarTypeList.forEach(type -> {
                 Integer typeId = type.getTypeId();
                 OaCalendarTypeUser typeUser = new OaCalendarTypeUser();
                 typeUser.setUserId(finalUserId);
                 typeUser.setTypeId(typeId);
                 typeUserList.add(typeUser);
             });
-            calendarTypeUserService.saveBatch(typeUserList,20);
+            calendarTypeUserService.saveBatch(typeUserList, 20);
             oaCalendarTypeList = oaCalendarTypeList.stream().peek(type -> type.setSelect(true)).collect(Collectors.toList());
-        }else {
+        } else {
             oaCalendarTypeList = oaCalendarTypeList.stream().peek(type -> type.setSelect(typeIds.contains(type.getTypeId()))).collect(Collectors.toList());
         }
         return oaCalendarTypeList.stream().sorted(Comparator.comparingInt(OaCalendarType::getSort)).collect(Collectors.toList());
@@ -138,7 +141,7 @@ public class OaCalendarTypeServiceImpl extends BaseServiceImpl<OaCalendarTypeMap
         if (userId == null) {
             userId = UserUtil.getUserId();
         }
-        calendarTypeUserService.lambdaUpdate().eq(OaCalendarTypeUser::getUserId,userId).remove();
+        calendarTypeUserService.lambdaUpdate().eq(OaCalendarTypeUser::getUserId, userId).remove();
         List<OaCalendarTypeUser> oaCalendarTypeUserList = new ArrayList<>();
         for (Integer typeId : typeIds) {
             OaCalendarTypeUser oaCalendarTypeUser = new OaCalendarTypeUser();
@@ -146,7 +149,7 @@ public class OaCalendarTypeServiceImpl extends BaseServiceImpl<OaCalendarTypeMap
             oaCalendarTypeUser.setTypeId(typeId);
             oaCalendarTypeUserList.add(oaCalendarTypeUser);
         }
-        calendarTypeUserService.saveBatch(oaCalendarTypeUserList,20);
+        calendarTypeUserService.saveBatch(oaCalendarTypeUserList, 20);
     }
 
     @Override
@@ -156,7 +159,6 @@ public class OaCalendarTypeServiceImpl extends BaseServiceImpl<OaCalendarTypeMap
         }
         return calendarTypeMapper.queryEventTask(eventTaskBO);
     }
-
 
 
     @Override
@@ -172,7 +174,7 @@ public class OaCalendarTypeServiceImpl extends BaseServiceImpl<OaCalendarTypeMap
         CrmEventBO crmEventBO = new CrmEventBO();
         crmEventBO.setUserId(userId);
         crmEventBO.setStartTime(new Date(startTime));
-        crmEventBO.setEndTime( new Date(endTime));
+        crmEventBO.setEndTime(new Date(endTime));
         if (adminConfig.getStatus() == 0 || ObjectUtil.isNull(adminConfig)) {
             result.put("endContractTimeList", new ArrayList<>());
         } else {
@@ -186,7 +188,7 @@ public class OaCalendarTypeServiceImpl extends BaseServiceImpl<OaCalendarTypeMap
         List<String> businessTimeList = crmEventService.eventBusiness(crmEventBO).getData();
         List<String> dealBusinessTimeList = crmEventService.eventDealBusiness(crmEventBO).getData();
         result.fluentPut("customerTimeList", customerTimeList).fluentPut("receiveContractTimeList", receiveContractTimeList)
-                .fluentPut("leadsTimeList",leadsTimeList).fluentPut("businessTimeList",businessTimeList).fluentPut("dealBusinessTimeList",dealBusinessTimeList);
+                .fluentPut("leadsTimeList", leadsTimeList).fluentPut("businessTimeList", businessTimeList).fluentPut("dealBusinessTimeList", dealBusinessTimeList);
         return result;
     }
 
@@ -196,7 +198,7 @@ public class OaCalendarTypeServiceImpl extends BaseServiceImpl<OaCalendarTypeMap
     }
 
     @Override
-    public BasePage<Map<String,Object>> eventCustomer(QueryEventCrmPageBO eventCrmPageBO) {
+    public BasePage<Map<String, Object>> eventCustomer(QueryEventCrmPageBO eventCrmPageBO) {
         return crmEventService.eventCustomerPageList(eventCrmPageBO).getData();
     }
 

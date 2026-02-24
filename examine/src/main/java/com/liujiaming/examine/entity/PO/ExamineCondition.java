@@ -1,8 +1,6 @@
 package com.liujiaming.examine.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -22,32 +20,44 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_examine_condition")
-@ApiModel(value="ExamineCondition对象", description="审批条件表")
+/** ExamineCondition对象 **/
 public class ExamineCondition implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "condition_id", type = IdType.AUTO)
     private Integer conditionId;
 
-    @ApiModelProperty(value = "条件名称")
+    /**
+     * 条件名称
+     **/
     private String conditionName;
 
-    @ApiModelProperty(value = "审批流程ID")
+    /**
+     * 审批流程ID
+     **/
     private Integer flowId;
 
-    @ApiModelProperty(value = "优先级 数字越低优先级越高")
+    /**
+     * 优先级 数字越低优先级越高
+     **/
     private Integer priority;
 
-    @ApiModelProperty(value = "创建时间")
+    /**
+     * 创建时间
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
-    @ApiModelProperty(value = "创建人ID")
+    /**
+     * 创建人ID
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Long createUserId;
 
-    @ApiModelProperty(value = "批次ID")
+    /**
+     * 批次ID
+     **/
     private String batchId;
 
 

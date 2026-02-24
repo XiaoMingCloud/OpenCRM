@@ -20,7 +20,7 @@ import java.util.Set;
  */
 public interface HrmNotesMapper extends BaseMapper<HrmNotes> {
 
-    List<HrmNotes> queryNoteListByTime(@Param("time") Date time,@Param("employeeIds") Collection<Integer> employeeIds);
+    List<HrmNotes> queryNoteListByTime(@Param("time") Date time, @Param("employeeIds") Collection<Integer> employeeIds);
 
-    Set<String> queryNoteStatusList(@Param("data")QueryNotesStatusBO queryNotesStatusBO,@Param("employeeIds") Collection<Integer> employeeIds);
+    Set<String> queryNoteStatusList(@Param("data") QueryNotesStatusBO queryNotesStatusBO, @Param("employeeIds") Collection<Integer> employeeIds);
 }

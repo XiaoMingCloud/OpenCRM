@@ -19,6 +19,7 @@ public interface IHrmSalaryMonthEmpRecordService extends BaseService<HrmSalaryMo
 
     /**
      * 查询薪资员工id
+     *
      * @param sRecordId
      * @param dataAuthEmployeeIds
      * @return

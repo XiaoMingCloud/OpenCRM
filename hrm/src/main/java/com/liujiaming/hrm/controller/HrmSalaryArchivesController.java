@@ -12,16 +12,12 @@ import com.liujiaming.core.entity.BasePage;
 import com.liujiaming.core.exception.CrmException;
 import com.liujiaming.hrm.common.log.HrmSalaryArchivesLog;
 import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.DTO.ExcelTemplateOption;
 import com.liujiaming.hrm.entity.PO.HrmSalaryArchivesOption;
-import com.liujiaming.hrm.entity.VO.*;
 import com.liujiaming.hrm.entity.VO.*;
 import com.liujiaming.hrm.service.IHrmSalaryArchivesOptionService;
 import com.liujiaming.hrm.service.IHrmSalaryArchivesService;
 import com.liujiaming.hrm.utils.SalaryExcelUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
@@ -45,13 +41,13 @@ import java.util.stream.Collectors;
  * 薪资档案表 前端控制器
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-05
  */
 @RestController
 @RequestMapping("/hrmSalaryArchives")
-@Api(tags = "薪资档案")
-@SysLog(subModel = SubModelType.HRM_SALARY_FILE,logClass = HrmSalaryArchivesLog.class)
+/** 薪资档案 **/
+@SysLog(subModel = SubModelType.HRM_SALARY_FILE, logClass = HrmSalaryArchivesLog.class)
 public class HrmSalaryArchivesController {
 
     @Autowired
@@ -61,21 +57,21 @@ public class HrmSalaryArchivesController {
     private IHrmSalaryArchivesOptionService archivesOptionService;
 
     @PostMapping("/querySalaryArchivesList")
-    @ApiOperation("查询薪资档案列表")
+    /** 查询薪资档案列表 **/
     public Result<BasePage<QuerySalaryArchivesListVO>> querySalaryArchivesList(@RequestBody QuerySalaryArchivesListBO querySalaryArchivesListBO) {
         BasePage<QuerySalaryArchivesListVO> page = salaryArchivesService.querySalaryArchivesList(querySalaryArchivesListBO);
         return Result.ok(page);
     }
 
     @PostMapping("/querySalaryArchivesById/{employeeId}")
-    @ApiOperation("查询薪资档案信息")
+    /** 查询薪资档案信息 **/
     public Result<QuerySalaryArchivesByIdVO> querySalaryArchivesById(@PathVariable Integer employeeId) {
         QuerySalaryArchivesByIdVO querySalaryArchivesByIdVO = salaryArchivesService.querySalaryArchivesById(employeeId);
         return Result.ok(querySalaryArchivesByIdVO);
     }
 
     @PostMapping("/queryChangeRecordList/{employeeId}")
-    @ApiOperation("查询调薪记录列表")
+    /** 查询调薪记录列表 **/
     public Result<List<QueryChangeRecordListVO>> queryChangeRecordList(@PathVariable Integer employeeId) {
         List<QueryChangeRecordListVO> list = salaryArchivesService.queryChangeRecordList(employeeId);
         return Result.ok(list);
@@ -83,7 +79,7 @@ public class HrmSalaryArchivesController {
 
 
     @PostMapping("/setFixSalaryRecord")
-    @ApiOperation("单个定薪")
+    /** 单个定薪 **/
     @SysLogHandler(behavior = BehaviorEnum.SAVE)
     public Result setFixSalaryRecord(@RequestBody SetFixSalaryRecordBO setFixSalaryRecordBO) {
         salaryArchivesService.setFixSalaryRecord(setFixSalaryRecordBO);
@@ -91,64 +87,64 @@ public class HrmSalaryArchivesController {
     }
 
     @PostMapping("/queryFixSalaryRecordById/{id}")
-    @ApiOperation("查询定薪记录详情")
+    /** 查询定薪记录详情 **/
     public Result<FixSalaryRecordDetailVO> queryFixSalaryRecordById(@PathVariable Integer id) {
         FixSalaryRecordDetailVO data = salaryArchivesService.queryFixSalaryRecordById(id);
         return Result.ok(data);
     }
 
     @PostMapping("/queryChangeOptionByTemplateId")
-    @ApiOperation("查询调薪项的值(单个调薪使用)")
+    /** 查询调薪项的值(单个调薪使用) **/
     public Result<QueryChangeOptionValueVO> queryChangeOptionValue(@RequestBody QueryChangeOptionValueBO changeOptionValueBO) {
         QueryChangeOptionValueVO data = salaryArchivesService.queryChangeOptionValue(changeOptionValueBO);
         return Result.ok(data);
     }
 
     @PostMapping("/setChangeSalaryRecord")
-    @ApiOperation("单个调薪")
+    /** 单个调薪 **/
     public Result setChangeSalaryRecord(@RequestBody SetChangeSalaryRecordBO setChangeSalaryRecordBO) {
         salaryArchivesService.setChangeSalaryRecord(setChangeSalaryRecordBO);
         return Result.ok();
     }
 
     @PostMapping("/queryChangeSalaryRecordById/{id}")
-    @ApiOperation("查询调薪记录详情")
+    /** 查询调薪记录详情 **/
     public Result<ChangeSalaryRecordDetailVO> queryChangeSalaryRecordById(@PathVariable Integer id) {
         ChangeSalaryRecordDetailVO data = salaryArchivesService.queryChangeSalaryRecordById(id);
         return Result.ok(data);
     }
 
     @PostMapping("/cancelChangeSalary/{id}")
-    @ApiOperation("取消调薪")
+    /** 取消调薪 **/
     public Result cancelChangeSalary(@PathVariable Integer id) {
         salaryArchivesService.cancelChangeSalary(id);
         return Result.ok();
     }
 
     @PostMapping("/deleteChangeSalary/{id}")
-    @ApiOperation("删除调薪")
+    /** 删除调薪 **/
     public Result deleteChangeSalary(@PathVariable Integer id) {
         salaryArchivesService.deleteChangeSalary(id);
         return Result.ok();
     }
 
     @PostMapping("/queryBatchChangeOption")
-    @ApiOperation("查询批量调薪项")
+    /** 查询批量调薪项 **/
     public Result<List<ChangeSalaryOptionVO>> queryBatchChangeOption() {
         List<ChangeSalaryOptionVO> list = salaryArchivesService.queryBatchChangeOption();
         return Result.ok(list);
     }
 
     @PostMapping("/batchChangeSalaryRecord")
-    @ApiOperation("批量调薪")
-    @SysLogHandler(behavior = BehaviorEnum.SAVE,object = "批量调薪",detail = "批量调薪")
+    /** 批量调薪 **/
+    @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "批量调薪", detail = "批量调薪")
     public Result<Map<String, Integer>> batchChangeSalaryRecord(@RequestBody BatchChangeSalaryRecordBO batchChangeSalaryRecordBO) {
         Map<String, Integer> result = salaryArchivesService.batchChangeSalaryRecord(batchChangeSalaryRecordBO);
         return Result.ok(result);
     }
 
     @PostMapping("/downLoadFixTemplate")
-    @ApiOperation("下载定薪模板")
+    /** 下载定薪模板 **/
     public void downLoadFixTemplate(@RequestBody QuerySalaryArchivesListBO querySalaryArchivesListBO, HttpServletResponse response) throws IOException {
         List<ExcelTemplateOption> templateOptionList = salaryArchivesService.queryFixSalaryExcelExportOption();
         querySalaryArchivesListBO.setPageType(0);
@@ -164,7 +160,7 @@ public class HrmSalaryArchivesController {
             XSSFRow row6 = sheet.getRow(6);
             for (ExcelTemplateOption categoryOption : templateOptionList) {
                 List<ExcelTemplateOption> optionList = categoryOption.getOptionList();
-                if (CollUtil.isEmpty(optionList)){
+                if (CollUtil.isEmpty(optionList)) {
                     continue;
                 }
                 if (optionList.size() > 1) {
@@ -196,8 +192,8 @@ public class HrmSalaryArchivesController {
 
 
     @PostMapping("/exportFixSalaryRecord")
-    @ApiOperation("导入定薪")
-    @SysLogHandler(behavior = BehaviorEnum.SAVE,object = "导入定薪",detail = "导入定薪")
+    /** 导入定薪 **/
+    @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "导入定薪", detail = "导入定薪")
     public Result<Long> exportFixSalaryRecord(@RequestParam("file") MultipartFile multipartFile) {
         Long messageId = salaryArchivesService.exportFixSalaryRecord(multipartFile);
         return Result.ok(messageId);
@@ -205,7 +201,7 @@ public class HrmSalaryArchivesController {
 
 
     @PostMapping("/downLoadChangeTemplate")
-    @ApiOperation("下载调薪模板")
+    /** 下载调薪模板 **/
     public void downLoadChangeTemplate(@RequestBody QuerySalaryArchivesListBO querySalaryArchivesListBO, HttpServletResponse response) throws IOException {
         List<ExcelTemplateOption> templateOptionList = salaryArchivesService.queryChangeSalaryExcelExportOption();
         querySalaryArchivesListBO.setPageType(0);
@@ -259,8 +255,8 @@ public class HrmSalaryArchivesController {
     }
 
     @PostMapping("/exportChangeSalaryRecord")
-    @ApiOperation("导入调薪")
-    @SysLogHandler(behavior = BehaviorEnum.SAVE,object = "导入调薪",detail = "导入调薪")
+    /** 导入调薪 **/
+    @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "导入调薪", detail = "导入调薪")
     public Result<Long> exportChangeSalaryRecord(@RequestParam("file") MultipartFile multipartFile) {
         Long messageId = salaryArchivesService.exportChangeSalaryRecord(multipartFile);
         return Result.ok(messageId);

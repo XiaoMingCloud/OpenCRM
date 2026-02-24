@@ -12,8 +12,10 @@
         <if test="queryEventListBO.startTime != null">
             and (repeat_end_time is null or
             case
-            when repetition_type = 1 then unix_timestamp(repeat_start_time) * 1000  >= (#{queryEventListBO.startTime} - (unix_timestamp(end_time) * 1000 - unix_timestamp(start_time) * 1000)) and
-            unix_timestamp(repeat_end_time) * 1000 &lt;= #{queryEventListBO.endTime} + (unix_timestamp(end_time) * 1000 - unix_timestamp(start_time) * 1000)
+            when repetition_type = 1 then unix_timestamp(repeat_start_time) * 1000 >= (#{queryEventListBO.startTime} -
+            (unix_timestamp(end_time) * 1000 - unix_timestamp(start_time) * 1000)) and
+            unix_timestamp(repeat_end_time) * 1000 &lt;= #{queryEventListBO.endTime} + (unix_timestamp(end_time) * 1000
+            - unix_timestamp(start_time) * 1000)
             else
             unix_timestamp(repeat_end_time)*1000 &gt;= #{queryEventListBO.startTime}
             end
@@ -21,7 +23,7 @@
         </if>
         <if test="queryEventListBO.typeIds != null and queryEventBO.type.size() > 0">
             and a.type_id in
-            <foreach collection="queryEventListBO.typeIds" index="index" item="typeId" separator="," open="(" close=")" >
+            <foreach collection="queryEventListBO.typeIds" index="index" item="typeId" separator="," open="(" close=")">
                 #{typeId}
             </foreach>
         </if>

@@ -8,6 +8,7 @@ public interface IWorkCommonService {
 
     /**
      * 初始化work数据
+     *
      * @return boolean
      */
     boolean initWorkData();

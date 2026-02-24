@@ -57,10 +57,10 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
         List<OaExamineField> list = lambdaQuery().eq(OaExamineField::getExamineCategoryId, id).orderByAsc(OaExamineField::getSorting).list();
         ExamineInfoVo examineInfoVo = examineService.queryExamineById(Long.valueOf(id)).getData();
         Integer oaType = Optional.ofNullable(examineInfoVo.getOaType()).orElse(0);
-        if (ListUtil.toList(1,2,3,4,5,6).contains(oaType)){
+        if (ListUtil.toList(1, 2, 3, 4, 5, 6).contains(oaType)) {
             for (int i = 0; i < list.size(); i++) {
                 OaExamineField field = list.get(i);
-                if (Objects.equals(oaType,2) && "审批内容".equals(field.getName())){
+                if (Objects.equals(oaType, 2) && "审批内容".equals(field.getName())) {
                     field.setName("请假事由");
                 }
                 field.setFormPosition(i + ",0");
@@ -74,7 +74,7 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
     @Override
     public List<List<OaExamineField>> queryFormPositionField(Integer id) {
         List<OaExamineField> list = this.queryField(id);
-        return fieldService.convertFormPositionFieldList(list,OaExamineField::getXAxis,OaExamineField::getYAxis, OaExamineField::getSorting);
+        return fieldService.convertFormPositionFieldList(list, OaExamineField::getXAxis, OaExamineField::getYAxis, OaExamineField::getSorting);
     }
 
     private void recordToFormType(List<OaExamineField> list) {
@@ -85,11 +85,11 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
                 case CHECKBOX:
                     record.setDefaultValue(StrUtil.splitTrim((CharSequence) record.getDefaultValue(), Const.SEPARATOR));
                 case SELECT:
-                    if(Objects.equals(record.getRemark(),FieldEnum.OPTIONS_TYPE.getFormType())) {
+                    if (Objects.equals(record.getRemark(), FieldEnum.OPTIONS_TYPE.getFormType())) {
                         LinkedHashMap<String, Object> optionsData = JSON.parseObject(record.getOptions(), LinkedHashMap.class);
                         record.setOptionsData(optionsData);
                         record.setSetting(new ArrayList<>(optionsData.keySet()));
-                    }else {
+                    } else {
                         record.setSetting(new ArrayList<>(StrUtil.splitTrim(record.getOptions(), Const.SEPARATOR)));
                     }
                     break;
@@ -118,14 +118,14 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
     }
 
     @Override
-    public Boolean updateFieldCategoryId(Long newCategoryId,Long oldCategoryId) {
+    public Boolean updateFieldCategoryId(Long newCategoryId, Long oldCategoryId) {
         if (newCategoryId != null && oldCategoryId != null) {
             List<OaExamineField> oaExamineFields = this.lambdaQuery().eq(OaExamineField::getExamineCategoryId, oldCategoryId).list();
             for (OaExamineField oaExamineField : oaExamineFields) {
                 oaExamineField.setFieldId(null);
                 oaExamineField.setExamineCategoryId(newCategoryId.intValue());
             }
-            saveBatch(oaExamineFields,Const.BATCH_SAVE_SIZE);
+            saveBatch(oaExamineFields, Const.BATCH_SAVE_SIZE);
             return true;
         }
         return false;
@@ -133,15 +133,16 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
 
     /**
      * 根据batchId查询values
+     *
      * @param batchId batchId
      * @return valuesMap
      */
     @Override
-    public Map<Integer,String> queryFieldData(String batchId) {
-        List<OaExamineData> examineData = examineDataService.lambdaQuery().select(OaExamineData::getFieldId,OaExamineData::getValue).eq(OaExamineData::getBatchId, batchId).list();
-        Map<Integer,String> dataMap = new HashMap<>(examineData.size(),1.0f);
+    public Map<Integer, String> queryFieldData(String batchId) {
+        List<OaExamineData> examineData = examineDataService.lambdaQuery().select(OaExamineData::getFieldId, OaExamineData::getValue).eq(OaExamineData::getBatchId, batchId).list();
+        Map<Integer, String> dataMap = new HashMap<>(examineData.size(), 1.0f);
         for (OaExamineData data : examineData) {
-            dataMap.put(data.getFieldId(),data.getValue());
+            dataMap.put(data.getFieldId(), data.getValue());
         }
         return dataMap;
     }
@@ -151,7 +152,7 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
         recordList.forEach(record -> {
             Integer dataType = record.getType();
             if (isDetail == 2) {
-               if (FieldEnum.CHECKBOX.getType().equals(dataType)) {
+                if (FieldEnum.CHECKBOX.getType().equals(dataType)) {
                     if (ObjectUtil.isNotEmpty(record.getValue())) {
                         String[] split = StrUtil.split((String) record.getValue(), ",");
                         record.setValue(split);
@@ -160,7 +161,7 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
             }
             if (ObjectUtil.isNotEmpty(record.getValue())) {
                 FieldEnum fieldEnum = FieldEnum.parse(dataType);
-                record.setValue(fieldService.convertValueByFormType(record.getValue(),fieldEnum));
+                record.setValue(fieldService.convertValueByFormType(record.getValue(), fieldEnum));
             }
 
         });
@@ -178,14 +179,14 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
         }
         Integer categoryId = examineFieldBO.getCategoryId();
         ExamineInfoVo category = examineService.queryExamineById(Long.valueOf(categoryId)).getData();
-        if (category != null && ListUtil.toList(1,2,3,4,5,6).contains(category.getOaType())) {
+        if (category != null && ListUtil.toList(1, 2, 3, 4, 5, 6).contains(category.getOaType())) {
             throw new CrmException(OaCodeEnum.SYSTEM_EXAMINE_CAN_NOT_MODIFY);
         }
         List<Integer> arr = data.stream().filter(oaExamineField -> oaExamineField.getFieldId() != null).map(OaExamineField::getFieldId).collect(Collectors.toList());
         if (arr.size() > 0) {
             getBaseMapper().deleteByChooseId(arr, categoryId);
             getBaseMapper().deleteByFieldValue(arr, categoryId);
-            oaExamineFieldExtendService.lambdaUpdate().in(OaExamineFieldExtend::getParentFieldId,arr).remove();
+            oaExamineFieldExtendService.lambdaUpdate().in(OaExamineFieldExtend::getParentFieldId, arr).remove();
         }
         for (int i = 0; i < data.size(); i++) {
             OaExamineField entity = data.get(i);
@@ -194,8 +195,8 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
             entity.setSorting(i);
             if (ObjectUtil.isEmpty(entity.getDefaultValue())) {
                 entity.setDefaultValue("");
-            }else {
-                boolean isNeedHandle = fieldService.equalsByType(entity.getType(),FieldEnum.AREA,FieldEnum.AREA_POSITION,FieldEnum.CURRENT_POSITION);
+            } else {
+                boolean isNeedHandle = fieldService.equalsByType(entity.getType(), FieldEnum.AREA, FieldEnum.AREA_POSITION, FieldEnum.CURRENT_POSITION);
                 if (isNeedHandle) {
                     entity.setDefaultValue(JSON.toJSONString(entity.getDefaultValue()));
                 }
@@ -204,16 +205,16 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
                 }
             }
             if (entity.getFieldId() != null) {
-                if (FieldEnum.DETAIL_TABLE.getType().equals(entity.getType())){
-                    oaExamineFieldExtendService.saveOrUpdateOaExamineFieldExtend(entity.getFieldExtendList(),entity.getFieldId(),true);
+                if (FieldEnum.DETAIL_TABLE.getType().equals(entity.getType())) {
+                    oaExamineFieldExtendService.saveOrUpdateOaExamineFieldExtend(entity.getFieldExtendList(), entity.getFieldId(), true);
                 }
                 updateById(entity);
-                examineDataService.lambdaUpdate().set(OaExamineData::getName,entity.getName()).eq(OaExamineData::getFieldId,entity.getFieldId()).update();
+                examineDataService.lambdaUpdate().set(OaExamineData::getName, entity.getName()).eq(OaExamineData::getFieldId, entity.getFieldId()).update();
             } else {
                 entity.setFieldName(getFieldName(entity.getExamineCategoryId()));
                 save(entity);
-                if (FieldEnum.DETAIL_TABLE.getType().equals(entity.getType())){
-                    oaExamineFieldExtendService.saveOrUpdateOaExamineFieldExtend(entity.getFieldExtendList(),entity.getFieldId(),false);
+                if (FieldEnum.DETAIL_TABLE.getType().equals(entity.getType())) {
+                    oaExamineFieldExtendService.saveOrUpdateOaExamineFieldExtend(entity.getFieldExtendList(), entity.getFieldId(), false);
                 }
             }
         }
@@ -221,7 +222,7 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
 
 
     @Override
-    public void saveDefaultField(Long categoryId){
+    public void saveDefaultField(Long categoryId) {
         OaExamineField content = new OaExamineField();
         content.setName("审批事由");
         content.setFieldName("content");
@@ -242,14 +243,15 @@ public class OaExamineFieldServiceImpl extends BaseServiceImpl<OaExamineFieldMap
 
     /**
      * 获取fieldName
+     *
      * @param categoryId c
      * @return fieldName
      */
-    private String getFieldName(Integer categoryId){
+    private String getFieldName(Integer categoryId) {
         List<OaExamineField> fields = lambdaQuery().select(OaExamineField::getFieldName).eq(OaExamineField::getExamineCategoryId, categoryId).list();
         List<String> names = fields.stream().map(OaExamineField::getFieldName).collect(Collectors.toList());
-        String name = "field_" + RandomUtil.randomString(RandomUtil.BASE_CHAR,6);
-        if(names.contains(name)){
+        String name = "field_" + RandomUtil.randomString(RandomUtil.BASE_CHAR, 6);
+        if (names.contains(name)) {
             return getFieldName(categoryId);
         }
         return name;

@@ -17,7 +17,8 @@ import java.util.Map;
 
 /**
  * 计税策略
- * @author hmb
+ *
+ * @author liujiaming
  */
 @Component
 public abstract class AbstractTaxRuleStrategy {
@@ -54,14 +55,16 @@ public abstract class AbstractTaxRuleStrategy {
 
     @Autowired
     IHrmSalaryMonthOptionValueService salaryMonthOptionValueService;
+
     /**
      * 核算薪资
+     *
      * @return 薪资项
      */
     abstract List<HrmSalaryMonthOptionValue> computeSalary(HrmSalaryMonthEmpRecord salaryMonthEmpRecord, HrmSalaryTaxRule taxRule,
-                                                            Map<Integer, String> cumulativeTaxOfLastMonthData);
+                                                           Map<Integer, String> cumulativeTaxOfLastMonthData);
 
-    AbstractTaxRuleStrategy baseComputeSalary(HrmSalaryMonthEmpRecord salaryMonthEmpRecord){
+    AbstractTaxRuleStrategy baseComputeSalary(HrmSalaryMonthEmpRecord salaryMonthEmpRecord) {
         //所有工资项
         List<ComputeSalaryDTO> computeSalaryDTOS = salaryMonthOptionValueService.querySalaryOptionValue(salaryMonthEmpRecord.getSEmpRecordId());
         //应发工资金额 code = 210101

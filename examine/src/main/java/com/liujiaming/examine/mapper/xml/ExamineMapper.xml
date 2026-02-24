@@ -4,10 +4,10 @@
 
     <select id="selectPartExaminePage" resultType="com.liujiaming.examine.entity.PO.Examine">
         select t.* from xiaomingcloud_examine t
-            <if test="isPart and label != null and label == 0">
-                left join  xiaomingcloud_oa_examine_sort a
-                on t.examine_id = a.category_id and a.user_id = #{userId}
-            </if>
+        <if test="isPart and label != null and label == 0">
+            left join xiaomingcloud_oa_examine_sort a
+            on t.examine_id = a.category_id and a.user_id = #{userId}
+        </if>
         where
         <choose>
             <when test="label != null and label == 0">
@@ -30,9 +30,9 @@
             </otherwise>
         </choose>
         order by
-            <if test="isPart and label != null and label == 0">
-                a.sort is null,a.sort,
-            </if>
-                t.status
+        <if test="isPart and label != null and label == 0">
+            a.sort is null,a.sort,
+        </if>
+        t.status
     </select>
 </mapper>

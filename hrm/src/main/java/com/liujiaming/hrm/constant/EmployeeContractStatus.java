@@ -3,33 +3,32 @@ package com.liujiaming.hrm.constant;
 /**
  * 合同状态
  */
-public enum  EmployeeContractStatus {
+public enum EmployeeContractStatus {
     /**
      * 合同状态 执行中、已到期、未执行
      */
-    NOT_PERFORMED(0,"未执行"),IN_PROGRESS(1,"执行中"),BE_EXPIRED(2,"已到期");
+    NOT_PERFORMED(0, "未执行"), IN_PROGRESS(1, "执行中"), BE_EXPIRED(2, "已到期");
+
+    private String name;
+    private int value;
 
     EmployeeContractStatus(int value, String name) {
         this.value = value;
         this.name = name;
     }
 
-
-    private String name;
-    private int value;
-
-    public static String  parseName(int type){
-        for(EmployeeContractStatus value : EmployeeContractStatus.values()){
-            if(value.value == type){
+    public static String parseName(int type) {
+        for (EmployeeContractStatus value : EmployeeContractStatus.values()) {
+            if (value.value == type) {
                 return value.name;
             }
         }
         return "";
     }
 
-    public static int  valueOfType(String name){
-        for(EmployeeContractStatus value : EmployeeContractStatus.values()){
-            if(value.name.equals(name)){
+    public static int valueOfType(String name) {
+        for (EmployeeContractStatus value : EmployeeContractStatus.values()) {
+            if (value.name.equals(name)) {
                 return value.value;
             }
         }

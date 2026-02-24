@@ -16,8 +16,9 @@ import java.util.List;
 public interface ICrmContactsUserStarService extends BaseService<CrmContactsUserStar> {
     /**
      * 判断用户是否关注
+     *
      * @param contactsId id
-     * @param userId 用户ID
+     * @param userId     用户ID
      * @return int
      */
     public Integer isStar(Object contactsId, Long userId);

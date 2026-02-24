@@ -11,13 +11,14 @@ import com.liujiaming.hrm.entity.VO.QuerySalarySlipListVO;
  * 工资条 服务类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-03
  */
 public interface IHrmSalarySlipService extends BaseService<HrmSalarySlip> {
 
     /**
      * 查询我的工资条列表
+     *
      * @param querySalarySlipListBO
      * @return
      */

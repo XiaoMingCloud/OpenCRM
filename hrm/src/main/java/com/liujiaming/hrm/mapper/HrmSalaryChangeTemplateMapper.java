@@ -11,7 +11,7 @@ import java.util.List;
  * 调薪模板 Mapper 接口
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-05
  */
 public interface HrmSalaryChangeTemplateMapper extends BaseMapper<HrmSalaryChangeTemplate> {

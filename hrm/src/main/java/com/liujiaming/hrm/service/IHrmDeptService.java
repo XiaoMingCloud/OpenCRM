@@ -20,19 +20,21 @@ import java.util.Set;
  * 部门表 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmDeptService extends BaseService<HrmDept> {
 
     /**
      * 添加活修改部门
+     *
      * @param addDeptBO
      */
     void addOrUpdate(AddDeptBO addDeptBO);
 
     /**
      * 查询部门详情
+     *
      * @param deptId
      * @return
      */
@@ -40,6 +42,7 @@ public interface IHrmDeptService extends BaseService<HrmDept> {
 
     /**
      * 查询部门列表
+     *
      * @param queryDeptListBO
      * @return
      */
@@ -47,6 +50,7 @@ public interface IHrmDeptService extends BaseService<HrmDept> {
 
     /**
      * 查询部门简要字段列表
+     *
      * @param deptIds
      * @return
      */
@@ -54,6 +58,7 @@ public interface IHrmDeptService extends BaseService<HrmDept> {
 
     /**
      * 查询部门简要字段
+     *
      * @param deptId
      * @return
      */
@@ -61,6 +66,7 @@ public interface IHrmDeptService extends BaseService<HrmDept> {
 
     /**
      * 通过部门id查询员工列表
+     *
      * @param employeeByDeptIdBO
      * @return
      */
@@ -68,12 +74,14 @@ public interface IHrmDeptService extends BaseService<HrmDept> {
 
     /**
      * 删除部门
+     *
      * @param deptId
      */
     void deleteDeptById(String deptId);
 
     /**
      * 查询部门下的子部门id
+     *
      * @param deptIds
      * @return
      */
@@ -81,6 +89,7 @@ public interface IHrmDeptService extends BaseService<HrmDept> {
 
     /**
      * 查询部门下的父部门id
+     *
      * @param deptId
      * @return
      */
@@ -88,6 +97,7 @@ public interface IHrmDeptService extends BaseService<HrmDept> {
 
     /**
      * 查询所有部门(员工部门表单使用)
+     *
      * @return
      */
     List<DeptEmployeeVO> queryDeptEmployeeList();

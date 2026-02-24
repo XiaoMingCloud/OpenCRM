@@ -14,5 +14,4 @@ import com.liujiaming.oa.entity.PO.OaEventNotice;
 public interface OaEventNoticeMapper extends BaseMapper<OaEventNotice> {
 
 
-
 }

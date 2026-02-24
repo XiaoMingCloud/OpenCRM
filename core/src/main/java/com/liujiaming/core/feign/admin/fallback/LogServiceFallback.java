@@ -13,7 +13,8 @@ import org.springframework.stereotype.Component;
 @Component
 @Slf4j
 public class LogServiceFallback implements FallbackFactory<LogService> {
-    private static final Logger logger = LoggerFactory.getLogger( LogServiceFallback.class);
+    private static final Logger logger = LoggerFactory.getLogger(LogServiceFallback.class);
+
     @Override
     public LogService create(Throwable cause) {
 

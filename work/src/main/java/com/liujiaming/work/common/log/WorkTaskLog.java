@@ -1,4 +1,5 @@
 package com.liujiaming.work.common.log;
+
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateUtil;
 import com.liujiaming.core.common.log.Content;
@@ -9,7 +10,6 @@ import com.liujiaming.work.entity.PO.WorkTask;
 import com.liujiaming.work.entity.PO.WorkTaskLabel;
 import com.liujiaming.work.service.IWorkTaskLabelService;
 import com.liujiaming.work.service.IWorkTaskService;
-import com.liujiaming.work.entity.BO.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -82,38 +82,38 @@ public class WorkTaskLog {
         return new Content(workTask.getName(), "修改任务优先级为:" + workTaskService.getPriorityDesc(workTaskPriorityBO.getPriority()));
     }
 
-    public Content addWorkChildTask(WorkTask workTask){
+    public Content addWorkChildTask(WorkTask workTask) {
         WorkTask workTask1 = workTaskService.getById(workTask.getPid());
         return new Content(workTask1.getName(), "添加了子任务:" + workTask.getName());
     }
 
-    public Content deleteWorkTaskLabel(WorkTaskLabelBO workTaskLabelBO){
+    public Content deleteWorkTaskLabel(WorkTaskLabelBO workTaskLabelBO) {
         WorkTaskLabel taskLabel = workTaskLabelService.getById(workTaskLabelBO.getLabelId());
         WorkTask workTask = workTaskService.getById(workTaskLabelBO.getTaskId());
         return new Content(workTask.getName(), "删除了标签:" + taskLabel.getName());
     }
 
-    public Content deleteWorkTask(Integer taskId){
+    public Content deleteWorkTask(Integer taskId) {
         WorkTask workTask = workTaskService.getById(taskId);
         return new Content(workTask.getName(), "删除了任务:" + workTask.getName());
     }
 
-    public Content deleteWorkChildTask(Integer taskId){
+    public Content deleteWorkChildTask(Integer taskId) {
         WorkTask workTask = workTaskService.getById(taskId);
         return new Content(workTask.getName(), "删除了子任务:" + workTask.getName());
     }
 
-    public Content archiveByTaskId(Integer taskId){
+    public Content archiveByTaskId(Integer taskId) {
         WorkTask workTask = workTaskService.getById(taskId);
         return new Content(workTask.getName(), "归档了任务:" + workTask.getName());
     }
 
-    public Content deleteTask(Integer taskId){
+    public Content deleteTask(Integer taskId) {
         WorkTask workTask = workTaskService.getById(taskId);
         return new Content(workTask.getName(), "彻底删除任务:" + workTask.getName());
     }
 
-    public Content restore(Integer taskId){
+    public Content restore(Integer taskId) {
         WorkTask workTask = workTaskService.getById(taskId);
         return new Content(workTask.getName(), "从回收站恢复了任务:" + workTask.getName());
     }

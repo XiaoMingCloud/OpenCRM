@@ -19,7 +19,9 @@ import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.csrf.CsrfFilter;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/**  Security配置
+/**
+ * Security配置
+ *
  * @author
  */
 @Configuration
@@ -27,7 +29,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @EnableGlobalMethodSecurity(prePostEnabled = true)
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
-    private static String[] permitUrl = new String[]{"/login","/logout", "/v2/**","/permission","/reLogin"};
+    private static String[] permitUrl = new String[]{"/login", "/logout", "/v2/**", "/permission", "/reLogin"};
 
     @Autowired
     private UserDetailsServiceImpl userDetailsService;

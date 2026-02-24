@@ -24,12 +24,13 @@ public class WorkOrderServiceImpl extends BaseServiceImpl<WorkOrderMapper, WorkO
 
     /**
      * 项目排序
+     *
      * @param workIdList
      */
     @Override
     public void updateWorkOrder(List<Integer> workIdList) {
         Long userId = UserUtil.getUserId();
-        remove(new QueryWrapper<WorkOrder>().eq("user_id",userId));
+        remove(new QueryWrapper<WorkOrder>().eq("user_id", userId));
         for (int i = 0; i < workIdList.size(); i++) {
             WorkOrder workOrder = new WorkOrder();
             workOrder.setWorkId(workIdList.get(i));

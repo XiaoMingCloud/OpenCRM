@@ -8,13 +8,14 @@ import com.liujiaming.hrm.entity.PO.HrmEmployeeContacts;
  * 员工联系人 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmEmployeeContactsService extends BaseService<HrmEmployeeContacts> {
 
     /**
      * 校验字段唯一
+     *
      * @param fieldName
      * @param value
      * @param contactsId

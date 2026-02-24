@@ -16,24 +16,28 @@ import java.util.List;
 public interface ICrmBusinessProductService extends BaseService<CrmBusinessProduct> {
     /**
      * 通过商机ID删除商机产品关联
+     *
      * @param ids ids
      */
     public void deleteByBusinessId(Integer... ids);
 
     /**
      * 保存商机产品关联
+     *
      * @param crmBusinessProductList data
      */
     public void save(List<CrmBusinessProduct> crmBusinessProductList);
 
     /**
      * 通过产品ID删除商机产品关联
+     *
      * @param ids ids
      */
     public void deleteByProductId(Integer... ids);
 
     /**
      * 查询商机下产品
+     *
      * @param businessId 商机ID
      * @return data
      */

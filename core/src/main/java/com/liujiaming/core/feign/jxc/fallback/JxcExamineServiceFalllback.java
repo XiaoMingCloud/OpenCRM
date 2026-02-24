@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 @Slf4j
 @Component
 public class JxcExamineServiceFalllback implements FallbackFactory<JxcExamineService> {
@@ -52,7 +53,7 @@ public class JxcExamineServiceFalllback implements FallbackFactory<JxcExamineSer
             @Override
             public Result<List<ExamineField>> queryExamineField(Integer label) {
                 log.error(cause.getMessage());
-                return Result.ok(new ArrayList<>() );
+                return Result.ok(new ArrayList<>());
             }
         };
     }

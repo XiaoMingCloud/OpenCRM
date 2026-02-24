@@ -20,6 +20,10 @@ import java.util.regex.Matcher;
  */
 public class BaseUtil {
 
+    /**
+     * 默认的上传文件路径
+     */
+    public final static String UPLOAD_PATH = BaseUtil.isWindows() ? "D:\\upload\\" : "/usr/local/upload/";
     private static final Snowflake SNOWFLAKE = IdUtil.getSnowflake(1, 1);
 
     /**
@@ -52,12 +56,12 @@ public class BaseUtil {
 
     /**
      * 获取long类型的id，雪花算法
+     *
      * @return id
      */
-    public static Long getNextId(){
+    public static Long getNextId() {
         return SNOWFLAKE.nextId();
     }
-
 
     /**
      * 获取response对象
@@ -69,23 +73,19 @@ public class BaseUtil {
     }
 
     /**
-     * 默认的上传文件路径
-     */
-    public final static String UPLOAD_PATH = BaseUtil.isWindows() ? "D:\\upload\\" : "/usr/local/upload/";
-
-    /**
      * 获取当前是否是windows系统
+     *
      * @return true代表为真
      */
     public static boolean isWindows() {
         return System.getProperty("os.name").toLowerCase().contains("windows");
     }
 
-    public static String getIp(){
+    public static String getIp() {
         return "100.75.29.25";
     }
 
-    public static boolean isTime(String str){
+    public static boolean isTime(String str) {
         if (Validator.isMactchRegex(Validator.BIRTHDAY, str)) {
             Matcher matcher = Validator.BIRTHDAY.matcher(str);
             if (matcher.find()) {

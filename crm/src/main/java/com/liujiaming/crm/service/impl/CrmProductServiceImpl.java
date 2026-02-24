@@ -35,8 +35,6 @@ import com.liujiaming.crm.entity.VO.CrmInfoNumVO;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.mapper.CrmProductMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -84,7 +82,6 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
     private AdminFileService adminFileService;
 
 
-
     @Autowired
     private ICrmProductDetailImgService productDetailImgService;
 
@@ -99,19 +96,19 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
      */
     @Override
     public List<CrmModelFiledVO> queryField(Integer id) {
-        return queryField(id,false);
+        return queryField(id, false);
     }
 
-    private List<CrmModelFiledVO> queryField(Integer id,boolean appendInformation) {
+    private List<CrmModelFiledVO> queryField(Integer id, boolean appendInformation) {
         CrmModel crmModel = queryById(id);
         crmModel.setLabel(getLabel().getType());
         List<CrmModelFiledVO> crmModelFiledVoS = crmFieldService.queryField(crmModel);
         for (CrmModelFiledVO crmModelFiledVO : crmModelFiledVoS) {
             if ("categoryId".equals(crmModelFiledVO.getFieldName())) {
                 List<Integer> list = crmProductCategoryService.queryId(null, (Integer) crmModelFiledVO.getValue());
-                if (CollUtil.isNotEmpty(list)){
+                if (CollUtil.isNotEmpty(list)) {
                     crmModelFiledVO.setValue(list);
-                }else {
+                } else {
                     crmModelFiledVO.setValue(null);
                 }
             }
@@ -128,7 +125,7 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
         statusList.add(new JSONObject().fluentPut("name", "上架").fluentPut("value", 1));
         statusList.add(new JSONObject().fluentPut("name", "下架").fluentPut("value", 0));
         crmModelFiledVoS.add(new CrmModelFiledVO("status", FieldEnum.SELECT, "是否上下架", 1).setIsNull(1).setSetting(statusList).setValue(crmModel.get("status")).setAuthLevel(authLevel));
-        if(appendInformation){
+        if (appendInformation) {
             List<CrmModelFiledVO> modelFiledVOS = appendInformation(crmModel);
             crmModelFiledVoS.addAll(modelFiledVOS);
         }
@@ -177,7 +174,7 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
      */
     @Override
     public BasePage<Map<String, Object>> queryPageList(CrmSearchBO search) {
-        BasePage<Map<String, Object>> basePage = queryList(search,false);
+        BasePage<Map<String, Object>> basePage = queryList(search, false);
         basePage.getList().forEach(map -> {
             String status = map.get("status").toString();
             map.put("status", Objects.equals("1", status) ? "上架" : "下架");
@@ -190,7 +187,7 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
         if (ids.size() == 0) {
             return new ArrayList<>();
         }
-        List<CrmProduct> list = lambdaQuery().select(CrmProduct::getProductId,CrmProduct::getName).in(CrmProduct::getProductId, ids).list();
+        List<CrmProduct> list = lambdaQuery().select(CrmProduct::getProductId, CrmProduct::getName).in(CrmProduct::getProductId, ids).list();
         return list.stream().map(crmProduct -> {
             SimpleCrmEntity simpleCrmEntity = new SimpleCrmEntity();
             simpleCrmEntity.setId(crmProduct.getProductId());
@@ -273,12 +270,12 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
             crmProduct = getById(crmProduct.getProductId());
         }
         Optional<CrmProductDetailImg> detailImgOpt = productDetailImgService.lambdaQuery().eq(CrmProductDetailImg::getProductId, crmProduct.getProductId()).oneOpt();
-        if (detailImgOpt.isPresent()){
+        if (detailImgOpt.isPresent()) {
             CrmProductDetailImg crmProductDetailImg = detailImgOpt.get();
             crmProductDetailImg.setDetailFileIds((String) crmModel.getEntity().get("detailFileIds"));
             crmProductDetailImg.setMainFileIds((String) crmModel.getEntity().get("mainFileIds"));
             productDetailImgService.updateById(crmProductDetailImg);
-        }else {
+        } else {
             CrmProductDetailImg crmProductDetailImg = new CrmProductDetailImg();
             crmProductDetailImg.setProductId(crmProduct.getProductId());
             crmProductDetailImg.setDetailFileIds((String) crmModel.getEntity().get("detailFileIds"));
@@ -286,7 +283,7 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
             productDetailImgService.save(crmProductDetailImg);
         }
         crmModel.setEntity(BeanUtil.beanToMap(crmProduct));
-        savePage(crmModel, crmProduct.getProductId(),isExcel);
+        savePage(crmModel, crmProduct.getProductId(), isExcel);
     }
 
     @Override
@@ -294,13 +291,13 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
         String createUserName = UserCacheUtil.getUserName((Long) map.get("createUserId"));
         map.put("createUserName", createUserName);
         CrmProductCategory productCategory = crmProductCategoryService.getById((Serializable) map.get("categoryId"));
-        if (productCategory != null){
+        if (productCategory != null) {
             map.put("categoryName", productCategory.getName());
-        }else {
+        } else {
             map.put("categoryName", "");
         }
         String ownerUserName = UserCacheUtil.getUserName((Long) map.get("ownerUserId"));
-        map.put("ownerUserName",ownerUserName);
+        map.put("ownerUserName", ownerUserName);
     }
 
 
@@ -318,7 +315,7 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
         List<String> batchIdList = listObjs(wrapper, Object::toString);
         //删除字段操作记录
         crmActionRecordService.deleteActionRecord(CrmTypeEnum.PRODUCT, ids);
-        if (CollUtil.isNotEmpty(batchIdList)){
+        if (CollUtil.isNotEmpty(batchIdList)) {
             //删除自定义字段
             //TODO 不删除,产品单位是自定义字段,删除后关联的产品没有单位
 //            crmProductDataService.deleteByBatchId(batchIdList);
@@ -345,7 +342,7 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
         wrapper.set(CrmProduct::getOwnerUserId, newOwnerUserId);
         update(wrapper);
         for (Integer id : ids) {
-            actionRecordUtil.addConversionRecord(id,CrmTypeEnum.PRODUCT,newOwnerUserId,getById(id).getName());
+            actionRecordUtil.addConversionRecord(id, CrmTypeEnum.PRODUCT, newOwnerUserId, getById(id).getName());
         }
         //修改es
         String ownerUserName = UserCacheUtil.getUserName(newOwnerUserId);
@@ -367,24 +364,26 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
         int k = 0;
         for (int i = 0; i < crmModelFiledList.size(); i++) {
             CrmModelFiledVO modelFiledVO = crmModelFiledList.get(i);
-            if(modelFiledVO.getFieldName().equals("name")){
-                k=i;continue;
+            if (modelFiledVO.getFieldName().equals("name")) {
+                k = i;
+                continue;
             }
             if ("categoryId".equals(modelFiledVO.getFieldName())) {
                 modelFiledVO.setSetting(crmProductCategoryService.queryListName());
             }
         }
-        crmModelFiledList.add(k+1,new CrmModelFiledVO("ownerUserId",FieldEnum.TEXT,"负责人",1).setIsNull(1));
+        crmModelFiledList.add(k + 1, new CrmModelFiledVO("ownerUserId", FieldEnum.TEXT, "负责人", 1).setIsNull(1));
         ExcelParseUtil.importExcel(new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "产品";
             }
-        }, crmModelFiledList, response,"crm");
+        }, crmModelFiledList, response, "crm");
     }
 
     /**
@@ -395,20 +394,21 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
      */
     @Override
     public void exportExcel(HttpServletResponse response, CrmSearchBO search) {
-        List<Map<String, Object>> dataList = queryList(search,true).getList();
+        List<Map<String, Object>> dataList = queryList(search, true).getList();
         List<CrmFieldSortVO> headList = crmFieldService.queryListHead(getLabel().getType());
         ExcelParseUtil.exportExcel(dataList, new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
                 for (String fieldName : headMap.keySet()) {
-                    record.put(fieldName,ActionRecordUtil.parseValue(record.get(fieldName),headMap.get(fieldName),false));
+                    record.put(fieldName, ActionRecordUtil.parseValue(record.get(fieldName), headMap.get(fieldName), false));
                 }
             }
+
             @Override
             public String getExcelName() {
                 return "产品";
             }
-        },headList,response);
+        }, headList, response);
     }
 
     /**
@@ -423,12 +423,12 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
         wrapper.set(CrmProduct::getStatus, status);
         wrapper.in(CrmProduct::getProductId, productStatus.getIds());
         update(wrapper);
-        updateField("status",status,productStatus.getIds());
+        updateField("status", status, productStatus.getIds());
     }
 
     @Override
     public List<CrmModelFiledVO> information(Integer productId) {
-        return queryField(productId,true);
+        return queryField(productId, true);
     }
 
     /**
@@ -497,7 +497,7 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
      */
     @Override
     public List<SimpleCrmEntity> querySimpleEntity() {
-        List<CrmProduct> list = lambdaQuery().ne(CrmProduct::getStatus,3).list();
+        List<CrmProduct> list = lambdaQuery().ne(CrmProduct::getStatus, 3).list();
         return list.stream().map(crmProduct -> {
             SimpleCrmEntity simpleCrmEntity = new SimpleCrmEntity();
             simpleCrmEntity.setId(crmProduct.getProductId());
@@ -534,10 +534,10 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
     @Override
     public List<CrmModelFiledVO> queryDefaultField() {
         List<CrmModelFiledVO> filedList = crmFieldService.queryField(getLabel().getType());
-        filedList.add(new CrmModelFiledVO("updateTime", FieldEnum.DATETIME,1));
-        filedList.add(new CrmModelFiledVO("createTime", FieldEnum.DATETIME,1));
-        filedList.add(new CrmModelFiledVO("createUserId", FieldEnum.USER,1));
-        filedList.add(new CrmModelFiledVO("status", FieldEnum.TEXT,1));
+        filedList.add(new CrmModelFiledVO("updateTime", FieldEnum.DATETIME, 1));
+        filedList.add(new CrmModelFiledVO("createTime", FieldEnum.DATETIME, 1));
+        filedList.add(new CrmModelFiledVO("createUserId", FieldEnum.USER, 1));
+        filedList.add(new CrmModelFiledVO("status", FieldEnum.TEXT, 1));
         return filedList;
     }
 
@@ -548,20 +548,20 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
         Integer productId = updateInformationBO.getId();
         updateInformationBO.getList().forEach(record -> {
             CrmProduct oldProduct = getById(updateInformationBO.getId());
-            uniqueFieldIsAbnormal(record.getString("name"),record.getInteger("fieldId"),record.getString("value"),batchId);
+            uniqueFieldIsAbnormal(record.getString("name"), record.getInteger("fieldId"), record.getString("value"), batchId);
             Map<String, Object> oldProductMap = BeanUtil.beanToMap(oldProduct);
             if (record.getInteger("fieldType") == 1) {
                 Map<String, Object> crmProductMap = new HashMap<>(oldProductMap);
                 crmProductMap.put(record.getString("fieldName"), record.get("value"));
                 CrmProduct crmProduct = BeanUtil.mapToBean(crmProductMap, CrmProduct.class, true);
                 actionRecordUtil.updateRecord(oldProductMap, crmProductMap, CrmTypeEnum.PRODUCT, crmProduct.getName(), crmProduct.getProductId());
-                update().set(StrUtil.toUnderlineCase(record.getString("fieldName")), record.get("value")).eq("product_id",updateInformationBO.getId()).update();
+                update().set(StrUtil.toUnderlineCase(record.getString("fieldName")), record.get("value")).eq("product_id", updateInformationBO.getId()).update();
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
-                CrmProductData productData = crmProductDataService.lambdaQuery().select(CrmProductData::getValue,CrmProductData::getId).eq(CrmProductData::getFieldId, record.getInteger("fieldId"))
+                CrmProductData productData = crmProductDataService.lambdaQuery().select(CrmProductData::getValue, CrmProductData::getId).eq(CrmProductData::getFieldId, record.getInteger("fieldId"))
                         .eq(CrmProductData::getBatchId, batchId).one();
                 String value = productData != null ? productData.getValue() : null;
-                actionRecordUtil.publicContentRecord(CrmTypeEnum.PRODUCT, BehaviorEnum.UPDATE, productId, oldProduct.getName(), record,value);
-                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"),record.get("value"),record.getString("value"));
+                actionRecordUtil.publicContentRecord(CrmTypeEnum.PRODUCT, BehaviorEnum.UPDATE, productId, oldProduct.getName(), record, value);
+                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"), record.get("value"), record.getString("value"));
                 CrmProductData crmProductData = new CrmProductData();
                 crmProductData.setId(productData != null ? productData.getId() : null);
                 crmProductData.setFieldId(record.getInteger("fieldId"));
@@ -571,8 +571,8 @@ public class CrmProductServiceImpl extends BaseServiceImpl<CrmProductMapper, Crm
                 crmProductData.setBatchId(batchId);
                 crmProductDataService.saveOrUpdate(crmProductData);
             }
-            updateField(record,productId);
+            updateField(record, productId);
         });
-        this.lambdaUpdate().set(CrmProduct::getUpdateTime,new Date()).eq(CrmProduct::getProductId,productId).update();
+        this.lambdaUpdate().set(CrmProduct::getUpdateTime, new Date()).eq(CrmProduct::getProductId, productId).update();
     }
 }

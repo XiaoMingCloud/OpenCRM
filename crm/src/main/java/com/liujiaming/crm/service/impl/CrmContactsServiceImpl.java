@@ -37,9 +37,6 @@ import com.liujiaming.crm.entity.VO.CrmInfoNumVO;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.mapper.CrmContactsMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.entity.BO.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.elasticsearch.core.ElasticsearchRestTemplate;
@@ -239,7 +236,7 @@ public class CrmContactsServiceImpl extends BaseServiceImpl<CrmContactsMapper, C
 
     @Override
     public Dict getSearchTransferMap() {
-        return Dict.create().set("customerId", "customerName").set("customer_id","customerId");
+        return Dict.create().set("customerId", "customerName").set("customer_id", "customerId");
     }
 
     /**
@@ -324,21 +321,23 @@ public class CrmContactsServiceImpl extends BaseServiceImpl<CrmContactsMapper, C
         List<CrmModelFiledVO> crmModelFiledList = queryField(null);
         int k = 0;
         for (int i = 0; i < crmModelFiledList.size(); i++) {
-            if(crmModelFiledList.get(i).getFieldName().equals("name")){
-                k=i;break;
+            if (crmModelFiledList.get(i).getFieldName().equals("name")) {
+                k = i;
+                break;
             }
         }
-        crmModelFiledList.add(k+1,new CrmModelFiledVO("ownerUserId",FieldEnum.TEXT,"负责人",1).setIsNull(1));
+        crmModelFiledList.add(k + 1, new CrmModelFiledVO("ownerUserId", FieldEnum.TEXT, "负责人", 1).setIsNull(1));
         ExcelParseUtil.importExcel(new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "联系人";
             }
-        }, crmModelFiledList, response,"crm");
+        }, crmModelFiledList, response, "crm");
     }
 
     /**

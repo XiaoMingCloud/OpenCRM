@@ -18,6 +18,7 @@ public interface ICrmFieldSortService extends BaseService<CrmFieldSort> {
 
     /**
      * 查询模块字段列表
+     *
      * @param label label
      * @return data
      */
@@ -25,9 +26,10 @@ public interface ICrmFieldSortService extends BaseService<CrmFieldSort> {
 
     /**
      * 查询模块全部字段排序
-     * @param label label
+     *
+     * @param label  label
      * @param userId 用户ID
      * @return data
      */
-    public List<CrmFieldSort> queryAllFieldSortList(Integer label,Long userId);
+    public List<CrmFieldSort> queryAllFieldSortList(Integer label, Long userId);
 }

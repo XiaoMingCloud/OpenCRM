@@ -51,8 +51,8 @@ public class WorkTaskLabelServiceImpl extends BaseServiceImpl<WorkTaskLabelMappe
 
     @Override
     public void deleteLabel(Integer labelId) {
-        Integer count = workTaskService.count(new QueryWrapper<WorkTask>().like("label_id",labelId));
-        if(count>0){
+        Integer count = workTaskService.count(new QueryWrapper<WorkTask>().like("label_id", labelId));
+        if (count > 0) {
             throw new CrmException(WorkCodeEnum.WORK_LABEL_DELETE_ERROR);
         }
         removeById(labelId);
@@ -61,11 +61,11 @@ public class WorkTaskLabelServiceImpl extends BaseServiceImpl<WorkTaskLabelMappe
     @Override
     public List<WorkTaskLabelOrderVO> getLabelList() {
         Long userId = UserUtil.getUserId();
-        List<WorkTaskLabelOrder> orderList = workTaskLabelOrderService.list(new QueryWrapper<WorkTaskLabelOrder>().select("label_id","order_num").eq("user_id",userId));
+        List<WorkTaskLabelOrder> orderList = workTaskLabelOrderService.list(new QueryWrapper<WorkTaskLabelOrder>().select("label_id", "order_num").eq("user_id", userId));
         List<WorkTaskLabelOrderVO> labelList = getBaseMapper().getLabelList();
         labelList.forEach(label -> {
-            orderList.forEach(order->{
-                if (order.getLabelId().equals(label.getLabelId())){
+            orderList.forEach(order -> {
+                if (order.getLabelId().equals(label.getLabelId())) {
                     label.setOrderNum(order.getOrderNum());
                 }
             });
@@ -76,17 +76,18 @@ public class WorkTaskLabelServiceImpl extends BaseServiceImpl<WorkTaskLabelMappe
 
     /**
      * 修改标签排序
+     *
      * @param labelIdList
      */
     @Override
     public void updateOrder(List<Integer> labelIdList) {
         Long userId = UserUtil.getUserId();
-        workTaskLabelOrderService.remove(new QueryWrapper<WorkTaskLabelOrder>().eq("user_id",userId));
+        workTaskLabelOrderService.remove(new QueryWrapper<WorkTaskLabelOrder>().eq("user_id", userId));
         for (int i = 0; i < labelIdList.size(); i++) {
             WorkTaskLabelOrder workTaskLabelOrder = new WorkTaskLabelOrder();
             workTaskLabelOrder.setLabelId(labelIdList.get(i));
             workTaskLabelOrder.setUserId(userId);
-            workTaskLabelOrder.setOrderNum(i+1);
+            workTaskLabelOrder.setOrderNum(i + 1);
             workTaskLabelOrderService.save(workTaskLabelOrder);
         }
     }
@@ -98,10 +99,10 @@ public class WorkTaskLabelServiceImpl extends BaseServiceImpl<WorkTaskLabelMappe
 
     @Override
     public List<WorkTaskByLabelVO> getTaskList(Integer labelId) {
-        List<TaskInfoVO> taskList = getBaseMapper().getTaskList(labelId,UserUtil.getUserId());
+        List<TaskInfoVO> taskList = getBaseMapper().getTaskList(labelId, UserUtil.getUserId());
         workTaskService.taskListTransfer(taskList);
-        Map<Integer,List<TaskInfoVO>> map = taskList.stream().collect(Collectors.groupingBy(TaskInfoVO::getWorkId));
-        List<WorkTaskByLabelVO> workList = getBaseMapper().getWorkList(labelId,UserUtil.getUserId());
+        Map<Integer, List<TaskInfoVO>> map = taskList.stream().collect(Collectors.groupingBy(TaskInfoVO::getWorkId));
+        List<WorkTaskByLabelVO> workList = getBaseMapper().getWorkList(labelId, UserUtil.getUserId());
         workList.forEach(work -> work.setList(map.get(work.getWorkId())));
         return workList;
     }

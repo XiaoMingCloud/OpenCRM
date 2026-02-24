@@ -18,7 +18,7 @@ import java.util.Set;
  */
 public interface CrmCustomerPoolMapper extends BaseMapper<CrmCustomerPool> {
 
-    List<Integer> queryPoolIdByUserId(@Param("userId") Long userId,@Param("deptId") Integer deptId);
+    List<Integer> queryPoolIdByUserId(@Param("userId") Long userId, @Param("deptId") Integer deptId);
 
     Set<Integer> putInPoolByRecord(@Param("data") Map<String, Object> record);
 

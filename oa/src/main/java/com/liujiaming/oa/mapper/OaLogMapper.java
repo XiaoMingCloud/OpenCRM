@@ -73,5 +73,5 @@ public interface OaLogMapper extends BaseMapper<OaLog> {
 
     public List<JSONObject> queryCommentList(@Param("typeId") Integer typeId);
 
-    public OaBusinessNumVO queryOaBusinessNum(Map<String,Object> map);
+    public OaBusinessNumVO queryOaBusinessNum(Map<String, Object> map);
 }

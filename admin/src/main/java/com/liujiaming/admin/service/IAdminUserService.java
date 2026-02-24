@@ -2,7 +2,6 @@ package com.liujiaming.admin.service;
 
 import com.alibaba.fastjson.JSONObject;
 import com.liujiaming.admin.entity.BO.*;
-import com.liujiaming.admin.entity.BO.*;
 import com.liujiaming.admin.entity.PO.AdminUser;
 import com.liujiaming.admin.entity.VO.AdminUserVO;
 import com.liujiaming.admin.entity.VO.HrmSimpleUserVO;
@@ -32,13 +31,15 @@ public interface IAdminUserService extends BaseService<AdminUser> {
 
     /**
      * 通过用户名查询用户
+     *
      * @param username
      * @return
      */
-    public List<Map<String,Object>> findByUsername(String username);
+    public List<Map<String, Object>> findByUsername(String username);
 
     /**
      * 查询企业下所有用户
+     *
      * @param adminUserBO 业务对象
      * @return ids
      */
@@ -46,8 +47,10 @@ public interface IAdminUserService extends BaseService<AdminUser> {
 
 
     public JSONObject countUserByLabel();
+
     /**
      * 查询该用户下级的用户
+     *
      * @param userId 用户ID 0代表全部
      * @return data
      */
@@ -55,6 +58,7 @@ public interface IAdminUserService extends BaseService<AdminUser> {
 
     /**
      * 修改用户
+     *
      * @param adminUserVO data
      */
     public void setUser(AdminUserVO adminUserVO);
@@ -66,12 +70,14 @@ public interface IAdminUserService extends BaseService<AdminUser> {
 
     /**
      * 新增用户
+     *
      * @param adminUserVO data
      */
     public void addUser(AdminUserVO adminUserVO);
 
     /**
      * 修改用户信息
+     *
      * @param adminUser
      */
     public void updateUser(AdminUser adminUser);
@@ -89,30 +95,35 @@ public interface IAdminUserService extends BaseService<AdminUser> {
 
     /**
      * excel导入员工
+     *
      * @param file file
      */
     public JSONObject excelImport(MultipartFile file);
 
     /**
      * 设置状态
+     *
      * @param adminUserStatusBO status
      */
     public void setUserStatus(AdminUserStatusBO adminUserStatusBO);
 
     /**
      * 激活账号
+     *
      * @param adminUserStatusBO status
      */
     public void activateUser(AdminUserStatusBO adminUserStatusBO);
 
     /**
      * 重置密码
+     *
      * @param adminUserStatusBO status
      */
     public void resetPassword(AdminUserStatusBO adminUserStatusBO);
 
     /**
      * 根据用户ID查询角色ID
+     *
      * @param userId userId
      * @return ids
      */
@@ -120,12 +131,14 @@ public interface IAdminUserService extends BaseService<AdminUser> {
 
     /**
      * 通讯录查询
+     *
      * @param userBookBO data
      */
     public BasePage<UserBookVO> queryListName(UserBookBO userBookBO);
 
     /**
      * 切换关注状态
+     *
      * @param userId 用户ID
      * @return data
      */
@@ -140,6 +153,7 @@ public interface IAdminUserService extends BaseService<AdminUser> {
     public List<SimpleUser> queryUserByIds(List<Long> ids);
 
     public List<Long> queryNormalUserByIds(List<Long> ids);
+
     /**
      * 根据部门ids查询用户列表
      *
@@ -161,6 +175,7 @@ public interface IAdminUserService extends BaseService<AdminUser> {
 
     /**
      * 查询当前系统有没有初始化
+     *
      * @return data
      */
     public Integer querySystemStatus();
@@ -173,6 +188,7 @@ public interface IAdminUserService extends BaseService<AdminUser> {
 
     /**
      * 查询所有员工
+     *
      * @return
      */
     public List<UserInfo> queryAllUserInfoList();
@@ -186,6 +202,7 @@ public interface IAdminUserService extends BaseService<AdminUser> {
 
     /**
      * 查询当前登录用户的基本信息
+     *
      * @param request
      * @param response
      * @return

@@ -25,17 +25,19 @@ public interface IAdminFileService extends BaseService<AdminFile> {
 
     /**
      * 上传文件
-     * @param file 文件对象
+     *
+     * @param file    文件对象
      * @param batchId batchId
-     * @param type type
+     * @param type    type
      * @return entity
      */
-    public UploadEntity upload(MultipartFile file,String batchId, String type,String isPublic) throws IOException;
+    public UploadEntity upload(MultipartFile file, String batchId, String type, String isPublic) throws IOException;
 
     public UploadEntity uploadBySingle(MultipartFile file, String batchId, String type, String isPublic) throws IOException;
 
     /**
      * 获取文件列表
+     *
      * @param batchId batchId
      * @return data
      */
@@ -43,6 +45,7 @@ public interface IAdminFileService extends BaseService<AdminFile> {
 
     /**
      * 获取文件列表
+     *
      * @param batchIdList batchIdList
      * @return data
      */
@@ -50,6 +53,7 @@ public interface IAdminFileService extends BaseService<AdminFile> {
 
     /**
      * 通过文件ID查询
+     *
      * @param fileId 文件ID
      * @return data
      */
@@ -57,6 +61,7 @@ public interface IAdminFileService extends BaseService<AdminFile> {
 
     /**
      * 获取单个文件
+     *
      * @param batchId batchId
      * @return data
      */
@@ -64,6 +69,7 @@ public interface IAdminFileService extends BaseService<AdminFile> {
 
     /**
      * 通过文件ID删除
+     *
      * @param fileId 文件ID
      * @return data
      */
@@ -71,6 +77,7 @@ public interface IAdminFileService extends BaseService<AdminFile> {
 
     /**
      * 通过batchId删除
+     *
      * @param batchId batchId
      * @return data
      */
@@ -78,19 +85,22 @@ public interface IAdminFileService extends BaseService<AdminFile> {
 
     /**
      * 下载文件
+     *
      * @param response response
-     * @param fileId fileId
+     * @param fileId   fileId
      */
-    public void down(HttpServletResponse response,Long fileId);
+    public void down(HttpServletResponse response, Long fileId);
 
     /**
      * 修改附件名称
+     *
      * @param renameFileBO
      */
     void renameFileById(RenameFileBO renameFileBO);
 
     /**
      * 查询文件数量
+     *
      * @param batchId batchId
      * @return num
      */

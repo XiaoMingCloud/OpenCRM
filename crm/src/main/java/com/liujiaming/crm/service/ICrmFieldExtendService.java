@@ -18,22 +18,20 @@ public interface ICrmFieldExtendService extends BaseService<CrmFieldExtend> {
 
     /**
      * 查询自定义字段扩展表
-     * */
+     */
     List<CrmFieldExtend> queryCrmFieldExtend(Integer parentFieldId);
 
 
     /**
      * 保存或修改自定义字段扩展表
-     * */
-    boolean saveOrUpdateCrmFieldExtend(List<CrmFieldExtend> crmFieldExtendList, Integer parentFieldId,boolean isUpdate);
+     */
+    boolean saveOrUpdateCrmFieldExtend(List<CrmFieldExtend> crmFieldExtendList, Integer parentFieldId, boolean isUpdate);
 
 
     /**
      * 删除或添加自定义字段扩展表
-     * */
+     */
     boolean deleteCrmFieldExtend(Integer parentFieldId);
-
-
 
 
 }

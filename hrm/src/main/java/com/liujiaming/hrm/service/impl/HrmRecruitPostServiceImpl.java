@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
  * 招聘职位表 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -88,7 +88,7 @@ public class HrmRecruitPostServiceImpl extends BaseServiceImpl<HrmRecruitPostMap
     public Map<Integer, Long> queryPostStatusNum() {
         Collection<Integer> deptIds = employeeUtil.queryDataAuthDeptIdByMenuId(MenuIdConstant.RECRUIT_MENU_ID);
         List<Integer> statusList = getBaseMapper().queryPostStatusList(deptIds);
-        TreeMap<Integer, Long> collect = statusList.stream().collect(Collectors.groupingBy(e->e, TreeMap::new, Collectors.counting()));
+        TreeMap<Integer, Long> collect = statusList.stream().collect(Collectors.groupingBy(e -> e, TreeMap::new, Collectors.counting()));
         for (Integer i : Arrays.asList(0, 1)) {
             if (!collect.containsKey(i)) {
                 collect.put(i, 0L);

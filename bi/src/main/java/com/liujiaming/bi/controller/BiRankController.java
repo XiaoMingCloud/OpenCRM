@@ -6,8 +6,6 @@ import com.liujiaming.core.common.R;
 import com.liujiaming.core.common.Result;
 import com.liujiaming.core.feign.crm.entity.BiParams;
 import com.liujiaming.core.utils.ExcelParseUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,44 +17,56 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 商业智能排行榜接口
+ */
 @RestController
 @RequestMapping("/biRanking")
-@Api(tags = "商业智能排行榜接口")
 @Slf4j
 public class BiRankController {
 
     @Autowired
     private BiRankService biRankService;
 
-    @ApiOperation("城市分布分析")
+    /**
+     * 城市分布分析
+     **/
     @PostMapping("/addressAnalyse")
     public Result<List<JSONObject>> addressAnalyse(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.addressAnalyse(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("客户行业分析")
+    /**
+     * 客户行业分析
+     **/
     @PostMapping("/portrait")
     public Result<List<JSONObject>> portrait(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.portrait(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("客户级别分析")
+    /**
+     * 客户级别分析
+     **/
     @PostMapping("/portraitLevel")
     public Result<List<JSONObject>> portraitLevel(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.portraitLevel(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("客户来源分析")
+    /**
+     * 客户来源分析
+     **/
     @PostMapping("/portraitSource")
     public Result<List<JSONObject>> portraitSource(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.portraitSource(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("产品分类销量分析")
+    /**
+     * 产品分类销量分析
+     **/
     @PostMapping("/contractProductRanKing")
     public Result<List<JSONObject>> contractProductRanKing(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.contractProductRanKing(biParams);
@@ -64,14 +74,18 @@ public class BiRankController {
     }
 
 
-    @ApiOperation("合同金额排行榜")
+    /**
+     * 合同金额排行榜
+     **/
     @PostMapping("/contractRanKing")
     public Result<List<JSONObject>> contractRanKing(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.contractRanKing(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("合同金额排行榜导出")
+    /**
+     * 合同金额排行榜导出
+     **/
     @PostMapping("/contractRanKingExport")
     public void contractRanKingExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.contractRanKing(biParams);
@@ -96,14 +110,18 @@ public class BiRankController {
         }, dataList);
     }
 
-    @ApiOperation("回款金额排行榜")
+    /**
+     * 回款金额排行榜
+     **/
     @PostMapping("/receivablesRanKing")
     public Result<List<JSONObject>> receivablesRanKing(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.receivablesRanKing(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("回款金额排行榜导出")
+    /**
+     * 回款金额排行榜导出
+     **/
     @PostMapping("/receivablesRanKingExport")
     public void receivablesRanKingExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.receivablesRanKing(biParams);
@@ -120,6 +138,7 @@ public class BiRankController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "回款金额排行榜";
@@ -128,14 +147,18 @@ public class BiRankController {
     }
 
 
-    @ApiOperation("签约合同排行榜")
+    /**
+     * 签约合同排行榜
+     **/
     @PostMapping("/contractCountRanKing")
     public Result<List<JSONObject>> contractCountRanKing(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.contractCountRanKing(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("签约合同排行榜导出")
+    /**
+     * 签约合同排行榜导出
+     **/
     @PostMapping("/contractCountRanKingExport")
     public void contractCountRanKingExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.contractCountRanKing(biParams);
@@ -152,6 +175,7 @@ public class BiRankController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "签约合同排行";
@@ -160,14 +184,18 @@ public class BiRankController {
     }
 
 
-    @ApiOperation("产品销量排行榜")
+    /**
+     * 产品销量排行榜
+     **/
     @PostMapping("/productCountRanKing")
     public Result<List<JSONObject>> productCountRanKing(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.productCountRanKing(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("产品销量排行榜导出")
+    /**
+     * 产品销量排行榜导出
+     **/
     @PostMapping("/productCountRanKingExport")
     public void productCountRanKingExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.productCountRanKing(biParams);
@@ -184,6 +212,7 @@ public class BiRankController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "产品销量排行";
@@ -191,14 +220,18 @@ public class BiRankController {
         }, dataList);
     }
 
-    @ApiOperation("新增客户数排行榜")
+    /**
+     * 新增客户数排行榜
+     **/
     @PostMapping("/customerCountRanKing")
     public Result<List<JSONObject>> customerCountRanKing(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.customerCountRanKing(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("新增客户数排行榜导出")
+    /**
+     * 新增客户数排行榜导出
+     **/
     @PostMapping("/customerCountRanKingExport")
     public void customerCountRanKingExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.customerCountRanKing(biParams);
@@ -215,6 +248,7 @@ public class BiRankController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "新增客户数排行";
@@ -223,20 +257,24 @@ public class BiRankController {
     }
 
     @PostMapping("/ranking")
-    @ApiOperation("排行榜")
+    /** 排行榜 **/
     public Result<JSONObject> ranking(@RequestBody BiParams biParams) {
         JSONObject jsonObject = biRankService.ranking(biParams);
         return R.ok(jsonObject);
     }
 
-    @ApiOperation("新增联系人排行榜")
+    /**
+     * 新增联系人排行榜
+     **/
     @PostMapping("/contactsCountRanKing")
     public Result<List<JSONObject>> contactsCountRanKing(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.contactsCountRanKing(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("新增联系人排行榜导出")
+    /**
+     * 新增联系人排行榜导出
+     **/
     @PostMapping("/contactsCountRanKingExport")
     public void contactsCountRanKingExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.contactsCountRanKing(biParams);
@@ -253,6 +291,7 @@ public class BiRankController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "新增联系人排行";
@@ -261,14 +300,18 @@ public class BiRankController {
     }
 
 
-    @ApiOperation("跟进客户数排行榜")
+    /**
+     * 跟进客户数排行榜
+     **/
     @PostMapping("/customerGenjinCountRanKing")
     public Result<List<JSONObject>> customerGenjinCountRanKing(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.customerGenjinCountRanKing(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("跟进客户数排行榜导出")
+    /**
+     * 跟进客户数排行榜导出
+     **/
     @PostMapping("/customerGenjinCountRanKingExport")
     public void customerGenjinCountRanKingExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.customerGenjinCountRanKing(biParams);
@@ -285,6 +328,7 @@ public class BiRankController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "跟进客户数排行";
@@ -293,14 +337,18 @@ public class BiRankController {
     }
 
 
-    @ApiOperation("跟进次数排行榜")
+    /**
+     * 跟进次数排行榜
+     **/
     @PostMapping("/recordCountRanKing")
     public Result<List<JSONObject>> recordCountRanKing(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.recordCountRanKing(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("跟进次数排行榜导出")
+    /**
+     * 跟进次数排行榜导出
+     **/
     @PostMapping("/recordCountRanKingExport")
     public void recordCountRanKingExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.recordCountRanKing(biParams);
@@ -318,6 +366,7 @@ public class BiRankController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "跟进次数排行";
@@ -326,14 +375,18 @@ public class BiRankController {
     }
 
 
-    @ApiOperation("出差次数排行")
+    /**
+     * 出差次数排行
+     **/
     @PostMapping("/travelCountRanKing")
     public Result<List<JSONObject>> travelCountRanKing(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.travelCountRanKing(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("出差次数排行导出")
+    /**
+     * 出差次数排行导出
+     **/
     @PostMapping("/travelCountRanKingExport")
     public void travelCountRanKingExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biRankService.travelCountRanKing(biParams);
@@ -350,6 +403,7 @@ public class BiRankController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "出差次数排行";

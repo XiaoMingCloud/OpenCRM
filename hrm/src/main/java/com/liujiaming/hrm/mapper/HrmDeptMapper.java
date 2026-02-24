@@ -18,17 +18,17 @@ import java.util.List;
  * 部门表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmDeptMapper extends BaseMapper<HrmDept> {
 
-    DeptVO queryById(@Param("deptId") Integer deptId, @Param("employeeIds")Collection<Integer> employeeIds);
+    DeptVO queryById(@Param("deptId") Integer deptId, @Param("employeeIds") Collection<Integer> employeeIds);
 
     List<DeptVO> queryList(@Param("queryDeptListBO") QueryDeptListBO queryDeptListBO);
 
-    BasePage<QueryEmployeeListByDeptIdVO> queryEmployeeByDeptId(BasePage<QueryEmployeeListByDeptIdVO> parse,@Param("data") QueryEmployeeByDeptIdBO employeeByDeptIdBO,
-                                                                @Param("employeeIds")Collection<Integer> employeeIds);
+    BasePage<QueryEmployeeListByDeptIdVO> queryEmployeeByDeptId(BasePage<QueryEmployeeListByDeptIdVO> parse, @Param("data") QueryEmployeeByDeptIdBO employeeByDeptIdBO,
+                                                                @Param("employeeIds") Collection<Integer> employeeIds);
 
     List<DeptEmployeeVO> queryDeptEmployeeList();
 

@@ -25,7 +25,7 @@ public class HrmEmployeeFieldManageServiceImpl extends BaseServiceImpl<HrmEmploy
 
     @Override
     public List<EmployeeFieldManageVO> queryEmployeeManageField(QueryEmployFieldManageBO queryEmployFieldManageBO) {
-        return  getBaseMapper().queryEmployeeManageField(queryEmployFieldManageBO);
+        return getBaseMapper().queryEmployeeManageField(queryEmployFieldManageBO);
     }
 
     @Override
@@ -41,7 +41,7 @@ public class HrmEmployeeFieldManageServiceImpl extends BaseServiceImpl<HrmEmploy
 
     @Override
     public List<HrmEmployeeFieldManage> queryManageField(Integer entryStatus) {
-        List<HrmEmployeeFieldManage> employeeFieldManages  = lambdaQuery().eq(HrmEmployeeFieldManage::getEntryStatus,entryStatus).list();
+        List<HrmEmployeeFieldManage> employeeFieldManages = lambdaQuery().eq(HrmEmployeeFieldManage::getEntryStatus, entryStatus).list();
         return employeeFieldManages;
     }
 }

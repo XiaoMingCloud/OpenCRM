@@ -67,7 +67,7 @@ import java.util.stream.Collectors;
  */
 @Service
 @Slf4j
-public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, CrmInvoice> implements ICrmInvoiceService, CrmPageService{
+public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, CrmInvoice> implements ICrmInvoiceService, CrmPageService {
 
     @Autowired
     private AdminService adminService;
@@ -101,19 +101,20 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
 
     /**
      * 补充审批字段信息
-     * @date 2024/12/18 13:44
+     *
      * @param examineRecordSaveBO
      * @return void
+     * @date 2024/12/18 13:44
      **/
-    private void supplementFieldInfo(Integer typeId ,Integer recordId ,ExamineRecordSaveBO examineRecordSaveBO){
+    private void supplementFieldInfo(Integer typeId, Integer recordId, ExamineRecordSaveBO examineRecordSaveBO) {
         examineRecordSaveBO.setLabel(3);
         examineRecordSaveBO.setTypeId(typeId);
         examineRecordSaveBO.setRecordId(recordId);
-        if(examineRecordSaveBO.getDataMap() != null){
-            examineRecordSaveBO.getDataMap().put("createUserId" ,UserUtil.getUserId());
-        }else {
+        if (examineRecordSaveBO.getDataMap() != null) {
+            examineRecordSaveBO.getDataMap().put("createUserId", UserUtil.getUserId());
+        } else {
             Map<String, Object> entityMap = new HashMap<>(1);
-            entityMap.put("createUserId" ,UserUtil.getUserId());
+            entityMap.put("createUserId", UserUtil.getUserId());
             examineRecordSaveBO.setDataMap(entityMap);
         }
     }
@@ -123,7 +124,7 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
         if (ids.size() == 0) {
             return new ArrayList<>();
         }
-        List<CrmInvoice> list = lambdaQuery().select(CrmInvoice::getInvoiceId,CrmInvoice::getInvoiceApplyNumber).in(CrmInvoice::getInvoiceId, ids).list();
+        List<CrmInvoice> list = lambdaQuery().select(CrmInvoice::getInvoiceId, CrmInvoice::getInvoiceApplyNumber).in(CrmInvoice::getInvoiceId, ids).list();
         return list.stream().map(crmInvoice -> {
             SimpleCrmEntity simpleCrmEntity = new SimpleCrmEntity();
             simpleCrmEntity.setId(crmInvoice.getInvoiceId());
@@ -146,10 +147,10 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
         invoice.setRealInvoiceDate(crmInvoice.getRealInvoiceDate());
         invoice.setLogisticsNumber(crmInvoice.getLogisticsNumber());
         updateById(invoice);
-        Map<String, Object> objectMap = BeanUtil.beanToMap(invoice,false,true);
-        objectMap.put("realInvoiceDate",DateUtil.formatDate(crmInvoice.getRealInvoiceDate()));
-        objectMap.put("updateTime",DateUtil.formatDateTime(invoice.getUpdateTime()));
-        updateField(objectMap,Collections.singletonList(invoice.getInvoiceId()));
+        Map<String, Object> objectMap = BeanUtil.beanToMap(invoice, false, true);
+        objectMap.put("realInvoiceDate", DateUtil.formatDate(crmInvoice.getRealInvoiceDate()));
+        objectMap.put("updateTime", DateUtil.formatDateTime(invoice.getUpdateTime()));
+        updateField(objectMap, Collections.singletonList(invoice.getInvoiceId()));
     }
 
     @Override
@@ -157,7 +158,7 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
     public void deleteByIds(List<Integer> ids) {
         for (Integer id : ids) {
             CrmInvoice crmInvoice = getById(id);
-            if(crmInvoice == null){
+            if (crmInvoice == null) {
                 continue;
             }
             boolean bol = (crmInvoice.getCheckStatus() != 4 && crmInvoice.getCheckStatus() != 5) && (!UserUtil.getUserId().equals(UserUtil.getSuperUser()) && !UserUtil.getUser().getRoles().contains(UserUtil.getSuperRole()));
@@ -221,7 +222,7 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
     @Override
     public void deleteInvoiceInfo(Integer infoId) {
         CrmInvoiceInfo invoiceInfo = crmInvoiceInfoService.getById(infoId);
-        boolean auth = AuthUtil.isRwAuth(invoiceInfo.getCustomerId(), CrmTypeEnum.CUSTOMER,CrmAuthEnum.DELETE);
+        boolean auth = AuthUtil.isRwAuth(invoiceInfo.getCustomerId(), CrmTypeEnum.CUSTOMER, CrmAuthEnum.DELETE);
         if (auth) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
         }
@@ -235,7 +236,7 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
         String ownerUserName = UserCacheUtil.getUserName((Long) map.get("ownerUserId"));
         map.put("ownerUserName", ownerUserName);
         String createUserName = UserCacheUtil.getUserName((Long) map.get("createUserId"));
-        map.put("createUserName",createUserName);
+        map.put("createUserName", createUserName);
         String customerName = ApplicationContextHolder.getBean(ICrmCustomerService.class).getCustomerName((Integer) map.get("customerId"));
         map.put("customerName", customerName);
         CrmContract contract = ApplicationContextHolder.getBean(ICrmContractService.class).getById((Serializable) map.get("contractId"));
@@ -258,12 +259,12 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
     @Override
     public List<CrmModelFiledVO> queryDefaultField() {
         List<CrmModelFiledVO> filedList = crmFieldService.queryField(getLabel().getType());
-        filedList.add(new CrmModelFiledVO("updateTime", FieldEnum.DATETIME,1));
-        filedList.add(new CrmModelFiledVO("createTime", FieldEnum.DATETIME,1));
-        filedList.add(new CrmModelFiledVO("ownerUserId", FieldEnum.USER,1));
-        filedList.add(new CrmModelFiledVO("createUserId", FieldEnum.USER,1));
-        filedList.add(new CrmModelFiledVO("ownerUserName", FieldEnum.TEXT,1));
-        filedList.add(new CrmModelFiledVO("createUserName", FieldEnum.TEXT,1));
+        filedList.add(new CrmModelFiledVO("updateTime", FieldEnum.DATETIME, 1));
+        filedList.add(new CrmModelFiledVO("createTime", FieldEnum.DATETIME, 1));
+        filedList.add(new CrmModelFiledVO("ownerUserId", FieldEnum.USER, 1));
+        filedList.add(new CrmModelFiledVO("createUserId", FieldEnum.USER, 1));
+        filedList.add(new CrmModelFiledVO("ownerUserName", FieldEnum.TEXT, 1));
+        filedList.add(new CrmModelFiledVO("createUserName", FieldEnum.TEXT, 1));
         return filedList;
     }
 
@@ -276,26 +277,26 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
      */
     @Override
     public List<CrmModelFiledVO> queryField(Integer id) {
-        return queryField(id,false);
+        return queryField(id, false);
     }
 
-    private List<CrmModelFiledVO> queryField(Integer id,boolean appendInformation) {
+    private List<CrmModelFiledVO> queryField(Integer id, boolean appendInformation) {
         CrmModel crmModel = queryByIds(id);
         if (id != null) {
             List<JSONObject> customerList = new ArrayList<>();
-            if (crmModel.get("customerId")!=null){
+            if (crmModel.get("customerId") != null) {
                 JSONObject customer = new JSONObject();
                 customerList.add(customer.fluentPut("customerId", crmModel.get("customerId")).fluentPut("customerName", crmModel.get("customerName")));
             }
             crmModel.put("customerId", customerList);
-            if (crmModel.get("contractId") != null){
+            if (crmModel.get("contractId") != null) {
                 crmModel.put("contractId", Collections.singletonList(new JSONObject().fluentPut("contractId", crmModel.get("contractId")).fluentPut("contractNum", crmModel.get("contractNum")).fluentPut("contractMoney", crmModel.get("contractMoney"))));
-            }else {
+            } else {
                 crmModel.put("contractId", new ArrayList<>());
             }
         }
         List<CrmModelFiledVO> vos = crmFieldService.queryField(crmModel);
-        if(appendInformation){
+        if (appendInformation) {
             List<CrmModelFiledVO> modelFiledVOS = appendInformation(crmModel);
             vos.addAll(modelFiledVOS);
         }
@@ -307,14 +308,14 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
         CrmModel crmModel = queryByIds(id);
         if (id != null) {
             List<JSONObject> customerList = new ArrayList<>();
-            if (crmModel.get("customerId")!=null){
+            if (crmModel.get("customerId") != null) {
                 JSONObject customer = new JSONObject();
                 customerList.add(customer.fluentPut("customerId", crmModel.get("customerId")).fluentPut("customerName", crmModel.get("customerName")));
             }
             crmModel.put("customerId", customerList);
-            if (crmModel.get("contractId") != null){
+            if (crmModel.get("contractId") != null) {
                 crmModel.put("contractId", Collections.singletonList(new JSONObject().fluentPut("contractId", crmModel.get("contractId")).fluentPut("contractNum", crmModel.get("contractNum")).fluentPut("contractMoney", crmModel.get("contractMoney"))));
-            }else {
+            } else {
                 crmModel.put("contractId", new ArrayList<>());
             }
         }
@@ -323,7 +324,7 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
 
     @Override
     public List<CrmModelFiledVO> information(Integer contractId) {
-        return queryField(contractId,true);
+        return queryField(contractId, true);
     }
 
 
@@ -344,24 +345,24 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
             if (oldInvoice.getCheckStatus() == 1) {
                 throw new CrmException(CrmCodeEnum.CRM_INVOICE_EXAMINE_PASS_ERROR);
             }
-            if (!Arrays.asList(2,4,5,10).contains(oldInvoice.getCheckStatus())) {
+            if (!Arrays.asList(2, 4, 5, 10).contains(oldInvoice.getCheckStatus())) {
                 throw new CrmException(CrmCodeEnum.CRM_CONTRACT_EDIT_ERROR);
             }
             ExamineRecordSaveBO examineRecordSaveBO = crmModel.getExamineFlowData();
-            this.supplementFieldInfo(oldInvoice.getInvoiceId(),oldInvoice.getExamineRecordId(),examineRecordSaveBO);
+            this.supplementFieldInfo(oldInvoice.getInvoiceId(), oldInvoice.getExamineRecordId(), examineRecordSaveBO);
             examineRecordSaveBO.setTitle(crmInvoice.getInvoiceApplyNumber());
             ExamineRecordReturnVO crmExamineData = examineService.addExamineRecord(examineRecordSaveBO).getData();
             crmInvoice.setExamineRecordId(crmExamineData.getRecordId());
             crmInvoice.setCheckStatus(crmExamineData.getExamineStatus());
             Map<String, Object> oldInvoiceMap = BeanUtil.beanToMap(oldInvoice);
             Map<String, Object> newInvoiceMap = BeanUtil.beanToMap(crmInvoice);
-            if(oldInvoiceMap.containsKey("invoiceType")){
-                oldInvoiceMap.put("invoiceType",parseInvoiceType(TypeUtils.castToInt(oldInvoiceMap.get("invoiceType"))));
+            if (oldInvoiceMap.containsKey("invoiceType")) {
+                oldInvoiceMap.put("invoiceType", parseInvoiceType(TypeUtils.castToInt(oldInvoiceMap.get("invoiceType"))));
             }
-            if(newInvoiceMap.containsKey("invoiceType")){
-                newInvoiceMap.put("invoiceType",parseInvoiceType(TypeUtils.castToInt(newInvoiceMap.get("invoiceType"))));
+            if (newInvoiceMap.containsKey("invoiceType")) {
+                newInvoiceMap.put("invoiceType", parseInvoiceType(TypeUtils.castToInt(newInvoiceMap.get("invoiceType"))));
             }
-            ApplicationContextHolder.getBean(ICrmBackLogDealService.class).deleteByTypes(null, CrmTypeEnum.INVOICE,crmInvoice.getInvoiceId(), CrmBackLogModelEnum.CHECK_INVOICE);
+            ApplicationContextHolder.getBean(ICrmBackLogDealService.class).deleteByTypes(null, CrmTypeEnum.INVOICE, crmInvoice.getInvoiceId(), CrmBackLogModelEnum.CHECK_INVOICE);
             actionRecordUtil.updateRecord(oldInvoiceMap, newInvoiceMap, CrmTypeEnum.INVOICE, crmInvoice.getInvoiceApplyNumber(), crmInvoice.getInvoiceId());
             crmInvoice.setUpdateTime(new Date());
             updateById(crmInvoice);
@@ -378,7 +379,7 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
             ExamineRecordSaveBO examineRecordSaveBO = crmModel.getExamineFlowData();
             crmInvoice.setCreateUserId(UserUtil.getUserId()).setCreateTime(new Date()).setUpdateTime(new Date()).setBatchId(batchId);
             save(crmInvoice);
-            this.supplementFieldInfo(crmInvoice.getInvoiceId(),null,examineRecordSaveBO);
+            this.supplementFieldInfo(crmInvoice.getInvoiceId(), null, examineRecordSaveBO);
             examineRecordSaveBO.setTitle(crmInvoice.getInvoiceApplyNumber());
             ExamineRecordReturnVO crmExamineData = examineService.addExamineRecord(examineRecordSaveBO).getData();
             crmInvoice.setExamineRecordId(crmExamineData.getRecordId());
@@ -387,8 +388,8 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
             actionRecordUtil.addRecord(crmInvoice.getInvoiceId(), CrmTypeEnum.INVOICE, crmInvoice.getInvoiceApplyNumber());
         }
         crmModel.setEntity(BeanUtil.beanToMap(crmInvoice));
-        crmModel.getEntity().put("realInvoiceDate",DateUtil.formatDate((Date) crmModel.getEntity().get("realInvoiceDate")));
-        savePage(crmModel, crmInvoice.getInvoiceId(),isExcel);
+        crmModel.getEntity().put("realInvoiceDate", DateUtil.formatDate((Date) crmModel.getEntity().get("realInvoiceDate")));
+        savePage(crmModel, crmInvoice.getInvoiceId(), isExcel);
     }
 
 
@@ -426,15 +427,15 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
      */
     @Override
     public void exportExcel(HttpServletResponse response, CrmSearchBO search) {
-        List<Map<String, Object>> dataList = queryList(search,true).getList();
+        List<Map<String, Object>> dataList = queryList(search, true).getList();
         List<CrmFieldSortVO> headList = crmFieldService.queryListHead(getLabel().getType());
         ExcelParseUtil.exportExcel(dataList, new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
                 for (String fieldName : headMap.keySet()) {
-                    record.put(fieldName,ActionRecordUtil.parseValue(record.get(fieldName),headMap.get(fieldName),false));
+                    record.put(fieldName, ActionRecordUtil.parseValue(record.get(fieldName), headMap.get(fieldName), false));
                 }
-                if(ObjectUtil.isEmpty(record.get("checkStatus"))){
+                if (ObjectUtil.isEmpty(record.get("checkStatus"))) {
                     return;
                 }
                 String checkStatus;
@@ -466,23 +467,24 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
                 }
                 record.put("checkStatus", checkStatus);
                 Integer invoiceType = TypeUtils.castToInt(record.get("invoiceType"));
-                if(invoiceType != null){
+                if (invoiceType != null) {
                     record.put("invoiceType", parseInvoiceType(invoiceType));
                 }
                 Integer invoiceStatus = TypeUtils.castToInt(record.get("invoiceStatus"));
-                if(invoiceStatus != null){
-                    record.put("invoiceStatus",Objects.equals(1,invoiceStatus) ? "已开票" : "未开票");
+                if (invoiceStatus != null) {
+                    record.put("invoiceStatus", Objects.equals(1, invoiceStatus) ? "已开票" : "未开票");
                 }
             }
+
             @Override
             public String getExcelName() {
                 return "发票";
             }
-        },headList,response);
+        }, headList, response);
     }
 
-    private String parseInvoiceType(Integer invoiceType){
-        switch (invoiceType){
+    private String parseInvoiceType(Integer invoiceType) {
+        switch (invoiceType) {
             case 1:
                 return "增值税专用发票";
             case 2:
@@ -505,12 +507,12 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
      */
     @Override
     public String[] appendSearch() {
-        return new String[]{"invoiceNumber","contractNum","customerName"};
+        return new String[]{"invoiceNumber", "contractNum", "customerName"};
     }
 
     @Override
     public Dict getSearchTransferMap() {
-        return Dict.create().set("customerId", "customerName").set("contractId","contractNum").set("customer_id","customerId");
+        return Dict.create().set("customerId", "customerName").set("contractId", "contractNum").set("customer_id", "customerId");
     }
 
     @Override
@@ -524,31 +526,31 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
         if (invoice.getCheckStatus() == 1) {
             throw new CrmException(CrmCodeEnum.CRM_CONTRACT_EDIT_ERROR);
         }
-        if (!Arrays.asList(2,4,5,10).contains(invoice.getCheckStatus())) {
+        if (!Arrays.asList(2, 4, 5, 10).contains(invoice.getCheckStatus())) {
             throw new CrmException(CrmCodeEnum.CRM_CONTRACT_EDIT_ERROR);
         }
         updateInformationBO.getList().forEach(record -> {
             CrmInvoice crmInvoice = getById(updateInformationBO.getId());
-            uniqueFieldIsAbnormal(record.getString("name"),record.getInteger("fieldId"),record.getString("value"),batchId);
+            uniqueFieldIsAbnormal(record.getString("name"), record.getInteger("fieldId"), record.getString("value"), batchId);
             Map<String, Object> oldInvoiceMap = BeanUtil.beanToMap(crmInvoice);
-            if (record.getInteger("fieldType") == 1){
-                Map<String,Object> crmInvoiceMap = new HashMap<>(oldInvoiceMap);
-                crmInvoiceMap.put(record.getString("fieldName"),record.get("value"));
+            if (record.getInteger("fieldType") == 1) {
+                Map<String, Object> crmInvoiceMap = new HashMap<>(oldInvoiceMap);
+                crmInvoiceMap.put(record.getString("fieldName"), record.get("value"));
                 CrmInvoice crmInvoices = BeanUtil.mapToBean(crmInvoiceMap, CrmInvoice.class, true);
-                if(oldInvoiceMap.containsKey("invoiceType")){
-                    oldInvoiceMap.put("invoiceType",parseInvoiceType(TypeUtils.castToInt(oldInvoiceMap.get("invoiceType"))));
+                if (oldInvoiceMap.containsKey("invoiceType")) {
+                    oldInvoiceMap.put("invoiceType", parseInvoiceType(TypeUtils.castToInt(oldInvoiceMap.get("invoiceType"))));
                 }
-                if(crmInvoiceMap.containsKey("invoiceType")){
-                    crmInvoiceMap.put("invoiceType",parseInvoiceType(TypeUtils.castToInt(crmInvoiceMap.get("invoiceType"))));
+                if (crmInvoiceMap.containsKey("invoiceType")) {
+                    crmInvoiceMap.put("invoiceType", parseInvoiceType(TypeUtils.castToInt(crmInvoiceMap.get("invoiceType"))));
                 }
-                actionRecordUtil.updateRecord(oldInvoiceMap, crmInvoiceMap, CrmTypeEnum.INVOICE,crmInvoices.getInvoiceApplyNumber(),crmInvoices.getInvoiceId());
-                update().set(StrUtil.toUnderlineCase(record.getString("fieldName")), record.get("value")).eq("invoice_id",updateInformationBO.getId()).update();
-            }else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2){
-                CrmInvoiceData invoiceData = crmInvoiceDataService.lambdaQuery().select(CrmInvoiceData::getValue,CrmInvoiceData::getId).eq(CrmInvoiceData::getFieldId, record.getInteger("fieldId"))
+                actionRecordUtil.updateRecord(oldInvoiceMap, crmInvoiceMap, CrmTypeEnum.INVOICE, crmInvoices.getInvoiceApplyNumber(), crmInvoices.getInvoiceId());
+                update().set(StrUtil.toUnderlineCase(record.getString("fieldName")), record.get("value")).eq("invoice_id", updateInformationBO.getId()).update();
+            } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
+                CrmInvoiceData invoiceData = crmInvoiceDataService.lambdaQuery().select(CrmInvoiceData::getValue, CrmInvoiceData::getId).eq(CrmInvoiceData::getFieldId, record.getInteger("fieldId"))
                         .eq(CrmInvoiceData::getBatchId, batchId).one();
                 String value = invoiceData != null ? invoiceData.getValue() : null;
-                actionRecordUtil.publicContentRecord(CrmTypeEnum.INVOICE, BehaviorEnum.UPDATE,invoiceId,crmInvoice.getInvoiceApplyNumber(),record,value);
-                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"),record.get("value"),record.getString("value"));
+                actionRecordUtil.publicContentRecord(CrmTypeEnum.INVOICE, BehaviorEnum.UPDATE, invoiceId, crmInvoice.getInvoiceApplyNumber(), record, value);
+                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"), record.get("value"), record.getString("value"));
 
                 CrmInvoiceData crmInvoiceData = new CrmInvoiceData();
                 crmInvoiceData.setId(invoiceData != null ? invoiceData.getId() : null);
@@ -560,8 +562,8 @@ public class CrmInvoiceServiceImpl extends BaseServiceImpl<CrmInvoiceMapper, Crm
                 crmInvoiceDataService.saveOrUpdate(crmInvoiceData);
 
             }
-            updateField(record,invoiceId);
+            updateField(record, invoiceId);
         });
-        this.lambdaUpdate().set(CrmInvoice::getUpdateTime,new Date()).eq(CrmInvoice::getInvoiceId,invoiceId).update();
+        this.lambdaUpdate().set(CrmInvoice::getUpdateTime, new Date()).eq(CrmInvoice::getInvoiceId, invoiceId).update();
     }
 }

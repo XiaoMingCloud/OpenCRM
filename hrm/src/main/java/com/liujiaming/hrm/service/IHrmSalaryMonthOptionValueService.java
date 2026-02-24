@@ -18,6 +18,7 @@ public interface IHrmSalaryMonthOptionValueService extends BaseService<HrmSalary
 
     /**
      * 查询计算的薪资项
+     *
      * @param sEmpRecordId
      */
     List<ComputeSalaryDTO> querySalaryOptionValue(Integer sEmpRecordId);

@@ -14,6 +14,7 @@ public interface CrmInstrumentService {
 
     /**
      * 销售简报
+     *
      * @param biParams params
      * @return data
      */
@@ -21,6 +22,7 @@ public interface CrmInstrumentService {
 
     /**
      * 销售简报的详情
+     *
      * @param biParams 参数
      * @return data
      */
@@ -28,6 +30,7 @@ public interface CrmInstrumentService {
 
     /**
      * 遗忘客户统计
+     *
      * @param biParams params
      * @return data
      */
@@ -35,6 +38,7 @@ public interface CrmInstrumentService {
 
     /**
      * 销售漏斗
+     *
      * @param biParams params
      * @return data
      */
@@ -45,6 +49,7 @@ public interface CrmInstrumentService {
 
     /**
      * 销售趋势
+     *
      * @param biParams params
      * @return data
      */
@@ -52,6 +57,7 @@ public interface CrmInstrumentService {
 
     /**
      * 数据汇总
+     *
      * @param biParams params
      * @return data
      */
@@ -64,7 +70,7 @@ public interface CrmInstrumentService {
 
     BasePage<CrmActivity> queryRecordList(BiParams biParams);
 
-    public List<Map<String,Object>> exportRecordList(BiParams biParams);
+    public List<Map<String, Object>> exportRecordList(BiParams biParams);
 
     List<JSONObject> queryRecordCount(BiParams biParams);
 
@@ -72,5 +78,5 @@ public interface CrmInstrumentService {
 
     BasePage<Map<String, Object>> unContactCustomerPageList(BiParams biParams);
 
-    JSONObject importRecordList(MultipartFile file,Integer crmType);
+    JSONObject importRecordList(MultipartFile file, Integer crmType);
 }

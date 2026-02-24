@@ -36,6 +36,7 @@ public class HrmNotesServiceImpl extends BaseServiceImpl<HrmNotesMapper, HrmNote
 
     /**
      * 根据ID删除备忘录（需要校验用户）
+     *
      * @param notesId
      * @return
      */
@@ -44,11 +45,11 @@ public class HrmNotesServiceImpl extends BaseServiceImpl<HrmNotesMapper, HrmNote
         UserInfo user = UserUtil.getUser();
         Long userId = user.getUserId();
         LambdaQueryWrapper<HrmNotes> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(HrmNotes::getNotesId,notesId).eq(HrmNotes::getEmployeeId,userId);
+        queryWrapper.eq(HrmNotes::getNotesId, notesId).eq(HrmNotes::getEmployeeId, userId);
         // 调用 remove 方法删除满足条件的记录
         boolean remove = remove(queryWrapper);
-        if (!remove){
-           throw  new CrmException(SystemCodeEnum.No_Permission_To_Operate_This_Data);
+        if (!remove) {
+            throw new CrmException(SystemCodeEnum.No_Permission_To_Operate_This_Data);
         }
         return true;
     }
@@ -61,11 +62,11 @@ public class HrmNotesServiceImpl extends BaseServiceImpl<HrmNotesMapper, HrmNote
 
     @Override
     public List<HrmNotes> queryNoteListByTime(Date time, Collection<Integer> employeeIds) {
-        return notesMapper.queryNoteListByTime(time,employeeIds);
+        return notesMapper.queryNoteListByTime(time, employeeIds);
     }
 
     @Override
     public Set<String> queryNoteStatusList(QueryNotesStatusBO queryNotesStatusBO, Collection<Integer> employeeIds) {
-        return notesMapper.queryNoteStatusList(queryNotesStatusBO,employeeIds);
+        return notesMapper.queryNoteStatusList(queryNotesStatusBO, employeeIds);
     }
 }

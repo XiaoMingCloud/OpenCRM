@@ -39,14 +39,11 @@ import com.liujiaming.hrm.constant.IsEnum;
 import com.liujiaming.hrm.constant.LabelGroupEnum;
 import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.EmployeeArchivesFieldVO;
 import com.liujiaming.hrm.entity.VO.EmployeeHeadFieldVO;
 import com.liujiaming.hrm.entity.VO.FiledListVO;
 import com.liujiaming.hrm.entity.VO.HrmModelFiledVO;
 import com.liujiaming.hrm.mapper.HrmEmployeeFieldMapper;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -63,19 +60,20 @@ import static java.util.stream.Collectors.toList;
  * 自定义字段表 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
 public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFieldMapper, HrmEmployeeField> implements IHrmEmployeeFieldService {
 
+    private static final FieldEnum[] DEFAULT_FIELD_ENUMS = {FieldEnum.AREA, FieldEnum.AREA_POSITION, FieldEnum.CURRENT_POSITION, FieldEnum.DETAIL_TABLE};
     private static Map<Integer, List<String>> fieldColumnNameProperties = new HashMap<>();
 
     static {
         fieldColumnNameProperties.put(LabelGroupEnum.PERSONAL.getValue(), Arrays.asList("employee_id", "employee_name", "mobile", "country", "nation", "id_type", "id_number", "sex", "email", "native_place", "date_of_birth", "birthday_type", "birthday", "age", "address", "highest_education", "entry_time", "probation", "become_time", "job_number", "dept_id", "parent_id", "post", "post_level", "work_address", "work_detail_address", "work_city", "employment_forms", "status", "company_age_start_time", "company_age", "is_del", "create_user_id", "create_time", "update_time", "company_id"));
         fieldColumnNameProperties.put(LabelGroupEnum.CONTACT_PERSON.getValue(), Arrays.asList("contacts_id", "employee_id", "contacts_name", "relation", "contacts_phone", "contacts_work_unit", "contacts_post", "contacts_address", "create_time", "sort", "company_id"));
     }
-    private static final FieldEnum[] DEFAULT_FIELD_ENUMS = {FieldEnum.AREA,FieldEnum.AREA_POSITION,FieldEnum.CURRENT_POSITION,FieldEnum.DETAIL_TABLE};
+
     @Autowired
     private HrmEmployeeFieldMapper employeeFieldMapper;
 
@@ -108,10 +106,11 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
 
     @Autowired
     private IHrmFieldExtendService hrmFieldExtendService;
+
     @Override
     public List<HrmEmployeeField> queryInformationFieldByLabelGroup(LabelGroupEnum labelGroup) {
 
-        List<HrmEmployeeField> fieldList= lambdaQuery().eq(HrmEmployeeField::getIsHidden, 0)
+        List<HrmEmployeeField> fieldList = lambdaQuery().eq(HrmEmployeeField::getIsHidden, 0)
                 .eq(HrmEmployeeField::getLabelGroup, labelGroup.getValue())
                 .orderByAsc(HrmEmployeeField::getSorting).list();
         fieldList.forEach(field -> {
@@ -160,13 +159,13 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
     @Override
     public List<List<HrmEmployeeField>> queryFieldByLabel(Integer label) {
         List<HrmEmployeeField> fieldList = lambdaQuery()
-                .notIn(label.equals(LabelGroupEnum.PERSONAL.getValue()),HrmEmployeeField::getFieldName,"age")
+                .notIn(label.equals(LabelGroupEnum.PERSONAL.getValue()), HrmEmployeeField::getFieldName, "age")
                 .orderByAsc(HrmEmployeeField::getSorting)
                 .eq(HrmEmployeeField::getLabelGroup, label).list();
         fieldList.forEach(field -> {
             recordToFormType2(field, FieldEnum.parse(field.getType()));
         });
-        return fieldService.convertFormPositionFieldList(fieldList,HrmEmployeeField::getXAxis,HrmEmployeeField::getYAxis, HrmEmployeeField::getSorting);
+        return fieldService.convertFormPositionFieldList(fieldList, HrmEmployeeField::getXAxis, HrmEmployeeField::getYAxis, HrmEmployeeField::getSorting);
     }
 
     @Override
@@ -187,21 +186,21 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
         for (int i = 0; i < employeeSaveFieldVOData.size(); i++) {
             HrmEmployeeField hrmEmployeeField = BeanUtil.copyProperties(employeeSaveFieldVOData.get(i), HrmEmployeeField.class);
             //判断数字格式限制的小数位数是否正确
-            if(fieldService.equalsByType(hrmEmployeeField.getType(),FieldEnum.NUMBER,FieldEnum.FLOATNUMBER,FieldEnum.PERCENT)){
-                if (!fieldService.verifyStrForNumRestrict(hrmEmployeeField.getMaxNumRestrict(),hrmEmployeeField.getMinNumRestrict())){
+            if (fieldService.equalsByType(hrmEmployeeField.getType(), FieldEnum.NUMBER, FieldEnum.FLOATNUMBER, FieldEnum.PERCENT)) {
+                if (!fieldService.verifyStrForNumRestrict(hrmEmployeeField.getMaxNumRestrict(), hrmEmployeeField.getMinNumRestrict())) {
                     throw new CrmException(HrmCodeEnum.THE_FIELD_NUM_RESTRICT_ERROR);
                 }
             }
             //判断明细表格的数据是否正确
-            if (FieldEnum.DETAIL_TABLE.getType().equals(hrmEmployeeField.getType())){
-                if (CollUtil.isEmpty(hrmEmployeeField.getFieldExtendList())){
+            if (FieldEnum.DETAIL_TABLE.getType().equals(hrmEmployeeField.getType())) {
+                if (CollUtil.isEmpty(hrmEmployeeField.getFieldExtendList())) {
                     throw new CrmException(HrmCodeEnum.THE_FIELD_DETAIL_TABLE_FORMAT_ERROR);
                 }
             }
-            if (ObjectUtil.isEmpty(hrmEmployeeField.getDefaultValue())){
+            if (ObjectUtil.isEmpty(hrmEmployeeField.getDefaultValue())) {
                 hrmEmployeeField.setDefaultValue("");
-            }else {
-                boolean isNeedHandle = fieldService.equalsByType(hrmEmployeeField.getType(),FieldEnum.AREA,FieldEnum.AREA_POSITION,FieldEnum.CURRENT_POSITION);
+            } else {
+                boolean isNeedHandle = fieldService.equalsByType(hrmEmployeeField.getType(), FieldEnum.AREA, FieldEnum.AREA_POSITION, FieldEnum.CURRENT_POSITION);
                 if (isNeedHandle) {
                     hrmEmployeeField.setDefaultValue(JSON.toJSONString(hrmEmployeeField.getDefaultValue()));
                 }
@@ -209,27 +208,27 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
                     hrmEmployeeField.setDefaultValue(StrUtil.join(Const.SEPARATOR, hrmEmployeeField.getDefaultValue()));
                 }
             }
-            if (null==hrmEmployeeField.getFieldId()){
-                if(Arrays.asList(11,12).contains(labelGroup)){
+            if (null == hrmEmployeeField.getFieldId()) {
+                if (Arrays.asList(11, 12).contains(labelGroup)) {
                     hrmEmployeeField.setLabel(2);
-                } else if (Arrays.asList(1,2,3,4,5,6,7).contains(labelGroup)){
+                } else if (Arrays.asList(1, 2, 3, 4, 5, 6, 7).contains(labelGroup)) {
                     hrmEmployeeField.setLabel(1);
-                }else if (Objects.equals(21,labelGroup)){
+                } else if (Objects.equals(21, labelGroup)) {
                     hrmEmployeeField.setLabel(3);
-                } else if (Arrays.asList(31,32).contains(labelGroup)) {
+                } else if (Arrays.asList(31, 32).contains(labelGroup)) {
                     hrmEmployeeField.setLabel(4);
                 }
                 List<String> existNameList = lambdaQuery().eq(HrmEmployeeField::getLabel, hrmEmployeeField.getLabel()).list().stream().map(HrmEmployeeField::getFieldName).collect(toList());
-                String name = getNextFieldName(hrmEmployeeField.getLabel(),hrmEmployeeField.getType(),existNameList, Const.AUTH_DATA_RECURSION_NUM);
+                String name = getNextFieldName(hrmEmployeeField.getLabel(), hrmEmployeeField.getType(), existNameList, Const.AUTH_DATA_RECURSION_NUM);
                 hrmEmployeeField.setFieldName(name);
                 hrmEmployeeField.setFieldId(null);
                 hrmEmployeeField.setIsFixed(0);
                 hrmEmployeeField.setIsHeadField(0);
                 hrmEmployeeField.setIsImportField(0);
-            }else{
+            } else {
                 fieldIds.add(hrmEmployeeField.getFieldId());
             }
-            hrmEmployeeField.setSorting(i+1);
+            hrmEmployeeField.setSorting(i + 1);
             hrmEmployeeFieldList.add(hrmEmployeeField);
         }
         Map<String, List<HrmEmployeeField>> collect = hrmEmployeeFieldList.stream().collect(groupingBy(HrmEmployeeField::getName));
@@ -247,7 +246,7 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
             fieldColumnNameList = fieldColumnNameProperties.get(LabelGroupEnum.CONTACT_PERSON.getValue());
         }
         List<String> fieldNameList = hrmEmployeeFieldList.stream()
-                .filter(adminField -> adminField.getIsFixed() == null||adminField.getIsFixed() == 0)
+                .filter(adminField -> adminField.getIsFixed() == null || adminField.getIsFixed() == 0)
                 .map(HrmEmployeeField::getName)
                 .collect(toList());
         Collection<String> intersection = CollUtil.intersection(fieldColumnNameList, fieldNameList);
@@ -256,7 +255,7 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
             throw new CrmException(HrmCodeEnum.CUSTOM_FORM_NAME_DUPLICATES_SYSTEM_FIELD);
         }
         //删除该类型下被删除的字段和字段值
-        List<Integer> deleteFieldIds = lambdaQuery().eq(HrmEmployeeField::getLabelGroup,labelGroup).list().stream().map(HrmEmployeeField::getFieldId).collect(toList());
+        List<Integer> deleteFieldIds = lambdaQuery().eq(HrmEmployeeField::getLabelGroup, labelGroup).list().stream().map(HrmEmployeeField::getFieldId).collect(toList());
         deleteFieldIds.removeIf(fieldIds::contains);
         if (CollUtil.isNotEmpty(deleteFieldIds)) {
             if (groupEnum == LabelGroupEnum.PERSONAL || groupEnum == LabelGroupEnum.COMMUNICATION || groupEnum == LabelGroupEnum.POST) {
@@ -266,9 +265,9 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
             }
             lambdaUpdate().in(HrmEmployeeField::getFieldId, deleteFieldIds).remove();
             //员工自定义权限管理表删除对应数据
-            employeeFieldManageService.lambdaUpdate().in(HrmEmployeeFieldManage::getFieldId,deleteFieldIds).remove();
+            employeeFieldManageService.lambdaUpdate().in(HrmEmployeeFieldManage::getFieldId, deleteFieldIds).remove();
             //删除自定义字段
-            hrmFieldExtendService.lambdaUpdate().in(HrmFieldExtend::getParentFieldId,deleteFieldIds).remove();
+            hrmFieldExtendService.lambdaUpdate().in(HrmFieldExtend::getParentFieldId, deleteFieldIds).remove();
         } else {
             deleteFieldIds = new ArrayList<>();
         }
@@ -289,21 +288,21 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
             }
             hrmEmployeeField.setLabelGroup(labelGroup);
             saveOrUpdate(hrmEmployeeField);
-            if (FieldEnum.DETAIL_TABLE.getType().equals(hrmEmployeeField.getType())){
-                if(null==hrmEmployeeField.getFieldId()){
-                    hrmFieldExtendService.saveOrUpdateHrmFieldExtend(hrmEmployeeField.getFieldExtendList(),hrmEmployeeField.getFieldId(),false);
-                }else{
-                    hrmFieldExtendService.saveOrUpdateHrmFieldExtend(hrmEmployeeField.getFieldExtendList(),hrmEmployeeField.getFieldId(),true);
+            if (FieldEnum.DETAIL_TABLE.getType().equals(hrmEmployeeField.getType())) {
+                if (null == hrmEmployeeField.getFieldId()) {
+                    hrmFieldExtendService.saveOrUpdateHrmFieldExtend(hrmEmployeeField.getFieldExtendList(), hrmEmployeeField.getFieldId(), false);
+                } else {
+                    hrmFieldExtendService.saveOrUpdateHrmFieldExtend(hrmEmployeeField.getFieldExtendList(), hrmEmployeeField.getFieldId(), true);
                 }
             }
             List<HrmEmployeeFieldManage> hrmEmployeeFieldManageList = employeeFieldManageService.lambdaQuery().eq(HrmEmployeeFieldManage::getFieldName, hrmEmployeeField.getFieldName()).list();
-            if(hrmEmployeeFieldManageList.size()>0){
-                hrmEmployeeFieldManageList.forEach(hrmEmployeeFieldManage ->hrmEmployeeFieldManage.setName(hrmEmployeeField.getName()));
+            if (hrmEmployeeFieldManageList.size() > 0) {
+                hrmEmployeeFieldManageList.forEach(hrmEmployeeFieldManage -> hrmEmployeeFieldManage.setName(hrmEmployeeField.getName()));
                 employeeFieldManageService.updateBatchById(hrmEmployeeFieldManageList);
-            }else{
+            } else {
                 List<Integer> integers = Arrays.asList(1, 2);//员工状态
                 for (Integer integer : integers) {
-                    HrmEmployeeFieldManage hrmEmployeeFieldManage=BeanUtil.copyProperties(hrmEmployeeField,HrmEmployeeFieldManage.class);
+                    HrmEmployeeFieldManage hrmEmployeeFieldManage = BeanUtil.copyProperties(hrmEmployeeField, HrmEmployeeFieldManage.class);
                     hrmEmployeeFieldManage.setEntryStatus(integer);
                     hrmEmployeeFieldManage.setIsManageVisible(1);
                     employeeFieldManageService.save(hrmEmployeeFieldManage);
@@ -327,11 +326,11 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
             fieldData.setLabelGroup(labelGroupEnum.getValue());
             fieldData.setEmployeeId(employeeId);
             if (fieldData.getType().equals(FieldTypeEnum.CHECKBOX.getValue())) {
-                if(StrUtil.isNotEmpty(fieldData.getFieldValue())){
-                    if(fieldData.getFieldValue().contains("[]")){
+                if (StrUtil.isNotEmpty(fieldData.getFieldValue())) {
+                    if (fieldData.getFieldValue().contains("[]")) {
                         fieldData.setFieldValue("");
                         fieldData.setFieldValueDesc("");
-                    }else{
+                    } else {
                         List<String> optionList = Arrays.stream(fieldData.getFieldValue().split(",")).collect(Collectors.toList());
                         CollectionUtil.sortByPinyin(optionList);
                         fieldData.setFieldValue(CollectionUtil.join(optionList, ","));
@@ -339,7 +338,7 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
                     }
 
                 }
-            }else {
+            } else {
                 fieldData.setFieldValueDesc(fieldData.getFieldValue());
             }
 
@@ -368,25 +367,25 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
             Integer count;
             if (employeeField.getLabelGroup().equals(LabelGroupEnum.CONTACT_PERSON.getValue())) {
                 if (employeeField.getIsFixed().equals(IsEnum.YES.getValue())) {
-                    count = employeeContactsService.verifyUnique(employeeField.getFieldName(),verifyUniqueBO.getValue(),verifyUniqueBO.getId());
+                    count = employeeContactsService.verifyUnique(employeeField.getFieldName(), verifyUniqueBO.getValue(), verifyUniqueBO.getId());
                 } else {
-                    count = employeeContactsDataService.verifyUnique(verifyUniqueBO.getFieldId(),verifyUniqueBO.getValue(),verifyUniqueBO.getId());
+                    count = employeeContactsDataService.verifyUnique(verifyUniqueBO.getFieldId(), verifyUniqueBO.getValue(), verifyUniqueBO.getId());
                 }
             } else {
                 if (employeeField.getIsFixed().equals(IsEnum.YES.getValue())) {
-                    QueryChainWrapper<HrmEmployee> wrapper = employeeService.query().eq(employeeField.getFieldName(), verifyUniqueBO.getValue()).eq("is_del",0);
+                    QueryChainWrapper<HrmEmployee> wrapper = employeeService.query().eq(employeeField.getFieldName(), verifyUniqueBO.getValue()).eq("is_del", 0);
                     if (verifyUniqueBO.getId() != null) {
                         count = wrapper.ne("employee_id", verifyUniqueBO.getId()).count();
                     } else {
                         count = wrapper.count();
                     }
                 } else {
-                    count = employeeDataService.verifyUnique(verifyUniqueBO.getFieldId(),verifyUniqueBO.getValue(),verifyUniqueBO.getId());
+                    count = employeeDataService.verifyUnique(verifyUniqueBO.getFieldId(), verifyUniqueBO.getValue(), verifyUniqueBO.getId());
                 }
             }
             if (count != null && count > 0) {
                 verifyUniqueBO.setStatus(0);
-            }else {
+            } else {
                 verifyUniqueBO.setStatus(1);
             }
         }
@@ -396,9 +395,9 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
     @Override
     public void updateFieldWidth(UpdateFieldWidthBO updateFieldWidthBO) {
         employeeFieldConfigService.lambdaUpdate()
-                .set(HrmEmployeeFieldConfig::getWidth,updateFieldWidthBO.getWidth())
-                .eq(HrmEmployeeFieldConfig::getUserId,UserUtil.getUserId())
-                .eq(HrmEmployeeFieldConfig::getFieldId,updateFieldWidthBO.getFieldId()).update();
+                .set(HrmEmployeeFieldConfig::getWidth, updateFieldWidthBO.getWidth())
+                .eq(HrmEmployeeFieldConfig::getUserId, UserUtil.getUserId())
+                .eq(HrmEmployeeFieldConfig::getFieldId, updateFieldWidthBO.getFieldId()).update();
     }
 
     @Override
@@ -421,6 +420,7 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
 
     /**
      * 发送填写档案信息
+     *
      * @param writeArchivesBO
      */
     @Override
@@ -444,35 +444,35 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
 
     @Override
     public List<HrmModelFiledVO> queryField(Integer entryStatus) {
-      List<HrmEmployeeFieldManage> employeeFieldList = employeeFieldManageService.queryManageField(entryStatus);
+        List<HrmEmployeeFieldManage> employeeFieldList = employeeFieldManageService.queryManageField(entryStatus);
         Map<String, Integer> employeeFieldMap = new HashMap<>();
         employeeFieldList.forEach(hrmEmployeeFieldManage -> {
-            employeeFieldMap.put(StrUtil.toCamelCase(hrmEmployeeFieldManage.getFieldName()),hrmEmployeeFieldManage.getIsManageVisible());
+            employeeFieldMap.put(StrUtil.toCamelCase(hrmEmployeeFieldManage.getFieldName()), hrmEmployeeFieldManage.getIsManageVisible());
         });
-        List<HrmEmployeeField> hrmFieldList = lambdaQuery().eq(HrmEmployeeField::getIsHidden,0).ne(HrmEmployeeField::getFieldName,"company_age").ne(HrmEmployeeField::getFieldName,"become_time").in(HrmEmployeeField::getLabelGroup,1,11)
-                .orderByAsc(HrmEmployeeField::getLabelGroup,HrmEmployeeField::getSorting).list();
+        List<HrmEmployeeField> hrmFieldList = lambdaQuery().eq(HrmEmployeeField::getIsHidden, 0).ne(HrmEmployeeField::getFieldName, "company_age").ne(HrmEmployeeField::getFieldName, "become_time").in(HrmEmployeeField::getLabelGroup, 1, 11)
+                .orderByAsc(HrmEmployeeField::getLabelGroup, HrmEmployeeField::getSorting).list();
 
-        hrmFieldList.removeIf(field->Arrays.asList(0, 2).contains(employeeFieldMap.get(StrUtil.toCamelCase(field.getFieldName()))));
-        String informalType="[{\"name\":\"实习\",\"value\":3},{\"name\":\"兼职\",\"value\":4},{\"name\":\"劳务\",\"value\":5},{\"name\":\"顾问\",\"value\":6},{\"name\":\"返聘\",\"value\":7},{\"name\":\"外包\",\"value\":8}]";//非正式类型
-        List<HrmModelFiledVO> fieldList=hrmFieldList.stream().map(field -> {
+        hrmFieldList.removeIf(field -> Arrays.asList(0, 2).contains(employeeFieldMap.get(StrUtil.toCamelCase(field.getFieldName()))));
+        String informalType = "[{\"name\":\"实习\",\"value\":3},{\"name\":\"兼职\",\"value\":4},{\"name\":\"劳务\",\"value\":5},{\"name\":\"顾问\",\"value\":6},{\"name\":\"返聘\",\"value\":7},{\"name\":\"外包\",\"value\":8}]";//非正式类型
+        List<HrmModelFiledVO> fieldList = hrmFieldList.stream().map(field -> {
             HrmModelFiledVO hrmModelFiled = BeanUtil.copyProperties(field, HrmModelFiledVO.class);
             FieldEnum typeEnum = FieldEnum.parse(hrmModelFiled.getType());
             String fieldName = StrUtil.toCamelCase(hrmModelFiled.getFieldName());
             hrmModelFiled.setIsManageRequired(employeeFieldMap.get(fieldName));
             hrmModelFiled.setFormType(typeEnum.getFormType());
             recordToFormType(hrmModelFiled, typeEnum);
-            if("status".equals(fieldName)){
-             hrmModelFiled.setOptions(informalType);
-             hrmModelFiled.setName("非正式类型");
+            if ("status".equals(fieldName)) {
+                hrmModelFiled.setOptions(informalType);
+                hrmModelFiled.setName("非正式类型");
             }
-            if("channelId".equals(fieldName)){
+            if ("channelId".equals(fieldName)) {
                 List<HrmRecruitChannel> channelList = recruitChannelService.lambdaQuery()
                         .eq(HrmRecruitChannel::getStatus, 1).list();
                 List<Map<String, Object>> mapList = new ArrayList<>();
                 for (HrmRecruitChannel channel : channelList) {
                     Map<String, Object> map = new HashMap<>();
                     map.put("name", channel.getValue());
-                    map.put("value",channel.getChannelId());
+                    map.put("value", channel.getChannelId());
                     mapList.add(map);
                 }
                 hrmModelFiled.setOptions(JSON.toJSONString(mapList));
@@ -481,24 +481,25 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
         }).collect(Collectors.toList());
         return fieldList;
     }
-@Override
+
+    @Override
     public void recordToFormType(HrmModelFiledVO record, FieldEnum typeEnum) {
         record.setFormType(typeEnum.getFormType());
         switch (typeEnum) {
             case CHECKBOX:
                 record.setDefaultValue(StrUtil.splitTrim((CharSequence) record.getDefaultValue(), Const.SEPARATOR));
             case SELECT:
-                if(Objects.equals(record.getRemark(),FieldEnum.OPTIONS_TYPE.getFormType())) {
+                if (Objects.equals(record.getRemark(), FieldEnum.OPTIONS_TYPE.getFormType())) {
                     if (CollUtil.isEmpty(record.getOptionsData())) {
                         JSONObject optionsData = JSON.parseObject(record.getOptions());
                         record.setOptionsData(optionsData);
                         record.setSetting(new ArrayList<>(optionsData.keySet()));
                     }
-                }else {
+                } else {
                     if (CollUtil.isEmpty(record.getSetting())) {
                         try {
                             String dtStr = Optional.ofNullable(record.getOptions()).orElse("").toString();
-                            List<Object> jsonArrayList = JSON.parseObject(dtStr,List.class);
+                            List<Object> jsonArrayList = JSON.parseObject(dtStr, List.class);
                             record.setSetting(jsonArrayList);
                         } catch (Exception e) {
                             record.setSetting(new ArrayList<>(StrUtil.splitTrim(record.getOptions(), Const.SEPARATOR)));
@@ -507,7 +508,7 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
                 }
                 break;
             case DATE_INTERVAL:
-                record.setDefaultValue(StrUtil.split((String)record.getDefaultValue(), Const.SEPARATOR));
+                record.setDefaultValue(StrUtil.split((String) record.getDefaultValue(), Const.SEPARATOR));
                 break;
             case USER:
             case STRUCTURE:
@@ -535,7 +536,7 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
         if (depth < 0) {
             throw new CrmException(SystemCodeEnum.SYSTEM_ERROR);
         }
-        List<String> nameList =lambdaQuery().eq(HrmEmployeeField::getLabel,label).eq(HrmEmployeeField::getType,fieldType).notIn(existNameList.size() > 0,HrmEmployeeField::getFieldName,existNameList).list().stream().map(HrmEmployeeField::getFieldName).collect(Collectors.toList());
+        List<String> nameList = lambdaQuery().eq(HrmEmployeeField::getLabel, label).eq(HrmEmployeeField::getType, fieldType).notIn(existNameList.size() > 0, HrmEmployeeField::getFieldName, existNameList).list().stream().map(HrmEmployeeField::getFieldName).collect(Collectors.toList());
         if (nameList.size() == 0) {
             String name;
             try {
@@ -550,7 +551,7 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
     }
 
     @Override
-    public String convertObjectValueToString(Integer type, Object value,String defaultValue) {
+    public String convertObjectValueToString(Integer type, Object value, String defaultValue) {
         boolean isNeedHandle = equalsByType(type);
         if (isNeedHandle) {
             if (value instanceof JSONObject) {
@@ -558,9 +559,9 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
             }
             return !ObjectUtil.isEmpty(value) ? JSON.toJSONString(value) : "";
         }
-        if (FieldEnum.DATE_INTERVAL.getType().equals(type)){
-            if (value instanceof JSONObject){
-                value = !ObjectUtil.isEmpty(value) ? JSON.parseObject(((JSONObject)value).toJSONString(),List.class) : null;
+        if (FieldEnum.DATE_INTERVAL.getType().equals(type)) {
+            if (value instanceof JSONObject) {
+                value = !ObjectUtil.isEmpty(value) ? JSON.parseObject(((JSONObject) value).toJSONString(), List.class) : null;
             }
             return !ObjectUtil.isEmpty(value) ? StrUtil.join(Const.SEPARATOR, value) : "";
         }
@@ -569,20 +570,20 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
 
     @Override
     public boolean equalsByType(Object type) {
-        return equalsByType(type,DEFAULT_FIELD_ENUMS);
+        return equalsByType(type, DEFAULT_FIELD_ENUMS);
     }
 
     @Override
     public boolean equalsByType(Object type, FieldEnum... fieldEnums) {
-        if (type instanceof String){
+        if (type instanceof String) {
             for (FieldEnum anEnum : fieldEnums) {
-                if(anEnum.getFormType().equals(type)){
+                if (anEnum.getFormType().equals(type)) {
                     return true;
                 }
             }
-        }else {
+        } else {
             for (FieldEnum anEnum : fieldEnums) {
-                if (Objects.equals(anEnum.getType(),type)) {
+                if (Objects.equals(anEnum.getType(), type)) {
                     return true;
                 }
             }
@@ -592,47 +593,47 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
 
     @Override
     public Object convertValueByFormType(Object value, FieldEnum typeEnum) {
-            Object newValue = null;
-            switch (typeEnum) {
-                case CHECKBOX:
-                    newValue = StrUtil.splitTrim((CharSequence)value, Const.SEPARATOR);
-                    break;
-                case USER:
-                    newValue = UserCacheUtil.getSimpleUsers(TagUtil.toLongSet(value.toString()));
-                    break;
-                case STRUCTURE:
-                    newValue = adminService.queryDeptByIds(TagUtil.toSet(value.toString())).getData();
-                    break;
-                case FILE:
-                    String fileValue = Optional.ofNullable(value).orElse("").toString();
-                    if(StrUtil.isNotEmpty(fileValue)){
+        Object newValue = null;
+        switch (typeEnum) {
+            case CHECKBOX:
+                newValue = StrUtil.splitTrim((CharSequence) value, Const.SEPARATOR);
+                break;
+            case USER:
+                newValue = UserCacheUtil.getSimpleUsers(TagUtil.toLongSet(value.toString()));
+                break;
+            case STRUCTURE:
+                newValue = adminService.queryDeptByIds(TagUtil.toSet(value.toString())).getData();
+                break;
+            case FILE:
+                String fileValue = Optional.ofNullable(value).orElse("").toString();
+                if (StrUtil.isNotEmpty(fileValue)) {
                     newValue = ApplicationContextHolder.getBean(AdminFileService.class).queryFileList(fileValue).getData();
-                    }
-                    break;
-                case HANDWRITING_SIGN:
-                    newValue = value.toString();
-                    break;
-                case SINGLE_USER:
-                    newValue = UserCacheUtil.getSimpleUser((Long) value);
-                    break;
-                case AREA:
-                case CURRENT_POSITION:
-                case AREA_POSITION:
-                    String valueStr = Optional.ofNullable(value).orElse("").toString();
-                    newValue = JSON.parse(valueStr);
-                    break;
-                case DETAIL_TABLE:
-                    newValue = handleDetailTableData(value);
-                    break;
-                case DATE_INTERVAL:
-                    String dateIntervalStr = Optional.ofNullable(value).orElse("").toString();
-                    newValue = StrUtil.split(dateIntervalStr, Const.SEPARATOR);
-                    break;
-                default:
-                    newValue = value;
-                    break;
-            }
-            return newValue;
+                }
+                break;
+            case HANDWRITING_SIGN:
+                newValue = value.toString();
+                break;
+            case SINGLE_USER:
+                newValue = UserCacheUtil.getSimpleUser((Long) value);
+                break;
+            case AREA:
+            case CURRENT_POSITION:
+            case AREA_POSITION:
+                String valueStr = Optional.ofNullable(value).orElse("").toString();
+                newValue = JSON.parse(valueStr);
+                break;
+            case DETAIL_TABLE:
+                newValue = handleDetailTableData(value);
+                break;
+            case DATE_INTERVAL:
+                String dateIntervalStr = Optional.ofNullable(value).orElse("").toString();
+                newValue = StrUtil.split(dateIntervalStr, Const.SEPARATOR);
+                break;
+            default:
+                newValue = value;
+                break;
+        }
+        return newValue;
     }
 
     private void recordToFormType2(HrmEmployeeField record, FieldEnum typeEnum) {
@@ -641,16 +642,16 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
             case CHECKBOX:
                 record.setDefaultValue(StrUtil.splitTrim((CharSequence) record.getDefaultValue(), Const.SEPARATOR));
             case SELECT:
-                if(Objects.equals(record.getRemark(),FieldEnum.OPTIONS_TYPE.getFormType())) {
+                if (Objects.equals(record.getRemark(), FieldEnum.OPTIONS_TYPE.getFormType())) {
                     JSONObject optionsData = JSON.parseObject(record.getOptions(), Feature.OrderedField);
                     record.setOptionsData(optionsData);
                     record.setSetting(new ArrayList<>(optionsData.keySet()));
-                }else {
+                } else {
                     if (CollUtil.isEmpty(record.getSetting())) {
-                        if(JSONUtil.isJsonArray(record.getOptions())){
+                        if (JSONUtil.isJsonArray(record.getOptions())) {
                             record.setSetting(JSON.parseArray(record.getOptions()));
-                        }else {
-                            record.setSetting(StrUtil.splitTrim(record.getOptions(),Const.SEPARATOR));
+                        } else {
+                            record.setSetting(StrUtil.splitTrim(record.getOptions(), Const.SEPARATOR));
                         }
                     }
                 }
@@ -678,19 +679,19 @@ public class HrmEmployeeFieldServiceImpl extends BaseServiceImpl<HrmEmployeeFiel
         }
     }
 
-    private List<List<HrmModelFiledVO>> handleDetailTableData(Object value){
+    private List<List<HrmModelFiledVO>> handleDetailTableData(Object value) {
         List<List<HrmModelFiledVO>> dtDataList = new ArrayList<>();
         String dtStr = Optional.ofNullable(value).orElse("").toString();
-        List<JSONArray> jsonArrayList = JSON.parseObject(dtStr,List.class);
-        if(null!=jsonArrayList&&jsonArrayList.size()>0){
-            jsonArrayList.forEach(jsonArray ->{
+        List<JSONArray> jsonArrayList = JSON.parseObject(dtStr, List.class);
+        if (null != jsonArrayList && jsonArrayList.size() > 0) {
+            jsonArrayList.forEach(jsonArray -> {
                 dtDataList.add(jsonArray.toJavaList(HrmModelFiledVO.class));
             });
             for (List<HrmModelFiledVO> hrmModelFiled : dtDataList) {
                 for (HrmModelFiledVO hrmModelFiledVO : hrmModelFiled) {
                     FieldEnum fieldEnum = FieldEnum.parse(hrmModelFiledVO.getType());
                     Object valueData = hrmModelFiledVO.getFieldValue();
-                    if (ObjectUtil.isEmpty(valueData)){
+                    if (ObjectUtil.isEmpty(valueData)) {
                         continue;
                     }
                     switch (fieldEnum) {

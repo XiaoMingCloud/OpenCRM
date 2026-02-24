@@ -37,7 +37,6 @@ import com.liujiaming.crm.entity.PO.CrmReturnVisitData;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.mapper.CrmReturnVisitMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -95,7 +94,7 @@ public class CrmReturnVisitServiceImpl extends BaseServiceImpl<CrmReturnVisitMap
 
     @Override
     public BasePage<Map<String, Object>> queryPageList(CrmSearchBO search) {
-        BasePage<Map<String, Object>> basePage = queryList(search,false);
+        BasePage<Map<String, Object>> basePage = queryList(search, false);
       /*  for (Map<String, Object> map : basePage.getList()) {
             map.put("visitId",map.remove("return_visitId"));
         }*/
@@ -107,7 +106,7 @@ public class CrmReturnVisitServiceImpl extends BaseServiceImpl<CrmReturnVisitMap
         if (ids.size() == 0) {
             return new ArrayList<>();
         }
-        List<CrmReturnVisit> list = lambdaQuery().select(CrmReturnVisit::getVisitId,CrmReturnVisit::getVisitNumber).in(CrmReturnVisit::getVisitId, ids).list();
+        List<CrmReturnVisit> list = lambdaQuery().select(CrmReturnVisit::getVisitId, CrmReturnVisit::getVisitNumber).in(CrmReturnVisit::getVisitId, ids).list();
         return list.stream().map(crmReturnVisit -> {
             SimpleCrmEntity simpleCrmEntity = new SimpleCrmEntity();
             simpleCrmEntity.setId(crmReturnVisit.getVisitId());
@@ -141,7 +140,7 @@ public class CrmReturnVisitServiceImpl extends BaseServiceImpl<CrmReturnVisitMap
             }
             crmReturnVisit.setBatchId(batchId);
             crmReturnVisit.setUpdateTime(new Date());
-            if(crmReturnVisit.getOwnerUserId() == null){
+            if (crmReturnVisit.getOwnerUserId() == null) {
                 crmReturnVisit.setOwnerUserId(UserUtil.getUserId());
             }
             save(crmReturnVisit);
@@ -194,10 +193,10 @@ public class CrmReturnVisitServiceImpl extends BaseServiceImpl<CrmReturnVisitMap
 
     @Override
     public List<CrmModelFiledVO> queryField(Integer id) {
-        return queryField(id,false);
+        return queryField(id, false);
     }
 
-    private List<CrmModelFiledVO> queryField(Integer id,boolean appendInformation) {
+    private List<CrmModelFiledVO> queryField(Integer id, boolean appendInformation) {
         CrmModel crmModel = this.supplementCrmModel(id);
         List<CrmModelFiledVO> crmModelFiledVOS = crmFieldService.queryField(crmModel);
         if (id == null) {
@@ -210,7 +209,7 @@ public class CrmReturnVisitServiceImpl extends BaseServiceImpl<CrmReturnVisitMap
                 }
             });
         }
-        if(appendInformation){
+        if (appendInformation) {
             List<CrmModelFiledVO> modelFiledVOS = appendInformation(crmModel);
             crmModelFiledVOS.addAll(modelFiledVOS);
         }
@@ -223,7 +222,7 @@ public class CrmReturnVisitServiceImpl extends BaseServiceImpl<CrmReturnVisitMap
         List<List<CrmModelFiledVO>> crmModelFiledVOS = crmFieldService.queryFormPositionFieldVO(crmModel);
         if (id == null) {
             for (List<CrmModelFiledVO> filedVOList : crmModelFiledVOS) {
-                filedVOList.forEach(field ->{
+                filedVOList.forEach(field -> {
                     if ("ownerUserId".equals(field.getFieldName())) {
                         SimpleUser user = new SimpleUser();
                         user.setUserId(UserUtil.getUserId());
@@ -236,7 +235,7 @@ public class CrmReturnVisitServiceImpl extends BaseServiceImpl<CrmReturnVisitMap
         return crmModelFiledVOS;
     }
 
-    private CrmModel supplementCrmModel(Integer id){
+    private CrmModel supplementCrmModel(Integer id) {
         CrmModel crmModel = queryById(id);
         if (id != null) {
             List<JSONObject> customerList = new ArrayList<>();
@@ -263,7 +262,7 @@ public class CrmReturnVisitServiceImpl extends BaseServiceImpl<CrmReturnVisitMap
 
     @Override
     public List<CrmModelFiledVO> information(Integer visitId) {
-        return queryField(visitId,true);
+        return queryField(visitId, true);
     }
 
     @Override
@@ -366,7 +365,7 @@ public class CrmReturnVisitServiceImpl extends BaseServiceImpl<CrmReturnVisitMap
         Integer visitId = updateInformationBO.getId();
         updateInformationBO.getList().forEach(record -> {
             CrmReturnVisit oldReturnVisit = getById(updateInformationBO.getId());
-            uniqueFieldIsAbnormal(record.getString("name"),record.getInteger("fieldId"),record.getString("value"),batchId);
+            uniqueFieldIsAbnormal(record.getString("name"), record.getInteger("fieldId"), record.getString("value"), batchId);
             Map<String, Object> oldReturnVisitMap = BeanUtil.beanToMap(oldReturnVisit);
             if (record.getInteger("fieldType") == 1) {
                 Map<String, Object> crmRetuenVisitMap = new HashMap<>(oldReturnVisitMap);
@@ -375,11 +374,11 @@ public class CrmReturnVisitServiceImpl extends BaseServiceImpl<CrmReturnVisitMap
                 actionRecordUtil.updateRecord(oldReturnVisitMap, crmRetuenVisitMap, CrmTypeEnum.RETURN_VISIT, crmReturnVisit.getVisitNumber(), crmReturnVisit.getVisitId());
                 update().set(StrUtil.toUnderlineCase(record.getString("fieldName")), record.get("value")).eq("visit_id", updateInformationBO.getId()).update();
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
-                CrmReturnVisitData returnVisitData = crmReturnVisitDataService.lambdaQuery().select(CrmReturnVisitData::getValue,CrmReturnVisitData::getId).eq(CrmReturnVisitData::getFieldId, record.getInteger("fieldId"))
+                CrmReturnVisitData returnVisitData = crmReturnVisitDataService.lambdaQuery().select(CrmReturnVisitData::getValue, CrmReturnVisitData::getId).eq(CrmReturnVisitData::getFieldId, record.getInteger("fieldId"))
                         .eq(CrmReturnVisitData::getBatchId, batchId).one();
                 String value = returnVisitData != null ? returnVisitData.getValue() : null;
-                actionRecordUtil.publicContentRecord(CrmTypeEnum.RETURN_VISIT, BehaviorEnum.UPDATE, visitId, oldReturnVisit.getVisitNumber(), record,value);
-                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"),record.get("value"),record.getString("value"));
+                actionRecordUtil.publicContentRecord(CrmTypeEnum.RETURN_VISIT, BehaviorEnum.UPDATE, visitId, oldReturnVisit.getVisitNumber(), record, value);
+                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"), record.get("value"), record.getString("value"));
                 CrmReturnVisitData crmReturnVisitData = new CrmReturnVisitData();
                 crmReturnVisitData.setId(returnVisitData != null ? returnVisitData.getId() : null);
                 crmReturnVisitData.setFieldId(record.getInteger("fieldId"));
@@ -392,6 +391,6 @@ public class CrmReturnVisitServiceImpl extends BaseServiceImpl<CrmReturnVisitMap
             }
             updateField(record, visitId);
         });
-        this.lambdaUpdate().set(CrmReturnVisit::getUpdateTime,new Date()).eq(CrmReturnVisit::getVisitId,visitId).update();
+        this.lambdaUpdate().set(CrmReturnVisit::getUpdateTime, new Date()).eq(CrmReturnVisit::getVisitId, visitId).update();
     }
 }

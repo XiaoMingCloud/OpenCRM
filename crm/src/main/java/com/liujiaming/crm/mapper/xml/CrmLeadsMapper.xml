@@ -3,7 +3,8 @@
 <mapper namespace="com.liujiaming.crm.mapper.CrmLeadsMapper">
     <select id="queryById" resultType="com.liujiaming.crm.common.CrmModel">
         select a.*,a.leads_name as name,
-          (select count(1) from xiaomingcloud_crm_leads_user_star where leads_id = a.leads_id and user_id = #{userId} limit 0,1) as star
+        (select count(1) from xiaomingcloud_crm_leads_user_star where leads_id = a.leads_id and user_id = #{userId}
+        limit 0,1) as star
         from xiaomingcloud_crm_leads as a
         where leads_id = #{id}
     </select>

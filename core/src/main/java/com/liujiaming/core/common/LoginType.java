@@ -4,6 +4,7 @@ import lombok.Getter;
 
 /**
  * 登录方式
+ *
  * @author liujiaming
  */
 @Getter
@@ -15,16 +16,15 @@ public enum LoginType {
     ;
 
 
-
     private Integer type;
 
     LoginType(Integer type) {
         this.type = type;
     }
 
-    public static LoginType valueOf(Integer type){
+    public static LoginType valueOf(Integer type) {
         for (LoginType value : values()) {
-            if (type.equals(value.getType())){
+            if (type.equals(value.getType())) {
                 return value;
             }
         }

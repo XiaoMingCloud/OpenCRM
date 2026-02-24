@@ -16,15 +16,16 @@ import java.util.List;
 public interface IHrmFieldExtendService extends BaseService<HrmFieldExtend> {
     /**
      * 查询自定义字段扩展表
-     * */
+     */
     List<HrmFieldExtend> queryHrmFieldExtend(Integer parentFieldId);
+
     /**
      * 保存或修改自定义字段扩展表
-     * */
+     */
     boolean saveOrUpdateHrmFieldExtend(List<HrmFieldExtend> hrmFieldExtendList, Integer parentFieldId, boolean isUpdate);
 
     /**
      * 删除或添加自定义字段扩展表
-     * */
+     */
     boolean deleteHrmFieldExtend(Integer parentFieldId);
 }

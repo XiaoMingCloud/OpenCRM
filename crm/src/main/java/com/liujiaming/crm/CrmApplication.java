@@ -20,17 +20,17 @@ import org.springframework.context.annotation.ComponentScan;
 @EnableFeignClients(basePackageClasses = {CoreApplication.class, CrmApplication.class})
 @ComponentScan(basePackageClasses = {CoreApplication.class, CrmApplication.class})
 @MapperScan(basePackages = "com.liujiaming.crm.mapper")
-@EnableMethodCache(basePackages = "com.liujiaming.crm",order = -9999)
+@EnableMethodCache(basePackages = "com.liujiaming.crm", order = -9999)
 @EnableCreateCacheAnnotation
 public class CrmApplication {
-	public static void main(String[] args) {
-		/**
-		 * javax.xml.accessExternalSchema: 允许XML解析器访问外部XML模式（XSD）。设置为all表示可以访问所有外部模式。
-		 *
-		 * javax.xml.accessExternalDTD: 允许XML解析器访问外部文档类型定义（DTD）。同样，设置为all表示可以访问所有外部DTD
-		 */
-		System.setProperty("javax.xml.accessExternalSchema","all");
-		System.setProperty("javax.xml.accessExternalDTD","all");
-		SpringApplication.run(CrmApplication.class, args);
-	}
+    public static void main(String[] args) {
+        /**
+         * javax.xml.accessExternalSchema: 允许XML解析器访问外部XML模式（XSD）。设置为all表示可以访问所有外部模式。
+         *
+         * javax.xml.accessExternalDTD: 允许XML解析器访问外部文档类型定义（DTD）。同样，设置为all表示可以访问所有外部DTD
+         */
+        System.setProperty("javax.xml.accessExternalSchema", "all");
+        System.setProperty("javax.xml.accessExternalDTD", "all");
+        SpringApplication.run(CrmApplication.class, args);
+    }
 }

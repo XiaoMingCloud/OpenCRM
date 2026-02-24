@@ -29,6 +29,7 @@ public interface ICrmSceneService extends BaseService<CrmScene> {
 
     /**
      * 查询场景处字段
+     *
      * @param label label
      * @return data
      */
@@ -36,30 +37,35 @@ public interface ICrmSceneService extends BaseService<CrmScene> {
 
     /**
      * 新增场景
+     *
      * @param crmScene data
      */
     public void addScene(CrmScene crmScene);
 
     /**
      * 修改场景
+     *
      * @param crmScene data
      */
     public void updateScene(CrmScene crmScene);
 
     /**
      * 保存默认场景
+     *
      * @param sceneId sceneId
      */
     public void setDefaultScene(Integer sceneId);
 
     /**
      * 删除场景
+     *
      * @param sceneId sceneId
      */
     public void deleteScene(Integer sceneId);
 
     /**
      * 查询场景设置
+     *
      * @param type type
      * @return data
      */

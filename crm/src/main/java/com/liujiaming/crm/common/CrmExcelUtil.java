@@ -17,7 +17,7 @@ import java.util.Objects;
 
 public class CrmExcelUtil {
 
-    private static final Map<String,List<String>> areaMap;
+    private static final Map<String, List<String>> areaMap;
 
     static {
         try {
@@ -71,6 +71,7 @@ public class CrmExcelUtil {
 
     /**
      * 判断数字和excel字符列对应关系
+     *
      * @param columnNo 列
      * @return 对应列字符
      */
@@ -107,9 +108,10 @@ public class CrmExcelUtil {
 
     /**
      * 获取市区对应关系
+     *
      * @return 对应关系
      */
-    public static Map<String,List<String>> getAreaMap() {
+    public static Map<String, List<String>> getAreaMap() {
         return areaMap;
     }
 }

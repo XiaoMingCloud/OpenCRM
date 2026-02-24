@@ -9,16 +9,21 @@ import java.lang.annotation.Target;
 
 /**
  * 范围校验注解(min不能大于max)
+ *
  * @author liujiaming
  */
-@Target({ElementType.TYPE,ElementType.ANNOTATION_TYPE})
+@Target({ElementType.TYPE, ElementType.ANNOTATION_TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = RangeValidator.class)
 public @interface RangeValidated {
     String message() default "开始时间要小于结束时间";
+
     String[] minFieldName() default "startTime";
+
     String[] maxFieldName() default "endTime";
+
     Class<?>[] groups() default {};
+
     Class<? extends Payload>[] payload() default {};
 
 }

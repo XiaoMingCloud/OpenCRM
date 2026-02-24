@@ -10,18 +10,6 @@ import lombok.Data;
 @Data
 public class UploadEntity {
 
-    public UploadEntity() {
-
-    }
-
-    public UploadEntity(String fileId, String name, Long size, String batchId,String isPublic) {
-        this.fileId = fileId;
-        this.name = name;
-        this.size = size;
-        this.batchId = batchId;
-        this.isPublic = isPublic;
-    }
-
     /**
      * 文件ID
      */
@@ -34,37 +22,44 @@ public class UploadEntity {
      * 文件大小
      */
     private Long size;
-
     /**
      * 批次ID
      */
     private String batchId;
-
     /**
      * 上传类型
      */
     private Integer type;
-
     /**
      * 上传路径
      */
     private String path;
-
-
     /**
      * 文件URL
      */
     private String url;
-
     /**
      * 是否公开
      */
     private String isPublic;
 
+
+    public UploadEntity() {
+
+    }
+
+    public UploadEntity(String fileId, String name, Long size, String batchId, String isPublic) {
+        this.fileId = fileId;
+        this.name = name;
+        this.size = size;
+        this.batchId = batchId;
+        this.isPublic = isPublic;
+    }
+
     public String getUrl() {
-        if ("1".equals(isPublic)){
+        if ("1".equals(isPublic)) {
             return path;
-        }else {
+        } else {
             return "/adminFile/down/" + fileId;
         }
     }

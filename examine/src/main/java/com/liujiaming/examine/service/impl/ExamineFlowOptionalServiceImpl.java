@@ -53,7 +53,7 @@ public class ExamineFlowOptionalServiceImpl extends BaseServiceImpl<ExamineFlowO
     @Override
     public void saveExamineFlowData(ExamineDataSaveBO dataSaveBO, Integer flowId, String batchId) {
         Integer rangeType = dataSaveBO.getRangeType();
-        if (Objects.equals(rangeType,3)) {
+        if (Objects.equals(rangeType, 3)) {
             Integer roleId = dataSaveBO.getRoleId();
             if (roleId != null) {
 //                adminService.queryUserIdByRealName()
@@ -65,7 +65,7 @@ public class ExamineFlowOptionalServiceImpl extends BaseServiceImpl<ExamineFlowO
                         break;
                     }
                 }
-                if (isNoUser){
+                if (isNoUser) {
                     throw new CrmException(ExamineCodeEnum.EXAMINE_ROLE_NO_USER_ERROR);
                 }
                 ExamineFlowOptional examineFlowOptional = new ExamineFlowOptional();
@@ -78,7 +78,7 @@ public class ExamineFlowOptionalServiceImpl extends BaseServiceImpl<ExamineFlowO
                 examineFlowOptional.setBatchId(batchId);
                 save(examineFlowOptional);
             }
-        }else if (Objects.equals(rangeType,2)){
+        } else if (Objects.equals(rangeType, 2)) {
             if (dataSaveBO.getUserList().size() == 0) {
                 throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
             }
@@ -93,7 +93,7 @@ public class ExamineFlowOptionalServiceImpl extends BaseServiceImpl<ExamineFlowO
                 examineFlowOptional.setBatchId(batchId);
                 save(examineFlowOptional);
             }
-        }else {
+        } else {
             //全公司
             ExamineFlowOptional examineFlowOptional = new ExamineFlowOptional();
             examineFlowOptional.setChooseType(dataSaveBO.getChooseType());
@@ -130,7 +130,7 @@ public class ExamineFlowOptionalServiceImpl extends BaseServiceImpl<ExamineFlowO
                     .orderByAsc(ExamineRecordOptional::getSort)
                     .list();
             List<Long> userIds = recordOptionals.stream().map(ExamineRecordOptional::getUserId).collect(Collectors.toList());
-            examineUserBO.setUserList(handleUserList(userIds,examineFlow.getExamineId()));
+            examineUserBO.setUserList(handleUserList(userIds, examineFlow.getExamineId()));
         }
         return examineUserBO;
     }
@@ -174,7 +174,7 @@ public class ExamineFlowOptionalServiceImpl extends BaseServiceImpl<ExamineFlowO
         examineFlowVO.setRoleId(flowOptionals.get(0).getRoleId());
         List<SimpleUser> userList = new ArrayList<>();
         Integer rangeType = flowOptionals.get(0).getRangeType();
-        if (Objects.equals(rangeType,3)) {
+        if (Objects.equals(rangeType, 3)) {
             //按照角色选择
             Integer roleId = flowOptionals.get(0).getRoleId();
             if (roleId != null) {
@@ -184,7 +184,7 @@ public class ExamineFlowOptionalServiceImpl extends BaseServiceImpl<ExamineFlowO
                     }
                 }
             }
-        }else if (Objects.equals(rangeType,2)){
+        } else if (Objects.equals(rangeType, 2)) {
             for (ExamineFlowOptional flowOptional : flowOptionals) {
                 for (UserInfo userInfo : userInfoList) {
                     if (flowOptional.getUserId().equals(userInfo.getUserId())) {

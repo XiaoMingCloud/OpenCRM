@@ -21,9 +21,9 @@ import java.util.Map;
  */
 public class MybatisXMLBuilder extends BaseBuilder {
     private final XNode context;
-    private boolean isDynamic;
     private final Class<?> parameterType;
     private final Map<String, MybatisXMLBuilder.NodeHandler> nodeHandlerMap = new HashMap<>();
+    private boolean isDynamic;
 
     public MybatisXMLBuilder(Configuration configuration, XNode context) {
         this(configuration, context, null);
@@ -151,6 +151,7 @@ public class MybatisXMLBuilder extends BaseBuilder {
             targetContents.add(set);
         }
     }
+
     private class ForHandler implements MybatisXMLBuilder.NodeHandler {
         public ForHandler() {
             // Prevent Synthetic Access

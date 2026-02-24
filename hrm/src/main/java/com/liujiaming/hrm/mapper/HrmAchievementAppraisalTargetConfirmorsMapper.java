@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmAchievementAppraisalTargetConfirmors;
  * 考核目标确认人 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmAchievementAppraisalTargetConfirmorsMapper extends BaseMapper<HrmAchievementAppraisalTargetConfirmors> {

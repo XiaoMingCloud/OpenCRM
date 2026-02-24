@@ -22,15 +22,12 @@ import com.liujiaming.hrm.constant.*;
 import com.liujiaming.hrm.entity.BO.DeleteLeaveInformationBO;
 import com.liujiaming.hrm.entity.BO.UpdateInformationBO;
 import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.HrmModelFiledVO;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.IHrmDeptService;
 import com.liujiaming.hrm.service.IHrmEmployeeService;
 import com.liujiaming.hrm.service.IHrmInsuranceSchemeService;
 import com.liujiaming.hrm.service.IHrmRecruitChannelService;
 import com.liujiaming.hrm.service.actionrecord.AbstractHrmActionRecordService;
-import com.liujiaming.hrm.constant.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -41,24 +38,14 @@ import java.util.stream.Collectors;
 /**
  * 员工操作记录
  *
- * @author hmb
+ * @author liujiaming
  */
 @Service("employeeActionRecordService")
 @SysLog(subModel = SubModelType.HRM_EMPLOYEE)
 public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordService {
 
 
-    @Autowired
-    private IHrmEmployeeService employeeService;
-
-    @Autowired
-    private IHrmDeptService deptService;
-
-    @Autowired
-    private IHrmInsuranceSchemeService insuranceSchemeService;
-
     private static HrmActionTypeEnum actionTypeEnum = HrmActionTypeEnum.EMPLOYEE;
-
     /**
      * 属性kv
      */
@@ -73,47 +60,144 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
         propertiesMap.put(LabelGroupEnum.SALARY_CARD, Dict.create().set("salaryCardNum", "工资卡卡号").set("accountOpeningCity", "开户城市").set("bankName", "银行名称").set("openingBank", "工资卡开户行"));
         propertiesMap.put(LabelGroupEnum.SOCIAL_SECURITY, Dict.create().set("isFirstSocialSecurity", "是否首次缴纳社保").set("isFirstAccumulationFund", "是否首次缴纳公积金").set("socialSecurityNum", "社保号").set("accumulationFundNum", "公积金账号").set("socialSecurityStartMonth", "参保起始月份").set("schemeId", "参保方案"));
         propertiesMap.put(LabelGroupEnum.CONTRACT, Dict.create().set("contractNum", "合同编号").set("contractType", "合同类型").set("startTime", "合同开始日期").set("endTime", "合同结束日期").set("term", "期限").set("status", "合同状态").set("signCompany", "签约公司").set("signTime", "合同签订日期").set("remarks", "备注").set("isExpireRemind", "是否到期提醒"));
-        propertiesMap.put(LabelGroupEnum.PERSONAL,Dict.create().set("employeeName","姓名").set("mobile","手机").set("country","国家地区").set("nation","民族").set("idType","证件类型").set("idNumber","证件号码").set("sex","性别").set("dateOfBirth","出生日期").set("birthdayType","生日类型").set("birthday","生日").set("age","年龄").set("nativePlace","籍贯").set("address","户籍所在地").set("highestEducation","最高学历"));
-        propertiesMap.put(LabelGroupEnum.COMMUNICATION,Dict.create().set("email","邮箱"));
-        propertiesMap.put(LabelGroupEnum.POST,Dict.create().set("jobNumber","工号").set("entryTime","入职时间").set("deptId","部门").set("post","岗位").set("parentId","直属上级").set("postLevel","职级").set("workCity","工作城市").set("workAddress","工作地点").set("workDetailAddress","详细工作地点").set("employmentForms","聘用形式").set("probation","试用期").set("becomeTime","转正日期").set("companyAgeStartTime","司龄开始日期").set("companyAge","司龄").set("channelId","招聘渠道").set("status","员工状态"));
-        propertiesMap.put(LabelGroupEnum.CONTACT_PERSON,Dict.create().set("","联系人姓名").set("relation","关系").set("contactsPhone","联系人电话").set("contactsWorkUnit","联系人工作单位").set("contactsPost","联系人职务").set("contactsAddress","联系人地址"));
+        propertiesMap.put(LabelGroupEnum.PERSONAL, Dict.create().set("employeeName", "姓名").set("mobile", "手机").set("country", "国家地区").set("nation", "民族").set("idType", "证件类型").set("idNumber", "证件号码").set("sex", "性别").set("dateOfBirth", "出生日期").set("birthdayType", "生日类型").set("birthday", "生日").set("age", "年龄").set("nativePlace", "籍贯").set("address", "户籍所在地").set("highestEducation", "最高学历"));
+        propertiesMap.put(LabelGroupEnum.COMMUNICATION, Dict.create().set("email", "邮箱"));
+        propertiesMap.put(LabelGroupEnum.POST, Dict.create().set("jobNumber", "工号").set("entryTime", "入职时间").set("deptId", "部门").set("post", "岗位").set("parentId", "直属上级").set("postLevel", "职级").set("workCity", "工作城市").set("workAddress", "工作地点").set("workDetailAddress", "详细工作地点").set("employmentForms", "聘用形式").set("probation", "试用期").set("becomeTime", "转正日期").set("companyAgeStartTime", "司龄开始日期").set("companyAge", "司龄").set("channelId", "招聘渠道").set("status", "员工状态"));
+        propertiesMap.put(LabelGroupEnum.CONTACT_PERSON, Dict.create().set("", "联系人姓名").set("relation", "关系").set("contactsPhone", "联系人电话").set("contactsWorkUnit", "联系人工作单位").set("contactsPost", "联系人职务").set("contactsAddress", "联系人地址"));
     }
+
+    @Autowired
+    private IHrmEmployeeService employeeService;
+    @Autowired
+    private IHrmDeptService deptService;
+    @Autowired
+    private IHrmInsuranceSchemeService insuranceSchemeService;
     private List<String> textList = new ArrayList<>();
+
+    public static Object parseValue(Object value, Integer type, boolean isNeedStr) {
+        if (ObjectUtil.isEmpty(value) && !type.equals(FieldEnum.DETAIL_TABLE.getType())) {
+            return isNeedStr ? "空" : "";
+        }
+        FieldEnum fieldEnum = FieldEnum.parse(type);
+        switch (fieldEnum) {
+            case BOOLEAN_VALUE: {
+                return "1".equals(value) ? "是" : "否";
+            }
+            case AREA_POSITION: {
+                StringBuilder stringBuilder = new StringBuilder();
+                if (value instanceof CharSequence) {
+                    value = JSON.parseArray(value.toString());
+                }
+                for (Map<String, Object> map : ((List<Map<String, Object>>) value)) {
+                    stringBuilder.append(map.get("name")).append(" ");
+                }
+                return stringBuilder.toString();
+            }
+            case CURRENT_POSITION: {
+                if (value instanceof CharSequence) {
+                    value = JSON.parseObject(value.toString());
+                }
+                return Optional.ofNullable(((Map<String, Object>) value).get("address")).orElse("").toString();
+            }
+            case DATE_INTERVAL: {
+                if (value instanceof Collection) {
+                    value = StrUtil.join(Const.SEPARATOR, value);
+                }
+                return isNeedStr ? value.toString() : value;
+            }
+            case SINGLE_USER:
+            case USER:
+                List<String> ids = StrUtil.splitTrim(value.toString(), Const.SEPARATOR);
+                return ids.stream().map(id -> UserCacheUtil.getUserName(Long.valueOf(id))).collect(Collectors.joining(Const.SEPARATOR));
+            case STRUCTURE:
+                List<String> deptIds = StrUtil.splitTrim(value.toString(), Const.SEPARATOR);
+                return deptIds.stream().map(id -> UserCacheUtil.getDeptName(Integer.valueOf(id))).collect(Collectors.joining(Const.SEPARATOR));
+            case DETAIL_TABLE: {
+                if (value == null) {
+                    value = new ArrayList<>();
+                }
+                if (value instanceof String) {
+                    if ("".equals(value)) {
+                        value = new ArrayList<>();
+                    } else {
+                        value = JSON.parseArray((String) value);
+                    }
+                }
+                List<Map<String, Object>> list = new ArrayList<>();
+                JSONArray array = new JSONArray((List<Object>) value);
+                for (int i = 0; i < array.size(); i++) {
+                    JSONArray objects = array.getJSONArray(i);
+                    for (int j = 0; j < objects.size(); j++) {
+                        Map<String, Object> map = new HashMap<>();
+                        JSONObject data = objects.getJSONObject(j);
+                        map.put("name", data.get("name"));
+                        map.put("value", parseValue(data.get("value"), data.getInteger("type"), false));
+                        list.add(map);
+                    }
+                }
+                return list;
+            }
+            default:
+                return isNeedStr ? value.toString() : value;
+        }
+
+    }
+
+    /**
+     * 明细表格装换
+     *
+     * @param oldFieldValue
+     * @param newFieldValue
+     * @param name
+     * @param type
+     * @param textList
+     */
+    public static void parseDetailTable(Object oldFieldValue, Object newFieldValue, String name, Integer type, List<String> textList) {
+        List<Map<String, Object>> oldFieldValues = (List<Map<String, Object>>) parseValue(oldFieldValue, type, false);
+        List<Map<String, Object>> newFieldValues = (List<Map<String, Object>>) parseValue(newFieldValue, type, false);
+        int size = oldFieldValues.size() >= newFieldValues.size() ? oldFieldValues.size() : newFieldValues.size();
+        for (int i = 0; i < size; i++) {
+            Object oldValue = oldFieldValues.size() > i ? oldFieldValues.get(i).get("value") : "";
+            Object newValue = newFieldValues.size() > i ? newFieldValues.get(i).get("value") : "";
+            if (!Objects.equals(oldValue, newValue)) {
+                Map<String, Object> map = oldFieldValues.size() >= newFieldValues.size() ? oldFieldValues.get(i) : newFieldValues.get(i);
+                textList.add("将" + name + " " + map.get("name") + " 由" + oldValue + "修改为" + newValue + "。");
+            }
+        }
+    }
 
     /**
      * 新建/删除操作记录
      */
     @SysLogHandler(isReturn = true)
     public Content addOrDeleteRecord(HrmActionBehaviorEnum behaviorEnum, LabelGroupEnum labelGroupEnum, Integer employeeId) {
-        String content =  behaviorEnum.getName() + "了" + labelGroupEnum.getDesc();
+        String content = behaviorEnum.getName() + "了" + labelGroupEnum.getDesc();
         actionRecordService.saveRecord(actionTypeEnum, behaviorEnum, Collections.singletonList(content), employeeId);
         HrmEmployee employee = employeeService.getById(employeeId);
-        if (HrmActionBehaviorEnum.ADD.equals(behaviorEnum)){
-            return new Content(employee.getEmployeeName(),content, BehaviorEnum.SAVE);
-        }else {
-            return new Content(employee.getEmployeeName(),content,BehaviorEnum.DELETE);
+        if (HrmActionBehaviorEnum.ADD.equals(behaviorEnum)) {
+            return new Content(employee.getEmployeeName(), content, BehaviorEnum.SAVE);
+        } else {
+            return new Content(employee.getEmployeeName(), content, BehaviorEnum.DELETE);
         }
     }
 
-
     /**
      * 员工附件附件
+     *
      * @param employeeFile
      */
     @SysLogHandler(isReturn = true)
     public Content addFileRecord(HrmEmployeeFile employeeFile, HrmActionBehaviorEnum behaviorEnum) {
         String content;
-        if (behaviorEnum.equals(HrmActionBehaviorEnum.ADD)){
-            content =  "上传了" + EmployeeFileType.parseName(employeeFile.getSubType())+"附件";
-        }else {
-            content = behaviorEnum.getName()+ "了" + EmployeeFileType.parseName(employeeFile.getSubType())+"附件";
+        if (behaviorEnum.equals(HrmActionBehaviorEnum.ADD)) {
+            content = "上传了" + EmployeeFileType.parseName(employeeFile.getSubType()) + "附件";
+        } else {
+            content = behaviorEnum.getName() + "了" + EmployeeFileType.parseName(employeeFile.getSubType()) + "附件";
         }
         actionRecordService.saveRecord(actionTypeEnum, behaviorEnum, Collections.singletonList(content), employeeFile.getEmployeeId());
         HrmEmployee employee = employeeService.getById(employeeFile.getEmployeeId());
-        return new Content(employee.getEmployeeName(),content,BehaviorEnum.SAVE);
+        return new Content(employee.getEmployeeName(), content, BehaviorEnum.SAVE);
     }
-
-
 
     /**
      * 员工转正/调岗/晋升
@@ -144,19 +228,19 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
                 if (!oldDeptValue.equals(newDeptValue)) {
                     content.append(",部门由").append(oldDeptValue).append("变更为").append(newDeptValue);
                 }
-                if (changeRecord.getOldPost() == null){
+                if (changeRecord.getOldPost() == null) {
                     changeRecord.setOldPost("无");
                 }
                 if (!changeRecord.getOldPost().equals(changeRecord.getNewPostLevel())) {
                     content.append(",岗位由").append(changeRecord.getOldPost()).append("变更为").append(changeRecord.getNewPost());
                 }
-                if (changeRecord.getOldPostLevel() == null){
+                if (changeRecord.getOldPostLevel() == null) {
                     changeRecord.setOldPostLevel("无");
                 }
                 if (!changeRecord.getOldPostLevel().equals(changeRecord.getNewPostLevel())) {
                     content.append(",职级由").append(changeRecord.getOldPostLevel()).append("变更为").append(changeRecord.getNewPostLevel());
                 }
-                if (changeRecord.getOldWorkAddress() == null){
+                if (changeRecord.getOldWorkAddress() == null) {
                     changeRecord.setOldWorkAddress("无");
                 }
                 if (!changeRecord.getOldWorkAddress().equals(changeRecord.getNewWorkAddress())) {
@@ -173,11 +257,11 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
             default:
                 break;
         }
-        if (StrUtil.isNotEmpty(changeRecord.getRemarks())){
+        if (StrUtil.isNotEmpty(changeRecord.getRemarks())) {
             content.append(",备注:").append(changeRecord.getRemarks());
         }
         actionRecordService.saveRecord(actionTypeEnum, changeTypeEnum, Collections.singletonList(content.toString()), changeRecord.getEmployeeId());
-        return new Content(employee.getEmployeeName(),content.toString(),BehaviorEnum.UPDATE);
+        return new Content(employee.getEmployeeName(), content.toString(), BehaviorEnum.UPDATE);
     }
 
     /**
@@ -199,13 +283,12 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
                     .append("提出离职，计划离职日期：").append(DateUtil.formatDate(quitInfo.getPlanQuitTime()))
                     .append("原因：").append(reasonEnum.getQuitType().getName()).append("-").append(reasonEnum.getName());
         }
-        if (StrUtil.isNotEmpty(quitInfo.getRemarks())){
+        if (StrUtil.isNotEmpty(quitInfo.getRemarks())) {
             content.append(",备注:").append(quitInfo.getRemarks());
         }
         actionRecordService.saveRecord(actionTypeEnum, HrmActionBehaviorEnum.QUIT, Collections.singletonList(content.toString()), quitInfo.getEmployeeId());
-        return new Content(employee.getEmployeeName(),content.toString(),BehaviorEnum.UPDATE);
+        return new Content(employee.getEmployeeName(), content.toString(), BehaviorEnum.UPDATE);
     }
-
 
     /**
      * 员工个人信息其他表更新 具体看 labelGroupEnum
@@ -221,7 +304,7 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
         List<String> contentList = entityCommonUpdateRecord(labelGroupEnum, properties, oldRecord, newRecord);
         actionRecordService.saveRecord(actionTypeEnum, HrmActionBehaviorEnum.UPDATE, contentList, employeeId);
         HrmEmployee employee = employeeService.getById(employeeId);
-        return new Content(employee.getEmployeeName(), CollUtil.join(contentList,","),BehaviorEnum.UPDATE);
+        return new Content(employee.getEmployeeName(), CollUtil.join(contentList, ","), BehaviorEnum.UPDATE);
     }
 
     /**
@@ -243,13 +326,12 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
         }
         String content =
                 "为" + employee.getEmployeeName() +
-                "修改了参保方案,由【" +
-                oldSchemeName + "】修改为【" +
-                newSchemeName + "】";
+                        "修改了参保方案,由【" +
+                        oldSchemeName + "】修改为【" +
+                        newSchemeName + "】";
         actionRecordService.saveRecord(actionTypeEnum, HrmActionBehaviorEnum.UPDATE, Collections.singletonList(content), employee.getEmployeeId());
-        return new Content(employee.getEmployeeName(), content,BehaviorEnum.UPDATE);
+        return new Content(employee.getEmployeeName(), content, BehaviorEnum.UPDATE);
     }
-
 
     @Override
     protected String compare(LabelGroupEnum labelGroupEnum, Dict properties, String newFieldKey, String oldValue, String newValue) {
@@ -257,26 +339,26 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
         switch (labelGroupEnum) {
             case EDUCATIONAL_EXPERIENCE:
                 if ("education".equals(newFieldKey)) {
-                    if (!"空".equals(oldValue)){
+                    if (!"空".equals(oldValue)) {
                         oldValue = EmployeeEducationEnum.parseName(Integer.parseInt(oldValue));
                     }
-                    if (!"空".equals(newValue)){
+                    if (!"空".equals(newValue)) {
                         newValue = EmployeeEducationEnum.parseName(Integer.parseInt(newValue));
                     }
                     content = "将" + properties.getStr(newFieldKey) + "由" + oldValue + "改为" + newValue;
                 } else if ("teachingMethods".equals(newFieldKey)) {
-                    if (!"空".equals(oldValue)){
+                    if (!"空".equals(oldValue)) {
                         oldValue = TeachingMethodsEnum.parseName(Integer.parseInt(oldValue));
                     }
-                    if (!"空".equals(newValue)){
+                    if (!"空".equals(newValue)) {
                         newValue = TeachingMethodsEnum.parseName(Integer.parseInt(newValue));
                     }
                     content = "将" + properties.getStr(newFieldKey) + "由" + oldValue + "改为" + newValue;
                 } else if ("isFirstDegree".equals(newFieldKey)) {
-                    if (!"空".equals(oldValue)){
+                    if (!"空".equals(oldValue)) {
                         oldValue = IsEnum.parseName(Integer.parseInt(oldValue));
                     }
-                    if (!"空".equals(newValue)){
+                    if (!"空".equals(newValue)) {
                         newValue = IsEnum.parseName(Integer.parseInt(newValue));
                     }
                     content = "将" + properties.getStr(newFieldKey) + "由" + oldValue + "改为" + newValue;
@@ -284,18 +366,18 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
                 break;
             case QUIT:
                 if ("quitType".equals(newFieldKey)) {
-                    if (!"空".equals(oldValue)){
+                    if (!"空".equals(oldValue)) {
                         oldValue = QuitTypeEnum.parseName(Integer.parseInt(oldValue));
                     }
-                    if (!"空".equals(newValue)){
+                    if (!"空".equals(newValue)) {
                         newValue = QuitTypeEnum.parseName(Integer.parseInt(newValue));
                     }
                     content = "将" + properties.getStr(newFieldKey) + "由" + oldValue + "改为" + newValue;
                 } else if ("quitReason".equals(newFieldKey)) {
-                    if (!"空".equals(oldValue)){
+                    if (!"空".equals(oldValue)) {
                         oldValue = QuitReasonEnum.parseName(Integer.parseInt(oldValue));
                     }
-                    if (!"空".equals(newValue)){
+                    if (!"空".equals(newValue)) {
                         newValue = QuitReasonEnum.parseName(Integer.parseInt(newValue));
                     }
                     content = "将" + properties.getStr(newFieldKey) + "由" + oldValue + "改为" + newValue;
@@ -303,28 +385,28 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
                 break;
             case SOCIAL_SECURITY:
                 if ("isFirstSocialSecurity".equals(newFieldKey)) {
-                    if (!"空".equals(oldValue)){
+                    if (!"空".equals(oldValue)) {
                         oldValue = IsEnum.parseName(Integer.parseInt(oldValue));
                     }
-                    if (!"空".equals(newValue)){
+                    if (!"空".equals(newValue)) {
                         newValue = IsEnum.parseName(Integer.parseInt(newValue));
                     }
                     content = "将" + properties.getStr(newFieldKey) + "由" + oldValue + "改为" + newValue;
                 } else if ("isFirstAccumulationFund".equals(newFieldKey)) {
-                    if (!"空".equals(oldValue)){
+                    if (!"空".equals(oldValue)) {
                         oldValue = IsEnum.parseName(Integer.parseInt(oldValue));
                     }
-                    if (!"空".equals(newValue)){
+                    if (!"空".equals(newValue)) {
                         newValue = IsEnum.parseName(Integer.parseInt(newValue));
                     }
                     content = "将" + properties.getStr(newFieldKey) + "由" + oldValue + "改为" + newValue;
                 } else if ("schemeId".equals(newFieldKey)) {
                     HrmInsuranceScheme oldScheme = insuranceSchemeService.getById(oldValue);
                     HrmInsuranceScheme newScheme = insuranceSchemeService.getById(newValue);
-                    if (oldScheme != null){
+                    if (oldScheme != null) {
                         oldValue = oldScheme.getSchemeName();
                     }
-                    if (newScheme != null){
+                    if (newScheme != null) {
                         newValue = newScheme.getSchemeName();
                     }
                     content = "将" + properties.getStr(newFieldKey) + "由" + oldValue + "改为" + newValue;
@@ -332,26 +414,26 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
                 break;
             case CONTRACT:
                 if ("contractType".equals(newFieldKey)) {
-                    if (!"空".equals(oldValue)){
+                    if (!"空".equals(oldValue)) {
                         oldValue = EmployeeContractType.parseName(Integer.parseInt(oldValue));
                     }
-                    if (!"空".equals(newValue)){
+                    if (!"空".equals(newValue)) {
                         newValue = EmployeeContractType.parseName(Integer.parseInt(newValue));
                     }
                     content = "将" + properties.getStr(newFieldKey) + "由" + oldValue + "改为" + newValue;
                 } else if ("status".equals(newFieldKey)) {
-                    if (!"空".equals(oldValue)){
+                    if (!"空".equals(oldValue)) {
                         oldValue = EmployeeContractStatus.parseName(Integer.parseInt(oldValue));
                     }
-                    if (!"空".equals(newValue)){
+                    if (!"空".equals(newValue)) {
                         newValue = EmployeeContractStatus.parseName(Integer.parseInt(newValue));
                     }
                     content = "将" + properties.getStr(newFieldKey) + "由" + oldValue + "改为" + newValue;
                 } else if ("isExpireRemind".equals(newFieldKey)) {
-                    if (!"空".equals(oldValue)){
+                    if (!"空".equals(oldValue)) {
                         oldValue = IsEnum.parseName(Integer.parseInt(oldValue));
                     }
-                    if (!"空".equals(newValue)){
+                    if (!"空".equals(newValue)) {
                         newValue = IsEnum.parseName(Integer.parseInt(newValue));
                     }
                     content = "将" + properties.getStr(newFieldKey) + "由" + oldValue + "改为" + newValue;
@@ -364,52 +446,54 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
     }
 
     @SysLogHandler(isReturn = true)
-    public Content cancelLeave(DeleteLeaveInformationBO deleteLeaveInformationBO){
+    public Content cancelLeave(DeleteLeaveInformationBO deleteLeaveInformationBO) {
         StringBuilder content = new StringBuilder();
         content.append("取消了离职");
-        if (StrUtil.isNotEmpty(deleteLeaveInformationBO.getRemarks())){
+        if (StrUtil.isNotEmpty(deleteLeaveInformationBO.getRemarks())) {
             content.append(",原因:").append(deleteLeaveInformationBO.getRemarks());
         }
         actionRecordService.saveRecord(actionTypeEnum, HrmActionBehaviorEnum.UPDATE, Collections.singletonList(content.toString()), deleteLeaveInformationBO.getEmployeeId());
         HrmEmployee employee = employeeService.getById(deleteLeaveInformationBO.getEmployeeId());
-        return new Content(employee.getEmployeeName(), content.toString(),BehaviorEnum.UPDATE);
+        return new Content(employee.getEmployeeName(), content.toString(), BehaviorEnum.UPDATE);
     }
 
     /**
      * 保存固定字段记录
+     *
      * @param oldObj
      * @param newObj
      * @param labelGroupEnum
      * @param employeeId
      */
     @SysLogHandler(isReturn = true)
-    public  Content employeeFixedFieldRecord(Map<String, Object> oldObj, Map<String, Object> newObj, LabelGroupEnum labelGroupEnum, Integer employeeId){
+    public Content employeeFixedFieldRecord(Map<String, Object> oldObj, Map<String, Object> newObj, LabelGroupEnum labelGroupEnum, Integer employeeId) {
         HrmEmployee employee = employeeService.getById(employeeId);
         try {
             textList.clear();
             searchChange(textList, oldObj, newObj, labelGroupEnum);
             if (textList.size() > 0) {
                 actionRecordService.saveRecord(actionTypeEnum, HrmActionBehaviorEnum.UPDATE, textList, employeeId);
-                return new Content(employee.getEmployeeName(), CollUtil.join(textList,","),BehaviorEnum.UPDATE);
+                return new Content(employee.getEmployeeName(), CollUtil.join(textList, ","), BehaviorEnum.UPDATE);
             }
 
         } finally {
             textList.clear();
         }
-        return new Content(employee.getEmployeeName(),"",BehaviorEnum.UPDATE);
+        return new Content(employee.getEmployeeName(), "", BehaviorEnum.UPDATE);
     }
 
     /**
      * 保存非固定字段记录
+     *
      * @param newFieldList
      * @param oldFieldList
      */
     @SysLogHandler(isReturn = true)
-    public Content  employeeNOFixedFieldRecord(List<UpdateInformationBO.InformationFieldBO> newFieldList, List<HrmModelFiledVO> oldFieldList, Integer employeeId){
+    public Content employeeNOFixedFieldRecord(List<UpdateInformationBO.InformationFieldBO> newFieldList, List<HrmModelFiledVO> oldFieldList, Integer employeeId) {
         HrmEmployee employee = employeeService.getById(employeeId);
         textList.clear();
         if (newFieldList == null) {
-           return new Content(employee.getEmployeeName(),"",BehaviorEnum.UPDATE);
+            return new Content(employee.getEmployeeName(), "", BehaviorEnum.UPDATE);
         }
         newFieldList.forEach(newField -> {
             for (HrmModelFiledVO oldField : oldFieldList) {
@@ -417,11 +501,11 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
                     if (ObjectUtil.isEmpty(oldField.getFieldValue()) && ObjectUtil.isEmpty(newField.getFieldValue())) {
                         continue;
                     }
-                    if(Objects.equals(FieldEnum.parse(oldField.getType()),FieldEnum.DETAIL_TABLE)){
-                        parseDetailTable(oldField.getFieldValue(),newField.getFieldValue(),oldField.getName(),oldField.getType(),textList);
-                    }else{
-                        String oldFieldValue = (String) parseValue(oldField.getFieldValue(),oldField.getType(),true);
-                        String newFieldValue = (String) parseValue(newField.getFieldValue(),newField.getType(),true);
+                    if (Objects.equals(FieldEnum.parse(oldField.getType()), FieldEnum.DETAIL_TABLE)) {
+                        parseDetailTable(oldField.getFieldValue(), newField.getFieldValue(), oldField.getName(), oldField.getType(), textList);
+                    } else {
+                        String oldFieldValue = (String) parseValue(oldField.getFieldValue(), oldField.getType(), true);
+                        String newFieldValue = (String) parseValue(newField.getFieldValue(), newField.getType(), true);
                         if (!oldFieldValue.equals(newFieldValue)) {
                             textList.add("将" + oldField.getName() + " 由" + oldFieldValue + "修改为" + newFieldValue + "。");
                         }
@@ -431,109 +515,20 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
         });
         if (textList.size() > 0) {
             actionRecordService.saveRecord(actionTypeEnum, HrmActionBehaviorEnum.UPDATE, textList, employeeId);
-            return new Content(employee.getEmployeeName(), CollUtil.join(textList,","),BehaviorEnum.UPDATE);
+            return new Content(employee.getEmployeeName(), CollUtil.join(textList, ","), BehaviorEnum.UPDATE);
         }
-        return new Content(employee.getEmployeeName(),"",BehaviorEnum.UPDATE);
-    }
-    public static Object parseValue(Object value, Integer type,boolean isNeedStr) {
-        if (ObjectUtil.isEmpty(value) && !type.equals(FieldEnum.DETAIL_TABLE.getType())) {
-            return isNeedStr ? "空" : "";
-        }
-        FieldEnum fieldEnum = FieldEnum.parse(type);
-        switch (fieldEnum) {
-            case BOOLEAN_VALUE: {
-                return "1".equals(value) ? "是" : "否";
-            }
-            case AREA_POSITION: {
-                StringBuilder stringBuilder = new StringBuilder();
-                if (value instanceof CharSequence) {
-                    value = JSON.parseArray(value.toString());
-                }
-                for (Map<String, Object> map : ((List<Map<String, Object>>) value)) {
-                    stringBuilder.append(map.get("name")).append(" ");
-                }
-                return stringBuilder.toString();
-            }
-            case CURRENT_POSITION: {
-                if (value instanceof CharSequence) {
-                    value = JSON.parseObject(value.toString());
-                }
-                return Optional.ofNullable(((Map<String, Object>) value).get("address")).orElse("").toString();
-            }
-            case DATE_INTERVAL: {
-                if (value instanceof Collection) {
-                    value = StrUtil.join(Const.SEPARATOR,value);
-                }
-                return isNeedStr ? value.toString() : value;
-            }
-            case SINGLE_USER:
-            case USER:
-                List<String> ids = StrUtil.splitTrim(value.toString(),Const.SEPARATOR);
-                return ids.stream().map(id -> UserCacheUtil.getUserName(Long.valueOf(id))).collect(Collectors.joining(Const.SEPARATOR));
-            case STRUCTURE:
-                List<String> deptIds = StrUtil.splitTrim(value.toString(),Const.SEPARATOR);
-                return deptIds.stream().map(id -> UserCacheUtil.getDeptName(Integer.valueOf(id))).collect(Collectors.joining(Const.SEPARATOR));
-            case DETAIL_TABLE: {
-                if(value == null) {
-                    value = new ArrayList<>();
-                }
-                if(value instanceof String){
-                    if("".equals(value)) {
-                        value = new ArrayList<>();
-                    } else {
-                        value = JSON.parseArray((String) value);
-                    }
-                }
-                List<Map<String,Object>> list = new ArrayList<>();
-                JSONArray array = new JSONArray((List<Object>) value);
-                for (int i = 0; i < array.size(); i++) {
-                    JSONArray objects = array.getJSONArray(i);
-                    for (int j = 0; j < objects.size(); j++) {
-                        Map <String,Object> map = new HashMap<>();
-                        JSONObject data = objects.getJSONObject(j);
-                        map.put("name",data.get("name"));
-                        map.put("value",parseValue(data.get("value"),data.getInteger("type"),false));
-                        list.add(map);
-                    }
-                }
-                return list;
-            }
-            default:
-                return isNeedStr ? value.toString() : value;
-        }
-
-    }
-
-    /**
-     * 明细表格装换
-     * @param oldFieldValue
-     * @param newFieldValue
-     * @param name
-     * @param type
-     * @param textList
-     */
-    public static void parseDetailTable(Object oldFieldValue,Object newFieldValue,String name,Integer type,List<String> textList){
-        List<Map<String,Object>> oldFieldValues = (List<Map<String, Object>>) parseValue(oldFieldValue,type,false);
-        List<Map<String,Object>> newFieldValues = (List<Map<String, Object>>) parseValue(newFieldValue,type,false);
-        int size = oldFieldValues.size() >= newFieldValues.size() ? oldFieldValues.size() : newFieldValues.size();
-        for (int i = 0; i < size; i++) {
-            Object oldValue = oldFieldValues.size() > i ? oldFieldValues.get(i).get("value") :"";
-            Object newValue = newFieldValues.size() > i ? newFieldValues.get(i).get("value") :"";
-            if (!Objects.equals(oldValue,newValue)) {
-                Map<String,Object> map = oldFieldValues.size() >= newFieldValues.size() ? oldFieldValues.get(i) : newFieldValues.get(i);
-                textList.add("将" + name +" "+ map.get("name") + " 由" + oldValue + "修改为" + newValue + "。");
-            }
-        }
+        return new Content(employee.getEmployeeName(), "", BehaviorEnum.UPDATE);
     }
 
     /**
      * 对比出变更字段
+     *
      * @param textList 不同字段
      * @param oldObj
      * @param newObj
      * @param hrmTypes 类型
      */
-    private void searchChange(List<String> textList, Map<String, Object> oldObj, Map<String, Object> newObj,  LabelGroupEnum hrmTypes) {
+    private void searchChange(List<String> textList, Map<String, Object> oldObj, Map<String, Object> newObj, LabelGroupEnum hrmTypes) {
         for (String oldKey : oldObj.keySet()) {
             for (String newKey : newObj.keySet()) {
                 if (propertiesMap.get(hrmTypes).containsKey(oldKey)) {
@@ -555,7 +550,7 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
                         oldValue = Convert.toBigDecimal(oldValue, new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
                         newValue = Convert.toBigDecimal(newValue, new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
                     }
-                    if (newKey.equals(oldKey) && !Objects.equals(oldValue,newValue)) {
+                    if (newKey.equals(oldKey) && !Objects.equals(oldValue, newValue)) {
                         switch (oldKey) {
                             case "idType":
                                 if (!"空".equals(newValue)) {
@@ -578,7 +573,7 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
                                     newValue = newValue.equals(0) ? "无试用期" : newValue;
                                 }
                                 if (!"空".equals(oldValue)) {
-                                    oldValue = oldValue.equals(0) ? "无试用期" :oldValue;
+                                    oldValue = oldValue.equals(0) ? "无试用期" : oldValue;
                                 }
                                 break;
                             case "birthdayType":
@@ -599,28 +594,28 @@ public class EmployeeActionRecordServiceImpl extends AbstractHrmActionRecordServ
                                 break;
                             case "parentId":
                                 if (!"空".equals(newValue)) {
-                                    HrmEmployee newHrmEmployee =ApplicationContextHolder.getBean(IHrmEmployeeService.class).getById(newValue.toString());
-                                    if(null!=newHrmEmployee){
-                                        newValue =newHrmEmployee.getEmployeeName();
+                                    HrmEmployee newHrmEmployee = ApplicationContextHolder.getBean(IHrmEmployeeService.class).getById(newValue.toString());
+                                    if (null != newHrmEmployee) {
+                                        newValue = newHrmEmployee.getEmployeeName();
                                     }
                                 }
                                 if (!"空".equals(oldValue)) {
-                                    HrmEmployee oldHrmEmployee =ApplicationContextHolder.getBean(IHrmEmployeeService.class).getById(oldValue.toString());
-                                    if(null!=oldHrmEmployee){
-                                        oldValue =oldHrmEmployee.getEmployeeName();
+                                    HrmEmployee oldHrmEmployee = ApplicationContextHolder.getBean(IHrmEmployeeService.class).getById(oldValue.toString());
+                                    if (null != oldHrmEmployee) {
+                                        oldValue = oldHrmEmployee.getEmployeeName();
                                     }
                                 }
                                 break;
                             case "channelId":
                                 if (!"空".equals(newValue)) {
-                                    HrmRecruitChannel newChannel=ApplicationContextHolder.getBean(IHrmRecruitChannelService.class).getById(newValue.toString());
-                                    if (newChannel != null){
+                                    HrmRecruitChannel newChannel = ApplicationContextHolder.getBean(IHrmRecruitChannelService.class).getById(newValue.toString());
+                                    if (newChannel != null) {
                                         newValue = newChannel.getValue();
                                     }
                                 }
                                 if (!"空".equals(oldValue)) {
-                                    HrmRecruitChannel oldChannel =ApplicationContextHolder.getBean(IHrmRecruitChannelService.class).getById(oldValue.toString());
-                                    if (oldChannel != null){
+                                    HrmRecruitChannel oldChannel = ApplicationContextHolder.getBean(IHrmRecruitChannelService.class).getById(oldValue.toString());
+                                    if (oldChannel != null) {
                                         oldValue = oldChannel.getValue();
                                     }
                                 }

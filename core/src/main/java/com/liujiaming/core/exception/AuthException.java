@@ -6,7 +6,7 @@ package com.liujiaming.core.exception;
  */
 public class AuthException extends RuntimeException {
 
-    public AuthException(){
+    public AuthException() {
         super();
     }
 

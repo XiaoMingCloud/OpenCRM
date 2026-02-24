@@ -65,5 +65,5 @@ public interface ICrmProductCategoryService extends BaseService<CrmProductCatego
 
     String getProductCategoryName(int categoryId);
 
-    public List<Integer> queryId(List<Integer> list,Integer categoryId);
+    public List<Integer> queryId(List<Integer> list, Integer categoryId);
 }

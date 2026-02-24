@@ -2,7 +2,6 @@ package com.liujiaming.oa.service;
 
 import com.liujiaming.core.servlet.BaseService;
 import com.liujiaming.oa.entity.BO.*;
-import com.liujiaming.oa.entity.BO.*;
 import com.liujiaming.oa.entity.PO.OaEvent;
 import com.liujiaming.oa.entity.VO.QueryEventByIdVO;
 

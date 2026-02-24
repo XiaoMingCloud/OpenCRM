@@ -14,12 +14,12 @@ public class AdminConfigLog {
     public Content setModuleSetting(ModuleSettingBO moduleSetting) {
         AdminConfig adminConfig = adminConfigService.getById(moduleSetting.getSettingId());
         String detail;
-        if (moduleSetting.getStatus()== 0){
+        if (moduleSetting.getStatus() == 0) {
             detail = "停用了";
-        }else {
+        } else {
             detail = "启用了";
         }
         detail += adminConfig.getName();
-        return new Content(adminConfig.getName(),detail, BehaviorEnum.UPDATE);
+        return new Content(adminConfig.getName(), detail, BehaviorEnum.UPDATE);
     }
 }

@@ -12,8 +12,8 @@ import com.liujiaming.core.feign.admin.service.AdminService;
 import com.liujiaming.core.feign.crm.entity.BiParams;
 import com.liujiaming.core.feign.examine.entity.ExamineInfoVo;
 import com.liujiaming.core.feign.examine.service.ExamineService;
-import com.liujiaming.core.feign.oa.service.OaService;
 import com.liujiaming.core.feign.oa.entity.ExamineVO;
+import com.liujiaming.core.feign.oa.service.OaService;
 import com.liujiaming.core.utils.BiTimeUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +36,8 @@ public class BiWorkServiceImpl implements BiWorkService {
 
     @Autowired
     private ExamineService examineService;
+    @Autowired
+    private OaService oaService;
 
     /**
      * 查询日志统计信息
@@ -86,24 +88,24 @@ public class BiWorkServiceImpl implements BiWorkService {
             object.put("categoryList", new ArrayList<>());
         } else {
             List<JSONObject> categories = new ArrayList<>();
-            categoryList.forEach(examineInfo ->{
+            categoryList.forEach(examineInfo -> {
                 JSONObject category = new JSONObject();
-                category.put("title",examineInfo.getExamineName());
-                category.put("categoryId",examineInfo.getExamineId());
-                category.put("type",examineInfo.getOaType());
+                category.put("title", examineInfo.getExamineName());
+                category.put("categoryId", examineInfo.getExamineId());
+                category.put("type", examineInfo.getOaType());
                 categories.add(category);
             });
             object.put("categoryList", categories);
             Map<String, Object> map = record.toMap();
-            map.put("categorys",categoryList);
+            map.put("categorys", categoryList);
             List<JSONObject> userList = biWorkMapper.examineStatistics(map);
             userList = userList.stream().map(jsonObject -> {
                 JSONObject o = new JSONObject();
-                jsonObject.forEach((k,v)->{
-                    if(k.startsWith("count")){
-                        o.put(k.replace("count","count_"),v);
-                    }else {
-                        o.put(k,v);
+                jsonObject.forEach((k, v) -> {
+                    if (k.startsWith("count")) {
+                        o.put(k.replace("count", "count_"), v);
+                    } else {
+                        o.put(k, v);
                     }
                 });
                 return o;
@@ -113,23 +115,20 @@ public class BiWorkServiceImpl implements BiWorkService {
         return object;
     }
 
-    @Autowired
-    private OaService oaService;
-
     @Override
     public BiPageVO<JSONObject> examineInfo(BiParamVO biParamVO) {
         BiTimeUtil.BiTimeEntity record = BiTimeUtil.analyzeTypeOa(biParamVO);
         String sqlDateFormat = record.getSqlDateFormat();
         BasePage<JSONObject> page = new BasePage<>(biParamVO.getPage(), biParamVO.getLimit());
         BiPageVO<JSONObject> recordPageVO = new BiPageVO<>();
-        BasePage<ExamineVO> recordPage = biWorkMapper.myInitiate(page, sqlDateFormat, biParamVO.getUserId(),biParamVO.getCategoryId(), record.getBeginTime(), record.getFinalTime());
+        BasePage<ExamineVO> recordPage = biWorkMapper.myInitiate(page, sqlDateFormat, biParamVO.getUserId(), biParamVO.getCategoryId(), record.getBeginTime(), record.getFinalTime());
         if (recordPage == null) {
             return recordPageVO;
         }
         Result<List<ExamineVO>> transfer = oaService.transfer(recordPage.getList());
         recordPage.setList(transfer.getData());
-        JSONObject jsonObject = biWorkMapper.queryExamineCount( sqlDateFormat, biParamVO.getUserId(),biParamVO.getCategoryId(), record.getBeginTime(), record.getFinalTime());
-        BeanUtils.copyProperties(recordPage,recordPageVO);
+        JSONObject jsonObject = biWorkMapper.queryExamineCount(sqlDateFormat, biParamVO.getUserId(), biParamVO.getCategoryId(), record.getBeginTime(), record.getFinalTime());
+        BeanUtils.copyProperties(recordPage, recordPageVO);
         recordPageVO.setDuration(jsonObject.get("duration"));
         recordPageVO.setMoney(jsonObject.get("money"));
         return recordPageVO;

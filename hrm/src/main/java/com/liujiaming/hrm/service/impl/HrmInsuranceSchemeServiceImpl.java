@@ -38,7 +38,7 @@ import java.util.List;
  * 社保方案表 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -131,13 +131,14 @@ public class HrmInsuranceSchemeServiceImpl extends BaseServiceImpl<HrmInsuranceS
 
     /**
      * 查询社保类型(调用社保100)（失效了）
+     *
      * @param queryInsuranceTypeBO
      * @return
      */
     @Override
     public String queryInsuranceType(QueryInsuranceTypeBO queryInsuranceTypeBO) {
         String cityId = queryInsuranceTypeBO.getCityId();
-        String key = HrmCacheKey.INSURANCE_TYPE_CACHE_KEY+ cityId;
+        String key = HrmCacheKey.INSURANCE_TYPE_CACHE_KEY + cityId;
         String body;
         if (redis.exists(key)) {
             body = redis.get(key);
@@ -145,7 +146,7 @@ public class HrmInsuranceSchemeServiceImpl extends BaseServiceImpl<HrmInsuranceS
             body = HttpUtil.createPost("http://www.shebao100.cn/Common/GetHouseholdByCityID")
                     .form("CityID", cityId)
                     .execute().body();
-            redis.setex(key,60*60*24*7,body);
+            redis.setex(key, 60 * 60 * 24 * 7, body);
         }
         return body;
     }
@@ -154,7 +155,7 @@ public class HrmInsuranceSchemeServiceImpl extends BaseServiceImpl<HrmInsuranceS
     public String queryInsuranceScale(QueryInsuranceScaleBO queryInsuranceScaleBO) {
         String cityId = queryInsuranceScaleBO.getCityId();
         String hujiId = queryInsuranceScaleBO.getHujiId();
-        String key = HrmCacheKey.INSURANCE_SCALE_CACHE_KEY + cityId+":"+hujiId;
+        String key = HrmCacheKey.INSURANCE_SCALE_CACHE_KEY + cityId + ":" + hujiId;
         String body;
         if (redis.exists(key)) {
             body = redis.get(key);
@@ -164,7 +165,7 @@ public class HrmInsuranceSchemeServiceImpl extends BaseServiceImpl<HrmInsuranceS
                     .form("hujiId", hujiId)
                     .form("X-Requested-With", "XMLHttpRequest")
                     .execute().body();
-            redis.setex(key,60*60*24*7,body);
+            redis.setex(key, 60 * 60 * 24 * 7, body);
         }
         return body;
     }

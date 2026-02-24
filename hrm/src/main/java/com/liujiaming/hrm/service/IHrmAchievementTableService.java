@@ -12,13 +12,14 @@ import java.util.List;
  * 绩效考核表模板 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmAchievementTableService extends BaseService<HrmAchievementTable> {
 
     /**
      * 添加或修改考核模板考核模板
+     *
      * @param setAchievementTableBO
      * @return
      */
@@ -26,6 +27,7 @@ public interface IHrmAchievementTableService extends BaseService<HrmAchievementT
 
     /**
      * 根据类型查询考核模板
+     *
      * @param tableId
      * @return
      */
@@ -33,6 +35,7 @@ public interface IHrmAchievementTableService extends BaseService<HrmAchievementT
 
     /**
      * 查询考核模板列表
+     *
      * @return
      */
     List<HrmAchievementTable> queryAchievementTableList();

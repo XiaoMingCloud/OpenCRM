@@ -13,11 +13,11 @@ public class CrmPrintTemplateLog {
 
     public Content deletePrintTemplate(Integer templateId) {
         CrmPrintTemplate template = printTemplateService.getById(templateId);
-        return new Content(template.getTemplateName(),"删除了打印模板:"+template.getTemplateName(), BehaviorEnum.DELETE);
+        return new Content(template.getTemplateName(), "删除了打印模板:" + template.getTemplateName(), BehaviorEnum.DELETE);
     }
 
     public Content copyTemplate(Integer templateId) {
         CrmPrintTemplate template = printTemplateService.getById(templateId);
-        return new Content(template.getTemplateName(),"复制了打印模板:"+template.getTemplateName(), BehaviorEnum.COPY);
+        return new Content(template.getTemplateName(), "复制了打印模板:" + template.getTemplateName(), BehaviorEnum.COPY);
     }
 }

@@ -16,6 +16,7 @@ import java.util.List;
 public interface IWorkOrderService extends BaseService<WorkOrder> {
     /**
      * 项目排序
+     *
      * @param workIdList
      */
     public void updateWorkOrder(List<Integer> workIdList);

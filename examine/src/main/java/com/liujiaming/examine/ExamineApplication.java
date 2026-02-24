@@ -20,13 +20,13 @@ import org.springframework.context.annotation.ComponentScan;
 @EnableFeignClients(basePackageClasses = {CoreApplication.class, ExamineApplication.class})
 @ComponentScan(basePackageClasses = {CoreApplication.class, ExamineApplication.class})
 @MapperScan(basePackages = "com.liujiaming.examine.mapper")
-@EnableMethodCache(basePackages = "com.liujiaming.examine",order = -9999)
+@EnableMethodCache(basePackages = "com.liujiaming.examine", order = -9999)
 @EnableCreateCacheAnnotation
 public class ExamineApplication {
 
-	public static void main(String[] args) {
-		System.setProperty("javax.xml.accessExternalSchema","all");
-		System.setProperty("javax.xml.accessExternalDTD","all");
-		SpringApplication.run(ExamineApplication.class, args);
-	}
+    public static void main(String[] args) {
+        System.setProperty("javax.xml.accessExternalSchema", "all");
+        System.setProperty("javax.xml.accessExternalDTD", "all");
+        SpringApplication.run(ExamineApplication.class, args);
+    }
 }

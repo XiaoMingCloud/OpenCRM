@@ -19,7 +19,7 @@ import java.util.List;
  * 工资表模板 服务实现类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-03
  */
 @Service
@@ -41,7 +41,7 @@ public class HrmSalarySlipTemplateServiceImpl extends BaseServiceImpl<HrmSalaryS
             salarySlipTemplateOption.setTemplateId(slipTemplate.getId());
             salarySlipTemplateOption.setType(1);
             salarySlipTemplateOption.setPid(0);
-            salarySlipTemplateOption.setSort(i+1);
+            salarySlipTemplateOption.setSort(i + 1);
             salarySlipTemplateOption.setId(null);
             slipTemplateOptionService.save(salarySlipTemplateOption);
             List<HrmSalarySlipTemplateOption> optionList = salarySlipTemplateOption.getOptionList();
@@ -50,17 +50,17 @@ public class HrmSalarySlipTemplateServiceImpl extends BaseServiceImpl<HrmSalaryS
                 option.setId(null);
                 option.setTemplateId(slipTemplate.getId());
                 option.setType(2);
-                option.setSort(j+1);
+                option.setSort(j + 1);
                 option.setPid(salarySlipTemplateOption.getId());
             }
-            slipTemplateOptionService.saveBatch(optionList,optionList.size());
+            slipTemplateOptionService.saveBatch(optionList, optionList.size());
         }
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void deleteSlipTemplate(Integer templateId) {
-        slipTemplateOptionService.lambdaUpdate().eq(HrmSalarySlipTemplateOption::getTemplateId,templateId).remove();
+        slipTemplateOptionService.lambdaUpdate().eq(HrmSalarySlipTemplateOption::getTemplateId, templateId).remove();
         removeById(templateId);
     }
 }

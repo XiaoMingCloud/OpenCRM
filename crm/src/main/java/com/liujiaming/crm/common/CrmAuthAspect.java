@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * @author hmb
  * crm权限拦截切面
  */
 @Aspect
@@ -45,13 +44,13 @@ public class CrmAuthAspect {
         Long userId = UserUtil.getUserId();
         boolean flag = false;
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.parse(split[1].substring(3).toUpperCase());
-        if (crmTypeEnum  != CrmTypeEnum.NULL && !userId.equals(UserUtil.getSuperUser())) {
+        if (crmTypeEnum != CrmTypeEnum.NULL && !userId.equals(UserUtil.getSuperUser())) {
             if ("add".equals(split[2]) || "update".equals(split[2])) {
                 JSONObject jsonObject = JSON.parseObject(ServletUtil.getBody(request));
                 Integer id = Optional.ofNullable(jsonObject.getJSONObject("entity")).orElse(new JSONObject()).getInteger(crmTypeEnum.getPrimaryKey());
-                if(id != null){
+                if (id != null) {
                     BaseUtil.getRedis().del(CrmCacheKey.CRM_BACKLOG_NUM_CACHE_KEY + UserUtil.getUserId().toString());
-                    flag = AuthUtil.isRwAuth(id,crmTypeEnum, CrmAuthEnum.EDIT);
+                    flag = AuthUtil.isRwAuth(id, crmTypeEnum, CrmAuthEnum.EDIT);
                 }
 
             } else if ("deleteByIds".equals(split[2])) {
@@ -60,20 +59,20 @@ public class CrmAuthAspect {
                     List<Integer> idsArr = JSON.parseArray(ServletUtil.getBody(request), Integer.class);
                     for (Integer id : idsArr) {
                         if (id != null) {
-                            flag = AuthUtil.isCrmAuth(crmTypeEnum, id,CrmAuthEnum.DELETE);
+                            flag = AuthUtil.isCrmAuth(crmTypeEnum, id, CrmAuthEnum.DELETE);
                         }
                     }
                 }
             } else if ("queryById".equals(split[2])) {
                 //客户公海单独处理
                 if (!Arrays.asList("crmCustomer", "crmMarketing").contains(split[1])) {
-                    flag = AuthUtil.isCrmAuth(crmTypeEnum, Integer.valueOf(split[3]),CrmAuthEnum.READ);
+                    flag = AuthUtil.isCrmAuth(crmTypeEnum, Integer.valueOf(split[3]), CrmAuthEnum.READ);
                 }
             }
             if (flag) {
                 if ("queryById".equals(split[2])) {
                     CrmModel crmModel = new CrmModel();
-                    crmModel.put("dataAuth",0);
+                    crmModel.put("dataAuth", 0);
                     return R.ok(crmModel);
                 } else {
                     throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);

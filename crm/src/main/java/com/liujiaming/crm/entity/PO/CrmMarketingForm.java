@@ -1,8 +1,6 @@
 package com.liujiaming.crm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -18,10 +16,10 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_crm_marketing_form")
-@ApiModel(value="CrmMarketingForm对象", description="活动表单表")
+/** CrmMarketingForm对象 **/
 public class CrmMarketingForm implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
@@ -30,31 +28,47 @@ public class CrmMarketingForm implements Serializable {
 
     private String remarks;
 
-    @ApiModelProperty(value = "创建人ID")
+    /**
+     * 创建人ID
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Long createUserId;
 
-    @ApiModelProperty(value = "1启用，0禁用")
+    /**
+     * 1启用，0禁用
+     **/
     private Integer status;
 
-    @ApiModelProperty(value = "创建时间")
+    /**
+     * 创建时间
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
-    @ApiModelProperty(value = "修改人ID")
+    /**
+     * 修改人ID
+     **/
     private Long updateUserId;
 
-    @ApiModelProperty(value = "更新时间")
+    /**
+     * 更新时间
+     **/
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
 
-    @ApiModelProperty(value = "1已删除")
+    /**
+     * 1已删除
+     **/
     private Integer isDeleted;
 
-    @ApiModelProperty(value = "删除时间")
+    /**
+     * 删除时间
+     **/
     private Date deleteTime;
 
-    @ApiModelProperty(value = "删除人ID")
+    /**
+     * 删除人ID
+     **/
     private Long deleteUserId;
 
 }

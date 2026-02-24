@@ -1,10 +1,8 @@
 package com.liujiaming.crm.constant;
 
-/**
- * crm模块枚举
- *     @ApiModelProperty(value = "待办事项模块 1今日需联系客户 2分配给我的线索 3分配给我的客户 4待进入公海的客户 5待审核合同 6待审核回款 7待回款提醒 8即将到期的合同 9待回访合同 10待审核发票")
- *     private Integer model;
- */
+
+/** CRM模块枚举类 **/
+
 public enum CrmModelEnum {
     TODAY_CONTACT(1, "今日需联系客户"),
     ASSIGNED_LEAD(2, "分配给我的线索"),

@@ -66,7 +66,7 @@ public class ExamineFlowMemberServiceImpl extends BaseServiceImpl<ExamineFlowMem
         ExamineUserBO examineUserBO = new ExamineUserBO();
         examineUserBO.setType(flowMembers.get(0).getType());
         List<Long> userIds = flowMembers.stream().map(ExamineFlowMember::getUserId).collect(Collectors.toList());
-        examineUserBO.setUserList(handleUserList(userIds,examineFlow.getExamineId()));
+        examineUserBO.setUserList(handleUserList(userIds, examineFlow.getExamineId()));
         return examineUserBO;
     }
 
@@ -108,11 +108,11 @@ public class ExamineFlowMemberServiceImpl extends BaseServiceImpl<ExamineFlowMem
         examineFlowVO.setExamineErrorHandling(examineFlow.getExamineErrorHandling());
         List<SimpleUser> userList = new ArrayList<>();
         List<Long> userIds = flowMembers.stream().map(ExamineFlowMember::getUserId).collect(Collectors.toList());
-        List<Long> userIdList = handleUserList(userIds,examineFlow.getExamineId());
+        List<Long> userIdList = handleUserList(userIds, examineFlow.getExamineId());
 
         for (Long userId : userIdList) {
             for (UserInfo userInfo : allUserList) {
-                if(userInfo.getUserId().equals(userId)){
+                if (userInfo.getUserId().equals(userId)) {
                     userList.add(toSimPleUser(userInfo));
                     break;
                 }

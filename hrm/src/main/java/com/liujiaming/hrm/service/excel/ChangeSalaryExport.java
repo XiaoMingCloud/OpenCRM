@@ -31,13 +31,13 @@ public class ChangeSalaryExport extends ExcelImport {
 
     @Override
     public void importExcel() {
-        List<ChangeSalaryOptionVO> salaryOptions = archivesService.queryChangeSalaryExcelExportOption().stream().map(option->{
+        List<ChangeSalaryOptionVO> salaryOptions = archivesService.queryChangeSalaryExcelExportOption().stream().map(option -> {
             ChangeSalaryOptionVO changeSalaryOptionVO = new ChangeSalaryOptionVO();
             changeSalaryOptionVO.setName(option.getName());
             changeSalaryOptionVO.setCode(option.getCode());
             return changeSalaryOptionVO;
         }).collect(Collectors.toList());
-        List<ChangeSalaryOptionVO> proSalaryOptions = salaryOptions.stream().filter(option -> option.getCode() >= 10100 && option.getCode() <= 10103).map(option->{
+        List<ChangeSalaryOptionVO> proSalaryOptions = salaryOptions.stream().filter(option -> option.getCode() >= 10100 && option.getCode() <= 10103).map(option -> {
             ChangeSalaryOptionVO changeSalaryOptionVO = new ChangeSalaryOptionVO();
             changeSalaryOptionVO.setName(option.getName());
             changeSalaryOptionVO.setCode(option.getCode());
@@ -117,7 +117,7 @@ public class ChangeSalaryExport extends ExcelImport {
                         oldOption.setName(option.getName());
                         oldOption.setCode(option.getCode());
                         int index = i * 2 + 6;
-                        if (rowList.size()>index){
+                        if (rowList.size() > index) {
                             String oldValueStr = getValue(rowList.get(index));
                             String[] oldValueSplit = oldValueStr.split(",");
                             if (oldValueSplit[0].length() > 7 || (oldValueSplit.length == 2 && oldValueSplit[1].length() > 2)) {
@@ -129,7 +129,7 @@ public class ChangeSalaryExport extends ExcelImport {
                             proOldSalary.add(oldOption);
                             BigDecimal oldValue = new BigDecimal(oldValueStr);
                             proBeforeSum = proBeforeSum.add(oldValue);
-                        }else {
+                        } else {
                             oldOption.setValue("0");
                             proOldSalary.add(oldOption);
                             BigDecimal oldValue = new BigDecimal(0);
@@ -138,8 +138,8 @@ public class ChangeSalaryExport extends ExcelImport {
                         ChangeSalaryOptionVO newOption = new ChangeSalaryOptionVO();
                         newOption.setName(option.getName());
                         newOption.setCode(option.getCode());
-                        if (rowList.size()>index+1) {
-                            String newValueStr = getValue(rowList.get(index+1));
+                        if (rowList.size() > index + 1) {
+                            String newValueStr = getValue(rowList.get(index + 1));
                             String[] newValueSplit = newValueStr.split(",");
                             if (newValueSplit[0].length() > 7 || (newValueSplit.length == 2 && newValueSplit[1].length() > 2)) {
                                 rowList.add(0, "工资数据格式不正确");
@@ -149,7 +149,7 @@ public class ChangeSalaryExport extends ExcelImport {
                             newOption.setValue(newValueStr);
                             proNewSalary.add(newOption);
                             proAfterSum = proAfterSum.add(new BigDecimal(newValueStr));
-                        }else {
+                        } else {
                             newOption.setValue("0");
                             proNewSalary.add(newOption);
                             proAfterSum = proAfterSum.add(new BigDecimal(0));
@@ -172,7 +172,7 @@ public class ChangeSalaryExport extends ExcelImport {
                     oldOption.setName(option.getName());
                     oldOption.setCode(option.getCode());
                     int index = i * 2 + 12;
-                    if (rowList.size()>index){
+                    if (rowList.size() > index) {
                         String oldValueStr = getValue(rowList.get(i * 2 + 12));
                         String[] oldValueSplit = oldValueStr.split(",");
                         if (oldValueSplit[0].length() > 7 || (oldValueSplit.length == 2 && oldValueSplit[1].length() > 2)) {
@@ -184,7 +184,7 @@ public class ChangeSalaryExport extends ExcelImport {
                         oldSalary.add(oldOption);
                         BigDecimal oldValue = new BigDecimal(oldValueStr);
                         beforeSum = beforeSum.add(oldValue);
-                    }else {
+                    } else {
                         oldOption.setValue("0");
                         oldSalary.add(oldOption);
                         BigDecimal oldValue = new BigDecimal(0);
@@ -193,8 +193,8 @@ public class ChangeSalaryExport extends ExcelImport {
                     ChangeSalaryOptionVO newOption = new ChangeSalaryOptionVO();
                     newOption.setName(option.getName());
                     newOption.setCode(option.getCode());
-                    if (rowList.size()>index+1){
-                        String newValueStr = getValue(rowList.get(index+1));
+                    if (rowList.size() > index + 1) {
+                        String newValueStr = getValue(rowList.get(index + 1));
                         String[] newValueSplit = newValueStr.split(",");
                         if (newValueSplit[0].length() > 7 || (newValueSplit.length == 2 && newValueSplit[1].length() > 2)) {
                             rowList.add(0, "工资数据格式不正确");
@@ -204,7 +204,7 @@ public class ChangeSalaryExport extends ExcelImport {
                         newOption.setValue(newValueStr);
                         newSalary.add(newOption);
                         afterSum = afterSum.add(new BigDecimal(newValueStr));
-                    }else {
+                    } else {
                         newOption.setValue("0");
                         newSalary.add(newOption);
                         afterSum = afterSum.add(new BigDecimal(0));
@@ -222,7 +222,7 @@ public class ChangeSalaryExport extends ExcelImport {
                 rowList.add(0, e.getMsg());
                 errorList.add(rowList);
             } catch (Exception e) {
-                log.error("导入异常",e);
+                log.error("导入异常", e);
                 rowList.add(0, "未知异常");
                 errorList.add(rowList);
             }

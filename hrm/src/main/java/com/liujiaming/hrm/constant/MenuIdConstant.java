@@ -1,7 +1,7 @@
 package com.liujiaming.hrm.constant;
 
 /**
- * @author hmb
+ * @author liujiaming
  */
 public class MenuIdConstant {
     /**

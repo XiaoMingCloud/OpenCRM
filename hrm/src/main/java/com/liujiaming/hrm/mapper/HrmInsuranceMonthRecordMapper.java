@@ -25,18 +25,19 @@ public interface HrmInsuranceMonthRecordMapper extends BaseMapper<HrmInsuranceMo
 
     /**
      * 查询参保员工id
+     *
      * @return
      */
-    List<Map<String,Integer>> queryInsuranceEmployee();
+    List<Map<String, Integer>> queryInsuranceEmployee();
 
     BasePage<QueryInsuranceRecordListVO> queryInsuranceRecordList(BasePage<QueryInsuranceRecordListVO> parse,
                                                                   @Param("data") QueryInsuranceRecordListBO recordListBO,
-                                                                  @Param("employeeIds") Collection<Integer> employeeIds,@Param("isAll") boolean isAll);
+                                                                  @Param("employeeIds") Collection<Integer> employeeIds, @Param("isAll") boolean isAll);
 
-    BasePage<QueryInsurancePageListVO> queryInsurancePageList(BasePage<QueryInsurancePageListVO> parse,@Param("data") QueryInsurancePageListBO queryInsurancePageListBO,
-                                                              @Param("employeeIds")Collection<Integer> employeeIds);
+    BasePage<QueryInsurancePageListVO> queryInsurancePageList(BasePage<QueryInsurancePageListVO> parse, @Param("data") QueryInsurancePageListBO queryInsurancePageListBO,
+                                                              @Param("employeeIds") Collection<Integer> employeeIds);
 
-    QueryInsuranceRecordListVO queryInsuranceRecord(@Param("iRecordId") String iRecordId,@Param("employeeIds")Collection<Integer> employeeIds);
+    QueryInsuranceRecordListVO queryInsuranceRecord(@Param("iRecordId") String iRecordId, @Param("employeeIds") Collection<Integer> employeeIds);
 
     List<Integer> queryDeleteEmpRecordIds(Integer iRecordId);
 }

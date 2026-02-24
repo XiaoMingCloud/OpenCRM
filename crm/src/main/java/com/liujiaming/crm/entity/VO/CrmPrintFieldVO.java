@@ -1,12 +1,11 @@
 package com.liujiaming.crm.entity.VO;
 
-import io.swagger.annotations.ApiModel;
 import lombok.Data;
 
 import java.util.List;
 
 @Data
-@ApiModel("查询字段列表")
+/** 查询字段列表 **/
 public class CrmPrintFieldVO {
 
     private List<CrmModelFiledVO> business;

@@ -2,9 +2,7 @@ package com.liujiaming.core.feign.admin.service;
 
 import com.liujiaming.core.common.ApiExplain;
 import com.liujiaming.core.common.Result;
-
 import com.liujiaming.core.feign.admin.fallback.AdminFileServiceFallbackFactory;
-
 import com.liujiaming.core.servlet.upload.FileEntity;
 import com.liujiaming.core.servlet.upload.UploadEntity;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -17,7 +15,7 @@ import java.util.Collection;
 import java.util.List;
 
 
-@FeignClient(name = "admin", contextId = "file",fallbackFactory = AdminFileServiceFallbackFactory.class)
+@FeignClient(name = "admin", contextId = "file", fallbackFactory = AdminFileServiceFallbackFactory.class)
 @Component
 public interface AdminFileService {
     /**
@@ -73,6 +71,7 @@ public interface AdminFileService {
 
     /**
      * 查询文件列表
+     *
      * @param batchIdList
      * @return
      */
@@ -86,6 +85,7 @@ public interface AdminFileService {
 
     /**
      * 批量保存文件
+     *
      * @param adminFileIdList
      * @param batchId
      */
@@ -97,6 +97,7 @@ public interface AdminFileService {
 
     /**
      * 上传文件
+     *
      * @param file
      * @param batchId
      * @param type

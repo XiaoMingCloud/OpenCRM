@@ -61,7 +61,7 @@ public interface CrmCustomerMapper extends BaseMapper<CrmCustomer> {
                                                        @Param("search") String search, @Param("condition") String condition);
 
     public BasePage<Map<String, Object>> queryContract(BasePage<Map<String, Object>> crmContactsBaseMapper, @Param("customerId") Integer customerId,
-                                                       @Param("search") String search, @Param("checkStatus") Integer checkStatus,@Param("condition") String condition);
+                                                       @Param("search") String search, @Param("checkStatus") Integer checkStatus, @Param("condition") String condition);
 
     /**
      * 查询详情页数量
@@ -76,7 +76,7 @@ public interface CrmCustomerMapper extends BaseMapper<CrmCustomer> {
 
     String queryPoolIdsByCustomer(@Param("customerId") Integer customerId);
 
-    BasePage<JSONObject> queryReceivablesPlan(BasePage<JSONObject> page, @Param("customerId") Integer customerId,@Param("conditions") String conditions);
+    BasePage<JSONObject> queryReceivablesPlan(BasePage<JSONObject> page, @Param("customerId") Integer customerId, @Param("conditions") String conditions);
 
 
     BasePage<JSONObject> queryReceivables(BasePage<JSONObject> page, @Param("customerId") Integer customerId, @Param("conditions") String conditions);
@@ -89,7 +89,7 @@ public interface CrmCustomerMapper extends BaseMapper<CrmCustomer> {
 
     BasePage<JSONObject> queryCallRecord(BasePage<JSONObject> page, @Param("customerId") Integer customerId);
 
-    public Integer queryOutDays(@Param("customerId") Integer customerId,@Param("userId") Long userId);
+    public Integer queryOutDays(@Param("customerId") Integer customerId, @Param("userId") Long userId);
 
     List<JSONObject> nearbyCustomer(@Param("lng") String lng, @Param("lat") String lat, @Param("type") Integer type,
                                     @Param("radius") Integer radius, @Param("ownerUserId") Long ownerUserId, @Param("userIds") List<Long> authUserIdList,
@@ -97,9 +97,9 @@ public interface CrmCustomerMapper extends BaseMapper<CrmCustomer> {
 
     List<String> eventCustomer(@Param("data") CrmEventBO crmEventBO);
 
-    List<Integer> eventCustomerList(@Param("userId") Long userId,@Param("time") Date time);
+    List<Integer> eventCustomerList(@Param("userId") Long userId, @Param("time") Date time);
 
-    List<Integer> forgottenCustomer(@Param("day") Integer day, @Param("userIds") List<Long> userIds,@Param("search") String search);
+    List<Integer> forgottenCustomer(@Param("day") Integer day, @Param("userIds") List<Long> userIds, @Param("search") String search);
 
-    List<Integer> unContactCustomer(@Param("search") String search,@Param("userIds") List<Long> userIds);
+    List<Integer> unContactCustomer(@Param("search") String search, @Param("userIds") List<Long> userIds);
 }

@@ -4,8 +4,6 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -19,17 +17,17 @@ import java.util.List;
  * 员工绩效考核项
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_hrm_achievement_employee_seg")
-@ApiModel(value="HrmAchievementEmployeeSeg对象", description="员工绩效考核项")
+/** HrmAchievementEmployeeSeg对象 **/
 public class HrmAchievementEmployeeSeg implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "seg_id", type = IdType.AUTO)
     private Integer segId;
@@ -38,35 +36,49 @@ public class HrmAchievementEmployeeSeg implements Serializable {
 
     private Integer employeeId;
 
-    @ApiModelProperty("模板考核项id")
+    /**
+     * 模板考核项id
+     **/
     private Integer tempSegId;
 
-    @ApiModelProperty(value = "考核项名称")
+    /**
+     * 考核项名称
+     **/
     private String segName;
 
-    @ApiModelProperty(value = "值")
+    /**
+     * 值
+     **/
     private String value;
 
-    @ApiModelProperty(value = "是否固定 1 是 0 否")
+    /**
+     * 是否固定 1 是 0 否
+     **/
     private Integer isFixed;
 
-    @ApiModelProperty(value = "权重 -1 员工写权重比 0~100")
+    /**
+     * 权重 -1 员工写权重比 0~100
+     **/
     private BigDecimal weight;
 
-    @ApiModelProperty(value = "目标进度")
+    /**
+     * 目标进度
+     **/
     private Integer schedule;
 
-    @ApiModelProperty(value = "完成情况说明")
+    /**
+     * 完成情况说明
+     **/
     private String explainDesc;
 
     private Integer sort;
 
     @TableField(exist = false)
-    @ApiModelProperty(value = "考核子项")
+    /** 考核子项 **/
     private List<HrmAchievementEmployeeSegItem> items;
 
     @TableField(exist = false)
-    @ApiModelProperty(value = "考核项评分")
+    /** 考核项评分 **/
     private List<HrmAchievementEmployeeEvaluatoSeg> evaluatoSegList;
 
 

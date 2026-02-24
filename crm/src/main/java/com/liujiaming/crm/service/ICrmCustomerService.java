@@ -18,7 +18,6 @@ import com.liujiaming.crm.entity.PO.CrmCustomerSetting;
 import com.liujiaming.crm.entity.VO.CrmDataCheckVO;
 import com.liujiaming.crm.entity.VO.CrmInfoNumVO;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
-import com.liujiaming.crm.entity.BO.*;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -42,7 +41,8 @@ public interface ICrmCustomerService extends BaseService<CrmCustomer> {
      */
     public List<CrmModelFiledVO> queryField(Integer id);
 
-    public List<List<CrmModelFiledVO>> queryFormPositionField(Integer id) ;
+    public List<List<CrmModelFiledVO>> queryFormPositionField(Integer id);
+
     /**
      * 查询所有数据
      *
@@ -64,7 +64,7 @@ public interface ICrmCustomerService extends BaseService<CrmCustomer> {
      *
      * @param crmModel model
      */
-    public Map<String,Object> addOrUpdate(CrmModelSaveBO crmModel, boolean isExcel, Integer poolId);
+    public Map<String, Object> addOrUpdate(CrmModelSaveBO crmModel, boolean isExcel, Integer poolId);
 
     /**
      * 删除客户数据
@@ -98,6 +98,7 @@ public interface ICrmCustomerService extends BaseService<CrmCustomer> {
 
     /**
      * 客户放入公海
+     *
      * @param poolBO bo
      */
     public void updateCustomerByIds(CrmCustomerPoolBO poolBO);
@@ -126,20 +127,23 @@ public interface ICrmCustomerService extends BaseService<CrmCustomer> {
 
     /**
      * 下载导入模板
-     * @param isPool 是否下载公海模板
+     *
+     * @param isPool   是否下载公海模板
      * @param response resp
      * @throws IOException ex
      */
-    public void downloadExcel(boolean isPool,HttpServletResponse response) throws IOException;
+    public void downloadExcel(boolean isPool, HttpServletResponse response) throws IOException;
 
     /**
      * 保存客户规则设置
+     *
      * @param customerSetting setting
      */
     public void customerSetting(CrmCustomerSetting customerSetting);
 
     /**
      * 删除客户规则设置
+     *
      * @param settingId settingId
      */
     public void deleteCustomerSetting(Integer settingId);
@@ -163,8 +167,9 @@ public interface ICrmCustomerService extends BaseService<CrmCustomer> {
 
     /**
      * 查询客户规则设置
+     *
      * @param pageEntity entity
-     * @param type type
+     * @param type       type
      */
     public BasePage<CrmCustomerSetting> queryCustomerSetting(PageEntity pageEntity, Integer type);
 
@@ -261,7 +266,7 @@ public interface ICrmCustomerService extends BaseService<CrmCustomer> {
 
     List<String> eventCustomer(CrmEventBO crmEventBO);
 
-    BasePage<Map<String,Object>> eventCustomerPageList(QueryEventCrmPageBO eventCrmPageBO);
+    BasePage<Map<String, Object>> eventCustomerPageList(QueryEventCrmPageBO eventCrmPageBO);
 
     List<Integer> forgottenCustomer(Integer day, List<Long> userIds, String search);
 

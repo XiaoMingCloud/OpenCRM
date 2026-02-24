@@ -16,6 +16,7 @@ public interface GatewayRouteService extends BaseService<GatewayRoute> {
 
     /**
      * 删除路由
+     *
      * @param routerId 路由ID
      */
     public void removeRouter(String routerId);
@@ -23,6 +24,7 @@ public interface GatewayRouteService extends BaseService<GatewayRoute> {
 
     /**
      * 新增路由
+     *
      * @param routeDefinition 路由对象
      */
     public void saveRouter(RouteDefinition routeDefinition);

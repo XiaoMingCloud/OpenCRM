@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
  * 定薪调薪记录表 服务实现类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-05
  */
 @Service

@@ -13,7 +13,7 @@ import java.util.List;
 
 /**
  * <p>
- *  服务实现类
+ * 服务实现类
  * </p>
  *
  * @author liujiaming
@@ -40,6 +40,7 @@ public class OaLogRuleServiceImpl extends BaseServiceImpl<OaLogRuleMapper, OaLog
 
     /**
      * 设置日志提交规则设置列表
+     *
      * @param ruleList
      */
     @Override

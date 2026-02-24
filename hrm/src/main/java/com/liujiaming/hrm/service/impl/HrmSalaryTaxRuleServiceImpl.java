@@ -33,6 +33,7 @@ public class HrmSalaryTaxRuleServiceImpl extends BaseServiceImpl<HrmSalaryTaxRul
 
     /**
      * 查询计税列表
+     *
      * @return
      */
     @Override
@@ -47,19 +48,20 @@ public class HrmSalaryTaxRuleServiceImpl extends BaseServiceImpl<HrmSalaryTaxRul
 
     /**
      * 修改计税规则
+     *
      * @param setTaxRuleBO
      */
     @Override
     public void setTaxRule(SetTaxRuleBO setTaxRuleBO) {
-        if (!UserUtil.isAdmin()){
+        if (!UserUtil.isAdmin()) {
             throw new CrmException(HrmCodeEnum.No_Modification_Permission);
         }
         HrmSalaryTaxRule taxRule = getById(setTaxRuleBO.getRuleId());
-        if (taxRule.getTaxType() != 1){
+        if (taxRule.getTaxType() != 1) {
             throw new CrmException(HrmCodeEnum.CAN_ONLY_MODIFY_SALARY_AND_INCOME_TAX);
         }
-        lambdaUpdate().set(HrmSalaryTaxRule::getCycleType,setTaxRuleBO.getCycleType())
-                .eq(HrmSalaryTaxRule::getRuleId,setTaxRuleBO.getRuleId())
+        lambdaUpdate().set(HrmSalaryTaxRule::getCycleType, setTaxRuleBO.getCycleType())
+                .eq(HrmSalaryTaxRule::getRuleId, setTaxRuleBO.getRuleId())
                 .update();
     }
 }

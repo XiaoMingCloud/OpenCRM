@@ -32,6 +32,7 @@ public @interface SysLogHandler {
      * 操作对象
      */
     String object() default "";
+
     /**
      * 操作详情
      */

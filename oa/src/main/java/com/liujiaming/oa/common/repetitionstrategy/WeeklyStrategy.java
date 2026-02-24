@@ -16,7 +16,7 @@ import java.util.Set;
 /**
  * 每周重复策略
  *
- * @author hmb
+ * @author liujiaming
  */
 @Component("Weekly")
 public class WeeklyStrategy extends AbstractRepetitionStrategy {
@@ -28,7 +28,7 @@ public class WeeklyStrategy extends AbstractRepetitionStrategy {
         for (OaEvent oaEvent : oaEventList) {
             Date startDate = oaEvent.getRepeatStartTime();
             Date endDate = oaEvent.getRepeatEndTime();
-            long duration=oaEvent.getEndTime().getTime()-oaEvent.getStartTime().getTime();
+            long duration = oaEvent.getEndTime().getTime() - oaEvent.getStartTime().getTime();
             Integer repeatRate = oaEvent.getRepeatRate();
             //3:周/4:月
             String repeatTime = oaEvent.getRepeatTime();
@@ -36,12 +36,12 @@ public class WeeklyStrategy extends AbstractRepetitionStrategy {
             int betweenDay = (int) DateUtil.betweenDay(oaEvent.getStartTime(), oaEvent.getEndTime(), false);
             long startTime1 = startTime - DAY_TIME * betweenDay;
             //计算日程开始时间到现在相差的周数
-            int betweenStartWeek = (int) DateUtil.between(startDate,new Date(startTime1),  DateUnit.WEEK, false);
-            int betweenEndWeek = (int) DateUtil.between(startDate,new Date(endTime), DateUnit.WEEK, false);
-            if (betweenEndWeek < 0){
+            int betweenStartWeek = (int) DateUtil.between(startDate, new Date(startTime1), DateUnit.WEEK, false);
+            int betweenEndWeek = (int) DateUtil.between(startDate, new Date(endTime), DateUnit.WEEK, false);
+            if (betweenEndWeek < 0) {
                 continue;
             }
-            if (betweenStartWeek < 0){
+            if (betweenStartWeek < 0) {
                 betweenStartWeek = 1;
             }
             int startCount = betweenStartWeek / repeatRate;
@@ -52,7 +52,7 @@ public class WeeklyStrategy extends AbstractRepetitionStrategy {
                 DateTime beginOfWeek = DateUtil.beginOfWeek(DateUtil.offsetWeek(oaEvent.getStartTime(), offset));
                 for (int day : repeatTimeList) {
                     DateTime offStartTime = DateUtil.offsetDay(beginOfWeek, day - 1);
-                    if (isContinue(oaEvent,offStartTime,endDate)){
+                    if (isContinue(oaEvent, offStartTime, endDate)) {
                         continue;
                     }
                     DateTime newStartTime = DateUtil.parseDateTime(DateUtil.formatDate(offStartTime) + " " + DateUtil.formatTime(oaEvent.getStartTime()));
@@ -69,6 +69,6 @@ public class WeeklyStrategy extends AbstractRepetitionStrategy {
 
     @Override
     protected Date processCountTime(Date startTime, int offset) {
-        return DateUtil.offsetWeek(startTime,offset);
+        return DateUtil.offsetWeek(startTime, offset);
     }
 }

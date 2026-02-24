@@ -6,7 +6,6 @@ import com.liujiaming.core.servlet.upload.FileEntity;
 import com.liujiaming.oa.entity.PO.OaExamine;
 import com.liujiaming.oa.entity.PO.OaExamineRecord;
 import com.liujiaming.oa.entity.PO.OaExamineTravel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,17 +16,25 @@ import java.util.Map;
 @Setter
 public class ExamineVO extends OaExamine {
 
-//    @ApiModelProperty("审批状态")
+    //    /** 审批状态 **/
 //    private Integer examineStatus;
-//    @ApiModelProperty("审批记录id")
+//    /** 审批记录id **/
 //    private Integer examineRecordId;
-    @ApiModelProperty("审批步骤id")
+    /**
+     * 审批步骤id
+     **/
     private Integer examineStepId;
-    @ApiModelProperty("审批类型标题")
+    /**
+     * 审批类型标题
+     **/
     private String categoryTitle;
-    @ApiModelProperty("审批类型")
+    /**
+     * 审批类型
+     **/
     private Integer type;
-    @ApiModelProperty("图标")
+    /**
+     * 图标
+     **/
     private String examineIcon;
 
     private SimpleUser createUser;
@@ -40,7 +47,7 @@ public class ExamineVO extends OaExamine {
 
     private String causeTitle;
 
-    private Map<String,Integer> permission;
+    private Map<String, Integer> permission;
 
     private List<SimpleCrmEntity> customerList;
     private List<SimpleCrmEntity> contactsList;

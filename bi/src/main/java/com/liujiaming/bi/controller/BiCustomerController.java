@@ -10,8 +10,6 @@ import com.liujiaming.core.entity.BasePage;
 import com.liujiaming.core.feign.crm.entity.BiParams;
 import com.liujiaming.core.servlet.ApplicationContextHolder;
 import com.liujiaming.core.utils.ExcelParseUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,30 +22,38 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * 员工客户分析
+ */
 @RestController
 @RequestMapping("biCustomer")
-@Api(tags = "员工客户分析")
 @Slf4j
 public class BiCustomerController {
 
     @Autowired
     private BiCustomerService biCustomerService;
 
-    @ApiOperation("客户总量分析图")
+    /**
+     * 客户总量分析图
+     **/
     @PostMapping("/totalCustomerStats")
     public Result<List<JSONObject>> totalCustomerStats(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biCustomerService.totalCustomerStats(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("客户总量分析表")
+    /**
+     * 客户总量分析表
+     **/
     @PostMapping("/totalCustomerTable")
     public Result<JSONObject> totalCustomerTable(@RequestBody BiParams biParams) {
         JSONObject object = biCustomerService.totalCustomerTable(biParams);
         return Result.ok(object);
     }
 
-    @ApiOperation("客户总量分析表导出")
+    /**
+     * 客户总量分析表导出
+     **/
     @PostMapping("/totalCustomerTableExport")
     public void totalCustomerTableExport(@RequestBody BiParams biParams) {
         JSONObject kv = biCustomerService.totalCustomerTable(biParams);
@@ -68,6 +74,7 @@ public class BiCustomerController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "客户总量分析";
@@ -75,21 +82,27 @@ public class BiCustomerController {
         }, dataList);
     }
 
-    @ApiOperation("客户跟进次数分析")
+    /**
+     * 客户跟进次数分析
+     **/
     @PostMapping("/customerRecordStats")
     public Result<List<JSONObject>> customerRecordStats(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biCustomerService.customerRecordStats(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("客户跟进次数分析表")
+    /**
+     * 客户跟进次数分析表
+     **/
     @PostMapping("/customerRecordInfo")
     public Result<JSONObject> customerRecordInfo(@RequestBody BiParams biParams) {
         JSONObject jsonObject = biCustomerService.customerRecordInfo(biParams);
         return Result.ok(jsonObject);
     }
 
-    @ApiOperation("客户跟进次数分析表导出")
+    /**
+     * 客户跟进次数分析表导出
+     **/
     @PostMapping("/customerRecordInfoExport")
     public void customerRecordInfoExport(@RequestBody BiParams biParams) {
         JSONObject kv = biCustomerService.customerRecordInfo(biParams);
@@ -106,6 +119,7 @@ public class BiCustomerController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "客户跟进次数分析";
@@ -114,14 +128,18 @@ public class BiCustomerController {
     }
 
 
-    @ApiOperation("客户跟进方式分析")
+    /**
+     * 客户跟进方式分析
+     **/
     @PostMapping("/customerRecodCategoryStats")
     public Result<List<JSONObject>> customerRecodCategoryStats(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biCustomerService.customerRecodCategoryStats(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("客户跟进方式分析导出")
+    /**
+     * 客户跟进方式分析导出
+     **/
     @PostMapping("/customerRecodCategoryStatsExport")
     public void customerRecodCategoryStatsExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biCustomerService.customerRecodCategoryStats(biParams);
@@ -139,6 +157,7 @@ public class BiCustomerController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "客户跟进方式分析";
@@ -147,14 +166,18 @@ public class BiCustomerController {
     }
 
 
-    @ApiOperation("客户转化率分析图")
+    /**
+     * 客户转化率分析图
+     **/
     @PostMapping("/customerConversionStats")
     public Result<List<JSONObject>> customerConversionStats(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biCustomerService.customerConversionStats(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("客户转化率分析表")
+    /**
+     * 客户转化率分析表
+     **/
     @PostMapping("/customerConversionInfo")
     public Result<BasePage<JSONObject>> customerConversionInfo(@RequestBody BiParams basePageRequest) {
         BasePage<JSONObject> basePage = biCustomerService.customerConversionInfo(basePageRequest);
@@ -162,21 +185,27 @@ public class BiCustomerController {
     }
 
 
-    @ApiOperation("公海客户分析图")
+    /**
+     * 公海客户分析图
+     **/
     @PostMapping("/poolStats")
     public Result<List<JSONObject>> poolStats(@RequestBody BiParams biParams) {
         List<JSONObject> basePage = biCustomerService.poolStats(biParams);
         return Result.ok(basePage);
     }
 
-    @ApiOperation("公海客户分析表")
+    /**
+     * 公海客户分析表
+     **/
     @PostMapping("/poolTable")
     public Result<JSONObject> poolTable(@RequestBody BiParams biParams) {
         JSONObject basePage = biCustomerService.poolTable(biParams);
         return Result.ok(basePage);
     }
 
-    @ApiOperation("公海客户分析表导出")
+    /**
+     * 公海客户分析表导出
+     **/
     @PostMapping("/poolTableExport")
     public void poolTableExport(@RequestBody BiParams biParams) {
         JSONObject kv = biCustomerService.poolTable(biParams);
@@ -195,6 +224,7 @@ public class BiCustomerController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "公海客户分析";
@@ -203,21 +233,27 @@ public class BiCustomerController {
     }
 
 
-    @ApiOperation("员工客户成交周期图")
+    /**
+     * 员工客户成交周期图
+     **/
     @PostMapping("/employeeCycle")
     public Result<List<JSONObject>> employeeCycle(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biCustomerService.employeeCycle(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("员工客户成交周期表")
+    /**
+     * 员工客户成交周期表
+     **/
     @PostMapping("/employeeCycleInfo")
     public Result<JSONObject> employeeCycleInfo(@RequestBody BiParams biParams) {
         JSONObject jsonObject = biCustomerService.employeeCycleInfo(biParams);
         return Result.ok(jsonObject);
     }
 
-    @ApiOperation("员工客户成交周期表导出")
+    /**
+     * 员工客户成交周期表导出
+     **/
     @PostMapping("/employeeCycleInfoExport")
     public void employeeCycleInfoExport(@RequestBody BiParams biParams) {
         JSONObject kv = biCustomerService.employeeCycleInfo(biParams);
@@ -234,6 +270,7 @@ public class BiCustomerController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "员工客户成交周期分析";
@@ -242,14 +279,18 @@ public class BiCustomerController {
     }
 
 
-    @ApiOperation("地区成交周期图")
+    /**
+     * 地区成交周期图
+     **/
     @PostMapping("/districtCycle")
     public Result<JSONObject> districtCycle(@RequestBody BiParams biParams) {
         JSONObject jsonObject = biCustomerService.districtCycle(biParams);
         return Result.ok(jsonObject);
     }
 
-    @ApiOperation("地区成交周期图导出")
+    /**
+     * 地区成交周期图导出
+     **/
     @PostMapping("/districtCycleExport")
     public void districtCycleExport(@RequestBody BiParams biParams) {
         JSONObject kv = biCustomerService.districtCycle(biParams);
@@ -266,6 +307,7 @@ public class BiCustomerController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "地区成交周期分析";
@@ -273,14 +315,18 @@ public class BiCustomerController {
         }, dataList);
     }
 
-    @ApiOperation("产品成交周期")
+    /**
+     * 产品成交周期
+     **/
     @PostMapping("/productCycle")
     public Result<JSONObject> productCycle(@RequestBody BiParams biParams) {
         JSONObject jsonObject = biCustomerService.productCycle(biParams);
         return Result.ok(jsonObject);
     }
 
-    @ApiOperation("产品成交周期导出")
+    /**
+     * 产品成交周期导出
+     **/
     @PostMapping("/productCycleExport")
     public void productCycleExport(@RequestBody BiParams biParams) {
         JSONObject kv = biCustomerService.productCycle(biParams);
@@ -298,6 +344,7 @@ public class BiCustomerController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "产品成交周期分析";
@@ -305,14 +352,18 @@ public class BiCustomerController {
         }, dataList);
     }
 
-    @ApiOperation("客户满意度分析")
+    /**
+     * 客户满意度分析
+     **/
     @PostMapping("/customerSatisfactionTable")
     public Result<List<JSONObject>> customerSatisfactionTable(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biCustomerService.customerSatisfactionTable(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("客户满意度分析导出")
+    /**
+     * 客户满意度分析导出
+     **/
     @PostMapping("/customerSatisfactionExport")
     public void customerSatisfactionExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biCustomerService.customerSatisfactionTable(biParams);
@@ -321,12 +372,13 @@ public class BiCustomerController {
         List<String> optionList = StrUtil.splitTrim(object.getString("options"), Const.SEPARATOR);
         dataList.add(ExcelParseUtil.toEntity("realname", "员工姓名"));
         dataList.add(ExcelParseUtil.toEntity("visitContractNum", "回访合同总数"));
-        optionList.forEach(option ->  dataList.add(ExcelParseUtil.toEntity(option, option)));
+        optionList.forEach(option -> dataList.add(ExcelParseUtil.toEntity(option, option)));
         ExcelParseUtil.exportExcel(objectList, new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "客户满意度分析";
@@ -334,14 +386,18 @@ public class BiCustomerController {
         }, dataList);
     }
 
-    @ApiOperation("产品满意度分析")
+    /**
+     * 产品满意度分析
+     **/
     @PostMapping("/productSatisfactionTable")
     public Result<List<JSONObject>> productSatisfactionTable(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biCustomerService.productSatisfactionTable(biParams);
         return Result.ok(objectList);
     }
 
-    @ApiOperation("产品满意度分析导出")
+    /**
+     * 产品满意度分析导出
+     **/
     @PostMapping("/productSatisfactionExport")
     public void productSatisfactionExport(@RequestBody BiParams biParams) {
         List<JSONObject> objectList = biCustomerService.productSatisfactionTable(biParams);
@@ -350,12 +406,13 @@ public class BiCustomerController {
         List<String> optionList = StrUtil.splitTrim(object.getString("options"), Const.SEPARATOR);
         dataList.add(ExcelParseUtil.toEntity("productName", "产品名称"));
         dataList.add(ExcelParseUtil.toEntity("visitContractNum", "回访合同总数"));
-        optionList.forEach(option ->  dataList.add(ExcelParseUtil.toEntity(option, option)));
+        optionList.forEach(option -> dataList.add(ExcelParseUtil.toEntity(option, option)));
         ExcelParseUtil.exportExcel(objectList, new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "产品满意度分析";

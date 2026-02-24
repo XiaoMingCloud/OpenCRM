@@ -9,7 +9,8 @@ import java.util.*;
 
 /**
  * 不计税策略
- * @author hmb
+ *
+ * @author liujiaming
  */
 @Component("NO_TAX_TYPE")
 public class NoAbstractTaxRuleStrategy extends AbstractTaxRuleStrategy {
@@ -24,7 +25,7 @@ public class NoAbstractTaxRuleStrategy extends AbstractTaxRuleStrategy {
         codeValueMap.put(210101, shouldPaySalary.toString());
         codeValueMap.put(240101, shouldPaySalary.toString());
         salaryMonthOptionValueService.lambdaUpdate().in(HrmSalaryMonthOptionValue::getCode, Arrays.asList(
-                210101, 240101))
+                        210101, 240101))
                 .eq(HrmSalaryMonthOptionValue::getSEmpRecordId, salaryMonthEmpRecord.getSEmpRecordId()).remove();
         codeValueMap.forEach((code, value) -> {
             HrmSalaryMonthOptionValue salaryMonthOptionValue = new HrmSalaryMonthOptionValue();

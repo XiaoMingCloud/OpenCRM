@@ -40,6 +40,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+
 @Service
 public class LoginServiceImp implements LoginService {
     @Autowired
@@ -59,7 +60,7 @@ public class LoginServiceImp implements LoginService {
     private Redis redis;
 
     @Override
-    public Result login(AuthorizationUser user, HttpServletResponse response, HttpServletRequest request,Authentication authentication) {
+    public Result login(AuthorizationUser user, HttpServletResponse response, HttpServletRequest request, Authentication authentication) {
         OAuth2Request oAuth2Request = new OAuth2Request(null, "crm", authentication.getAuthorities(), true,
                 Collections.singleton("all"), null, null, null, null);
         OAuth2Authentication oAuth2Authentication = new OAuth2Authentication(oAuth2Request, authentication);
@@ -89,14 +90,14 @@ public class LoginServiceImp implements LoginService {
     public Result doLogin(AuthorizationUser user, HttpServletResponse response, HttpServletRequest request) {
         LoginType loginType = LoginType.valueOf(user.getLoginType());
         //看是否在暴力破解密码
-        if (loginType.equals(LoginType.PASSWORD) || loginType.equals(LoginType.SMS_CODE)){
+        if (loginType.equals(LoginType.PASSWORD) || loginType.equals(LoginType.SMS_CODE)) {
             String key = AdminCacheKey.PASSWORD_ERROR_CACHE_KEY + user.getUsername().trim();
             Integer errorNum = redis.get(key);
             if (errorNum != null && errorNum > 2) {
                 Integer second = Optional.ofNullable(redis.ttl(key)).orElse(0L).intValue();
                 if (second > 0) {
                     String errorTimeDesc = this.getErrorTimeDesc(second);
-                    return Result.error(AuthorizationCodeEnum.AUTHORIZATION_LOGIN_PASSWORD_TO_MANY_ERROR, "密码错误次数过多，请在"+errorTimeDesc+"后重试！");
+                    return Result.error(AuthorizationCodeEnum.AUTHORIZATION_LOGIN_PASSWORD_TO_MANY_ERROR, "密码错误次数过多，请在" + errorTimeDesc + "后重试！");
                 }
             }
         }
@@ -104,7 +105,7 @@ public class LoginServiceImp implements LoginService {
         AbstractAuthenticationToken authenticationToken;
         try {
 
-            switch (loginType){
+            switch (loginType) {
                 case PASSWORD:
                     authenticationToken = new UsernamePasswordAuthenticationToken(user.getUsername().trim(), user.getPassword().trim());
                     break;
@@ -119,7 +120,7 @@ public class LoginServiceImp implements LoginService {
                 //todo 登陆日志写到数据库
                 return this.handleLoginPassWordToManyError(user.getUsername().trim());
             }
-            return login(userInfo.getAuthorizationUserList().get(0).setType(user.getType()), response, request, authentication );
+            return login(userInfo.getAuthorizationUserList().get(0).setType(user.getType()), response, request, authentication);
         } catch (AuthException e) {
             return Result.error(e.getResultCode());
         } catch (BadCredentialsException e) {
@@ -135,7 +136,7 @@ public class LoginServiceImp implements LoginService {
             throw new CrmException(SystemCodeEnum.SYSTEM_NOT_LOGIN);
         }
         Long userId = userInfo.getUserId();
-        String key = userId.toString() ;
+        String key = userId.toString();
         List<String> noAuthMenuUrls = redis.get(key);
         if (noAuthMenuUrls == null) {
             noAuthMenuUrls = adminUserService.queryNoAuthMenu(userId).getData();
@@ -150,26 +151,26 @@ public class LoginServiceImp implements LoginService {
         if (data instanceof UserInfo) {
             UserInfo userInfo = (UserInfo) data;
             redis.del(token);
-            redis.del(AdminCacheKey.USER_AUTH_CACHE_KET+userInfo.getUserId());
-            redis.del(CrmCacheKey.CRM_AUTH_USER_CACHE_KEY +userInfo.getUserId());
+            redis.del(AdminCacheKey.USER_AUTH_CACHE_KET + userInfo.getUserId());
+            redis.del(CrmCacheKey.CRM_AUTH_USER_CACHE_KEY + userInfo.getUserId());
         }
         return Result.ok();
     }
 
 
-    private Result handleLoginPassWordToManyError(String userName){
+    private Result handleLoginPassWordToManyError(String userName) {
         String key = AdminCacheKey.PASSWORD_ERROR_CACHE_KEY + userName;
         Integer errorNum = redis.get(key);
         if (errorNum == null) {
             redis.setex(AdminCacheKey.PASSWORD_ERROR_CACHE_KEY + userName, 60 * 3, 1);
-        }else if(errorNum < 3){
+        } else if (errorNum < 3) {
             Integer defineTime = errorNum == 2 ? 60 * 2 : 60 * 3;
             redis.setex(AdminCacheKey.PASSWORD_ERROR_CACHE_KEY + userName, defineTime, errorNum + 1);
         }
         return Result.error(AuthorizationCodeEnum.AUTHORIZATION_LOGIN_NO_USER);
     }
 
-    private String getErrorTimeDesc(Integer second){
+    private String getErrorTimeDesc(Integer second) {
         String errorTimeDesc;
         if (Arrays.asList(300, 240, 180, 120, 60).contains(second)) {
             errorTimeDesc = second / 60 + "分";

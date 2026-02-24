@@ -14,17 +14,19 @@
 
     <select id="queryReceivablesPlansByContractId" resultType="com.liujiaming.crm.entity.PO.CrmReceivablesPlan">
         select a.receivables_plan_id,a.num,a.money,a.return_type,date(a.return_date) as return_date
-        from xiaomingcloud_crm_receivables_plan as a join xiaomingcloud_crm_receivables as b on a.receivables_id = b.receivables_id
+        from xiaomingcloud_crm_receivables_plan as a join xiaomingcloud_crm_receivables as b on a.receivables_id =
+        b.receivables_id
         where b.receivables_id is null and a.contract_id = #{contractId}
     </select>
     <select id="queryReceivablesPlanListByContractId" resultType="com.liujiaming.crm.entity.PO.CrmReceivablesPlan">
-        select scrp.receivables_plan_id,scrp.num,scc.customer_id,scc.customer_name ,scco.contract_id,scco.num as contract_num ,scrp.remind,
-     scrp.money,scrp.return_date,return_type,
-     scrp.remind,scrp.remark
-                     from xiaomingcloud_crm_receivables_plan as scrp
-                    LEFT JOIN xiaomingcloud_crm_customer as scc on scc.customer_id = scrp.customer_id
-                     LEFT JOIN xiaomingcloud_crm_contract as scco on scco.contract_id = scrp.contract_id
-                    where scrp.contract_id = #{contractId}
+        select scrp.receivables_plan_id,scrp.num,scc.customer_id,scc.customer_name ,scco.contract_id,scco.num as
+        contract_num ,scrp.remind,
+        scrp.money,scrp.return_date,return_type,
+        scrp.remind,scrp.remark
+        from xiaomingcloud_crm_receivables_plan as scrp
+        LEFT JOIN xiaomingcloud_crm_customer as scc on scc.customer_id = scrp.customer_id
+        LEFT JOIN xiaomingcloud_crm_contract as scco on scco.contract_id = scrp.contract_id
+        where scrp.contract_id = #{contractId}
     </select>
     <select id="queryReceivablesPlans" resultType="com.liujiaming.crm.entity.PO.CrmReceivablesPlan">
         select *

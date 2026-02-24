@@ -1,7 +1,6 @@
 package com.liujiaming.hrm.entity.BO;
 
 import com.liujiaming.core.entity.PageEntity;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,6 +8,8 @@ import lombok.Setter;
 @Setter
 public class QueryHistorySalaryListBO extends PageEntity {
 
-    @ApiModelProperty("年")
+    /**
+     * 年
+     **/
     private Integer year;
 }

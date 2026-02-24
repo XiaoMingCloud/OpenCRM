@@ -32,27 +32,16 @@ public enum SystemCodeEnum implements ResultCode {
     //上传文件失败
     SYSTEM_UPLOAD_FILE_ERROR(1004, "文件上传失败!"),
 
-    DeletedChannel_And_ChangedChannel_NotSame(422,"删除的渠道和更变的渠道不能相同"),
+    DeletedChannel_And_ChangedChannel_NotSame(422, "删除的渠道和更变的渠道不能相同"),
 
-    No_Permission_To_Operate_This_Data(401,"无权操作该数据");
-    ;
-
-    SystemCodeEnum(int code, String msg) {
-        this.code = code;
-        this.msg = msg;
-    }
+    No_Permission_To_Operate_This_Data(401, "无权操作该数据");;
 
     private int code;
     private String msg;
 
-    @Override
-    public int getCode() {
-        return code;
-    }
-
-    @Override
-    public String getMsg() {
-        return msg;
+    SystemCodeEnum(int code, String msg) {
+        this.code = code;
+        this.msg = msg;
     }
 
     public static SystemCodeEnum parse(Integer status) {
@@ -62,5 +51,15 @@ public enum SystemCodeEnum implements ResultCode {
             }
         }
         return SystemCodeEnum.SYSTEM_ERROR;
+    }
+
+    @Override
+    public int getCode() {
+        return code;
+    }
+
+    @Override
+    public String getMsg() {
+        return msg;
     }
 }

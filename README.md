@@ -1,11 +1,11 @@
-
 声明：本项目OpenCRM学习悟空crm（https://gitee.com/wukongcrm/crm_pro）  进行开发和修改，如有侵权请联系删除
 前端地址：https://github.com/XMmate/NimbusCRMWeb
 适合于微服务学习，商用请自行考虑法律风险
+
 ## 目录结构
 
 ``` lua
-wk_crm
+open_crm
 ├── admin         -- 系统管理模块和用户管理模块
 ├── authorization -- 鉴权模块，目前仅用于登录鉴权，后期可能有更改
 ├── bi            -- 商业智能模块
@@ -19,6 +19,7 @@ wk_crm
 └── hrm           -- 人力资源管理模块
 
 ```
+
 ### 核心功能模块
 
 CRM/OA功能：<br/>
@@ -53,29 +54,31 @@ CRM/OA功能：<br/>
 初始化数据配置<br/>
 其他配置<br/>
 
-| 名称                  | 版本                        | 说明 |
-|---------------------|---------------------------|----|
-| spring-cloud-alibaba| 2.2.1.RELEASE(Hoxton.SR3) |  核心框架  |
-| swagger             | 2.9.2                     |  接口文档  |
-| mybatis-plus        | 3.3.0                     |  ORM框架  |
-| sentinel            | 2.2.1.RELEASE             |  断路器以及限流  |
-| nacos               | 1.2.1.RELEASE             |  注册中心以及分布式配置管理  |
-| seata               | 1.2.0                     |  分布式事务 |
-| elasticsearch       | 2.2.5.RELEASE(6.8.6)      |  搜索引擎中间件  |
-| jetcache            | 2.6.0                     |  分布式缓存框架  |
-| xxl-job             | 2.1.2                     |  分布式定时任务框架  |
-| gateway             | 2.2.2.RELEASE             |  微服务网关        |
-| feign               | 2.2.2.RELEASE             |  服务调用        |
+| 名称                   | 版本                        | 说明            |
+|----------------------|---------------------------|---------------|
+| spring-cloud-alibaba | 2.2.1.RELEASE(Hoxton.SR3) | 核心框架          |
+| swagger              | 2.9.2                     | 接口文档          |
+| mybatis-plus         | 3.3.0                     | ORM框架         |
+| sentinel             | 2.2.1.RELEASE             | 断路器以及限流       |
+| nacos                | 1.2.1.RELEASE             | 注册中心以及分布式配置管理 |
+| seata                | 1.2.0                     | 分布式事务         |
+| elasticsearch        | 2.2.5.RELEASE(6.8.6)      | 搜索引擎中间件       |
+| jetcache             | 2.6.0                     | 分布式缓存框架       |
+| xxl-job              | 2.1.2                     | 分布式定时任务框架     |
+| gateway              | 2.2.2.RELEASE             | 微服务网关         |
+| feign                | 2.2.2.RELEASE             | 服务调用          |
 
 ### 一、前置环境
+
 - Jdk1.8
-- Maven3.5.0+   
-- Mysql5.7.20 
+- Maven3.5.0+
+- Mysql5.7.20
 - Redis(版本不限)
 - Elasticsearch 6.8.6 （
 - Seata（1.2.0）
 - Sentinel（1.7.2）（项目中sentinel使用8079端口）
 - Nacos（1.2.1)
+
 #### 2.模块依赖关系 <br/>
 
 ```
@@ -84,9 +87,9 @@ CRM/OA功能：<br/>
 - 商业智能依赖crm,oa模块
 
 ```
+
 禁用 only_full_group_by
 你可以通过禁用 MySQL 的 only_full_group_by 模式来避免此限制。你可以通过以下方式禁用：
-
 
 在 MySQL 会话中运行以下 SQL 语句禁用当前会话的 only_full_group_by：
 SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));

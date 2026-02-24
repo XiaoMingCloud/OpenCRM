@@ -21,7 +21,7 @@ public interface CrmLeadsMapper extends BaseMapper<CrmLeads> {
     /**
      * 通过id查询线索数据
      *
-     * @param id id
+     * @param id     id
      * @param userId 用户ID
      * @return data
      */
@@ -29,5 +29,5 @@ public interface CrmLeadsMapper extends BaseMapper<CrmLeads> {
 
     List<String> eventLeads(@Param("data") CrmEventBO crmEventBO);
 
-    List<Integer> eventLeadsList(@Param("userId") Long userId,@Param("time") Date time);
+    List<Integer> eventLeadsList(@Param("userId") Long userId, @Param("time") Date time);
 }

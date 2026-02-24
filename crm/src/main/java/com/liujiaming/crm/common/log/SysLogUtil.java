@@ -21,7 +21,6 @@ import com.liujiaming.crm.entity.PO.CrmActionRecord;
 import com.liujiaming.crm.entity.PO.CrmCustomer;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -34,53 +33,22 @@ import java.util.stream.Collectors;
 public class SysLogUtil {
 
     private static final ExecutorService THREAD_POOL = new ThreadPoolExecutor(10, 20, 5L, TimeUnit.SECONDS, new LinkedBlockingDeque<>(2048), new ThreadPoolExecutor.AbortPolicy());
-
-
-    public static class ActionRecordTask implements Runnable {
-        private static final Integer BATCH_NUMBER = 1;
-        private static volatile List<CrmActionRecord> SQL_LIST = new CopyOnWriteArrayList<>();
-        private UserInfo userInfo;
-
-        public ActionRecordTask(CrmActionRecord actionRecord) {
-            if (actionRecord != null) {
-                SQL_LIST.add(actionRecord);
-            }
-            userInfo = UserUtil.getUser();
-        }
-
-        @Override
-        public void run() {
-            if (SQL_LIST.size() >= BATCH_NUMBER) {
-                List<CrmActionRecord> list = new ArrayList<>(SQL_LIST);
-                //底层已经做过size为0的判断，此处不再限制
-                try {
-                    UserUtil.setUser(userInfo);
-                    ApplicationContextHolder.getBean(ICrmActionRecordService.class).saveBatch(list, BATCH_NUMBER);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                } finally {
-                    UserUtil.removeUser();
-                    SQL_LIST.clear();
-                }
-            }
-        }
-    }
-
-
     private List<String> textList = new ArrayList<>();
+    @Autowired
+    private ICrmCustomerService crmCustomerService;
 
     /**
      * 更新记录
      *
-     * @param oldObj  之前对象
-     * @param newObj  新对象
+     * @param oldObj      之前对象
+     * @param newObj      新对象
      * @param crmTypeEnum 类型
      */
     @SuppressWarnings("unchecked")
     public Content updateRecord(Map<String, Object> oldObj, Map<String, Object> newObj, CrmTypeEnum crmTypeEnum, String name) {
         try {
             searchChange(textList, oldObj, newObj, crmTypeEnum.getType());
-            return new Content(name,StrUtil.join("", textList),BehaviorEnum.UPDATE);
+            return new Content(name, StrUtil.join("", textList), BehaviorEnum.UPDATE);
         } finally {
             textList.clear();
         }
@@ -88,7 +56,7 @@ public class SysLogUtil {
     }
 
     public Content addRecord(CrmTypeEnum crmTypeEnum, String name) {
-        return new Content(name,"新建了" + crmTypeEnum.getRemarks() + "：" + name,BehaviorEnum.SAVE);
+        return new Content(name, "新建了" + crmTypeEnum.getRemarks() + "：" + name, BehaviorEnum.SAVE);
     }
 
     @SuppressWarnings("unchecked")
@@ -104,11 +72,11 @@ public class SysLogUtil {
                     if (ObjectUtil.isEmpty(oldField.getValue()) && ObjectUtil.isEmpty(newField.getValue())) {
                         continue;
                     }
-                    if(Objects.equals(FieldEnum.parse(oldField.getType()),FieldEnum.DETAIL_TABLE)){
-                        ActionRecordUtil.parseDetailTable(oldField.getValue(),newField.getValue(),oldField.getName(),oldField.getType(),textList);
-                    }else{
-                        String oldFieldValue = (String) ActionRecordUtil.parseValue(oldField.getValue(),oldField.getType(),true);
-                        String newFieldValue = (String) ActionRecordUtil.parseValue(newField.getValue(),newField.getType(),true);
+                    if (Objects.equals(FieldEnum.parse(oldField.getType()), FieldEnum.DETAIL_TABLE)) {
+                        ActionRecordUtil.parseDetailTable(oldField.getValue(), newField.getValue(), oldField.getName(), oldField.getType(), textList);
+                    } else {
+                        String oldFieldValue = (String) ActionRecordUtil.parseValue(oldField.getValue(), oldField.getType(), true);
+                        String newFieldValue = (String) ActionRecordUtil.parseValue(newField.getValue(), newField.getType(), true);
                         if (!oldFieldValue.equals(newFieldValue)) {
                             textList.add("将" + oldField.getName() + " 由" + oldFieldValue + "修改为" + newFieldValue + "。");
                         }
@@ -140,7 +108,7 @@ public class SysLogUtil {
                         oldValue = Convert.toBigDecimal(oldValue, new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
                         newValue = Convert.toBigDecimal(newValue, new BigDecimal(0)).setScale(2, BigDecimal.ROUND_UP).toString();
                     }
-                    if (newKey.equals(oldKey) && !Objects.equals(oldValue,newValue)) {
+                    if (newKey.equals(oldKey) && !Objects.equals(oldValue, newValue)) {
                         switch (oldKey) {
                             case "companyUserId":
                                 if (!"空".equals(newValue)) {
@@ -251,15 +219,11 @@ public class SysLogUtil {
 
     /**
      * 添加转移记录
-     *
      */
     public Content addConversionRecord(CrmTypeEnum crmTypeEnum, Long userId, String name) {
         String userName = UserCacheUtil.getUserName(userId);
-        return new Content(name,"将" + crmTypeEnum.getRemarks() + "：" + name + "转移给：" + userName,BehaviorEnum.CHANGE_OWNER);
+        return new Content(name, "将" + crmTypeEnum.getRemarks() + "：" + name + "转移给：" + userName, BehaviorEnum.CHANGE_OWNER);
     }
-
-    @Autowired
-    private ICrmCustomerService crmCustomerService;
 
     /**
      * 添加(锁定/解锁)记录
@@ -271,32 +235,30 @@ public class SysLogUtil {
             String detail;
             if (isLock == 2) {
                 detail = "将客户：" + name + "锁定";
-                contentList.add(new Content(name,detail,BehaviorEnum.LOCK));
+                contentList.add(new Content(name, detail, BehaviorEnum.LOCK));
             } else {
                 detail = "将客户：" + name + "解锁";
-                contentList.add(new Content(name,detail,BehaviorEnum.UNLOCK));
+                contentList.add(new Content(name, detail, BehaviorEnum.UNLOCK));
             }
         }
         return contentList;
     }
 
-
-
     public Content addDeleteActionRecord(CrmTypeEnum crmTypeEnum, String name) {
-        return new Content(name,"删除了" + crmTypeEnum.getRemarks() + "：" + name,BehaviorEnum.DELETE);
+        return new Content(name, "删除了" + crmTypeEnum.getRemarks() + "：" + name, BehaviorEnum.DELETE);
     }
 
     public Content addMemberActionRecord(CrmTypeEnum crmTypeEnum, Integer actionId, Long userId, String name) {
         String userName = UserCacheUtil.getUserName(userId);
-        return new Content(name,"给" + crmTypeEnum.getRemarks() + "：" + name + "添加了团队成员：" + userName);
+        return new Content(name, "给" + crmTypeEnum.getRemarks() + "：" + name + "添加了团队成员：" + userName);
     }
 
     public Content addDeleteMemberActionRecord(CrmTypeEnum crmTypeEnum, Long userId, boolean isSelf, String name) {
         if (isSelf) {
-            return new Content(name,"退出了" + crmTypeEnum.getRemarks() + "：" + name + "的团队成员",BehaviorEnum.EXIT_MEMBER);
+            return new Content(name, "退出了" + crmTypeEnum.getRemarks() + "：" + name + "的团队成员", BehaviorEnum.EXIT_MEMBER);
         } else {
             String userName = UserCacheUtil.getUserName(userId);
-            return new Content(name,"移除了" + crmTypeEnum.getRemarks() + "：" + name + "的团队成员：" + userName,BehaviorEnum.REMOVE_MEMBER);
+            return new Content(name, "移除了" + crmTypeEnum.getRemarks() + "：" + name + "的团队成员：" + userName, BehaviorEnum.REMOVE_MEMBER);
         }
     }
 
@@ -376,5 +338,35 @@ public class SysLogUtil {
         actionRecord.setObject(name);
         ActionRecordTask actionRecordTask = new ActionRecordTask(actionRecord);
         THREAD_POOL.execute(actionRecordTask);
+    }
+
+    public static class ActionRecordTask implements Runnable {
+        private static final Integer BATCH_NUMBER = 1;
+        private static volatile List<CrmActionRecord> SQL_LIST = new CopyOnWriteArrayList<>();
+        private UserInfo userInfo;
+
+        public ActionRecordTask(CrmActionRecord actionRecord) {
+            if (actionRecord != null) {
+                SQL_LIST.add(actionRecord);
+            }
+            userInfo = UserUtil.getUser();
+        }
+
+        @Override
+        public void run() {
+            if (SQL_LIST.size() >= BATCH_NUMBER) {
+                List<CrmActionRecord> list = new ArrayList<>(SQL_LIST);
+                //底层已经做过size为0的判断，此处不再限制
+                try {
+                    UserUtil.setUser(userInfo);
+                    ApplicationContextHolder.getBean(ICrmActionRecordService.class).saveBatch(list, BATCH_NUMBER);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                } finally {
+                    UserUtil.removeUser();
+                    SQL_LIST.clear();
+                }
+            }
+        }
     }
 }

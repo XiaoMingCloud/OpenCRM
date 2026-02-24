@@ -29,42 +29,49 @@ public interface IAdminLanguagePackService extends BaseService<AdminLanguagePack
 
     /**
      * 新增语言包列表
+     *
      * @param adminLanguagePackBO adminUserBO
      */
     public Result addOrUpdateLanguagePack(MultipartFile file, AdminLanguagePackBO adminLanguagePackBO);
 
     /**
      * 删除语言包
+     *
      * @param id id
      */
     public void deleteLanguagePackById(Integer id);
 
     /**
      * 导出语言包
+     *
      * @param id id
      */
     public void exportLanguagePackById(Integer id, HttpServletResponse response);
 
     /**
      * 删除语言包
+     *
      * @param id id
      */
     public String queryLanguagePackContextById(Integer id);
 
     /**
      * 导出模板
+     *
      * @param response response
      */
     public void downloadExcel(HttpServletResponse response);
 
     /**
      * 导出模板
+     *
      * @param adminLanguagePackBO adminLanguagePackBO
      */
     public void updateLanguagePackNameById(AdminLanguagePackBO adminLanguagePackBO);
 
     /**
      * 修改默认语言包配置
+     *
      * @param id id
      */
     public void setDeflautLanguagePackSetting(Integer id, Integer systemOrUser);

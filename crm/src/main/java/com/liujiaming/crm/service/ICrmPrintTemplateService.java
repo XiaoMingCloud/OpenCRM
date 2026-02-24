@@ -21,6 +21,7 @@ public interface ICrmPrintTemplateService extends BaseService<CrmPrintTemplate> 
 
     /**
      * 分页查询打印模板列表
+     *
      * @param templateBO search
      * @return data
      */
@@ -28,12 +29,14 @@ public interface ICrmPrintTemplateService extends BaseService<CrmPrintTemplate> 
 
     /**
      * 删除打印模板
+     *
      * @param templateId templateId
      */
     public void deletePrintTemplate(Integer templateId);
 
     /**
      * 查询字段列表
+     *
      * @param crmType type
      * @return data
      */
@@ -41,8 +44,9 @@ public interface ICrmPrintTemplateService extends BaseService<CrmPrintTemplate> 
 
     /**
      * 打印
+     *
      * @param templateId templateId
-     * @param id id
+     * @param id         id
      * @return data
      */
     public String print(Integer templateId, Integer id);
@@ -58,25 +62,29 @@ public interface ICrmPrintTemplateService extends BaseService<CrmPrintTemplate> 
 
     /**
      * 复制模板
+     *
      * @param templateId templateId
      */
     public void copyTemplate(Integer templateId);
 
     /**
      * 保存打印记录
+     *
      * @param crmPrintRecord record
      */
     public void savePrintRecord(CrmPrintRecord crmPrintRecord);
 
     /**
      * 查询打印记录
+     *
      * @param crmType crm类型
-     * @param typeId 类型ID
+     * @param typeId  类型ID
      */
     public List<CrmPrintRecord> queryPrintRecord(Integer crmType, Integer typeId);
 
     /**
      * 根据ID查询
+     *
      * @param recordId recordId
      * @return data
      */

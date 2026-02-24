@@ -29,25 +29,28 @@ public interface AdminUserMapper extends BaseMapper<AdminUser> {
      * @param username username
      * @return info
      */
-    List<Map<String,Object>> findByUsername(@Param("username") String username);
+    List<Map<String, Object>> findByUsername(@Param("username") String username);
 
     /**
      * 查询用户列表
+     *
      * @param adminUserBO data
-     * @param page 分页参数
+     * @param page        分页参数
      * @return data
      */
     BasePage<AdminUserVO> queryUserList(BasePage<AdminUserVO> page, @Param("data") AdminUserBO adminUserBO);
 
 
-    Integer countUserByLabel(@Param("label") Integer label,@Param("status") Integer status);
+    Integer countUserByLabel(@Param("label") Integer label, @Param("status") Integer status);
+
     /**
      * 查询通讯录
+     *
      * @param page
      * @param userBookBO
      * @return
      */
-    BasePage<UserBookVO> queryListName(BasePage<UserBookVO> page, @Param("data")UserBookBO userBookBO);
+    BasePage<UserBookVO> queryListName(BasePage<UserBookVO> page, @Param("data") UserBookBO userBookBO);
 
     List<HrmSimpleUserVO> querySimpleUserByDeptId(Integer deptId);
 

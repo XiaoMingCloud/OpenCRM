@@ -119,7 +119,7 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
             countMap.put("realReceivedMoney", realReceivedMoney.getValue());
             countMap.put("unreceivedMoney", unreceivedMoney.getValue());
             countMap.put("planReceivedMoney", planReceivedMoney.getValue());
-            JSONObject jsonObject = new JSONObject().fluentPut("money",countMap);
+            JSONObject jsonObject = new JSONObject().fluentPut("money", countMap);
             basePage.setExtraData(jsonObject);
         } catch (IOException e) {
             e.printStackTrace();
@@ -146,13 +146,13 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
 
     @Override
     public void exportExcel(HttpServletResponse response, CrmSearchBO search) {
-        List<Map<String, Object>> dataList = queryList(search,true).getList();
+        List<Map<String, Object>> dataList = queryList(search, true).getList();
         List<CrmFieldSortVO> headList = crmFieldService.queryListHead(getLabel().getType());
         ExcelParseUtil.exportExcel(dataList, new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
                 for (String fieldName : headMap.keySet()) {
-                    record.put(fieldName, ActionRecordUtil.parseValue(record.get(fieldName),headMap.get(fieldName),false));
+                    record.put(fieldName, ActionRecordUtil.parseValue(record.get(fieldName), headMap.get(fieldName), false));
                 }
                 if (ObjectUtil.isEmpty(record.get("receivedStatus"))) {
                     return;
@@ -179,24 +179,26 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
                 }
                 record.put("receivedStatus", receivedStatus);
             }
+
             @Override
             public String getExcelName() {
                 return "回款计划";
             }
-        },headList,response);
+        }, headList, response);
     }
 
     /**
      * 批量保存回款计划
+     *
      * @param receivablesPlans 回款计划列表
      */
     @Transactional(rollbackFor = Exception.class)
-    public void batchSave(List<CrmReceivablesPlanBO> receivablesPlans){
+    public void batchSave(List<CrmReceivablesPlanBO> receivablesPlans) {
         List<String> batchIdList = new ArrayList<>();
         CrmReceivablesPlanBO receivablesPlanBO = receivablesPlans.get(0);
         Integer contractId = receivablesPlanBO.getContractId();
         CrmContract crmContract = crmContractService.getById(contractId);
-        if (crmContract == null || !Arrays.asList(0,1,3,10).contains(crmContract.getCheckStatus())) {
+        if (crmContract == null || !Arrays.asList(0, 1, 3, 10).contains(crmContract.getCheckStatus())) {
             throw new CrmException(CrmCodeEnum.CRM_RECEIVABLES_PLAN_ADD_ERROR);
         }
         CrmReceivablesPlan receivablesPlanNum = lambdaQuery().eq(CrmReceivablesPlan::getContractId, receivablesPlanBO.getContractId()).orderByDesc(CrmReceivablesPlan::getNum).last("limit 1").one();
@@ -213,7 +215,7 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
         for (CrmReceivablesPlanBO bo : receivablesPlans) {
             String uuid = IdUtil.simpleUUID();
             batchIdList.add(uuid);
-            CrmReceivablesPlan receivablesPlan = BeanUtil.copyProperties(bo,CrmReceivablesPlan.class);
+            CrmReceivablesPlan receivablesPlan = BeanUtil.copyProperties(bo, CrmReceivablesPlan.class);
             receivablesPlan.setBatchId(uuid);
             receivablesPlan.setCreateTime(DateUtil.date());
             receivablesPlan.setCreateUserId(userInfo.getUserId());
@@ -225,35 +227,35 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
             receivablesPlan.setRealReceivedMoney(BigDecimal.ZERO);
             receivablesPlanList.add(receivablesPlan);
         }
-        saveBatch(receivablesPlanList,100);
-        receivablesPlanList  = lambdaQuery().in(CrmReceivablesPlan::getBatchId,batchIdList).list();
+        saveBatch(receivablesPlanList, 100);
+        receivablesPlanList = lambdaQuery().in(CrmReceivablesPlan::getBatchId, batchIdList).list();
         BulkRequest bulkRequest = new BulkRequest();
         for (CrmReceivablesPlan receivablesPlan : receivablesPlanList) {
-            Map<String,Object> map = new HashMap<>();
-            IndexRequest request = new IndexRequest(getIndex(),getDocType(),receivablesPlan.getReceivablesPlanId().toString());
-            map.put("contractId",receivablesPlan.getContractId());
-            map.put("contractNum",crmContract.getNum());
-            map.put("contractMoney",crmContract.getMoney());
-            map.put("customerId",receivablesPlan.getCustomerId());
-            map.put("customerName",customerName);
-            map.put("money",receivablesPlan.getMoney());
-            map.put("returnDate",DateUtil.formatDate(receivablesPlan.getReturnDate()));
-            map.put("returnType",receivablesPlan.getReturnType());
-            map.put("remind",receivablesPlan.getRemind());
-            map.put("num",receivablesPlan.getNum());
-            map.put("remark",receivablesPlan.getRemark());
+            Map<String, Object> map = new HashMap<>();
+            IndexRequest request = new IndexRequest(getIndex(), getDocType(), receivablesPlan.getReceivablesPlanId().toString());
+            map.put("contractId", receivablesPlan.getContractId());
+            map.put("contractNum", crmContract.getNum());
+            map.put("contractMoney", crmContract.getMoney());
+            map.put("customerId", receivablesPlan.getCustomerId());
+            map.put("customerName", customerName);
+            map.put("money", receivablesPlan.getMoney());
+            map.put("returnDate", DateUtil.formatDate(receivablesPlan.getReturnDate()));
+            map.put("returnType", receivablesPlan.getReturnType());
+            map.put("remind", receivablesPlan.getRemind());
+            map.put("num", receivablesPlan.getNum());
+            map.put("remark", receivablesPlan.getRemark());
             map.put("ownerUserId", userInfo.getUserId());
             map.put("ownerUserName", userInfo.getRealname());
             map.put("createUserId", userInfo.getUserId());
-            map.put("createUserName",userInfo.getRealname());
-            map.put("createTime",DateUtil.formatDateTime(receivablesPlan.getCreateTime()));
-            map.put("updateTime",DateUtil.formatDateTime(receivablesPlan.getUpdateTime()));
+            map.put("createUserName", userInfo.getRealname());
+            map.put("createTime", DateUtil.formatDateTime(receivablesPlan.getCreateTime()));
+            map.put("updateTime", DateUtil.formatDateTime(receivablesPlan.getUpdateTime()));
             SimpleUser simpleUser = UserCacheUtil.getSimpleUser(userInfo.getUserId());
-            map.put("ownerDeptId",simpleUser.getDeptId());
-            map.put("ownerDeptName",simpleUser.getDeptName());
-            map.put("unreceivedMoney",receivablesPlan.getUnreceivedMoney());
-            map.put("realReceivedMoney",0);
-            map.put("receivedStatus",receivablesPlan.getReceivedStatus());
+            map.put("ownerDeptId", simpleUser.getDeptId());
+            map.put("ownerDeptName", simpleUser.getDeptName());
+            map.put("unreceivedMoney", receivablesPlan.getUnreceivedMoney());
+            map.put("realReceivedMoney", 0);
+            map.put("receivedStatus", receivablesPlan.getReceivedStatus());
             request.source(map);
             bulkRequest.add(request);
         }
@@ -261,7 +263,7 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
             ElasticsearchRestTemplate restTemplate = getRestTemplate();
             restTemplate.getClient().bulk(bulkRequest, RequestOptions.DEFAULT);
             restTemplate.refresh(getIndex());
-        } catch (Exception ex){
+        } catch (Exception ex) {
             throw new CrmException(SystemCodeEnum.SYSTEM_ERROR);
         }
 
@@ -271,26 +273,27 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
     public void deleteByContractId(Integer contractId) {
         LambdaQueryWrapper<CrmReceivablesPlan> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.select(CrmReceivablesPlan::getReceivablesPlanId);
-        queryWrapper.eq(CrmReceivablesPlan::getContractId,contractId);
+        queryWrapper.eq(CrmReceivablesPlan::getContractId, contractId);
         List<Integer> ids = listObjs(queryWrapper, TypeUtils::castToInt);
         deleteByIds(ids);
     }
 
     /**
      * 修改回款计划状态
-     * @param crmTypeEnum crmTypeEnum
-     * @param object 对应的PO对象
+     *
+     * @param crmTypeEnum   crmTypeEnum
+     * @param object        对应的PO对象
      * @param examineStatus 审批状态
      */
     @Override
     public void updateReceivedStatus(CrmTypeEnum crmTypeEnum, Object object, Integer examineStatus) {
-        if(crmTypeEnum == CrmTypeEnum.CONTRACT) {
-            CrmContract contract = BeanUtil.copyProperties(object,CrmContract.class);
+        if (crmTypeEnum == CrmTypeEnum.CONTRACT) {
+            CrmContract contract = BeanUtil.copyProperties(object, CrmContract.class);
             LambdaQueryWrapper<CrmReceivablesPlan> queryWrapper = new LambdaQueryWrapper<>();
             queryWrapper.select(CrmReceivablesPlan::getReceivablesPlanId);
-            queryWrapper.eq(CrmReceivablesPlan::getContractId,contract.getContractId());
+            queryWrapper.eq(CrmReceivablesPlan::getContractId, contract.getContractId());
             List<Integer> ids = listObjs(queryWrapper, TypeUtils::castToInt);
-            if(ids.size() > 0) {
+            if (ids.size() > 0) {
                 if (Objects.equals(1, examineStatus) || Objects.equals(10, examineStatus)) {
                     lambdaUpdate().set(CrmReceivablesPlan::getReceivedStatus, 0).in(CrmReceivablesPlan::getReceivablesPlanId, ids).update();
                     ElasticUtil.updateField(getRestTemplate(), "receivedStatus", 0, ids, getIndex());
@@ -299,27 +302,27 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
                     ElasticUtil.updateField(getRestTemplate(), "receivedStatus", 3, ids, getIndex());
                 }
             }
-        } else if(crmTypeEnum == CrmTypeEnum.RECEIVABLES) {
-            CrmReceivables receivables = BeanUtil.copyProperties(object,CrmReceivables.class);
-            if((Objects.equals(1,examineStatus) || Objects.equals(10,examineStatus) ) && receivables.getReceivablesPlanId() != null) {
-                List<Integer> statuss =  new ArrayList<>();
+        } else if (crmTypeEnum == CrmTypeEnum.RECEIVABLES) {
+            CrmReceivables receivables = BeanUtil.copyProperties(object, CrmReceivables.class);
+            if ((Objects.equals(1, examineStatus) || Objects.equals(10, examineStatus)) && receivables.getReceivablesPlanId() != null) {
+                List<Integer> statuss = new ArrayList<>();
                 statuss.add(1);
                 statuss.add(10);
-                List<CrmReceivables> receivablesList = crmReceivablesService.lambdaQuery().eq(CrmReceivables::getReceivablesPlanId,receivables.getReceivablesPlanId()).in(CrmReceivables::getCheckStatus,statuss).list();
-                if (receivablesList.size() > 0){
+                List<CrmReceivables> receivablesList = crmReceivablesService.lambdaQuery().eq(CrmReceivables::getReceivablesPlanId, receivables.getReceivablesPlanId()).in(CrmReceivables::getCheckStatus, statuss).list();
+                if (receivablesList.size() > 0) {
                     BigDecimal crmReceivablesMoney = BigDecimal.ZERO;
-                    for (CrmReceivables crmReceivables: receivablesList) {
+                    for (CrmReceivables crmReceivables : receivablesList) {
                         crmReceivablesMoney = crmReceivablesMoney.add(crmReceivables.getMoney());
                     }
                     CrmReceivablesPlan crmReceivablesPlan = getById(receivables.getReceivablesPlanId());
-                    if (crmReceivablesMoney.compareTo(BigDecimal.ZERO) == 1){
+                    if (crmReceivablesMoney.compareTo(BigDecimal.ZERO) == 1) {
                         Map<String, Object> map = new HashMap<>();
-                        if (crmReceivablesPlan.getMoney().compareTo(crmReceivablesMoney) == 1){
+                        if (crmReceivablesPlan.getMoney().compareTo(crmReceivablesMoney) == 1) {
                             crmReceivablesPlan.setReceivedStatus(2);
-                            map.put("receivedStatus",2);
-                        }else {
+                            map.put("receivedStatus", 2);
+                        } else {
                             crmReceivablesPlan.setReceivedStatus(1);
-                            map.put("receivedStatus",1);
+                            map.put("receivedStatus", 1);
                         }
                         crmReceivablesPlan.setRealReceivedMoney(crmReceivablesMoney);
                         crmReceivablesPlan.setUnreceivedMoney(crmReceivablesPlan.getMoney().subtract(crmReceivablesMoney));
@@ -338,22 +341,23 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
     @Override
     public void updateReceivedStatus() {
         List<CrmReceivablesPlan> plans = getBaseMapper().queryReceivablesPlans();
-        for (CrmReceivablesPlan receivablesPlan: plans) {
+        for (CrmReceivablesPlan receivablesPlan : plans) {
             receivablesPlan.setReceivedStatus(4);
             updateById(receivablesPlan);
             Map<String, Object> map = new HashMap<>();
-            map.put("receivedStatus",4);
+            map.put("receivedStatus", 4);
             ElasticUtil.updateField(getRestTemplate(), map, receivablesPlan.getReceivablesPlanId(), getIndex());
         }
     }
 
     /**
      * 获取回款计划状态
+     *
      * @param checkStatus 当前合同审核状态 0待审核、1通过、2拒绝、3审核中 4:撤回 5 未提交 6 创建 7 已删除 8 作废
      * @return 回款计划状态  0 待回款 1 回款完成 2 部分回款 3 作废 4 逾期 5 待生效
      */
     private Integer getReceivedStatus(Integer checkStatus) {
-        if(checkStatus == null) {
+        if (checkStatus == null) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
         }
         switch (checkStatus) {
@@ -363,7 +367,8 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
             case 1:
             case 10:
                 return 0;
-            default:return 3;
+            default:
+                return 3;
         }
     }
 
@@ -376,7 +381,7 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
     public void addOrUpdate(CrmBusinessSaveBO crmModel) {
         CrmReceivablesPlan crmReceivablesPlan = BeanUtil.copyProperties(crmModel.getEntity(), CrmReceivablesPlan.class);
         CrmContract crmContract = crmContractService.getById(crmReceivablesPlan.getContractId());
-        if (crmContract == null || !Arrays.asList(0,1,3,10).contains(crmContract.getCheckStatus())) {
+        if (crmContract == null || !Arrays.asList(0, 1, 3, 10).contains(crmContract.getCheckStatus())) {
             throw new CrmException(CrmCodeEnum.CRM_RECEIVABLES_PLAN_ADD_ERROR);
         }
         Integer receivedStatus = getReceivedStatus(crmContract.getCheckStatus());
@@ -409,7 +414,7 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
                 crmBackLogDealService.deleteByType(crmContract.getOwnerUserId(), CrmTypeEnum.RECEIVABLES_PLAN, CrmBackLogModelEnum.REMIND_RECEIVABLES_PLAN, crmReceivablesPlan.getReceivablesPlanId());
             }
             actionRecordUtil.updateRecord(BeanUtil.beanToMap(getById(crmReceivablesPlan.getReceivablesPlanId())), BeanUtil.beanToMap(crmReceivablesPlan), CrmTypeEnum.RECEIVABLES_PLAN, crmReceivablesPlan.getNum(), crmReceivablesPlan.getReceivablesPlanId());
-            if (crmReceivablesPlan.getReceivedStatus() == null || crmReceivablesPlan.getReceivedStatus() == 3){
+            if (crmReceivablesPlan.getReceivedStatus() == null || crmReceivablesPlan.getReceivedStatus() == 3) {
                 crmReceivablesPlan.setReceivedStatus(0);
             }
             crmReceivablesPlan.setUnreceivedMoney(crmReceivablesPlan.getMoney());
@@ -418,12 +423,12 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
             crmReceivablesPlan = getById(crmReceivablesPlan.getReceivablesPlanId());
         }
         crmModel.setEntity(BeanUtil.beanToMap(crmReceivablesPlan));
-        savePage(crmModel, crmReceivablesPlan.getReceivablesPlanId(),false);
+        savePage(crmModel, crmReceivablesPlan.getReceivablesPlanId(), false);
     }
 
     @Override
     public List<CrmModelFiledVO> information(Integer receivablesPlanId) {
-        return queryField(receivablesPlanId,true);
+        return queryField(receivablesPlanId, true);
     }
 
     /**
@@ -443,6 +448,7 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
 
     /**
      * 修改基本信息
+     *
      * @param updateInformationBO data
      */
     @Override
@@ -457,13 +463,13 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
                 crmReceivablesPlanMap.put(record.getString("fieldName"), record.get("value"));
                 CrmReceivablesPlan crmReceivablesPlan = BeanUtil.mapToBean(crmReceivablesPlanMap, CrmReceivablesPlan.class, true);
                 actionRecordUtil.updateRecord(oldReceivablesPlanMap, crmReceivablesPlanMap, CrmTypeEnum.RECEIVABLES_PLAN, crmReceivablesPlan.getNum(), crmReceivablesPlan.getReceivablesPlanId());
-                update().set(StrUtil.toUnderlineCase(record.getString("fieldName")), record.get("value")).eq("receivables_plan_id",updateInformationBO.getId()).update();
+                update().set(StrUtil.toUnderlineCase(record.getString("fieldName")), record.get("value")).eq("receivables_plan_id", updateInformationBO.getId()).update();
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
-                CrmReceivablesPlanData receivablesPlanData = receivablesPlanDataService.lambdaQuery().select(CrmReceivablesPlanData::getValue,CrmReceivablesPlanData::getId).eq(CrmReceivablesPlanData::getFieldId, record.getInteger("fieldId"))
+                CrmReceivablesPlanData receivablesPlanData = receivablesPlanDataService.lambdaQuery().select(CrmReceivablesPlanData::getValue, CrmReceivablesPlanData::getId).eq(CrmReceivablesPlanData::getFieldId, record.getInteger("fieldId"))
                         .eq(CrmReceivablesPlanData::getBatchId, batchId).one();
                 String value = receivablesPlanData != null ? receivablesPlanData.getValue() : null;
-                actionRecordUtil.publicContentRecord(CrmTypeEnum.RECEIVABLES_PLAN, BehaviorEnum.UPDATE, receivablesPlanId, oldReceivablesPlan.getNum(), record,value);
-                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"),record.get("value"),record.getString("value"));
+                actionRecordUtil.publicContentRecord(CrmTypeEnum.RECEIVABLES_PLAN, BehaviorEnum.UPDATE, receivablesPlanId, oldReceivablesPlan.getNum(), record, value);
+                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"), record.get("value"), record.getString("value"));
                 CrmReceivablesPlanData crmReceivablesPlanData = new CrmReceivablesPlanData();
                 crmReceivablesPlanData.setId(receivablesPlanData != null ? receivablesPlanData.getId() : null);
                 crmReceivablesPlanData.setFieldId(record.getInteger("fieldId"));
@@ -473,25 +479,25 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
                 crmReceivablesPlanData.setBatchId(batchId);
                 receivablesPlanDataService.saveOrUpdate(crmReceivablesPlanData);
             }
-            updateField(record,receivablesPlanId);
+            updateField(record, receivablesPlanId);
         });
-        this.lambdaUpdate().set(CrmReceivablesPlan::getUpdateTime,new Date()).eq(CrmReceivablesPlan::getReceivablesPlanId,receivablesPlanId).update();
+        this.lambdaUpdate().set(CrmReceivablesPlan::getUpdateTime, new Date()).eq(CrmReceivablesPlan::getReceivablesPlanId, receivablesPlanId).update();
     }
 
     @Override
-    public List<CrmModelFiledVO> queryField(Integer id){
-        return queryField(id,false);
+    public List<CrmModelFiledVO> queryField(Integer id) {
+        return queryField(id, false);
     }
 
     @Override
     public List<List<CrmModelFiledVO>> queryFormPositionField(Integer id) {
         CrmModel crmModel = queryById(id);
-        if (id != null){
+        if (id != null) {
             List<JSONObject> customerList = new ArrayList<>();
             JSONObject customer = new JSONObject();
             customerList.add(customer.fluentPut("customerId", crmModel.get("customerId")).fluentPut("customerName", crmModel.get("customerName")));
             crmModel.put("customerId", customerList);
-            crmModel.put("contractId", Collections.singletonList(new JSONObject().fluentPut("contractId",crmModel.get("contractId")).fluentPut("contractNum",crmModel.get("contractNum"))));
+            crmModel.put("contractId", Collections.singletonList(new JSONObject().fluentPut("contractId", crmModel.get("contractId")).fluentPut("contractNum", crmModel.get("contractNum"))));
         }
         return crmFieldService.queryFormPositionFieldVO(crmModel);
     }
@@ -501,7 +507,7 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
      *
      * @param id id
      */
-    private List<CrmModelFiledVO> queryField(Integer id,boolean appendInformation) {
+    private List<CrmModelFiledVO> queryField(Integer id, boolean appendInformation) {
         CrmModel crmModel = queryById(id);
         if (id != null) {
             List<JSONObject> customerList = new ArrayList<>();
@@ -510,11 +516,11 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
                 customerList.add(customer.fluentPut("customerId", crmModel.get("customerId")).fluentPut("customerName", crmModel.get("customerName")));
             }
             crmModel.put("customerId", customerList);
-            crmModel.put("contractId", Collections.singletonList(new JSONObject().fluentPut("contractId",crmModel.get("contractId")).fluentPut("contractNum",crmModel.get("contractNum"))));
+            crmModel.put("contractId", Collections.singletonList(new JSONObject().fluentPut("contractId", crmModel.get("contractId")).fluentPut("contractNum", crmModel.get("contractNum"))));
         }
         List<CrmModelFiledVO> filedVOS = crmFieldService.queryField(crmModel);
-       // CrmField crmField = crmFieldService.lambdaQuery().eq(CrmField::getLabel, CrmTypeEnum.RECEIVABLES.getType()).eq(CrmField::getFieldName, "return_type").one();
-       // filedVOS.add(BeanUtil.copyProperties(crmField, CrmModelFiledVO.class));
+        // CrmField crmField = crmFieldService.lambdaQuery().eq(CrmField::getLabel, CrmTypeEnum.RECEIVABLES.getType()).eq(CrmField::getFieldName, "return_type").one();
+        // filedVOS.add(BeanUtil.copyProperties(crmField, CrmModelFiledVO.class));
         if (appendInformation) {
             List<CrmModelFiledVO> modelFiledVOS = appendInformation(crmModel);
             filedVOS.addAll(modelFiledVOS);
@@ -538,7 +544,7 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
 
     @Override
     public String getReceivablesPlanNum(Integer receivablesPlanId) {
-        return lambdaQuery().select(CrmReceivablesPlan::getNum).eq(CrmReceivablesPlan::getReceivablesPlanId,receivablesPlanId).oneOpt()
+        return lambdaQuery().select(CrmReceivablesPlan::getNum).eq(CrmReceivablesPlan::getReceivablesPlanId, receivablesPlanId).oneOpt()
                 .map(CrmReceivablesPlan::getNum).orElse("");
     }
 
@@ -576,7 +582,7 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
 
     @Override
     public String[] appendSearch() {
-        return new String[]{"customerName","contractNum"};
+        return new String[]{"customerName", "contractNum"};
     }
 
     @Override
@@ -584,7 +590,7 @@ public class CrmReceivablesPlanServiceImpl extends BaseServiceImpl<CrmReceivable
         String ownerUserName = UserCacheUtil.getUserName((Long) map.get("ownerUserId"));
         map.put("ownerUserName", ownerUserName);
         String createUserName = UserCacheUtil.getUserName((Long) map.get("createUserId"));
-        map.put("createUserName",createUserName);
+        map.put("createUserName", createUserName);
         CrmContract contract = crmContractService.getById((Serializable) map.get("contractId"));
         String customerName = crmCustomerService.getCustomerName((Integer) map.get("customerId"));
         map.put("customerName", customerName);

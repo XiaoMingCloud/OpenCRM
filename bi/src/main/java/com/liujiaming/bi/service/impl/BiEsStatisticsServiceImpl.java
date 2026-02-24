@@ -47,6 +47,7 @@ public class BiEsStatisticsServiceImpl implements BiEsStatisticsService {
 
     /**
      * 获取统计客户信息
+     *
      * @param timeEntity
      * @param isNeedDealNum
      * @return
@@ -69,7 +70,7 @@ public class BiEsStatisticsServiceImpl implements BiEsStatisticsService {
         sourceBuilder.query(queryBuilder);
         String dateFormat = timeEntity.getDateFormat();
         DateHistogramInterval dateHistogramInterval = this.getDateHistogramInterval(dateFormat);
-        if (dateHistogramInterval == null){
+        if (dateHistogramInterval == null) {
             //默认按月
             dateFormat = "yyyyMM";
             dateHistogramInterval = DateHistogramInterval.MONTH;
@@ -109,9 +110,10 @@ public class BiEsStatisticsServiceImpl implements BiEsStatisticsService {
 
     /**
      * 处理分组日期
-     * @date 2024/12/1 13:45
+     *
      * @param dateFormat
      * @return org.elasticsearch.search.aggregations.bucket.histogram.DateHistogramInterval
+     * @date 2024/12/1 13:45
      **/
     private DateHistogramInterval getDateHistogramInterval(String dateFormat) {
         DateHistogramInterval dateHistogramInterval;

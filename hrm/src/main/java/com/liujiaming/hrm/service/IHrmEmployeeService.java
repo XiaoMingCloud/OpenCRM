@@ -8,9 +8,6 @@ import com.liujiaming.hrm.constant.LabelGroupEnum;
 import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.*;
-import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.VO.*;
 
 import java.util.*;
 
@@ -19,25 +16,28 @@ import java.util.*;
  * 员工表 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 新建员工
+     *
      * @param employeeVO
      */
     void add(AddEmployeeBO employeeVO);
 
     /**
      * 查询所用员工(表单选择使用)
+     *
      * @return
      */
     List<SimpleHrmEmployeeVO> queryAllEmployeeList();
 
     /**
      * 转换员工信息
+     *
      * @param employee
      * @return
      */
@@ -45,6 +45,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 个人基本信息
+     *
      * @param employeeId
      * @return
      */
@@ -52,12 +53,14 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 个人档案信息
+     *
      * @return
      */
     PersonalInformationVO personalArchives();
 
     /**
      * 查询员工详情
+     *
      * @param employeeId
      * @return
      */
@@ -75,109 +78,127 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 修改基本信息
+     *
      * @param updateInformationBO
      */
     void updateInformation(UpdateInformationBO updateInformationBO);
 
     /**
      * 修改通讯信息
+     *
      * @param updateInformationBO
      */
     void updateCommunication(UpdateInformationBO updateInformationBO);
 
     /**
      * 添加活修改教育经历
+     *
      * @param educationExperience
      */
     void addOrUpdateEduExperience(HrmEmployeeEducationExperience educationExperience);
 
     /**
      * 删除教育经历
+     *
      * @param educationId
      */
     void deleteEduExperience(Integer educationId);
 
     /**
      * 添加修改工作经历
+     *
      * @param workExperience
      */
     void addOrUpdateWorkExperience(HrmEmployeeWorkExperience workExperience);
 
     /**
      * 删除工作经历
+     *
      * @param workExpId
      */
     void deleteWorkExperience(Integer workExpId);
 
     /**
      * 添加或修改证书
+     *
      * @param certificate
      */
     void addOrUpdateCertificate(HrmEmployeeCertificate certificate);
 
     /**
      * 删除证书
+     *
      * @param certificateId
      */
     void deleteCertificate(Integer certificateId);
 
     /**
      * 添加修改培训经历
+     *
      * @param trainingExperience
      */
     void addOrUpdateTrainingExperience(HrmEmployeeTrainingExperience trainingExperience);
 
     /**
      * 删除培训经历
+     *
      * @param trainingId
      */
     void deleteTrainingExperience(Integer trainingId);
 
     /**
      * 查询联系人添加字段
+     *
      * @return
      */
     List<HrmEmployeeField> queryContactsAddField();
 
     /**
      * 添加修改联系人
+     *
      * @param updateInformationBO
      */
     void addOrUpdateContacts(UpdateInformationBO updateInformationBO);
 
     /**
      * 删除联系人
+     *
      * @param contractsId
      */
     void deleteContacts(Integer contractsId);
 
     /**
      * 删除员工
+     *
      * @param employeeIds
      */
     void deleteByIds(List<Integer> employeeIds);
 
     /**
      * 转正
+     *
      * @param hrmEmployeeChangeRecord
      */
     void change(HrmEmployeeChangeRecord hrmEmployeeChangeRecord);
 
     /**
      * 修改社保方案
+     *
      * @param updateInsuranceSchemeBO
      */
     void updateInsuranceScheme(UpdateInsuranceSchemeBO updateInsuranceSchemeBO);
 
     /**
      * 分页查询员工列表
+     *
      * @param employeePageListBO
      * @return
      */
-    BasePage<Map<String,Object>> queryPageList(QueryEmployeePageListBO employeePageListBO);
+    BasePage<Map<String, Object>> queryPageList(QueryEmployeePageListBO employeePageListBO);
 
     /**
      * 查询员工列表
+     *
      * @param employeeIds
      * @return
      */
@@ -185,19 +206,22 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询员工数量统计
+     *
      * @return
      */
-    Map<Integer,Long> queryEmployeeStatusNum();
+    Map<Integer, Long> queryEmployeeStatusNum();
 
 
     /**
      * 在入职
+     *
      * @param employeeBO
      */
     void againOnboarding(AddEmployeeFieldManageBO employeeBO);
 
     /**
      * 通过手机号查询员工信息
+     *
      * @param mobile
      * @return
      */
@@ -205,12 +229,14 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 确认入职
+     *
      * @param employeeBO
      */
     void confirmEntry(AddEmployeeFieldManageBO employeeBO);
 
     /**
      * 获取导入模板字段列表
+     *
      * @return
      */
     List<HrmEmployeeField> downloadExcelFiled();
@@ -218,6 +244,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 导出员工列表
+     *
      * @param employeePageListBO
      * @return
      */
@@ -225,6 +252,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 字段唯一验证
+     *
      * @param uniqueList
      * @return
      */
@@ -232,6 +260,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 根据月份查询待入职员工id
+     *
      * @param year
      * @param month
      * @return
@@ -240,6 +269,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 根绝月份查询待离职员工id
+     *
      * @param year
      * @param month
      * @return
@@ -248,6 +278,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询待转正数量
+     *
      * @return
      */
     List<Integer> queryToCorrectCount();
@@ -255,6 +286,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询过生日员工
+     *
      * @param time
      * @param employeeIds
      * @return
@@ -263,6 +295,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询入职员工
+     *
      * @param time
      * @param employeeIds
      * @return
@@ -271,6 +304,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询转正员工
+     *
      * @param time
      * @param employeeIds
      * @return
@@ -279,6 +313,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询离职员工
+     *
      * @param time
      * @param employeeIds
      * @return
@@ -288,12 +323,14 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询生日员工
+     *
      * @return
      */
     List<Integer> queryBirthdayEmp();
 
     /**
      * 查询在职员工
+     *
      * @return
      */
     List<SimpleHrmEmployeeVO> queryInEmployeeList();
@@ -301,6 +338,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询部门员工列表
+     *
      * @param deptId
      * @return
      */
@@ -309,12 +347,14 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 从系统用户添加员工
+     *
      * @param employeeBOS
      */
     void adminAddEmployee(List<AddEmployeeBO> employeeBOS);
 
     /**
      * 查询部门用户列表(hrm添加员工使用)
+     *
      * @param deptUserListByUserBO
      * @return
      */
@@ -322,6 +362,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 过滤删除员工
+     *
      * @param employeeIds
      * @return
      */
@@ -331,6 +372,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询下级员工
+     *
      * @param employeeIds
      * @return
      */
@@ -338,6 +380,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询员工入职时间
+     *
      * @param queryNotesStatusBO
      * @param employeeIds
      * @return
@@ -346,6 +389,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询员工转正时间
+     *
      * @param queryNotesStatusBO
      * @param employeeIds
      * @return
@@ -354,6 +398,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询员工离职时间
+     *
      * @param queryNotesStatusBO
      * @param employeeIds
      * @return
@@ -362,6 +407,7 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 查询新增所需要字段
+     *
      * @param entryStatus
      * @return
      */
@@ -369,19 +415,22 @@ public interface IHrmEmployeeService extends BaseService<HrmEmployee> {
 
     /**
      * 保存自定义员工字段
+     *
      * @param addEmployeeFieldManageBO
      */
     void addEmployeeField(AddEmployeeFieldManageBO addEmployeeFieldManageBO);
 
     /**
      * 格式化数据
-     * @param record data
+     *
+     * @param record   data
      * @param typeEnum type
      */
     public void recordToFormType(InformationFieldVO record, FieldEnum typeEnum);
 
     /**
      * 查询员工信息
+     *
      * @param employeeIds
      * @return
      */

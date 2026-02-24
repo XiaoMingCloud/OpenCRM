@@ -25,7 +25,7 @@ public enum JxcEnum {
     INVENTORY(11, "盘点"),
     ALLOCATION(12, "调拨"),
     DETAILED(13, "出入库明细"),
-	INVENTORY_RECEIPT(14, "盘点入库"),
+    INVENTORY_RECEIPT(14, "盘点入库"),
     NULL(0, "NULL");
 
     private final int type;
@@ -39,7 +39,7 @@ public enum JxcEnum {
 
     public static JxcEnum parse(Integer type) {
         for (JxcEnum jxcEnum : JxcEnum.values()) {
-            if (Objects.equals(jxcEnum.getType(),type)) {
+            if (Objects.equals(jxcEnum.getType(), type)) {
                 return jxcEnum;
             }
         }
@@ -54,15 +54,15 @@ public enum JxcEnum {
         return remarks;
     }
 
-	public String getIndex() {
-		return "jxc_" + name().toLowerCase();
-	}
+    public String getIndex() {
+        return "jxc_" + name().toLowerCase();
+    }
 
     public String getTable() {
         return name().toLowerCase();
     }
 
-    public String getTableId(){
-    	return StrUtil.toCamelCase(name().toLowerCase()) + "Id";
-	}
+    public String getTableId() {
+        return StrUtil.toCamelCase(name().toLowerCase()) + "Id";
+    }
 }

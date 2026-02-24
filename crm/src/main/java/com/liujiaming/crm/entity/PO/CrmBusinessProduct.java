@@ -4,8 +4,6 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -25,44 +23,64 @@ import java.math.BigDecimal;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_crm_business_product")
-@ApiModel(value="CrmBusinessProduct对象", description="商机产品关系表")
+/** CrmBusinessProduct对象 **/
 public class CrmBusinessProduct implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "r_id", type = IdType.AUTO)
     private Integer rId;
 
-    @ApiModelProperty(value = "商机ID")
+    /**
+     * 商机ID
+     **/
     private Integer businessId;
 
-    @ApiModelProperty(value = "产品ID")
+    /**
+     * 产品ID
+     **/
     private Integer productId;
 
-    @ApiModelProperty(value = "产品单价")
+    /**
+     * 产品单价
+     **/
     private BigDecimal price;
 
-    @ApiModelProperty(value = "销售价格")
+    /**
+     * 销售价格
+     **/
     private BigDecimal salesPrice;
 
-    @ApiModelProperty(value = "数量")
+    /**
+     * 数量
+     **/
     private BigDecimal num;
 
-    @ApiModelProperty(value = "折扣")
+    /**
+     * 折扣
+     **/
     private BigDecimal discount;
 
-    @ApiModelProperty(value = "小计（折扣后价格）")
+    /**
+     * 小计（折扣后价格）
+     **/
     private BigDecimal subtotal;
 
-    @ApiModelProperty(value = "单位")
+    /**
+     * 单位
+     **/
     private String unit;
 
 
-    @ApiModelProperty(value = "产品名称")
+    /**
+     * 产品名称
+     **/
     @TableField(exist = false)
     private String name;
 
-    @ApiModelProperty(value = "产品类型")
+    /**
+     * 产品类型
+     **/
     @TableField(exist = false)
     private String categoryName;
 

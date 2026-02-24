@@ -12,17 +12,17 @@ public class CrmBusinessTypeLog {
     public Content deleteById(Integer typeId) {
         String businessTypeName = crmBusinessTypeService.getBusinessTypeName(typeId);
         crmBusinessTypeService.deleteById(typeId);
-        return new Content(businessTypeName,"删除了商机组:"+businessTypeName, BehaviorEnum.DELETE);
+        return new Content(businessTypeName, "删除了商机组:" + businessTypeName, BehaviorEnum.DELETE);
     }
 
     public Content updateStatus(@RequestParam("typeId") Integer typeId, @RequestParam("status") Integer status) {
         String detail;
-        if (status == 0){
+        if (status == 0) {
             detail = "禁用了商机组:";
-        }else {
+        } else {
             detail = "启用了商机组:";
         }
         String businessTypeName = crmBusinessTypeService.getBusinessTypeName(typeId);
-        return new Content(businessTypeName,detail+businessTypeName, BehaviorEnum.DELETE);
+        return new Content(businessTypeName, detail + businessTypeName, BehaviorEnum.DELETE);
     }
 }

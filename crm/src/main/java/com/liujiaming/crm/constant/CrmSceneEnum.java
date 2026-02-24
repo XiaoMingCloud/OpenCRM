@@ -26,10 +26,12 @@ public enum CrmSceneEnum {
      */
     TRANSFORM,
     ;
-    CrmSceneEnum(){
+
+    CrmSceneEnum() {
 
     }
-    public String getName(){
+
+    public String getName() {
         return name().toLowerCase();
     }
 }

@@ -18,6 +18,7 @@ import java.util.List;
 public interface IHrmEmployeeFieldManageService extends BaseService<HrmEmployeeFieldManage> {
     /**
      * 查询管理可设置员工字段列表
+     *
      * @param queryEmployFieldManageBO
      * @return
      */
@@ -25,12 +26,14 @@ public interface IHrmEmployeeFieldManageService extends BaseService<HrmEmployeeF
 
     /**
      * 修改管理可以设置员工字段
+     *
      * @param manageFields
      */
     void setEmployeeManageField(List<EmployeeFieldManageVO> manageFields);
 
     /**
      * 查询管理员不可见字段
+     *
      * @param entryStatus
      * @return
      */

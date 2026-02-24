@@ -17,12 +17,12 @@ import org.springframework.context.annotation.ComponentScan;
 @EnableDiscoveryClient
 @EnableFeignClients(basePackageClasses = {CoreApplication.class, AuthorizationApplication.class})
 @ComponentScan(basePackageClasses = {CoreApplication.class, AuthorizationApplication.class})
-@EnableMethodCache(basePackages = "com.liujiaming.authorization",order = -9999)
+@EnableMethodCache(basePackages = "com.liujiaming.authorization", order = -9999)
 @EnableCreateCacheAnnotation
 @MapperScan("com.liujiaming.authorization.mapper")
 public class AuthorizationApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(AuthorizationApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(AuthorizationApplication.class, args);
+    }
 }

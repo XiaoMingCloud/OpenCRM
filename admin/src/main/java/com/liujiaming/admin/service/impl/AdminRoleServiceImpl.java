@@ -11,7 +11,6 @@ import com.liujiaming.admin.common.AdminCodeEnum;
 import com.liujiaming.admin.common.AdminModuleEnum;
 import com.liujiaming.admin.common.AdminRoleTypeEnum;
 import com.liujiaming.admin.entity.PO.*;
-import com.liujiaming.admin.entity.PO.*;
 import com.liujiaming.admin.entity.VO.AdminRoleVO;
 import com.liujiaming.admin.mapper.AdminRoleMapper;
 import com.liujiaming.admin.service.*;
@@ -25,7 +24,6 @@ import com.liujiaming.core.feign.hrm.service.HrmService;
 import com.liujiaming.core.redis.service.Redis;
 import com.liujiaming.core.servlet.BaseServiceImpl;
 import com.liujiaming.core.utils.UserUtil;
-import com.liujiaming.admin.service.*;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -311,7 +309,7 @@ public class AdminRoleServiceImpl extends BaseServiceImpl<AdminRoleMapper, Admin
     public List<AdminRoleVO> getRoleList() {
         List<AdminRoleVO> records = new ArrayList<>();
         boolean queryAllRole = adminRoleAuthService.isQueryAllRole();
-        if(queryAllRole) {
+        if (queryAllRole) {
             /* 可以查询全部直接走查询全部方法 */
             return getAllRoleList();
         }
@@ -325,7 +323,7 @@ public class AdminRoleServiceImpl extends BaseServiceImpl<AdminRoleMapper, Admin
             record.setPid(typeEnum.getType());
             List<AdminRole> recordList = getRoleByType(typeEnum);
             recordList.removeIf(adminRole -> !roleIds.contains(adminRole.getRoleId()));
-            if(recordList.size() == 0) {
+            if (recordList.size() == 0) {
                 continue;
             }
             record.setList(recordList);
@@ -455,7 +453,7 @@ public class AdminRoleServiceImpl extends BaseServiceImpl<AdminRoleMapper, Admin
         adminRoleMenuService.saveRoleMenu(adminRole.getRoleId(), menuIdsList);
         if (adminRole.getRoleType().equals(AdminRoleTypeEnum.MANAGER.getType()) && menuIdsList.contains(935)) {
             List<Integer> authRoleIds = adminRoleAuthService.queryByRoleId(adminRole.getRoleId());
-            adminRoleAuthService.saveRoleAuth(adminRole.getRoleId(),authRoleIds);
+            adminRoleAuthService.saveRoleAuth(adminRole.getRoleId(), authRoleIds);
         }
     }
 
@@ -469,10 +467,10 @@ public class AdminRoleServiceImpl extends BaseServiceImpl<AdminRoleMapper, Admin
     public void relatedUser(List<Long> userIds, List<Integer> roleIds) {
         if (CollUtil.isNotEmpty(roleIds)) {
             roleIds = roleIds.stream().distinct().collect(Collectors.toList());
-            if(!adminRoleAuthService.isQueryAllRole()) {
+            if (!adminRoleAuthService.isQueryAllRole()) {
                 Set<Integer> authByUser = adminRoleAuthService.queryAuthByUser();
                 roleIds.retainAll(authByUser);
-                if(roleIds.size() == 0) {
+                if (roleIds.size() == 0) {
                     return;
                 }
             }
@@ -522,9 +520,9 @@ public class AdminRoleServiceImpl extends BaseServiceImpl<AdminRoleMapper, Admin
             }
         }
         boolean queryAllRole = adminRoleAuthService.isQueryAllRole();
-        if(!queryAllRole){
+        if (!queryAllRole) {
             Set<Integer> authByUser = adminRoleAuthService.queryAuthByUser();
-            adminUserRoleList.removeIf(userRole->!authByUser.contains(userRole.getRoleId()));
+            adminUserRoleList.removeIf(userRole -> !authByUser.contains(userRole.getRoleId()));
         }
         adminUserRoleService.saveBatch(adminUserRoleList, Const.BATCH_SAVE_SIZE);
     }

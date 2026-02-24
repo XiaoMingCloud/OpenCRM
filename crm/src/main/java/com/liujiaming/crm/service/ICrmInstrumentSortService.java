@@ -16,12 +16,14 @@ public interface ICrmInstrumentSortService extends BaseService<CrmInstrumentSort
 
     /**
      * 查询模块排序
+     *
      * @return data
      */
     public JSONObject queryModelSort();
 
     /**
      * 设置模块排序
+     *
      * @param object obj
      */
     public void setModelSort(JSONObject object);

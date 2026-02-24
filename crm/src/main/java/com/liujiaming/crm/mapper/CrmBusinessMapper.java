@@ -25,7 +25,8 @@ import java.util.Map;
 public interface CrmBusinessMapper extends BaseMapper<CrmBusiness> {
     /**
      * 通过id查询商机数据
-     * @param id id
+     *
+     * @param id     id
      * @param userId 用户ID
      * @return data
      */
@@ -35,19 +36,21 @@ public interface CrmBusinessMapper extends BaseMapper<CrmBusiness> {
 
     /**
      * 查询详情页数量
+     *
      * @param map map
      */
-    public CrmInfoNumVO queryNum(Map<String,Object> map);
+    public CrmInfoNumVO queryNum(Map<String, Object> map);
 
     JSONObject querySubtotalByBusinessId(Integer businessId);
 
-    BasePage<JSONObject> queryProduct(BasePage<Object> parse,@Param("businessId") Integer businessId);
+    BasePage<JSONObject> queryProduct(BasePage<Object> parse, @Param("businessId") Integer businessId);
 
-    BasePage<JSONObject> queryContract(BasePage<Object> parse,@Param("businessId") Integer businessId,@Param("conditions") String conditions);
+    BasePage<JSONObject> queryContract(BasePage<Object> parse, @Param("businessId") Integer businessId, @Param("conditions") String conditions);
 
     List<String> eventDealBusiness(@Param("data") CrmEventBO crmEventBO);
 
     List<Integer> eventDealBusinessPageList(@Param("userId") Long userId, @Param("time") Date time);
+
     List<String> eventBusiness(@Param("data") CrmEventBO crmEventBO);
 
     List<Integer> eventBusinessPageList(@Param("userId") Long userId, @Param("time") Date time);

@@ -34,7 +34,7 @@ public class AdminUserRoleServiceImpl extends BaseServiceImpl<AdminUserRoleMappe
      *
      * @param userId   用户ID
      * @param isRemove 是否删除原有角色
-     * @param roleIds   角色列表
+     * @param roleIds  角色列表
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -50,9 +50,9 @@ public class AdminUserRoleServiceImpl extends BaseServiceImpl<AdminUserRoleMappe
             adminUserRoleList.add(new AdminUserRole().setUserId(userId).setRoleId(id));
         }
         boolean queryAllRole = adminRoleAuthService.isQueryAllRole();
-        if(!queryAllRole){
+        if (!queryAllRole) {
             Set<Integer> authByUser = adminRoleAuthService.queryAuthByUser();
-            adminUserRoleList.removeIf(userRole->!authByUser.contains(userRole.getRoleId()));
+            adminUserRoleList.removeIf(userRole -> !authByUser.contains(userRole.getRoleId()));
         }
         saveBatch(adminUserRoleList, Const.BATCH_SAVE_SIZE);
     }

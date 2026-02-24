@@ -32,8 +32,6 @@ import com.liujiaming.crm.entity.VO.CrmCustomerPoolVO;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.mapper.CrmCustomerPoolMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import org.elasticsearch.action.bulk.BulkRequest;
 import org.elasticsearch.action.search.SearchRequest;
 import org.elasticsearch.action.search.SearchResponse;
@@ -187,15 +185,15 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
         List<String> ids = new ArrayList<>();
         for (Integer id : oldLists) {
             ids.add(id.toString());
-            if(ids.size() >= 1000){
-                transferPoolByEs(ids,prePoolId,postPoolId);
+            if (ids.size() >= 1000) {
+                transferPoolByEs(ids, prePoolId, postPoolId);
                 ids = new ArrayList<>();
             }
         }
         /*
           转移最后剩余的数据以及刷新es索引
          */
-        transferPoolByEs(ids,prePoolId,postPoolId);
+        transferPoolByEs(ids, prePoolId, postPoolId);
         getRestTemplate().refresh(CrmTypeEnum.CUSTOMER.getIndex());
 
         oldLists.removeAll(newLists);
@@ -214,13 +212,14 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
 
     /**
      * 公海客户转移的es处理
-     * @param ids 客户id
-     * @param prePoolId 前公海ID
+     *
+     * @param ids        客户id
+     * @param prePoolId  前公海ID
      * @param postPoolId 放入的公海ID
      */
     @SuppressWarnings("unchecked")
-    private void transferPoolByEs(List<String> ids,Integer prePoolId, Integer postPoolId){
-        if(ids.size() == 0){
+    private void transferPoolByEs(List<String> ids, Integer prePoolId, Integer postPoolId) {
+        if (ids.size() == 0) {
             return;
         }
         BulkRequest bulkRequest = new BulkRequest();
@@ -246,10 +245,10 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
                     bulkRequest.add(request);
                 }
             }
-            if(bulkRequest.requests().size() > 0){
+            if (bulkRequest.requests().size() > 0) {
                 getRestTemplate().getClient().bulk(bulkRequest, RequestOptions.DEFAULT);
             }
-        } catch (IOException e){
+        } catch (IOException e) {
             throw new CrmException(SystemCodeEnum.SYSTEM_ERROR);
         }
     }
@@ -417,8 +416,8 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
         List<CrmCustomerPoolFieldSetting> fieldList = jsonObject.getJSONArray("field").toJavaList(CrmCustomerPoolFieldSetting.class);
         List<CrmCustomerPoolFieldSetting> list = customerPoolFieldSettingService.lambdaQuery().eq(CrmCustomerPoolFieldSetting::getPoolId, customerPool.getPoolId()).list();
         List<String> collect = fieldList.stream().map(CrmCustomerPoolFieldSetting::getFieldName).collect(Collectors.toList());
-        list.removeIf(obj->collect.contains(obj.getFieldName()));
-        if (CollUtil.isNotEmpty(list)){
+        list.removeIf(obj -> collect.contains(obj.getFieldName()));
+        if (CollUtil.isNotEmpty(list)) {
             customerPoolFieldSettingService.removeByIds(list.stream().map(CrmCustomerPoolFieldSetting::getSettingId).collect(Collectors.toList()));
         }
         for (CrmCustomerPoolFieldSetting field : fieldList) {
@@ -428,9 +427,9 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
                 ICrmCustomerPoolFieldSortService bean = ApplicationContextHolder.getBean(ICrmCustomerPoolFieldSortService.class);
                 //同步更新列表页字段排序表
                 String fieldName = field.getFieldName();
-                if ("preOwnerUserId".equals(fieldName)){
+                if ("preOwnerUserId".equals(fieldName)) {
                     fieldName = "preOwnerUserName";
-                }else if ("createUserId".equals(fieldName)){
+                } else if ("createUserId".equals(fieldName)) {
                     fieldName = "createUserName";
                 }
                 if (field.getIsHidden() == 1) {
@@ -496,8 +495,8 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
     public void poolFieldConfig(JSONObject object) {
         JSONArray hideFields = object.getJSONArray("hideFields");
         JSONArray noHideFields = object.getJSONArray("noHideFields");
-        List<Integer> hideIds =new ArrayList<>(hideFields.size());
-        List<Integer> noHideIds =new ArrayList<>(noHideFields.size());
+        List<Integer> hideIds = new ArrayList<>(hideFields.size());
+        List<Integer> noHideIds = new ArrayList<>(noHideFields.size());
         for (int i = 0; i < hideFields.size(); i++) {
             hideIds.add(hideFields.getJSONObject(i).getInteger("id"));
         }
@@ -554,7 +553,7 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
     @Override
     public BasePage<Map<String, Object>> queryPageList(CrmSearchBO search, boolean isExcel) {
         search.setLabel(CrmTypeEnum.CUSTOMER_POOL.getType());
-        BasePage<Map<String, Object>> basePage = queryList(search,isExcel);
+        BasePage<Map<String, Object>> basePage = queryList(search, isExcel);
         basePage.getList().forEach(map -> {
             map.put("poolId", search.getPoolId());
         });
@@ -573,9 +572,9 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
                 .list();
         if (!UserUtil.isAdmin()) {
             list.removeIf(pool -> {
-                boolean isAdmin = StrUtil.splitTrim(pool.getAdminUserId(), Const.SEPARATOR).contains(Objects.toString(user.getUserId(),null)  );
-                boolean isMember = StrUtil.splitTrim(pool.getMemberUserId(), Const.SEPARATOR).contains(Objects.toString(user.getUserId(),null)  );
-                boolean isDept = StrUtil.splitTrim(pool.getMemberDeptId(), Const.SEPARATOR).contains(Objects.toString(user.getDeptId(),null));
+                boolean isAdmin = StrUtil.splitTrim(pool.getAdminUserId(), Const.SEPARATOR).contains(Objects.toString(user.getUserId(), null));
+                boolean isMember = StrUtil.splitTrim(pool.getMemberUserId(), Const.SEPARATOR).contains(Objects.toString(user.getUserId(), null));
+                boolean isDept = StrUtil.splitTrim(pool.getMemberDeptId(), Const.SEPARATOR).contains(Objects.toString(user.getDeptId(), null));
                 return !isAdmin && !isMember && !isDept;
             });
         }
@@ -589,7 +588,7 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
 
     @Override
     public Boolean queryAuthListByPoolId(Integer poolId) {
-        if (UserUtil.isAdmin()){
+        if (UserUtil.isAdmin()) {
             return true;
         }
         CrmCustomerPool pool = getById(poolId);
@@ -619,9 +618,9 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
             for (int i = 0; i < settings.size(); i++) {
                 CrmCustomerPoolFieldSetting setting = settings.get(i);
                 CrmCustomerPoolFieldSort sort = BeanUtil.copyProperties(setting, CrmCustomerPoolFieldSort.class);
-                if ("preOwnerUserId".equals(setting.getFieldName())){
+                if ("preOwnerUserId".equals(setting.getFieldName())) {
                     setting.setFieldName("preOwnerUserName");
-                }else if ("createUserId".equals(setting.getFieldName())){
+                } else if ("createUserId".equals(setting.getFieldName())) {
                     setting.setFieldName("createUserName");
                 }
                 sort.setFieldName(StrUtil.toCamelCase(setting.getFieldName()));
@@ -631,11 +630,11 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
             }
             crmCustomerPoolFieldSortService.saveBatch(list);
         }
-        list.removeIf(fieldSort -> fieldService.equalsByType(fieldSort.getType(),FieldEnum.DESC_TEXT,FieldEnum.DETAIL_TABLE,FieldEnum.FILE));
+        list.removeIf(fieldSort -> fieldService.equalsByType(fieldSort.getType(), FieldEnum.DESC_TEXT, FieldEnum.DETAIL_TABLE, FieldEnum.FILE));
         list.forEach(fieldSort -> {
             if ("website".equals(fieldSort.getFieldName())) {
                 fieldSort.setFormType(FieldEnum.WEBSITE.getFormType());
-            }else {
+            } else {
                 fieldSort.setFormType(FieldEnum.parse(fieldSort.getType()).getFormType());
             }
         });
@@ -673,7 +672,7 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
         if (adminUserIdList.contains(UserUtil.getUserId()) || UserUtil.isAdmin()) {
             record.fluentPut("delete", true).fluentPut("distribute", true);
         }
-        if (queryAuthListByPoolId(poolId)){
+        if (queryAuthListByPoolId(poolId)) {
             record.fluentPut("excelexport", true);
         }
         return record;
@@ -683,24 +682,24 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
     @Override
     public JSONObject getOnePoolAuthByPoolIds(List<Integer> poolIdList) {
         JSONObject record = new JSONObject();
-        if (CollUtil.isEmpty(poolIdList)){
+        if (CollUtil.isEmpty(poolIdList)) {
             return record;
         }
-        if (!UserUtil.isAdmin()){
+        if (!UserUtil.isAdmin()) {
             List<Integer> poolIds = this.queryPoolIdByUserId();
-            if (CollUtil.isEmpty(poolIds)){
+            if (CollUtil.isEmpty(poolIds)) {
                 return record;
             }
             boolean b = poolIdList.stream().anyMatch(poolIds::contains);
-            if (!b){
+            if (!b) {
                 return record;
             }
         }
         LambdaQueryWrapper<CrmCustomerPool> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(CrmCustomerPool::getAdminUserId,CrmCustomerPool::getPoolId);
+        wrapper.select(CrmCustomerPool::getAdminUserId, CrmCustomerPool::getPoolId);
         wrapper.in(CrmCustomerPool::getPoolId, poolIdList);
         List<CrmCustomerPool> crmCustomerPoolList = list(wrapper);
-        if (CollUtil.isNotEmpty(crmCustomerPoolList)){
+        if (CollUtil.isNotEmpty(crmCustomerPoolList)) {
             record.fluentPut("index", true).fluentPut("receive", true).fluentPut("delete", false)
                     .fluentPut("distribute", false).fluentPut("excelexport", false);
             for (CrmCustomerPool crmCustomerPool : crmCustomerPoolList) {
@@ -708,11 +707,11 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
                 List<Long> adminUserIdList = Arrays.stream(adminUserIds.split(",")).map(Long::parseLong).collect(Collectors.toList());
                 if (adminUserIdList.contains(UserUtil.getUserId()) || UserUtil.isAdmin()) {
                     record.fluentPut("delete", true).fluentPut("distribute", true).fluentPut("excelexport", true);
-                    record.fluentPut("poolId",crmCustomerPool.getPoolId());
+                    record.fluentPut("poolId", crmCustomerPool.getPoolId());
                     return record;
                 }
             }
-            record.fluentPut("poolId",crmCustomerPoolList.get(0).getPoolId());
+            record.fluentPut("poolId", crmCustomerPoolList.get(0).getPoolId());
         }
         return record;
     }
@@ -739,7 +738,7 @@ public class CrmCustomerPoolServiceImpl extends BaseServiceImpl<CrmCustomerPoolM
 
     @Override
     public Dict getSearchTransferMap() {
-        return Dict.create().set("createUserName", "createUserId").set("preOwnerUserName","preOwnerUserId");
+        return Dict.create().set("createUserName", "createUserId").set("preOwnerUserName", "preOwnerUserId");
     }
 
     /**

@@ -1,4 +1,5 @@
 package com.liujiaming.core.config;
+
 import com.alicp.jetcache.autoconfigure.JedisPoolFactory;
 import com.alicp.jetcache.autoconfigure.RedisAutoConfiguration;
 import org.springframework.context.annotation.Bean;

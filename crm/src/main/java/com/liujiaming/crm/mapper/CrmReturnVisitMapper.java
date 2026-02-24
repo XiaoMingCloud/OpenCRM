@@ -7,7 +7,7 @@ import org.apache.ibatis.annotations.Param;
 
 /**
  * <p>
- *  Mapper 接口
+ * Mapper 接口
  * </p>
  *
  * @author liujiaming
@@ -17,8 +17,8 @@ public interface CrmReturnVisitMapper extends BaseMapper<CrmReturnVisit> {
     /**
      * 通过id查询客户数据
      *
-     * @param id     id
+     * @param id id
      * @return data
      */
-    public  CrmModel queryById(@Param("id") Integer id);
+    public CrmModel queryById(@Param("id") Integer id);
 }

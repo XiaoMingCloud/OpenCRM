@@ -18,7 +18,7 @@ import java.util.List;
  * 薪资档案表 Mapper 接口
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-05
  */
 public interface HrmSalaryArchivesMapper extends BaseMapper<HrmSalaryArchives> {

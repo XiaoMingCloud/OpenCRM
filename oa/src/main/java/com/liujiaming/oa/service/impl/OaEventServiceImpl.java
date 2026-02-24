@@ -32,12 +32,9 @@ import com.liujiaming.oa.common.repetitionstrategy.RepetitionStrategy;
 import com.liujiaming.oa.constart.RepetitionType;
 import com.liujiaming.oa.entity.BO.*;
 import com.liujiaming.oa.entity.PO.*;
-import com.liujiaming.oa.entity.BO.*;
-import com.liujiaming.oa.entity.PO.*;
 import com.liujiaming.oa.entity.VO.EventTaskVO;
 import com.liujiaming.oa.entity.VO.QueryEventByIdVO;
 import com.liujiaming.oa.mapper.OaEventMapper;
-import com.liujiaming.oa.service.*;
 import com.liujiaming.oa.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -120,6 +117,7 @@ public class OaEventServiceImpl extends BaseServiceImpl<OaEventMapper, OaEvent> 
 
     /**
      * 活动通知
+     *
      * @param oaEventList
      */
     @Override

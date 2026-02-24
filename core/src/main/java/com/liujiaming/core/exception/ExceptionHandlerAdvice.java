@@ -106,7 +106,7 @@ public class ExceptionHandlerAdvice {
         log.error("feign异常：", ex);
         String message = ex.getMessage();
         if (StrUtil.isNotEmpty(message) && ReUtil.contains("[\\u4e00-\\u9fa5]", message)) {
-            return Result.error(ex.status(),message);
+            return Result.error(ex.status(), message);
         } else {
             return Result.error(SystemCodeEnum.SYSTEM_SERVER_ERROR);
         }

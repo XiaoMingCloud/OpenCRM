@@ -21,14 +21,15 @@ public interface IOaExamineFieldService extends BaseService<OaExamineField> {
 
     List<List<OaExamineField>> queryFormPositionField(Integer id);
 
-    Boolean updateFieldCategoryId(Long newCategoryId,Long oldCategoryId);
+    Boolean updateFieldCategoryId(Long newCategoryId, Long oldCategoryId);
 
     /**
      * 根据batchId查询values
+     *
      * @param batchId batchId
      * @return valuesMap
      */
-    public Map<Integer,String> queryFieldData(String batchId);
+    public Map<Integer, String> queryFieldData(String batchId);
 
     void transferFieldList(List<OaExamineField> recordList, Integer isDetail);
 

@@ -24,11 +24,11 @@ import java.util.Set;
 public interface HrmAttendanceClockMapper extends BaseMapper<HrmAttendanceClock> {
 
     BasePage<QueryAttendancePageVO> queryPageList(BasePage<QueryAttendancePageVO> parse,
-                                                  @Param("data") QueryAttendancePageBO attendancePageBO,@Param("employeeIds") Collection<Integer> employeeIds);
+                                                  @Param("data") QueryAttendancePageBO attendancePageBO, @Param("employeeIds") Collection<Integer> employeeIds);
 
-    List<HrmAttendanceClock> queryClockListByTime(@Param("time") Date time,@Param("employeeIds") Collection<Integer> employeeIds);
+    List<HrmAttendanceClock> queryClockListByTime(@Param("time") Date time, @Param("employeeIds") Collection<Integer> employeeIds);
 
-    Set<String> queryClockStatusList(@Param("data") QueryNotesStatusBO queryNotesStatusBO,@Param("employeeIds") Collection<Integer> employeeIds);
+    Set<String> queryClockStatusList(@Param("data") QueryNotesStatusBO queryNotesStatusBO, @Param("employeeIds") Collection<Integer> employeeIds);
 
-    BasePage<QueryAttendancePageVO> queryMyPageList(BasePage<Object> parse,@Param("employeeId") Integer employeeId);
+    BasePage<QueryAttendancePageVO> queryMyPageList(BasePage<Object> parse, @Param("employeeId") Integer employeeId);
 }

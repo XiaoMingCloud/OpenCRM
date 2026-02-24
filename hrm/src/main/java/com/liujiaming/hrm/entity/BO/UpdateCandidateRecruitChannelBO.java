@@ -1,6 +1,5 @@
 package com.liujiaming.hrm.entity.BO;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,10 +9,14 @@ import java.util.List;
 @Setter
 public class UpdateCandidateRecruitChannelBO {
 
-    @ApiModelProperty("候选人id数组")
+    /**
+     * 候选人id数组
+     **/
     private List<Integer> candidateIds;
 
-    @ApiModelProperty("招聘渠道")
+    /**
+     * 招聘渠道
+     **/
     private Integer channelId;
 
 }

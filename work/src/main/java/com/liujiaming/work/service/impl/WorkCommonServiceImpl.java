@@ -12,7 +12,6 @@ import com.liujiaming.core.utils.BaseUtil;
 import com.liujiaming.core.utils.UserUtil;
 import com.liujiaming.work.entity.PO.Work;
 import com.liujiaming.work.service.*;
-import com.liujiaming.work.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -30,13 +29,13 @@ import java.util.stream.Collectors;
 @Service
 public class WorkCommonServiceImpl implements IWorkCommonService {
 
+    private static final String INIT_AUTH_URL = "/adminConfig/moduleInitData";
     @Autowired
     private IWorkService workService;
     @Autowired
     private IWorkCollectService workCollectService;
     @Autowired
     private IWorkOrderService workOrderService;
-
     @Autowired
     private IWorkTaskService workTaskService;
     @Autowired
@@ -53,10 +52,8 @@ public class WorkCommonServiceImpl implements IWorkCommonService {
     private IWorkTaskRelationService workTaskRelationService;
     @Autowired
     private IWorkUserService workUserService;
-
     @Autowired
     private AdminFileService adminFileService;
-
     @Autowired
     private AdminMessageService adminMessageService;
 
@@ -69,7 +66,7 @@ public class WorkCommonServiceImpl implements IWorkCommonService {
             }
         }
         log.info("开始初始化项目管理模块数据！");
-        this.deleteFile(workService,Work::getBatchId,Work::getBatchId);
+        this.deleteFile(workService, Work::getBatchId, Work::getBatchId);
         workService.lambdaUpdate().remove();
         workCollectService.lambdaUpdate().remove();
         workOrderService.lambdaUpdate().remove();
@@ -88,17 +85,16 @@ public class WorkCommonServiceImpl implements IWorkCommonService {
         return true;
     }
 
-
-
     /**
      * 删除附件
-     * @date 2024/11/20 15:41
+     *
      * @param baseService
      * @param resultColumn
      * @param mapper
      * @return void
+     * @date 2024/11/20 15:41
      **/
-    private <T> void deleteFile(BaseService<T> baseService, SFunction<T,String> resultColumn, Function<T,String> mapper){
+    private <T> void deleteFile(BaseService<T> baseService, SFunction<T, String> resultColumn, Function<T, String> mapper) {
         LambdaQueryWrapper<T> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         lambdaQueryWrapper.select(resultColumn);
         List<T> list = baseService.list(lambdaQueryWrapper);
@@ -109,17 +105,14 @@ public class WorkCommonServiceImpl implements IWorkCommonService {
         }
     }
 
-
-    private static final String INIT_AUTH_URL = "/adminConfig/moduleInitData";
-
-
     /**
      * 验证非管理员有无权限
-     * @date 2024/11/23 10:35
+     *
      * @param
      * @return boolean
+     * @date 2024/11/23 10:35
      **/
-    private boolean verifyInitAuth(){
+    private boolean verifyInitAuth() {
         boolean isNoAuth = false;
         Long userId = UserUtil.getUserId();
         String key = userId.toString();

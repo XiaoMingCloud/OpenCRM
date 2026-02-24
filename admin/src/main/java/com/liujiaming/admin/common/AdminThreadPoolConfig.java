@@ -7,13 +7,13 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import java.util.concurrent.ThreadPoolExecutor;
 
 /**
- * 的线程池
+ * 线程池
  */
 @Configuration
 public class AdminThreadPoolConfig {
 
     @Bean(name = "adminThreadPoolExecutor")
-    public ThreadPoolTaskExecutor adminThreadPoolExecutor(){
+    public ThreadPoolTaskExecutor adminThreadPoolExecutor() {
         ThreadPoolTaskExecutor threadPoolTaskExecutor = new ThreadPoolTaskExecutor();
         threadPoolTaskExecutor.setCorePoolSize(20);
         threadPoolTaskExecutor.setMaxPoolSize(80);

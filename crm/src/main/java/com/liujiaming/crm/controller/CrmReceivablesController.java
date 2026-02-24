@@ -21,10 +21,6 @@ import com.liujiaming.crm.entity.VO.CrmMembersSelectVO;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.service.ICrmReceivablesService;
 import com.liujiaming.crm.service.ICrmTeamMembersService;
-import com.liujiaming.crm.entity.BO.*;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -43,8 +39,8 @@ import java.util.stream.Collectors;
  */
 @RestController
 @RequestMapping("/crmReceivables")
-@Api(tags = "回款模块接口")
-@SysLog(subModel = SubModelType.CRM_RECEIVABLES,logClass = CrmReceivablesLog.class)
+/** 回款模块接口 **/
+@SysLog(subModel = SubModelType.CRM_RECEIVABLES, logClass = CrmReceivablesLog.class)
 public class CrmReceivablesController {
 
     @Autowired
@@ -54,7 +50,7 @@ public class CrmReceivablesController {
     private ICrmTeamMembersService teamMembersService;
 
     @PostMapping("/queryPageList")
-    @ApiOperation("查询列表页数据")
+    /** 查询列表页数据 **/
     public Result<BasePage<Map<String, Object>>> queryPageList(@RequestBody CrmSearchBO search) {
         search.setPageType(1);
         BasePage<Map<String, Object>> mapBasePage = crmReceivablesService.queryPageList(search);
@@ -69,15 +65,15 @@ public class CrmReceivablesController {
     }
 
     @PostMapping("/add")
-    @ApiOperation("保存数据")
-    @SysLogHandler(behavior = BehaviorEnum.SAVE,object = "#crmModel.entity[number]",detail = "'新增了回款:' + #crmModel.entity[number]")
+    /** 保存数据 **/
+    @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "#crmModel.entity[number]", detail = "'新增了回款:' + #crmModel.entity[number]")
     public Result add(@RequestBody CrmContractSaveBO crmModel) {
         crmReceivablesService.addOrUpdate(crmModel);
         return R.ok();
     }
 
     @PostMapping("/update")
-    @ApiOperation("修改数据")
+    /** 修改数据 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result update(@RequestBody CrmContractSaveBO crmModel) {
         crmReceivablesService.addOrUpdate(crmModel);
@@ -85,19 +81,19 @@ public class CrmReceivablesController {
     }
 
     @PostMapping("/queryById/{receivablesId}")
-    @ApiOperation("根据ID查询")
-    public Result<CrmModel> queryById(@PathVariable("receivablesId") @ApiParam(name = "id", value = "id") Integer receivablesId) {
-        Integer number = crmReceivablesService.lambdaQuery().eq(CrmReceivables::getReceivablesId,receivablesId).ne(CrmReceivables::getCheckStatus,7).count();
-        if (number == 0){
-            throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED,"回款");
+    /** 根据ID查询 **/
+    public Result<CrmModel> queryById(@PathVariable("receivablesId")  Integer receivablesId) {
+        Integer number = crmReceivablesService.lambdaQuery().eq(CrmReceivables::getReceivablesId, receivablesId).ne(CrmReceivables::getCheckStatus, 7).count();
+        if (number == 0) {
+            throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED, "回款");
         }
         CrmModel model = crmReceivablesService.queryById(receivablesId);
         return R.ok(model);
     }
 
     @PostMapping("/field")
-    @ApiOperation("查询新增所需字段")
-    public Result<List> queryReceivablesField(@RequestParam(value = "type",required = false) String type) {
+    /** 查询新增所需字段 **/
+    public Result<List> queryReceivablesField(@RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmReceivablesService.queryField(null));
         }
@@ -105,9 +101,9 @@ public class CrmReceivablesController {
     }
 
     @PostMapping("/field/{id}")
-    @ApiOperation("查询修改数据所需信息")
-    public Result<List> queryField(@PathVariable("id") @ApiParam(name = "id", value = "id") Integer id,
-                                   @RequestParam(value = "type",required = false) String type) {
+    /** 查询修改数据所需信息 **/
+    public Result<List> queryField(@PathVariable("id")  Integer id,
+                                   @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmReceivablesService.queryField(id));
         }
@@ -115,46 +111,46 @@ public class CrmReceivablesController {
     }
 
     @PostMapping("/deleteByIds")
-    @ApiOperation("根据ID删除数据")
+    /** 根据ID删除数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds(@ApiParam(name = "ids", value = "id列表") @RequestBody List<Integer> ids) {
+    public Result deleteByIds( @RequestBody List<Integer> ids) {
         crmReceivablesService.deleteByIds(ids);
         return R.ok();
     }
 
     @PostMapping("/changeOwnerUser")
-    @ApiOperation("修改回款负责人")
+    /** 修改回款负责人 **/
     @SysLogHandler(behavior = BehaviorEnum.CHANGE_OWNER)
-    public Result changeOwnerUser(@RequestBody CrmChangeOwnerUserBO changeOwnerUserBO){
+    public Result changeOwnerUser(@RequestBody CrmChangeOwnerUserBO changeOwnerUserBO) {
         crmReceivablesService.changeOwnerUser(changeOwnerUserBO);
         return R.ok();
     }
 
     @PostMapping("/information/{id}")
-    @ApiOperation("查询详情页信息")
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 查询详情页信息 **/
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer id) {
         List<CrmModelFiledVO> information = crmReceivablesService.information(id);
         return R.ok(information);
     }
 
     @PostMapping("/queryFileList")
-    @ApiOperation("查询附件列表")
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 查询附件列表 **/
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
         List<FileEntity> fileEntities = crmReceivablesService.queryFileList(id);
         return R.ok(fileEntities);
     }
 
     @PostMapping("/num")
-    @ApiOperation("详情页数量展示")
-    public Result<CrmInfoNumVO> num(@RequestParam("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 详情页数量展示 **/
+    public Result<CrmInfoNumVO> num(@RequestParam("id")  Integer id) {
         CrmInfoNumVO infoNumVO = crmReceivablesService.num(id);
         return R.ok(infoNumVO);
     }
 
     @PostMapping("/batchExportExcel")
-    @ApiOperation("选中导出")
-    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT,object = "回款导出",detail = "选中导出")
-    public void batchExportExcel(@RequestBody @ApiParam(name = "ids", value = "id列表") List<Integer> ids, HttpServletResponse response) {
+    /** 选中导出 **/
+    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "回款导出", detail = "选中导出")
+    public void batchExportExcel(@RequestBody  List<Integer> ids, HttpServletResponse response) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.RECEIVABLES.getType());
@@ -168,61 +164,62 @@ public class CrmReceivablesController {
     }
 
     @PostMapping("/allExportExcel")
-    @ApiOperation("全部导出")
-    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT,object = "回款导出",detail = "全部导出")
+    /** 全部导出 **/
+    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "回款导出", detail = "全部导出")
     public void allExportExcel(@RequestBody CrmSearchBO search, HttpServletResponse response) {
         search.setPageType(0);
         crmReceivablesService.exportExcel(response, search);
     }
 
     @PostMapping("/updateInformation")
-    @ApiOperation("基本信息保存修改")
+    /** 基本信息保存修改 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result updateInformation(@RequestBody CrmUpdateInformationBO updateInformationBO) {
         crmReceivablesService.updateInformation(updateInformationBO);
         return R.ok();
     }
+
     @PostMapping("/getMembers/{receivablesId}")
-    @ApiOperation("获取团队成员")
-    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("receivablesId") @ApiParam("回款ID") Integer receivablesId) {
+    /** 获取团队成员 **/
+    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("receivablesId")  Integer receivablesId) {
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.RECEIVABLES;
         CrmReceivables receivables = crmReceivablesService.getById(receivablesId);
         if (receivables == null) {
             throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED, crmTypeEnum.getRemarks());
         }
-        List<CrmMembersSelectVO> members = teamMembersService.getMembers(crmTypeEnum,receivablesId,receivables.getOwnerUserId());
+        List<CrmMembersSelectVO> members = teamMembersService.getMembers(crmTypeEnum, receivablesId, receivables.getOwnerUserId());
         return R.ok(members);
     }
 
     @PostMapping("/addMembers")
-    @ApiOperation("新增团队成员")
+    /** 新增团队成员 **/
     @SysLogHandler(behavior = BehaviorEnum.ADD_MEMBER)
     public Result addMembers(@RequestBody CrmMemberSaveBO crmMemberSaveBO) {
-        teamMembersService.addMember(CrmTypeEnum.RECEIVABLES,crmMemberSaveBO);
+        teamMembersService.addMember(CrmTypeEnum.RECEIVABLES, crmMemberSaveBO);
         return R.ok();
     }
 
     @PostMapping("/updateMembers")
-    @ApiOperation("新增团队成员")
+    /** 新增团队成员 **/
     @SysLogHandler(behavior = BehaviorEnum.ADD_MEMBER)
     public Result updateMembers(@RequestBody CrmMemberSaveBO crmMemberSaveBO) {
-        teamMembersService.addMember(CrmTypeEnum.RECEIVABLES,crmMemberSaveBO);
+        teamMembersService.addMember(CrmTypeEnum.RECEIVABLES, crmMemberSaveBO);
         return R.ok();
     }
 
     @PostMapping("/deleteMembers")
-    @ApiOperation("删除团队成员")
+    /** 删除团队成员 **/
     @SysLogHandler
     public Result deleteMembers(@RequestBody CrmMemberSaveBO crmMemberSaveBO) {
-        teamMembersService.deleteMember(CrmTypeEnum.RECEIVABLES,crmMemberSaveBO);
+        teamMembersService.deleteMember(CrmTypeEnum.RECEIVABLES, crmMemberSaveBO);
         return R.ok();
     }
 
     @PostMapping("/exitTeam/{receivablesId}")
-    @ApiOperation("退出团队")
+    /** 退出团队 **/
     @SysLogHandler
-    public Result exitTeam(@PathVariable("receivablesId") @ApiParam("回款ID") Integer receivablesId) {
-        teamMembersService.exitTeam(CrmTypeEnum.RECEIVABLES,receivablesId);
+    public Result exitTeam(@PathVariable("receivablesId")  Integer receivablesId) {
+        teamMembersService.exitTeam(CrmTypeEnum.RECEIVABLES, receivablesId);
         return R.ok();
     }
 

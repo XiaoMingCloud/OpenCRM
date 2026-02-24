@@ -51,20 +51,17 @@ import java.util.concurrent.atomic.AtomicReference;
 @Service
 public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguagePackMapper, AdminLanguagePack> implements IAdminLanguagePackService {
 
-    @Autowired
-    private AdminFileService adminFileService;
-
-    @Autowired
-    private IAdminUserConfigService adminUserConfigService;
-
-    @Autowired
-    private IAdminConfigService adminConfigService;
-
     private static final String DEFLAUT_LANGUAGE_PACK = "DeflautLanguagePack";
     private static final String DEFLAUT_LANGUAGE_PACK_DESCRIBE = "设置默认语言包";
     private static final String LANGUAGE_PACK_CHINESE = "中文";
     private static final int SYSTEM = 0;
     private static final int USER = 1;
+    @Autowired
+    private AdminFileService adminFileService;
+    @Autowired
+    private IAdminUserConfigService adminUserConfigService;
+    @Autowired
+    private IAdminConfigService adminConfigService;
 
     @Override
     public BasePage<AdminLanguagePackVO> queryLanguagePackList(AdminLanguagePackBO adminLanguagePackBO, Integer systemOrUser) {
@@ -73,7 +70,7 @@ public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguageP
         Integer languagePackId = deflautLanguagePack.getInteger("languagePackId");
         if (languagePackId != null) {
             languagePackBasePage.getList().forEach(adminLanguagePackVO -> {
-                if(adminLanguagePackVO.getLanguagePackId().equals(languagePackId)){
+                if (adminLanguagePackVO.getLanguagePackId().equals(languagePackId)) {
                     adminLanguagePackVO.setDefaultLanguage(1);
                 }
             });
@@ -89,10 +86,10 @@ public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguageP
         if (languagePack != null) {
             count = lambdaQuery().ne(AdminLanguagePack::getLanguagePackId, adminLanguagePackBO.getLanguagePackId()).
                     eq(AdminLanguagePack::getLanguagePackName, adminLanguagePackBO.getLanguagePackName()).count();
-        }else{
+        } else {
             count = lambdaQuery().eq(AdminLanguagePack::getLanguagePackName, adminLanguagePackBO.getLanguagePackName()).count();
         }
-        if (count > 0){
+        if (count > 0) {
             throw new CrmException(AdminCodeEnum.ADMIN_LANGUAGE_PACK_NAME_ERROR);
         }
 
@@ -103,25 +100,26 @@ public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguageP
         JsonObject jsonObject = new JsonObject();
         ExcelUtil.readBySax(filePath, 0, (int sheetIndex, int rowIndex, List<Object> rowList) -> {
             if (rowIndex > 0) {
-                if (rowIndex>1) {
+                if (rowIndex > 1) {
                     contextStr.append(",");
-                };
+                }
+                ;
                 num.getAndSet(num.get() + 1);
                 String filedName = rowList.get(0).toString().trim();
                 String filedCustom = "";
-                if (rowList.size() >2){
+                if (rowList.size() > 2) {
                     filedCustom = rowList.get(2).toString().trim();
                 }
                 if (filedName.contains(".")) {
                     String[] filedNameArr = filedName.split("\\.");
-                    if (jsonObject.has(filedNameArr[0])){
+                    if (jsonObject.has(filedNameArr[0])) {
                         jsonObject.getAsJsonObject(filedNameArr[0]).addProperty(filedNameArr[1], filedCustom);
-                    }else{
+                    } else {
                         JsonObject jsonObject1 = new JsonObject();
                         jsonObject1.addProperty(filedNameArr[1], filedCustom);
                         jsonObject.add(filedNameArr[0], jsonObject1);
                     }
-                }else{
+                } else {
                     jsonObject.addProperty(filedName, filedCustom);
                 }
             }
@@ -129,9 +127,9 @@ public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguageP
 
         AdminLanguagePack adminLanguagePackPO = new AdminLanguagePack();
         adminLanguagePackPO.setLanguagePackName(adminLanguagePackBO.getLanguagePackName());
-        if( languagePack != null){
+        if (languagePack != null) {
             adminLanguagePackPO.setLanguagePackId(languagePack.getLanguagePackId());
-        }else{
+        } else {
             adminLanguagePackPO.setCreateTime(new Date());
         }
         adminLanguagePackPO.setLanguagePackContext(jsonObject.toString());
@@ -170,9 +168,9 @@ public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguageP
 
         List<ExcelParseUtil.ExcelDataEntity> dataList = new ArrayList<>();
         dataList.add(ExcelParseUtil.toEntity("fileName", "原始字段"));
-        if(LANGUAGE_PACK_CHINESE.equals(adminLanguagePack.getLanguagePackName())){
+        if (LANGUAGE_PACK_CHINESE.equals(adminLanguagePack.getLanguagePackName())) {
             dataList.add(ExcelParseUtil.toEntity("chinese", "字段名称"));
-        }else{
+        } else {
             dataList.add(ExcelParseUtil.toEntity("chinese", LANGUAGE_PACK_CHINESE));
         }
         dataList.add(ExcelParseUtil.toEntity("translateName", adminLanguagePack.getLanguagePackName()));
@@ -181,6 +179,7 @@ public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguageP
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "语言包";
@@ -195,17 +194,17 @@ public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguageP
         JSONObject jsonObject = JSONObject.parseObject(languagePackContext, Feature.OrderedField);
 
         HashMap<String, String> fileMap = new LinkedHashMap<>();
-        if(jsonObject instanceof JSONObject) {
-            for (Map.Entry<String, Object> entry: jsonObject.entrySet()) {
+        if (jsonObject instanceof JSONObject) {
+            for (Map.Entry<String, Object> entry : jsonObject.entrySet()) {
                 Object o = entry.getValue();
-                if(o instanceof String) {
+                if (o instanceof String) {
                     fileMap.put(entry.getKey(), entry.getValue().toString());
                 } else if (o instanceof JSONObject) {
                     JSONObject jsonObject2 = (JSONObject) o;
-                    for (Map.Entry<String, Object> entry2: jsonObject2.entrySet()) {
+                    for (Map.Entry<String, Object> entry2 : jsonObject2.entrySet()) {
                         Object o2 = entry2.getValue();
-                        if(o2 instanceof String) {
-                            fileMap.put(entry.getKey()+"."+entry2.getKey(), entry2.getValue().toString());
+                        if (o2 instanceof String) {
+                            fileMap.put(entry.getKey() + "." + entry2.getKey(), entry2.getValue().toString());
                         }
                     }
                 }
@@ -263,7 +262,7 @@ public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguageP
     public void updateLanguagePackNameById(AdminLanguagePackBO adminLanguagePackBO) {
         AdminLanguagePack oldAdminLanguagePac = lambdaQuery().ne(AdminLanguagePack::getLanguagePackId, adminLanguagePackBO.getLanguagePackId()).
                 eq(AdminLanguagePack::getLanguagePackName, adminLanguagePackBO.getLanguagePackName()).one();
-        if(oldAdminLanguagePac != null){
+        if (oldAdminLanguagePac != null) {
             throw new CrmException(AdminCodeEnum.ADMIN_LANGUAGE_PACK_NAME_ERROR);
         }
         AdminLanguagePack languagePack = getById(adminLanguagePackBO.getLanguagePackId());
@@ -275,7 +274,7 @@ public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguageP
     public void setDeflautLanguagePackSetting(Integer id, Integer systemOrUser) {
         //修改默认语言 systemOrUser(0:系统用户， 1:个人用户)
         adminConfigService.queryConfigByName(DEFLAUT_LANGUAGE_PACK);
-        if(systemOrUser == SYSTEM){
+        if (systemOrUser == SYSTEM) {
             AdminConfig adminConfig = adminConfigService.queryConfigByName(DEFLAUT_LANGUAGE_PACK);
             if (adminConfig != null) {
                 adminConfig.setValue(id.toString());
@@ -288,7 +287,7 @@ public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguageP
                 adminConfig.setDescription(DEFLAUT_LANGUAGE_PACK_DESCRIBE);
                 adminConfigService.save(adminConfig);
             }
-        }else if(systemOrUser == USER){
+        } else if (systemOrUser == USER) {
             AdminUserConfig userConfig = adminUserConfigService.queryUserConfigByName(DEFLAUT_LANGUAGE_PACK);
             if (userConfig != null) {
                 userConfig.setValue(id.toString());
@@ -318,23 +317,23 @@ public class AdminLanguagePackServiceImpl extends BaseServiceImpl<AdminLanguageP
                 languagePackId = Integer.parseInt(adminConfig.getValue());
                 AdminLanguagePack adminLanguagePack = getById(languagePackId);
                 languagePackName = adminLanguagePack.getLanguagePackName();
-                languagePackContext =  adminLanguagePack.getLanguagePackContext();
+                languagePackContext = adminLanguagePack.getLanguagePackContext();
             }
-        }else if(systemOrUser == USER){
+        } else if (systemOrUser == USER) {
             //个人和系统均有默认语言包，个人优先级高于系统
             AdminUserConfig userConfig = adminUserConfigService.queryUserConfigByName(DEFLAUT_LANGUAGE_PACK);
             if (userConfig != null) {
                 languagePackId = Integer.parseInt(userConfig.getValue());
                 AdminLanguagePack adminLanguagePack = getById(languagePackId);
                 languagePackName = adminLanguagePack.getLanguagePackName();
-                languagePackContext =  adminLanguagePack.getLanguagePackContext();
-            }else{
+                languagePackContext = adminLanguagePack.getLanguagePackContext();
+            } else {
                 AdminConfig adminConfig = adminConfigService.queryConfigByName(DEFLAUT_LANGUAGE_PACK);
                 if (adminConfig != null) {
                     languagePackId = Integer.parseInt(adminConfig.getValue());
                     AdminLanguagePack adminLanguagePack = getById(languagePackId);
                     languagePackName = adminLanguagePack.getLanguagePackName();
-                    languagePackContext =  adminLanguagePack.getLanguagePackContext();
+                    languagePackContext = adminLanguagePack.getLanguagePackContext();
                 }
             }
         }

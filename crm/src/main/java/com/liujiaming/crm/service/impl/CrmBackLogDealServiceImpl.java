@@ -27,10 +27,10 @@ public class CrmBackLogDealServiceImpl extends BaseServiceImpl<CrmBackLogDealMap
     /**
      * 更新对应的待办事项提醒
      *
-     * @param userId         用户ID
-     * @param crmTypeEnum        类型
+     * @param userId              用户ID
+     * @param crmTypeEnum         类型
      * @param crmBackLogModelEnum 模块
-     * @param typeId         类型ID
+     * @param typeId              类型ID
      */
     @Override
     public void deleteByType(Long userId, CrmTypeEnum crmTypeEnum, CrmBackLogModelEnum crmBackLogModelEnum, Integer typeId) {
@@ -46,7 +46,7 @@ public class CrmBackLogDealServiceImpl extends BaseServiceImpl<CrmBackLogDealMap
      * 更新对应的待办事项提醒
      *
      * @param userId         用户ID
-     * @param crmTypeEnum        类型
+     * @param crmTypeEnum    类型
      * @param typeId         类型ID
      * @param crmBackLogEnum 模块
      */

@@ -1,6 +1,5 @@
 package com.liujiaming.core.entity;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.Objects;
@@ -11,13 +10,19 @@ import java.util.Objects;
  */
 @Data
 public class PageEntity {
-    @ApiModelProperty("当前页数")
+    /**
+     * 当前页数
+     **/
     private Integer page = 1;
 
-    @ApiModelProperty("每页展示条数")
+    /**
+     * 每页展示条数
+     **/
     private Integer limit = 15;
 
-    @ApiModelProperty(value = "是否分页，0:不分页 1 分页", allowableValues = "0,1")
+    /**
+     * 是否分页，0:不分页 1 分页
+     **/
     private Integer pageType = 1;
 
     public <T> BasePage<T> parse() {

@@ -17,10 +17,8 @@ import java.io.InputStream;
  */
 public class OssFileServiceImpl implements FileService {
 
-    private UploadConfig.OssConfig config;
-
     private static final String JOIN_STR = "-";
-
+    private UploadConfig.OssConfig config;
     private OSS clint;
 
     public OssFileServiceImpl(UploadConfig.OssConfig config) {
@@ -40,8 +38,8 @@ public class OssFileServiceImpl implements FileService {
         String key = BaseUtil.getDate() + "/" + entity.getFileId() + JOIN_STR + entity.getName();
         entity.setType(UploadFileEnum.ALI_OSS.getConfig());
         if ("1".equals(entity.getIsPublic())) {
-            entity.setPath(config.getPublicUrl()+key);
-        }else {
+            entity.setPath(config.getPublicUrl() + key);
+        } else {
             entity.setPath(key);
         }
         try {
@@ -111,10 +109,10 @@ public class OssFileServiceImpl implements FileService {
     }
 
     @Override
-    public void downFileByUrl(String url,File file) {
+    public void downFileByUrl(String url, File file) {
         String key = url.replace(config.getPublicUrl(), "");
         try {
-            clint.getObject(new GetObjectRequest(config.getBucketName().get("1"),key),file);
+            clint.getObject(new GetObjectRequest(config.getBucketName().get("1"), key), file);
         } finally {
             clint.shutdown();
         }

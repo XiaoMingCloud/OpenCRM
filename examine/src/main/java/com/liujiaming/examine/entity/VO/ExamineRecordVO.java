@@ -1,7 +1,6 @@
 package com.liujiaming.examine.entity.VO;
 
 import com.liujiaming.core.feign.admin.entity.SimpleUser;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.List;
@@ -13,20 +12,26 @@ import java.util.List;
 @Data
 public class ExamineRecordVO {
 
-    @ApiModelProperty(value = "业务类型")
-    private Integer label;
-
-    @ApiModelProperty(value = "是否有撤回权限  1 是 0否")
-    private Integer isRecheck;
-
-    @ApiModelProperty(value = "是否有审批权限  1 是 0否")
-    private Integer isCheck;
-
-    @ApiModelProperty(value = "审批创建人")
-    private SimpleUser createUser;
-
-    @ApiModelProperty(value = "审批流程")
+    /**
+     * 审批流程
+     **/
     List<ExamineFlowDataVO> examineFlowList;
+    /**
+     * 业务类型
+     **/
+    private Integer label;
+    /**
+     * 是否有撤回权限  1 是 0否
+     **/
+    private Integer isRecheck;
+    /**
+     * 是否有审批权限  1 是 0否
+     **/
+    private Integer isCheck;
+    /**
+     * 审批创建人
+     **/
+    private SimpleUser createUser;
 
 
 }

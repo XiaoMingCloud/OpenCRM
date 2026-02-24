@@ -16,13 +16,14 @@ import java.util.List;
  * 员工公积金信息 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmEmployeeSocialSecurityService extends BaseService<HrmEmployeeSocialSecurityInfo> {
 
     /**
      * 工资社保基本信息
+     *
      * @param employeeId
      * @return
      */
@@ -30,30 +31,35 @@ public interface IHrmEmployeeSocialSecurityService extends BaseService<HrmEmploy
 
     /**
      * 添加修改工资卡
+     *
      * @param salaryCard
      */
     void addOrUpdateSalaryCard(HrmEmployeeSalaryCard salaryCard);
 
     /**
      * 删除工资卡
+     *
      * @param salaryCardId
      */
     void deleteSalaryCard(Integer salaryCardId);
 
     /**
      * 添加修改社保信息
+     *
      * @param socialSecurityInfo
      */
     void addOrUpdateSocialSecurity(HrmEmployeeSocialSecurityInfo socialSecurityInfo);
 
     /**
      * 删除社保
+     *
      * @param socialSecurityInfoId
      */
     void deleteSocialSecurity(Integer socialSecurityInfoId);
 
     /**
      * 查询薪资列表
+     *
      * @param querySalaryListBO
      * @return
      */
@@ -61,6 +67,7 @@ public interface IHrmEmployeeSocialSecurityService extends BaseService<HrmEmploy
 
     /**
      * 查询薪资详情
+     *
      * @param sEmpRecordId
      * @return
      */

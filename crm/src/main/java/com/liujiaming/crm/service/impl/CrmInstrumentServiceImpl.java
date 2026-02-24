@@ -103,13 +103,13 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
         BiTimeUtil.BiTimeEntity biTimeEntity = BiTimeUtil.analyzeTime(biParams);
         BiAuthority biAuthority = handleDataType(biParams);
         Map<String, Object> record = new HashMap<>();
-        record.put("businessUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.BUSINESS, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        record.put("contactsUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CONTACTS, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        record.put("customerUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        record.put("receivablesUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.RECEIVABLES, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        record.put("contractUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        record.put("leadsUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.LEADS, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        record.put("recordUserIds", AuthUtil.filterUserIdList(null, CrmAuthEnum.LIST,biAuthority.getUserIds()));
+        record.put("businessUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.BUSINESS, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        record.put("contactsUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CONTACTS, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        record.put("customerUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        record.put("receivablesUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.RECEIVABLES, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        record.put("contractUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        record.put("leadsUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.LEADS, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        record.put("recordUserIds", AuthUtil.filterUserIdList(null, CrmAuthEnum.LIST, biAuthority.getUserIds()));
         Map<String, Object> info = crmInstrumentMapper.queryBulletin(biTimeEntity, record);
         this.handleMapValue(info);
         boolean isCustom = !StrUtil.isAllEmpty(biParams.getStartTime(), biParams.getEndTime());
@@ -143,11 +143,11 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
 
     /**
      * 销售简报去小数 - 四舍五入
-     * */
-    private void handleMapValue(Map<String, Object> map){
-         map.forEach((key,value) ->{
-            map.put(key,new BigDecimal(value.toString()).setScale(0,BigDecimal.ROUND_HALF_DOWN));
-         });
+     */
+    private void handleMapValue(Map<String, Object> map) {
+        map.forEach((key, value) -> {
+            map.put(key, new BigDecimal(value.toString()).setScale(0, BigDecimal.ROUND_HALF_DOWN));
+        });
     }
 
     /**
@@ -175,15 +175,15 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
         searchBO.getSearchList().add(new CrmSearchBO.Search("ownerUserId", "text", CrmSearchBO.FieldSearchEnum.IS, userIds.stream().map(Object::toString).collect(Collectors.toList())));
         if (biParams.getMoneyType() != null) {
             if (biParams.getMoneyType() == 1) {
-                searchBO.getSearchList().add(new CrmSearchBO.Search("orderDate", "date", CrmSearchBO.FieldSearchEnum.RANGE, Arrays.asList(DateUtil.formatDate(biTimeEntity.getBeginDate()), DateUtil.formatDate(DateUtil.offsetDay(biTimeEntity.getEndDate(),1)))));
+                searchBO.getSearchList().add(new CrmSearchBO.Search("orderDate", "date", CrmSearchBO.FieldSearchEnum.RANGE, Arrays.asList(DateUtil.formatDate(biTimeEntity.getBeginDate()), DateUtil.formatDate(DateUtil.offsetDay(biTimeEntity.getEndDate(), 1)))));
             } else if (biParams.getMoneyType() == 2) {
-                searchBO.getSearchList().add(new CrmSearchBO.Search("returnTime", "date", CrmSearchBO.FieldSearchEnum.RANGE, Arrays.asList(DateUtil.formatDate(biTimeEntity.getBeginDate()), DateUtil.formatDate(DateUtil.offsetDay(biTimeEntity.getEndDate(),1)))));
+                searchBO.getSearchList().add(new CrmSearchBO.Search("returnTime", "date", CrmSearchBO.FieldSearchEnum.RANGE, Arrays.asList(DateUtil.formatDate(biTimeEntity.getBeginDate()), DateUtil.formatDate(DateUtil.offsetDay(biTimeEntity.getEndDate(), 1)))));
             }
         } else {
             searchBO.getSearchList().add(new CrmSearchBO.Search("createTime", "datetime", CrmSearchBO.FieldSearchEnum.RANGE, Arrays.asList(DateUtil.formatDateTime(biTimeEntity.getBeginDate()), DateUtil.formatDateTime(DateUtil.endOfDay(biTimeEntity.getEndDate())))));
         }
         if (biParams.getCheckStatus() != null && biParams.getCheckStatus() == 1) {
-            searchBO.getSearchList().add(new CrmSearchBO.Search("checkStatus", "text", CrmSearchBO.FieldSearchEnum.IS, Arrays.asList("1","10")));
+            searchBO.getSearchList().add(new CrmSearchBO.Search("checkStatus", "text", CrmSearchBO.FieldSearchEnum.IS, Arrays.asList("1", "10")));
         }
         switch (crmTypeEnum) {
             case CUSTOMER:
@@ -193,7 +193,7 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
             case BUSINESS:
                 return ApplicationContextHolder.getBean(ICrmBusinessService.class).queryPageList(searchBO);
             case CONTRACT:
-                searchBO.getSearchList().add(new CrmSearchBO.Search("checkStatus", "text", CrmSearchBO.FieldSearchEnum.IS, Arrays.asList("1","10")));
+                searchBO.getSearchList().add(new CrmSearchBO.Search("checkStatus", "text", CrmSearchBO.FieldSearchEnum.IS, Arrays.asList("1", "10")));
                 return ApplicationContextHolder.getBean(ICrmContractService.class).queryPageList(searchBO);
             case RECEIVABLES:
                 return ApplicationContextHolder.getBean(ICrmReceivablesService.class).queryPageList(searchBO);
@@ -206,7 +206,7 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
     public JSONObject forgottenCustomerCount(BiParams biParams) {
         JSONObject object = new JSONObject();
         BiAuthority biAuthority = handleDataType(biParams);
-        List<Long> userIds = AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER,CrmAuthEnum.LIST, biAuthority.getUserIds());
+        List<Long> userIds = AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER, CrmAuthEnum.LIST, biAuthority.getUserIds());
         Integer sevenDays = crmInstrumentMapper.forgottenCustomerCount(7, userIds);
         Integer fifteenDays = crmInstrumentMapper.forgottenCustomerCount(15, userIds);
         Integer oneMonth = crmInstrumentMapper.forgottenCustomerCount(30, userIds);
@@ -237,7 +237,7 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
             return jsonObject;
         }
         Map<String, Object> map = record.toMap();
-        map.put("userIds",userIds);
+        map.put("userIds", userIds);
         map.put("typeId", biParams.getTypeId());
         List<JSONObject> list = crmInstrumentMapper.sellFunnel(map);
         JSONObject jsonObject = new JSONObject();
@@ -264,7 +264,7 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
     public BasePage<Map<String, Object>> sellFunnelBusinessList(CrmSearchParamsBO crmSearchParamsBO) {
         BiTimeUtil.BiTimeEntity record = BiTimeUtil.analyzeType(crmSearchParamsBO);
         List<Long> userIds = record.getUserIds();
-        if (CollUtil.isEmpty(userIds)){
+        if (CollUtil.isEmpty(userIds)) {
             return new BasePage<>();
         }
         Map<String, Object> map = record.toMap();
@@ -273,7 +273,7 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
         search.setLimit(crmSearchParamsBO.getLimit());
         search.setLabel(CrmTypeEnum.BUSINESS.getType());
         List<CrmSearchBO.Search> searchList = new ArrayList<>();
-        if (StrUtil.isNotEmpty(crmSearchParamsBO.getSearch())){
+        if (StrUtil.isNotEmpty(crmSearchParamsBO.getSearch())) {
             map.put("name", crmSearchParamsBO.getSearch());
         }
         CrmSearchBO.Search entity = crmSearchParamsBO.getEntity();
@@ -325,9 +325,9 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
         BiAuthority biAuthority = handleDataType(biParams);
         List<Long> userIds = new ArrayList<>();
         if (Objects.equals(biParams.getLabel(), 1)) {
-            userIds.addAll(AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT,CrmAuthEnum.LIST, biAuthority.getUserIds()));
+            userIds.addAll(AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT, CrmAuthEnum.LIST, biAuthority.getUserIds()));
         } else if (Objects.equals(biParams.getLabel(), 2)) {
-            userIds.addAll(AuthUtil.filterUserIdList(CrmTypeEnum.RECEIVABLES,CrmAuthEnum.LIST, biAuthority.getUserIds()));
+            userIds.addAll(AuthUtil.filterUserIdList(CrmTypeEnum.RECEIVABLES, CrmAuthEnum.LIST, biAuthority.getUserIds()));
         }
         for (int i = 1; i <= cycleNum; i++) {
             JSONObject object = new JSONObject();
@@ -337,14 +337,14 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
             object.put("userIds", userIds);
             object.put("deptIds", AuthUtil.filterDeptId(biAuthority.getDeptIds()));
             Map<String, Object> objectMap = crmInstrumentMapper.salesTrend(record, object);
-            if(StrUtil.isNotEmpty(biParams.getType())) {
-                if("yyyyMMdd".equals(record.getDateFormat())) {
-                    objectMap.put("type",DateUtil.parse(beginTime.toString(),record.getDateFormat()).toDateStr().substring(5));
-                }else if("yyyyMM".equals(record.getDateFormat())) {
-                    objectMap.put("type",DateUtil.parse(beginTime.toString(),record.getDateFormat()).monthStartFromOne()+"月");
+            if (StrUtil.isNotEmpty(biParams.getType())) {
+                if ("yyyyMMdd".equals(record.getDateFormat())) {
+                    objectMap.put("type", DateUtil.parse(beginTime.toString(), record.getDateFormat()).toDateStr().substring(5));
+                } else if ("yyyyMM".equals(record.getDateFormat())) {
+                    objectMap.put("type", DateUtil.parse(beginTime.toString(), record.getDateFormat()).monthStartFromOne() + "月");
                 }
             } else {
-                objectMap.put("type",DateUtil.parse(beginTime.toString(),"yyyyMM").toString("yyyy-MM"));
+                objectMap.put("type", DateUtil.parse(beginTime.toString(), "yyyyMM").toString("yyyy-MM"));
             }
             recordList.add(objectMap);
             beginTime = BiTimeUtil.estimateTime(beginTime);
@@ -359,20 +359,20 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
     public JSONObject queryDataInfo(BiParams biParams) {
         BiAuthority biAuthority = handleDataType(biParams);
         BiTimeUtil.BiTimeEntity timeEntity = BiTimeUtil.analyzeTime(biParams);
-        Map<String, Object> costumer = crmInstrumentMapper.dataInfoCustomer(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER,CrmAuthEnum.LIST, biAuthority.getUserIds()));
-        Map<String, Object> activity = crmInstrumentMapper.dataInfoActivity(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER,CrmAuthEnum.LIST, biAuthority.getUserIds()));
-        Map<String, Object> business = crmInstrumentMapper.dataInfoBusiness(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.BUSINESS,CrmAuthEnum.LIST, biAuthority.getUserIds()));
-        Map<String, Object> contract = crmInstrumentMapper.dataInfoContract(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT,CrmAuthEnum.LIST, biAuthority.getUserIds()));
-        Map<String, Object> receivables = crmInstrumentMapper.dataInfoReceivables(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.RECEIVABLES,CrmAuthEnum.LIST, biAuthority.getUserIds()));
-        Map<String, Object> receivablesPlan = crmInstrumentMapper.dataInfoReceivablesPlan(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT,CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        Map<String, Object> costumer = crmInstrumentMapper.dataInfoCustomer(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        Map<String, Object> activity = crmInstrumentMapper.dataInfoActivity(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        Map<String, Object> business = crmInstrumentMapper.dataInfoBusiness(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.BUSINESS, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        Map<String, Object> contract = crmInstrumentMapper.dataInfoContract(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        Map<String, Object> receivables = crmInstrumentMapper.dataInfoReceivables(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.RECEIVABLES, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        Map<String, Object> receivablesPlan = crmInstrumentMapper.dataInfoReceivablesPlan(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT, CrmAuthEnum.LIST, biAuthority.getUserIds()));
         timeEntity.setEndDate(DateUtil.endOfDay(timeEntity.getEndDate()));
-        costumer.put("receiveNum",crmInstrumentMapper.dataInfoCustomerPoolNum(timeEntity,AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER,CrmAuthEnum.LIST, biAuthority.getUserIds()),2));
-        costumer.put("putInPoolNum",crmInstrumentMapper.dataInfoCustomerPoolNum(timeEntity,AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER,CrmAuthEnum.LIST, biAuthority.getUserIds()),1));
+        costumer.put("receiveNum", crmInstrumentMapper.dataInfoCustomerPoolNum(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER, CrmAuthEnum.LIST, biAuthority.getUserIds()), 2));
+        costumer.put("putInPoolNum", crmInstrumentMapper.dataInfoCustomerPoolNum(timeEntity, AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER, CrmAuthEnum.LIST, biAuthority.getUserIds()), 1));
         AdminConfig adminConfig = adminService.queryFirstConfigByName("expiringContractDays").getData();
         if (adminConfig != null && Objects.equals(1, adminConfig.getStatus())) {
             Date startTime = new Date();
             DateTime dateTime = DateUtil.offsetDay(startTime, Integer.valueOf(adminConfig.getValue()));
-            contract.putAll(crmInstrumentMapper.dataInfoEndContractNum(startTime,DateUtil.endOfDay(dateTime),AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT,CrmAuthEnum.LIST, biAuthority.getUserIds())));
+            contract.putAll(crmInstrumentMapper.dataInfoEndContractNum(startTime, DateUtil.endOfDay(dateTime), AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT, CrmAuthEnum.LIST, biAuthority.getUserIds())));
         }
         JSONObject object = new JSONObject();
         object.putAll(costumer);
@@ -409,10 +409,10 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
         } else {
             if (1 == biParams.getIsUser()) {
                 List<Long> userIds = biParams.getUserIds();
-                if(userIds == null) {
+                if (userIds == null) {
                     userIds = new ArrayList<>();
                 }
-                if (biParams.getUserId() != null){
+                if (biParams.getUserId() != null) {
                     userIds.add(biParams.getUserId());
                 }
                 if (userIds.size() == 0) {
@@ -426,7 +426,7 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
                     if (UserUtil.isAdmin()) {
                         userIdList.addAll(userIds);
                     } else {
-                        for (Long userId: userIds) {
+                        for (Long userId : userIds) {
                             UserInfo userInfo = adminService.queryLoginUserInfo(userId).getData();
                             boolean isAdmin = userInfo.getUserId().equals(UserUtil.getSuperUser()) || Optional.ofNullable(userInfo.getRoles()).orElse(new ArrayList<>()).contains(userInfo.getSuperRoleId());
                             if (!isAdmin) {
@@ -486,9 +486,9 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
         JSONObject kv = new JSONObject(record.toMap()).fluentPut("label", status);
         BiAuthority biAuthority = handleDataType(biParams);
         if (ObjectUtil.equal(status, 1)) {
-            kv.put("userIds", AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT,CrmAuthEnum.LIST, biAuthority.getUserIds()));
+            kv.put("userIds", AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT, CrmAuthEnum.LIST, biAuthority.getUserIds()));
         } else if (ObjectUtil.equal(status, 2)) {
-            kv.put("userIds", AuthUtil.filterUserIdList(CrmTypeEnum.RECEIVABLES,CrmAuthEnum.LIST, biAuthority.getUserIds()));
+            kv.put("userIds", AuthUtil.filterUserIdList(CrmTypeEnum.RECEIVABLES, CrmAuthEnum.LIST, biAuthority.getUserIds()));
         }
         if ("week".equals(type) || "lastWeek".equals(type) || "today".equals(type) || "yesterday".equals(type)) {
             b = false;
@@ -520,13 +520,13 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
         Integer crmType = biParams.getLabel();
         Integer queryType = biParams.getQueryType();
         String search = biParams.getSearch() == null ? null : biParams.getSearch().trim();
-        if(biParams.getDataType() == null && !Objects.equals(1,biParams.getSubUser())) {
+        if (biParams.getDataType() == null && !Objects.equals(1, biParams.getSubUser())) {
             biParams.setDataType(5);
         }
         BiAuthority biAuthority = handleDataType(biParams);
         List<Long> userIds = biAuthority.getUserIds();
         Integer type = BiTimeUtil.analyzeType(biParams.getType());
-        userIds = this.handleUserIds(biParams,userIds);
+        userIds = this.handleUserIds(biParams, userIds);
         if (CollUtil.isEmpty(userIds)) {
             return new BasePage<>();
         }
@@ -542,7 +542,7 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
     }
 
     @Override
-    public List<Map<String,Object>> exportRecordList(BiParams biParams) {
+    public List<Map<String, Object>> exportRecordList(BiParams biParams) {
         Integer crmType = biParams.getLabel();
         String endTime = biParams.getEndTime();
         String startTime = biParams.getStartTime();
@@ -553,13 +553,13 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
         if (CollUtil.isEmpty(userIds)) {
             return new ArrayList<>();
         }
-        userIds = this.handleUserIds(biParams,userIds);
+        userIds = this.handleUserIds(biParams, userIds);
         Integer type = BiTimeUtil.analyzeType(biParams.getType());
-        return crmActivityMapper.exportRecordList( Dict.create().set("crmType", crmType).set("type", type).set("userIds", userIds).set("startTime", startTime)
+        return crmActivityMapper.exportRecordList(Dict.create().set("crmType", crmType).set("type", type).set("userIds", userIds).set("startTime", startTime)
                 .set("endTime", endTime).set("queryType", queryType).set("search", search));
     }
 
-    private List<Long> handleUserIds(BiParams biParams,List<Long> userIds){
+    private List<Long> handleUserIds(BiParams biParams, List<Long> userIds) {
         Integer subUser = biParams.getSubUser();
         Long userId = biParams.getUserId();
         Integer deptId = biParams.getDeptId();
@@ -583,8 +583,8 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
             }
         }
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.parse(crmType);
-        List<Long> authUserIds  =  new ArrayList<>(userIds);
-        if(crmTypeEnum != null) {
+        List<Long> authUserIds = new ArrayList<>(userIds);
+        if (crmTypeEnum != null) {
             List<Long> longList = AuthUtil.queryAuthUserList(crmTypeEnum, CrmAuthEnum.LIST);
             authUserIds.retainAll(longList);
         }
@@ -601,13 +601,13 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
         //1.今天 2.昨天 3.本周 4.上周 5.本月6.上月7.本季度8.上季度9.本年10上年
         Integer type = BiTimeUtil.analyzeType(biParams.getType());
         Dict kv = Dict.create().set("type", type).set("startTime", biParams.getStartTime()).set("endTime", biParams.getEndTime());
-        kv.put("businessUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.BUSINESS, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        kv.put("contactsUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CONTACTS, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        kv.put("customerUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        kv.put("receivablesUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.RECEIVABLES, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        kv.put("contractUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        kv.put("leadsUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.LEADS, CrmAuthEnum.LIST,biAuthority.getUserIds()));
-        kv.put("recordUserIds", AuthUtil.filterUserIdList(null, CrmAuthEnum.LIST,biAuthority.getUserIds()));
+        kv.put("businessUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.BUSINESS, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        kv.put("contactsUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CONTACTS, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        kv.put("customerUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CUSTOMER, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        kv.put("receivablesUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.RECEIVABLES, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        kv.put("contractUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.CONTRACT, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        kv.put("leadsUserIds", AuthUtil.filterUserIdList(CrmTypeEnum.LEADS, CrmAuthEnum.LIST, biAuthority.getUserIds()));
+        kv.put("recordUserIds", AuthUtil.filterUserIdList(null, CrmAuthEnum.LIST, biAuthority.getUserIds()));
         List<JSONObject> recordList = crmInstrumentMapper.queryRecordCount(kv);
         if (recordList.stream().noneMatch(record -> CrmTypeEnum.LEADS.getType().equals(record.getInteger("crmType")))) {
             recordList.add(new JSONObject().fluentPut("crmType", CrmTypeEnum.LEADS.getType()).fluentPut("count", 0));
@@ -676,7 +676,7 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
     @Override
     public JSONObject importRecordList(MultipartFile file, Integer crmType) {
         List<List<Object>> errList = new ArrayList<>();
-        if (!Arrays.asList(1,2,3,5,6).contains(crmType)){
+        if (!Arrays.asList(1, 2, 3, 5, 6).contains(crmType)) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
         }
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.parse(crmType);
@@ -706,14 +706,14 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
                     return;
                 }
                 if (StrUtil.isEmptyIfStr(rowList.get(2))) {
-                    rowList.add(0, "所属"+crmTypeEnum.getRemarks()+"不能为空");
+                    rowList.add(0, "所属" + crmTypeEnum.getRemarks() + "不能为空");
                     errList.add(rowList);
                     return;
                 }
                 String content = rowList.get(0).toString().trim();
                 String createUserName = rowList.get(1).toString().trim();
                 Long createUserId = map.get(createUserName);
-                if (createUserId == null){
+                if (createUserId == null) {
                     rowList.add(0, "创建人不存在");
                     errList.add(rowList);
                     return;
@@ -721,31 +721,31 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
                 String crmTypeName = rowList.get(2).toString().trim();
                 String createTime = Optional.ofNullable(rowList.get(3)).orElse("").toString().trim();
                 Date createDate = null;
-                if (StrUtil.isNotEmpty(createTime)){
+                if (StrUtil.isNotEmpty(createTime)) {
                     createDate = DateUtil.parse(createTime, DatePattern.NORM_DATE_PATTERN);
                 }
                 String category = Optional.ofNullable(rowList.get(4)).orElse("").toString().trim();
                 String contactsNames = null;
                 String businessNames = null;
                 Integer crmTypeId = null;
-                switch (crmTypeEnum){
+                switch (crmTypeEnum) {
                     case CUSTOMER:
                         contactsNames = Optional.ofNullable(rowList.get(5)).orElse("").toString().trim();
                         businessNames = Optional.ofNullable(rowList.get(6)).orElse("").toString().trim();
                         CrmCustomer crmCustomer = crmCustomerService.lambdaQuery().select(CrmCustomer::getCustomerId)
-                                .eq(CrmCustomer::getCustomerName, crmTypeName).ne(CrmCustomer::getStatus,3)
+                                .eq(CrmCustomer::getCustomerName, crmTypeName).ne(CrmCustomer::getStatus, 3)
                                 .orderByDesc(CrmCustomer::getCreateTime).last(" limit 1 ").one();
-                        if (crmCustomer == null){
+                        if (crmCustomer == null) {
                             rowList.add(0, "所属客户不存在");
                             errList.add(rowList);
                             return;
                         }
                         crmTypeId = crmCustomer.getCustomerId();
-                        if (StrUtil.isNotEmpty(contactsNames)){
+                        if (StrUtil.isNotEmpty(contactsNames)) {
                             List<String> names;
-                            if(contactsNames.contains("/")){
+                            if (contactsNames.contains("/")) {
                                 names = Arrays.asList(contactsNames.split("/"));
-                            }else {
+                            } else {
                                 names = ListUtil.toList(contactsNames);
                             }
                             names.removeIf(StrUtil::isEmpty);
@@ -758,17 +758,17 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
                             contactsNames = StrUtil.join(Const.SEPARATOR, contactsList);
                         }
 
-                        if (StrUtil.isNotEmpty(businessNames)){
+                        if (StrUtil.isNotEmpty(businessNames)) {
                             List<String> names;
-                            if(businessNames.contains("/")){
+                            if (businessNames.contains("/")) {
                                 names = Arrays.asList(businessNames.split("/"));
-                            }else {
+                            } else {
                                 names = ListUtil.toList(businessNames);
                             }
                             names.removeIf(StrUtil::isEmpty);
                             List<CrmBusiness> list = crmBusinessService.lambdaQuery().select(CrmBusiness::getBusinessId)
-                                    .in(CrmBusiness::getBusinessName, names).ne(CrmBusiness::getStatus,3).list();
-                            if (CollUtil.isNotEmpty(list)){
+                                    .in(CrmBusiness::getBusinessName, names).ne(CrmBusiness::getStatus, 3).list();
+                            if (CollUtil.isNotEmpty(list)) {
                                 List<Integer> businessIdList = list.stream().map(CrmBusiness::getBusinessId).collect(Collectors.toList());
                                 businessNames = StrUtil.join(Const.SEPARATOR, businessIdList);
                             }
@@ -778,7 +778,7 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
                     case LEADS:
                         CrmLeads crmLeads = crmLeadsService.lambdaQuery().select(CrmLeads::getLeadsId)
                                 .eq(CrmLeads::getLeadsName, crmTypeName).orderByDesc(CrmLeads::getCreateTime).last(" limit 1 ").one();
-                        if (crmLeads == null){
+                        if (crmLeads == null) {
                             rowList.add(0, "所属线索不存在");
                             errList.add(rowList);
                             return;
@@ -788,7 +788,7 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
                     case CONTACTS:
                         CrmContacts crmContacts = crmContactsService.lambdaQuery().select(CrmContacts::getContactsId)
                                 .eq(CrmContacts::getName, crmTypeName).orderByDesc(CrmContacts::getCreateTime).last(" limit 1 ").one();
-                        if (crmContacts == null){
+                        if (crmContacts == null) {
                             rowList.add(0, "所属联系人不存在");
                             errList.add(rowList);
                             return;
@@ -797,9 +797,9 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
                         break;
                     case BUSINESS:
                         CrmBusiness crmBusiness = crmBusinessService.lambdaQuery().select(CrmBusiness::getBusinessId)
-                                .eq(CrmBusiness::getBusinessName, crmTypeName).ne(CrmBusiness::getStatus,3)
+                                .eq(CrmBusiness::getBusinessName, crmTypeName).ne(CrmBusiness::getStatus, 3)
                                 .orderByDesc(CrmBusiness::getCreateTime).last(" limit 1 ").one();
-                        if (crmBusiness == null){
+                        if (crmBusiness == null) {
                             rowList.add(0, "所属商机不存在");
                             errList.add(rowList);
                             return;
@@ -808,9 +808,9 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
                         break;
                     case CONTRACT:
                         CrmContract crmContract = crmContractService.lambdaQuery().select(CrmContract::getContractId)
-                                .eq(CrmContract::getNum, crmTypeName).ne(CrmContract::getCheckStatus,7)
+                                .eq(CrmContract::getNum, crmTypeName).ne(CrmContract::getCheckStatus, 7)
                                 .orderByDesc(CrmContract::getCreateTime).last(" limit 1 ").one();
-                        if (crmContract == null){
+                        if (crmContract == null) {
                             rowList.add(0, "所属合同不存在");
                             errList.add(rowList);
                             return;
@@ -868,8 +868,8 @@ public class CrmInstrumentServiceImpl implements CrmInstrumentService {
                 cellStyle.setFont(font);
                 cell.setCellStyle(cellStyle);
                 if (crmType == 2) {
-                    writer.writeHeadRow(Arrays.asList("错误信息", "跟进内容(*)", "创建人(*)", "所属客户(*)", "跟进时间", "跟进方式","相关联系人","相关商机"));
-                }else {
+                    writer.writeHeadRow(Arrays.asList("错误信息", "跟进内容(*)", "创建人(*)", "所属客户(*)", "跟进时间", "跟进方式", "相关联系人", "相关商机"));
+                } else {
                     writer.writeHeadRow(Arrays.asList("错误信息", "跟进内容(*)", "创建人(*)", "所属" + crmTypeEnum.getRemarks() + "(*)", "跟进时间", "跟进方式"));
                 }
                 writer.write(errList);

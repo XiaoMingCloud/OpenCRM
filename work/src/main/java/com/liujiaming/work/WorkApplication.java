@@ -18,11 +18,11 @@ import org.springframework.context.annotation.ComponentScan;
 @EnableFeignClients(basePackageClasses = {CoreApplication.class, WorkApplication.class})
 @ComponentScan(basePackageClasses = {CoreApplication.class, WorkApplication.class})
 @MapperScan(basePackages = "com.liujiaming.work.mapper")
-@EnableMethodCache(basePackages = "com.liujiaming.work",order = -9999)
+@EnableMethodCache(basePackages = "com.liujiaming.work", order = -9999)
 @EnableCreateCacheAnnotation
 public class WorkApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(WorkApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(WorkApplication.class, args);
+    }
 }

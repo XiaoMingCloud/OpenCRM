@@ -76,7 +76,7 @@ public class BiFunnelServiceImpl implements BiFunnelService {
         Map<String, Object> map = record.toMap();
         map.put("timeList", timeList);
         List<JSONObject> jsonList = biFunnelMapper.addBusinessAnalyze(map);
-        BiPatch.supplementJsonList(jsonList,"type",timeList,"businessMoney","businessNum");
+        BiPatch.supplementJsonList(jsonList, "type", timeList, "businessMoney", "businessNum");
         jsonList.sort(Comparator.comparing(jsonObject -> jsonObject.getString("type")));
         return jsonList;
     }
@@ -135,7 +135,7 @@ public class BiFunnelServiceImpl implements BiFunnelService {
         Map<String, Object> map = record.toMap();
         map.put("timeList", timeList);
         List<JSONObject> jsonList = biFunnelMapper.win(map);
-        BiPatch.supplementJsonList(jsonList,"type",timeList,"businessNum","businessEnd","proportion");
+        BiPatch.supplementJsonList(jsonList, "type", timeList, "businessNum", "businessEnd", "proportion");
         jsonList.sort(Comparator.comparing(jsonObject -> jsonObject.getString("type")));
         return jsonList;
     }

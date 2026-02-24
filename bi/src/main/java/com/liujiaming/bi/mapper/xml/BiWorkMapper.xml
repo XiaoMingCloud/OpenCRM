@@ -3,13 +3,14 @@
 <mapper namespace="com.liujiaming.bi.mapper.BiWorkMapper">
     <select id="logStatistics" resultType="com.alibaba.fastjson.JSONObject">
         SELECT b.realname,b.username,b.img,b.user_id,
-        (SELECT COUNT(1) FROM xiaomingcloud_work_task_comment WHERE type='2' and type_id=a.log_id) as sum,a.send_user_ids,a.read_user_ids
+        (SELECT COUNT(1) FROM xiaomingcloud_work_task_comment WHERE type='2' and type_id=a.log_id) as
+        sum,a.send_user_ids,a.read_user_ids
         FROM xiaomingcloud_oa_log as a
         LEFT JOIN xiaomingcloud_admin_user as b on a.create_user_id=b.user_id
         WHERE DATE_FORMAT(a.create_time,#{sqlDateFormat}) between #{beginTime}
         and #{finalTime} and a.create_user_id =#{userId}
     </select>
-    
+
     <select id="queryExamineCategory" resultType="com.alibaba.fastjson.JSONObject">
         SELECT category_id,title,type FROM xiaomingcloud_oa_examine_category WHERE is_deleted = 0
     </select>
@@ -25,7 +26,7 @@
         LEFT JOIN xiaomingcloud_oa_examine AS b ON a.user_id = b.create_user_id
         and (DATE_FORMAT(b.create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
         where a.user_id in
-        <foreach collection="userIds" item="item"  open="(" close=")" separator=",">
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
         and b.category_id in
@@ -43,7 +44,7 @@
         and a.create_user_id = #{userId}
         and a.category_id = #{categoryId}
         and (DATE_FORMAT(a.create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
-        order by  a.create_time desc
+        order by a.create_time desc
     </select>
 
 

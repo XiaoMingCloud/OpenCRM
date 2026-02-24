@@ -19,7 +19,8 @@
         from xiaomingcloud_hrm_employee a
         left join xiaomingcloud_hrm_dept b on a.dept_id = b.dept_id
         left join xiaomingcloud_hrm_salary_archives c on a.employee_id = c.employee_id
-        left join xiaomingcloud_hrm_salary_archives_option d on a.employee_id = d.employee_id and if(a.status != 2,d.is_pro
+        left join xiaomingcloud_hrm_salary_archives_option d on a.employee_id = d.employee_id and if(a.status !=
+        2,d.is_pro
         =0,d.is_pro = 1)
         where a.is_del = 0
         <choose>

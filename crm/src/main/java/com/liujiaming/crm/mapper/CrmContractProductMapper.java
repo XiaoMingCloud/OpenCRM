@@ -17,12 +17,14 @@ import java.util.List;
 public interface CrmContractProductMapper extends BaseMapper<CrmContractProduct> {
     /**
      * 根据合同ID查询合同产品关系表
+     *
      * @param contractId 合同ID
      */
     public List<CrmContractProduct> queryByContractId(@Param("contractId") Integer contractId);
 
     /**
      * 查询合同下产品
+     *
      * @param contractId 合同ID
      * @return data
      */

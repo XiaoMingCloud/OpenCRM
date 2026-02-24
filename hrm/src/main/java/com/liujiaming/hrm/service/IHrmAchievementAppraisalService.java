@@ -3,10 +3,8 @@ package com.liujiaming.hrm.service;
 import com.liujiaming.core.entity.BasePage;
 import com.liujiaming.core.servlet.BaseService;
 import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.PO.HrmAchievementAppraisal;
 import com.liujiaming.hrm.entity.PO.HrmAchievementEmployeeAppraisal;
-import com.liujiaming.hrm.entity.VO.*;
 import com.liujiaming.hrm.entity.VO.*;
 
 import java.util.Map;
@@ -16,31 +14,35 @@ import java.util.Map;
  * 绩效考核 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmAchievementAppraisalService extends BaseService<HrmAchievementAppraisal> {
 
     /**
      * 添加绩效
+     *
      * @param setAppraisalBO 绩效对象
      */
     void addAppraisal(SetAppraisalBO setAppraisalBO);
 
     /**
      * 修改绩效
+     *
      * @param setAppraisalBO 绩效对象
      */
     void setAppraisal(SetAppraisalBO setAppraisalBO);
 
     /**
      * 删除绩效
+     *
      * @param appraisalId 绩效id
      */
     void deleteAppraisal(Integer appraisalId);
 
     /**
      * 停止绩效
+     *
      * @param appraisalId 绩效id
      */
     void stopAppraisal(Integer appraisalId);
@@ -48,6 +50,7 @@ public interface IHrmAchievementAppraisalService extends BaseService<HrmAchievem
 
     /**
      * 修改绩效状态
+     *
      * @param updateAppraisalStatusBO 修改绩效状态对象
      */
     void updateAppraisalStatus(UpdateAppraisalStatusBO updateAppraisalStatusBO);
@@ -60,6 +63,7 @@ public interface IHrmAchievementAppraisalService extends BaseService<HrmAchievem
 
     /**
      * 查询绩效考核列表
+     *
      * @param queryAppraisalPageListBO 查询对象
      * @return 绩效列表
      */
@@ -67,6 +71,7 @@ public interface IHrmAchievementAppraisalService extends BaseService<HrmAchievem
 
     /**
      * 查询绩效详情
+     *
      * @param appraisalId 绩效id
      * @return 绩效详情
      */
@@ -74,6 +79,7 @@ public interface IHrmAchievementAppraisalService extends BaseService<HrmAchievem
 
     /**
      * 通过绩效id查询员工列表
+     *
      * @param employeeListByAppraisalIdBO 查询对象
      * @return 员工列表
      */
@@ -82,6 +88,7 @@ public interface IHrmAchievementAppraisalService extends BaseService<HrmAchievem
 
     /**
      * 查询员工绩效列表
+     *
      * @param employeeListBO 查询对象
      * @return 员工绩效列表
      */
@@ -89,6 +96,7 @@ public interface IHrmAchievementAppraisalService extends BaseService<HrmAchievem
 
     /**
      * 员工绩效详情列表
+     *
      * @param queryEmployeeAppraisalBO 查询对象
      * @return 员工绩效列表
      */
@@ -96,6 +104,7 @@ public interface IHrmAchievementAppraisalService extends BaseService<HrmAchievem
 
     /**
      * 查询员工考核详情
+     *
      * @param employeeAppraisalId 员工绩效id
      * @return 员工绩效详情
      */
@@ -111,6 +120,7 @@ public interface IHrmAchievementAppraisalService extends BaseService<HrmAchievem
 
     /**
      * 员工绩效详情统计
+     *
      * @param employeeId 员工id
      */
     Map<String, Object> queryEmployeeAppraisalCount(Integer employeeId);

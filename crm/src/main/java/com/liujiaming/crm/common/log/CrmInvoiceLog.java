@@ -31,21 +31,21 @@ public class CrmInvoiceLog {
 
     public Content updateInvoiceStatus(CrmInvoice crmInvoice) {
         CrmInvoice crmInvoice1 = crmInvoiceService.getById(crmInvoice.getInvoiceId());
-        String detail = "将发票"+crmInvoice1.getInvoiceApplyNumber()+"标记为已开票。";
-        return new Content(crmInvoice1.getInvoiceApplyNumber(),detail);
+        String detail = "将发票" + crmInvoice1.getInvoiceApplyNumber() + "标记为已开票。";
+        return new Content(crmInvoice1.getInvoiceApplyNumber(), detail);
     }
 
     public Content resetInvoiceStatus(CrmInvoice crmInvoice) {
         CrmInvoice crmInvoice1 = crmInvoiceService.getById(crmInvoice.getInvoiceId());
-        String detail = "将发票"+crmInvoice1.getInvoiceApplyNumber()+"重置开票状态。";
-        return new Content(crmInvoice1.getInvoiceApplyNumber(),detail);
+        String detail = "将发票" + crmInvoice1.getInvoiceApplyNumber() + "重置开票状态。";
+        return new Content(crmInvoice1.getInvoiceApplyNumber(), detail);
     }
 
     public List<Content> deleteByIds(List<Integer> ids) {
         List<Content> contentList = new ArrayList<>();
         for (Integer id : ids) {
             CrmInvoice crmInvoice1 = crmInvoiceService.getById(id);
-            contentList.add(sysLogUtil.addDeleteActionRecord(CrmTypeEnum.INVOICE,crmInvoice1.getInvoiceApplyNumber()));
+            contentList.add(sysLogUtil.addDeleteActionRecord(CrmTypeEnum.INVOICE, crmInvoice1.getInvoiceApplyNumber()));
         }
         return contentList;
     }

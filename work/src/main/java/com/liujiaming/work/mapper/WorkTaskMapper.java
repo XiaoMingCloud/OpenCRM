@@ -27,23 +27,23 @@ import java.util.List;
  */
 public interface WorkTaskMapper extends BaseMapper<WorkTask> {
 
-    List<TaskInfoVO> queryMyTaskList(@Param("isTop")Integer isTop,@Param("userId")Long userId,@Param("data") WorkTaskNameBO workTaskNameBO);
+    List<TaskInfoVO> queryMyTaskList(@Param("isTop") Integer isTop, @Param("userId") Long userId, @Param("data") WorkTaskNameBO workTaskNameBO);
 
-    BasePage<TaskInfoVO> queryMyTaskList(PageEntity page, @Param("isTop")Integer isTop, @Param("userId")Long userId );
+    BasePage<TaskInfoVO> queryMyTaskList(PageEntity page, @Param("isTop") Integer isTop, @Param("userId") Long userId);
 
-    List<TaskLabelBO> queryTaskLabel(@Param("list")List<Integer> taskIdList);
+    List<TaskLabelBO> queryTaskLabel(@Param("list") List<Integer> taskIdList);
 
-    TaskDetailVO queryTaskInfo(@Param("taskId")Integer taskId);
+    TaskDetailVO queryTaskInfo(@Param("taskId") Integer taskId);
 
-    List<WorkTaskLabelBO> queryWorkTaskLabelList(@Param("list")List<Integer> labelIdList);
+    List<WorkTaskLabelBO> queryWorkTaskLabelList(@Param("list") List<Integer> labelIdList);
 
-    List<TaskInfoVO> queryTrashList(@Param("userId")Long userId);
+    List<TaskInfoVO> queryTrashList(@Param("userId") Long userId);
 
-    OaTaskListVO queryTaskCount(@Param("data") OaTaskListBO oaTaskListBO, @Param("userIdList")List<Long> userIdList);
+    OaTaskListVO queryTaskCount(@Param("data") OaTaskListBO oaTaskListBO, @Param("userIdList") List<Long> userIdList);
 
-    BasePage<TaskInfoVO> getTaskList(BasePage<TaskInfoVO> page,@Param("data")OaTaskListBO oaTaskListBO, @Param("userIdList")List<Long> userIdList);
+    BasePage<TaskInfoVO> getTaskList(BasePage<TaskInfoVO> page, @Param("data") OaTaskListBO oaTaskListBO, @Param("userIdList") List<Long> userIdList);
 
-    List<JSONObject> getTaskListExport(@Param("data")OaTaskListBO oaTaskListBO,@Param("userIdList") List<Long> userIds);
+    List<JSONObject> getTaskListExport(@Param("data") OaTaskListBO oaTaskListBO, @Param("userIdList") List<Long> userIds);
 
     List<JSONObject> myTaskExport(@Param("data") Dict kv);
 }

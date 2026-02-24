@@ -11,7 +11,7 @@ import java.util.Map;
  * 员工附件表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmEmployeeFileMapper extends BaseMapper<HrmEmployeeFile> {

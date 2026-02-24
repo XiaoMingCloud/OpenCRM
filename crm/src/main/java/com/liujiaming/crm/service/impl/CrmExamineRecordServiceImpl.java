@@ -37,8 +37,6 @@ import com.liujiaming.crm.mapper.CrmContractMapper;
 import com.liujiaming.crm.mapper.CrmExamineLogMapper;
 import com.liujiaming.crm.mapper.CrmExamineRecordMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.elasticsearch.core.ElasticsearchRestTemplate;
 import org.springframework.stereotype.Service;
@@ -84,6 +82,8 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
 
     @Autowired
     private ICrmReceivablesPlanService receivablesPlanService;
+    @Autowired
+    private ElasticsearchRestTemplate elasticsearchRestTemplate;
 
     /**
      * 保存审批记录
@@ -144,7 +144,7 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
                 examineStepLambdaQueryWrapper.orderByAsc(CrmExamineStep::getStepNum);
                 examineStepLambdaQueryWrapper.last(" limit 1");
                 CrmExamineStep examineStep = examineStepService.getOne(examineStepLambdaQueryWrapper);
-                if (examineStep == null){
+                if (examineStep == null) {
                     throw new CrmException(CrmCodeEnum.NO_APPROVAL_STEP_CANNOT_BE_SAVED);
                 }
                 examineRecord.setExamineStepId(examineStep.getStepId());
@@ -244,11 +244,11 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
     public void updateContractMoney(Integer id) {
         CrmReceivables receivables = crmReceivablesService.getById(id);
         CrmContract contract = crmContractService.getById(receivables.getContractId());
-        if(contract == null) {
+        if (contract == null) {
             return;
         }
         BigDecimal bigDecimal = ((CrmContractMapper) crmContractService.getBaseMapper()).queryReceivablesMoney(contract.getContractId());
-        if(contract.getMoney() == null){
+        if (contract.getMoney() == null) {
             contract.setMoney(new BigDecimal("0"));
         }
         LambdaUpdateWrapper<CrmContract> updateWrapper = new LambdaUpdateWrapper<>();
@@ -268,7 +268,7 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
         CrmExamineLogMapper mapper = (CrmExamineLogMapper) examineLogService.getBaseMapper();
         JSONObject jsonObject = new JSONObject();
         JSONObject examineRecord = getBaseMapper().queryExamineRecordById(recordId);
-        if (examineRecord == null){
+        if (examineRecord == null) {
             return jsonObject;
         }
         CrmExamine adminExamine = examineService.getById(examineRecord.getInteger("examineId"));
@@ -457,13 +457,13 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
         } else {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
         }
-        if (type == 4){
+        if (type == 4) {
             jsonObject.put("ownerUserId", record.getCreateUser());
             jsonObject.put("createTime", record.getCreateTime());
             jsonObject.put("examineStatus", record.getExamineStatus());
             jsonObject.put("checkStatus", record.getExamineStatus());
             jsonObject.put("realname", UserCacheUtil.getUserName(record.getCreateUser()));
-        }else {
+        } else {
             jsonObject.put("realname", UserCacheUtil.getUserName(jsonObject.getLong("ownerUserId")));
         }
         CrmExamineLogMapper mapper = (CrmExamineLogMapper) examineLogService.getBaseMapper();
@@ -745,9 +745,9 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
                     adminMessageBO.setTitle(one.getInvoiceApplyNumber());
                     adminMessageBO.setTypeId(one.getInvoiceId());
                     adminMessageBO.setMessageType(AdminMessageEnum.CRM_INVOICE_EXAMINE.getType());
-                }else if (categoryType == 4) {
+                } else if (categoryType == 4) {
                     return;
-                }else {
+                } else {
                     JxcExamine jxcExamine = new JxcExamine();
                     jxcExamine.setCategoryType(categoryType);
                     jxcExamine.setExamineType(examineType);
@@ -792,9 +792,9 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
                     adminMessageBO.setTypeId(one.getInvoiceId());
                     adminMessageBO.setMessageType(examineType == 2 ? AdminMessageEnum.CRM_INVOICE_PASS.getType() : AdminMessageEnum.CRM_INVOICE_REJECT.getType());
                     adminMessageBO.setIds(Collections.singletonList(one.getOwnerUserId()));
-                }else if (categoryType == 4) {
+                } else if (categoryType == 4) {
                     return;
-                }else {
+                } else {
                     JxcExamine jxcExamine = new JxcExamine();
                     jxcExamine.setCategoryType(categoryType);
                     jxcExamine.setExamineType(examineType);
@@ -810,7 +810,6 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
             messageService.sendMessage(adminMessageBO);
         }
     }
-
 
     /**
      * @param categoryType 类型
@@ -838,9 +837,6 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
         }
         return ownerUserId;
     }
-
-    @Autowired
-    private ElasticsearchRestTemplate elasticsearchRestTemplate;
 
     /**
      * todo 修改审核状态
@@ -922,8 +918,8 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
 
     @Override
     public void addMessageForNewExamine(ExamineMessageBO examineMessageBO) {
-        this.addMessageForNewExamine(examineMessageBO.getCategoryType(),examineMessageBO.getExamineType(),
-                examineMessageBO.getExamineLog(),examineMessageBO.getOwnerUserId());
+        this.addMessageForNewExamine(examineMessageBO.getCategoryType(), examineMessageBO.getExamineType(),
+                examineMessageBO.getExamineLog(), examineMessageBO.getOwnerUserId());
     }
 
     @Override
@@ -960,9 +956,9 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
                     adminMessageBO.setTitle(one.getInvoiceApplyNumber());
                     adminMessageBO.setTypeId(one.getInvoiceId());
                     adminMessageBO.setMessageType(AdminMessageEnum.CRM_INVOICE_EXAMINE.getType());
-                }else if (categoryType == 4) {
+                } else if (categoryType == 4) {
                     return;
-                }else {
+                } else {
                     JxcExamine jxcExamine = new JxcExamine();
                     jxcExamine.setCategoryType(categoryType);
                     jxcExamine.setExamineType(examineType);
@@ -1008,9 +1004,9 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
                     adminMessageBO.setTypeId(one.getInvoiceId());
                     adminMessageBO.setMessageType(examineType == 2 ? AdminMessageEnum.CRM_INVOICE_PASS.getType() : AdminMessageEnum.CRM_INVOICE_REJECT.getType());
                     adminMessageBO.setIds(Collections.singletonList(one.getOwnerUserId()));
-                }else if (categoryType == 4) {
+                } else if (categoryType == 4) {
                     return;
-                }else {
+                } else {
                     JxcExamine jxcExamine = new JxcExamine();
                     jxcExamine.setCategoryType(categoryType);
                     jxcExamine.setExamineType(examineType);
@@ -1034,24 +1030,24 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
         Map<String, Object> dataMap = new HashMap<>(8);
         Integer label = examineConditionDataBO.getLabel();
         Integer id = examineConditionDataBO.getTypeId();
-        if (label == 1){
+        if (label == 1) {
             CrmModel crmModel = crmContractService.queryById(id);
             List<String> fieldList = examineConditionDataBO.getFieldList();
-            fieldList.forEach(fieldName -> dataMap.put(fieldName,crmModel.get(fieldName)));
-            dataMap.put("createUserId",crmModel.get("createUserId"));
-        }else if (label == 2){
+            fieldList.forEach(fieldName -> dataMap.put(fieldName, crmModel.get(fieldName)));
+            dataMap.put("createUserId", crmModel.get("createUserId"));
+        } else if (label == 2) {
             CrmModel crmModel = crmReceivablesService.queryById(id);
             List<String> fieldList = examineConditionDataBO.getFieldList();
-            fieldList.forEach(fieldName -> dataMap.put(fieldName,crmModel.get(fieldName)));
-            dataMap.put("createUserId",crmModel.get("createUserId"));
-        }else if (label == 3){
+            fieldList.forEach(fieldName -> dataMap.put(fieldName, crmModel.get(fieldName)));
+            dataMap.put("createUserId", crmModel.get("createUserId"));
+        } else if (label == 3) {
             ICrmInvoiceService crmInvoiceService = ApplicationContextHolder.getBean(ICrmInvoiceService.class);
             LambdaQueryWrapper<CrmInvoice> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-            lambdaQueryWrapper.eq(CrmInvoice::getInvoiceId,id);
+            lambdaQueryWrapper.eq(CrmInvoice::getInvoiceId, id);
             Map<String, Object> crmModel = crmInvoiceService.getMap(lambdaQueryWrapper);
             List<String> fieldList = examineConditionDataBO.getFieldList();
-            fieldList.forEach(fieldName -> dataMap.put(fieldName,crmModel.get(fieldName)));
-            dataMap.put("createUserId",crmModel.get("createUserId"));
+            fieldList.forEach(fieldName -> dataMap.put(fieldName, crmModel.get(fieldName)));
+            dataMap.put("createUserId", crmModel.get("createUserId"));
         }
         return dataMap;
     }
@@ -1080,7 +1076,7 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
                 ElasticUtil.updateField(elasticsearchRestTemplate, map, customer.getCustomerId(), CrmTypeEnum.CUSTOMER.getIndex());
             }
             contract.setCheckStatus(status);
-            receivablesPlanService.updateReceivedStatus(CrmTypeEnum.CONTRACT,contract,status);
+            receivablesPlanService.updateReceivedStatus(CrmTypeEnum.CONTRACT, contract, status);
             ApplicationContextHolder.getBean(ICrmContractService.class).updateById(contract);
             ElasticUtil.updateField(elasticsearchRestTemplate, "checkStatus", status, Collections.singletonList(contract.getContractId()), CrmTypeEnum.CONTRACT.getIndex());
         } else if (categoryType == 2) {
@@ -1095,7 +1091,7 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
             } else if (status == 1) {
                 updateContractMoney(id);
             }
-            receivablesPlanService.updateReceivedStatus(CrmTypeEnum.RECEIVABLES,receivables,status);
+            receivablesPlanService.updateReceivedStatus(CrmTypeEnum.RECEIVABLES, receivables, status);
             ElasticUtil.updateField(elasticsearchRestTemplate, "checkStatus", status, Collections.singletonList(receivables.getReceivablesId()), CrmTypeEnum.RECEIVABLES.getIndex());
         } else if (categoryType == 3) {
             CrmInvoice invoice = ApplicationContextHolder.getBean(ICrmInvoiceService.class).getById(id);
@@ -1134,23 +1130,23 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
         SimpleCrmInfo simpleCrmInfo = new SimpleCrmInfo();
         Integer label = examineConditionDataBO.getLabel();
         Integer id = examineConditionDataBO.getTypeId();
-        if (label == 1){
+        if (label == 1) {
             CrmContract crmContract = crmContractService.getById(id);
-            if (crmContract == null){
+            if (crmContract == null) {
                 return null;
             }
             CrmCustomer crmCustomer = ApplicationContextHolder.getBean(ICrmCustomerService.class).getById(crmContract.getCustomerId());
             simpleCrmInfo.setCategory(crmContract.getName());
             simpleCrmInfo.setCategoryId(crmContract.getContractId());
             simpleCrmInfo.setOrderDate(crmContract.getOrderDate());
-            if(crmCustomer != null) {
+            if (crmCustomer != null) {
                 simpleCrmInfo.setCategoryCiteId(crmCustomer.getCustomerId());
                 simpleCrmInfo.setCategoryCiteName(crmCustomer.getCustomerName());
             }
             simpleCrmInfo.setCreateUser(UserCacheUtil.getSimpleUser(crmContract.getCreateUserId()));
-        }else if (label == 2){
+        } else if (label == 2) {
             CrmReceivables crmReceivables = crmReceivablesService.getById(id);
-            if (crmReceivables == null){
+            if (crmReceivables == null) {
                 return null;
             }
             CrmContract crmContract = crmContractService.getById(crmReceivables.getContractId());
@@ -1160,9 +1156,9 @@ public class CrmExamineRecordServiceImpl extends BaseServiceImpl<CrmExamineRecor
             simpleCrmInfo.setCategoryCiteId(crmContract.getContractId());
             simpleCrmInfo.setCategoryCiteName(crmContract.getName());
             simpleCrmInfo.setCreateUser(UserCacheUtil.getSimpleUser(crmReceivables.getCreateUserId()));
-        }else if (label == 3){
+        } else if (label == 3) {
             CrmInvoice crmInvoice = ApplicationContextHolder.getBean(ICrmInvoiceService.class).getById(id);
-            if (crmInvoice == null){
+            if (crmInvoice == null) {
                 return null;
             }
             CrmContract crmContract = crmContractService.getById(crmInvoice.getContractId());

@@ -16,6 +16,6 @@ import org.apache.ibatis.annotations.Param;
 public interface ExamineMapper extends BaseMapper<Examine> {
 
     BasePage<Examine> selectPartExaminePage(BasePage<Object> parse, @Param("label") Integer label, @Param("isAdmin") boolean isAdmin,
-                                            @Param("isPart") boolean isPart,@Param("userId") Long userId,@Param("deptId") Integer deptId);
+                                            @Param("isPart") boolean isPart, @Param("userId") Long userId, @Param("deptId") Integer deptId);
 
 }

@@ -3,10 +3,9 @@ package com.liujiaming.admin.common;
 import cn.hutool.crypto.SecureUtil;
 
 /**
- * @author z
  * 密码加密工具
  */
-public class AuthPasswordUtil {
+public class PasswordEncryptionUtil {
 
     /**
      * 验证签名是否正确

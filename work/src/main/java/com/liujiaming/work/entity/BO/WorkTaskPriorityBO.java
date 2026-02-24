@@ -1,19 +1,24 @@
 package com.liujiaming.work.entity.BO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
  * @author liujiaming
  */
+
+/**
+ * 任务优先级参数
+ **/
 @Data
-@ApiModel("任务优先级参数")
 public class WorkTaskPriorityBO {
 
-    @ApiModelProperty("任务id")
+    /**
+     * 任务id
+     **/
     private Integer taskId;
 
-    @ApiModelProperty("优先级")
+    /**
+     * 优先级
+     **/
     private Integer priority;
 }

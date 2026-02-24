@@ -27,7 +27,6 @@ import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.mapper.CrmMarketingMapper;
 import com.liujiaming.crm.service.ICrmMarketingFormService;
 import com.liujiaming.crm.service.ICrmMarketingService;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -48,7 +47,7 @@ import java.util.stream.Collectors;
  */
 @RestController
 @RequestMapping("/crmMarketing")
-@SysLog(subModel = SubModelType.CRM_MARKETING,logClass = CrmMarketingLog.class)
+@SysLog(subModel = SubModelType.CRM_MARKETING, logClass = CrmMarketingLog.class)
 public class CrmMarketingController {
 
     @Autowired
@@ -58,29 +57,29 @@ public class CrmMarketingController {
     private ICrmMarketingFormService crmMarketingFormService;
 
     @PostMapping("/add")
-    @ApiOperation(value = "添加推广")
-    @SysLogHandler(behavior = BehaviorEnum.SAVE,object = "#crmMarketing.marketingName",detail = "'创建了市场活动:'+#crmMarketing.marketingName")
+    /** 添加推广 **/
+    @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "#crmMarketing.marketingName", detail = "'创建了市场活动:'+#crmMarketing.marketingName")
     public Result add(@Validated @RequestBody CrmMarketing crmMarketing) {
         crmMarketingService.addOrUpdate(crmMarketing);
         return Result.ok();
     }
 
     @PostMapping("/update")
-    @ApiOperation(value = "修改推广")
+    /** 修改推广 **/
     public Result update(@Validated @RequestBody CrmMarketing crmMarketing) {
         crmMarketingService.addOrUpdate(crmMarketing);
         return Result.ok();
     }
 
     @PostMapping("/queryPageList")
-    @ApiOperation(value = "查询推广列表")
+    /** 查询推广列表 **/
     public Result<BasePage<CrmMarketing>> queryPageList(@RequestBody CrmMarketingPageBO crmMarketingPageBO) {
         BasePage<CrmMarketing> page = crmMarketingService.queryPageList(crmMarketingPageBO, null);
         return Result.ok(page);
     }
 
     @PostMapping("/queryMiNiPageList")
-    @ApiOperation(value = "小程序查询推广列表")
+    /** 小程序查询推广列表 **/
     @ParamAspect
     public Result<BasePage<CrmMarketing>> queryMiNiPageList(@RequestBody CrmMarketingPageBO crmMarketingPageBO) {
         UserUtil.setUser(ApplicationContextHolder.getBean(AdminService.class).queryLoginUserInfo(crmMarketingPageBO.getUserId()).getData());
@@ -98,7 +97,7 @@ public class CrmMarketingController {
      * @param marketingId
      */
     @PostMapping("/queryById")
-    @ApiOperation(value = "推广详情")
+    /** 推广详情 **/
     public Result<JSONObject> queryById(@RequestParam("marketingId") Integer marketingId) {
         JSONObject data = crmMarketingService.queryById(marketingId, null);
         return Result.ok(data);
@@ -106,7 +105,7 @@ public class CrmMarketingController {
 
     @ParamAspect
     @PostMapping("/queryMiNiById")
-    @ApiOperation(value = "小程序推广详情")
+    /** 小程序推广详情 **/
     public Result<JSONObject> queryMiNiById(@RequestParam("marketingId") Integer marketingId, @RequestParam("userId") Long userId) {
         UserUtil.setUser(ApplicationContextHolder.getBean(AdminService.class).queryLoginUserInfo(userId).getData());
         try {
@@ -121,7 +120,7 @@ public class CrmMarketingController {
      * 删除推广
      */
     @PostMapping("/deleteByIds")
-    @ApiOperation(value = "删除推广")
+    /** 删除推广 **/
     public Result deleteByIds(@RequestBody List<Integer> marketingIds) {
         crmMarketingService.deleteByIds(marketingIds);
         return R.ok();
@@ -133,7 +132,7 @@ public class CrmMarketingController {
      * @param marketingId
      */
     @PostMapping("/queryField")
-    @ApiOperation(value = "查询自定义字段")
+    /** 查询自定义字段 **/
     public Result<List<CrmModelFiledVO>> queryField(@RequestParam("marketingId") Integer marketingId) {
         List<CrmModelFiledVO> crmModelFiledVOS = crmMarketingService.queryField(marketingId);
         return Result.ok(crmModelFiledVOS);
@@ -143,7 +142,7 @@ public class CrmMarketingController {
      * 修改状态
      */
     @PostMapping("/updateStatus")
-    @ApiOperation(value = "修改状态")
+    /** 修改状态 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result updateStatus(@RequestParam("marketingIds") String marketingIds, @RequestParam("status") Integer status) {
         crmMarketingService.updateStatus(marketingIds, status);
@@ -152,7 +151,7 @@ public class CrmMarketingController {
 
     @ParamAspect
     @PostMapping("/updateShareNum")
-    @ApiOperation(value = "修改分享次数")
+    /** 修改分享次数 **/
     public Result updateShareNum(@RequestParam("marketingId") Integer marketingId, @RequestParam("num") Integer num) {
         crmMarketingService.updateShareNum(marketingId, num);
         return Result.ok();
@@ -160,7 +159,7 @@ public class CrmMarketingController {
 
 
     @PostMapping("/census")
-    @ApiOperation(value = "查询推广客户信息")
+    /** 查询推广客户信息 **/
     public Result<BasePage<JSONObject>> census(@RequestBody CrmCensusBO crmCensusBO) {
         BasePage<JSONObject> page = crmMarketingService.census(crmCensusBO);
         return Result.ok(page);
@@ -171,7 +170,7 @@ public class CrmMarketingController {
      */
     @ParamAspect
     @PostMapping("/queryAddField")
-    @ApiOperation("查询自定义字段")
+    /** 查询自定义字段 **/
     public Result<JSONObject> queryAddField(@RequestBody JSONObject data) {
         JSONObject jsonObject = crmMarketingService.queryAddField(data.getString("marketingId"));
         return Result.ok(jsonObject);
@@ -182,7 +181,7 @@ public class CrmMarketingController {
      */
     @ParamAspect
     @PostMapping("/saveMarketingInfo")
-    @ApiOperation("保存推广客户信息")
+    /** 保存推广客户信息 **/
     public Result saveMarketingInfo(@RequestBody JSONObject data) {
         try {
             crmMarketingService.saveMarketingInfo(data);
@@ -194,7 +193,7 @@ public class CrmMarketingController {
 
     @ParamAspect
     @PostMapping("/queryMarketingId")
-    @ApiOperation("保存推广客户信息")
+    /** 保存推广客户信息 **/
     public Result<JSONObject> queryMarketingId(@RequestBody JSONObject data) {
         AES aes = SecureUtil.aes(ICrmMarketingService.BYTES);
         Integer marketingId = Integer.valueOf(aes.decryptStr(data.getString("marketingId")));
@@ -213,7 +212,7 @@ public class CrmMarketingController {
      * 同步数据
      */
     @PostMapping("/syncData")
-    @ApiOperation("保存推广客户信息")
+    /** 保存推广客户信息 **/
     public Result syncData(@RequestBody CrmSyncDataBO syncDataBO) {
         crmMarketingService.syncData(syncDataBO);
         return Result.ok();
@@ -228,13 +227,13 @@ public class CrmMarketingController {
         pageEntity.setPageType(0);
         List<JSONObject> fieldList = ApplicationContextHolder.getBean(CrmMarketingMapper.class).census(pageEntity.parse(), marketingId, userIds, status).getList();
         List<CrmModelFiledVO> nameList = crmMarketingService.queryField(marketingId);
-        nameList.add(new CrmModelFiledVO("ownerUserName", FieldEnum.TEXT,"负责人",1));
+        nameList.add(new CrmModelFiledVO("ownerUserName", FieldEnum.TEXT, "负责人", 1));
         CrmMarketing marketing = crmMarketingService.getById(marketingId);
         Integer crmType = marketing.getCrmType();
         String title;
-        if (Arrays.asList(ICrmMarketingService.FIXED_CRM_TYPE).contains(crmType)){
+        if (Arrays.asList(ICrmMarketingService.FIXED_CRM_TYPE).contains(crmType)) {
             title = "客户信息";
-        }else {
+        } else {
             CrmMarketingForm marketingForm = crmMarketingFormService.getById(crmType);
             title = marketingForm.getTitle();
         }
@@ -252,6 +251,7 @@ public class CrmMarketingController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
                 record.put("dealStatus", Objects.equals(1, record.get("dealStatus")) ? "已成交" : "未成交");
             }
+
             @Override
             public String getExcelName() {
                 return title;

@@ -14,5 +14,5 @@ import org.apache.ibatis.annotations.Param;
  */
 public interface OaExamineStepMapper extends BaseMapper<OaExamineStep> {
 
-    OaExamineStep queryExamineStepByNextExamineIdOrderByStepId(@Param("categoryId") Integer categoryId,@Param("examineStepId") Integer examineStepId);
+    OaExamineStep queryExamineStepByNextExamineIdOrderByStepId(@Param("categoryId") Integer categoryId, @Param("examineStepId") Integer examineStepId);
 }

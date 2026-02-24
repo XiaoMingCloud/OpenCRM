@@ -56,7 +56,7 @@ public class CrmAchievementServiceImpl extends BaseServiceImpl<CrmAchievementMap
                 List<Integer> data = adminService.queryChildDeptId(achievement.getDeptId()).getData();
                 data.add(achievement.getDeptId());
                 List<Long> ids = adminService.queryUserByDeptIds(data).getData();
-                if (CollUtil.isEmpty(ids)){
+                if (CollUtil.isEmpty(ids)) {
                     return new ArrayList<>();
                 }
                 wrapper.in(CrmAchievement::getObjId, ids);
@@ -109,23 +109,21 @@ public class CrmAchievementServiceImpl extends BaseServiceImpl<CrmAchievementMap
     }
 
 
-
-
-
     @Override
-    public void verifyCrmAchievementData(List<CrmAchievement> crmAchievements){
-        if (CollUtil.isNotEmpty(crmAchievements)){
+    public void verifyCrmAchievementData(List<CrmAchievement> crmAchievements) {
+        if (CollUtil.isNotEmpty(crmAchievements)) {
             crmAchievements.forEach(this::verifyCrmAchievementData);
         }
     }
 
     /**
      * 验证业绩目标数据
-     * @date 2024/11/19 14:39
+     *
      * @param crmAchievement
      * @return void
+     * @date 2024/11/19 14:39
      **/
-    public void verifyCrmAchievementData(CrmAchievement crmAchievement){
+    public void verifyCrmAchievementData(CrmAchievement crmAchievement) {
         this.verifyBigDecimalData(crmAchievement.getJanuary());
         this.verifyBigDecimalData(crmAchievement.getFebruary());
         this.verifyBigDecimalData(crmAchievement.getMarch());
@@ -141,19 +139,19 @@ public class CrmAchievementServiceImpl extends BaseServiceImpl<CrmAchievementMap
     }
 
 
-
     /**
      * 验证数据是否超出数据库位数
-     * @date 2024/11/19 14:39
+     *
      * @param bigDecimal
      * @return void
+     * @date 2024/11/19 14:39
      **/
-    private void verifyBigDecimalData(BigDecimal bigDecimal){
-        if (bigDecimal != null){
+    private void verifyBigDecimalData(BigDecimal bigDecimal) {
+        if (bigDecimal != null) {
             int scale = bigDecimal.scale();
             int scaleNum = scale > 0 ? scale + 1 : 0;
-            String bigDecimalStr = bigDecimal.toPlainString().replace("-","");
-            if (bigDecimalStr.length() - scaleNum > MAX_AVAILABLE_DIGITS){
+            String bigDecimalStr = bigDecimal.toPlainString().replace("-", "");
+            if (bigDecimalStr.length() - scaleNum > MAX_AVAILABLE_DIGITS) {
                 throw new CrmException(BiCodeEnum.BI_ACHIEVEMEN_DATA_PARSE_ERROR);
             }
         }

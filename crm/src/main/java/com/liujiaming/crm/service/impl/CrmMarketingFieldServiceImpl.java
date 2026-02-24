@@ -87,7 +87,7 @@ public class CrmMarketingFieldServiceImpl extends BaseServiceImpl<CrmMarketingFi
                         Result<List<SimpleDept>> listResult = adminService.queryDeptByIds(TagUtil.toSet((String) record.getValue()));
                         record.setValue(listResult.getData());
                     }
-                }else if (FieldEnum.CHECKBOX.getType().equals(dataType)) {
+                } else if (FieldEnum.CHECKBOX.getType().equals(dataType)) {
                     if (ObjectUtil.isNotEmpty(record.getValue())) {
                         String[] split = StrUtil.split((String) record.getValue(), ",");
                         record.setValue(split);

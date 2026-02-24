@@ -23,6 +23,7 @@ import com.liujiaming.crm.entity.VO.CrmQueryExamineStepVO;
 public interface ICrmExamineService extends BaseService<CrmExamine> {
     /**
      * 查询当前开启状态的审批数量
+     *
      * @param crmTypeEnum enum
      * @return data
      */

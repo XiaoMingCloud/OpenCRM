@@ -10,9 +10,9 @@ public class HrmSalaryChangeTemplateLog {
 
     private IHrmSalaryChangeTemplateService salaryChangeTemplateService = ApplicationContextHolder.getBean(IHrmSalaryChangeTemplateService.class);
 
-    public Content deleteChangeTemplate(Integer id){
+    public Content deleteChangeTemplate(Integer id) {
         HrmSalaryChangeTemplate template = salaryChangeTemplateService.getById(id);
         salaryChangeTemplateService.deleteChangeTemplate(id);
-        return new Content(template.getTemplateName(),"删除了模板"+template.getTemplateName(), BehaviorEnum.DELETE);
+        return new Content(template.getTemplateName(), "删除了模板" + template.getTemplateName(), BehaviorEnum.DELETE);
     }
 }

@@ -23,10 +23,11 @@ import java.util.Map;
  */
 public interface HrmSalaryMonthRecordMapper extends BaseMapper<HrmSalaryMonthRecord> {
 
-    BigDecimal queryBeforeTaxTotalSalary(@Param("employeeId") Integer employeeId,@Param("year") Integer year,@Param("month") Integer month);
+    BigDecimal queryBeforeTaxTotalSalary(@Param("employeeId") Integer employeeId, @Param("year") Integer year, @Param("month") Integer month);
 
     /**
      * 查询每月薪资合计(生成历史薪资使用)
+     *
      * @param sRecordId
      * @return
      */
@@ -37,10 +38,10 @@ public interface HrmSalaryMonthRecordMapper extends BaseMapper<HrmSalaryMonthRec
 
     List<Map<String, Object>> querySalaryOptionCount(String sRecordId);
 
-    List<Map<String, Object>> querySalaryByIds(@Param("sEmpRecordIds") List<Integer> sEmpRecordIds,@Param("sRecordId") Integer sRecordId);
+    List<Map<String, Object>> querySalaryByIds(@Param("sEmpRecordIds") List<Integer> sEmpRecordIds, @Param("sRecordId") Integer sRecordId);
 
     List<Integer> queryDeleteEmpRecordIds(Integer sRecordId);
 
-    QueryHistorySalaryDetailVO queryHistorySalaryDetail(@Param("sRecordId")Integer sRecordId,@Param("employeeIds") Collection<Integer> employeeIds);
+    QueryHistorySalaryDetailVO queryHistorySalaryDetail(@Param("sRecordId") Integer sRecordId, @Param("employeeIds") Collection<Integer> employeeIds);
 
 }

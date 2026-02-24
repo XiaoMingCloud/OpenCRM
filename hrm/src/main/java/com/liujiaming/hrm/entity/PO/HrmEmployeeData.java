@@ -1,8 +1,6 @@
 package com.liujiaming.hrm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -15,17 +13,17 @@ import java.util.Date;
  * 客户扩展字段数据表
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_hrm_employee_data")
-@ApiModel(value="HrmEmployeeData对象", description="客户扩展字段数据表")
+/** HrmEmployeeData对象 **/
 public class HrmEmployeeData implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
@@ -34,27 +32,36 @@ public class HrmEmployeeData implements Serializable {
 
     private Integer labelGroup;
 
-    @ApiModelProperty(value = "字段名称")
+    /**
+     * 字段名称
+     **/
     private String name;
 
-    @ApiModelProperty(value = "字段值")
+    /**
+     * 字段值
+     **/
     private String fieldValue;
 
-    @ApiModelProperty(value = "字段值描述")
+    /**
+     * 字段值描述
+     **/
     private String fieldValueDesc;
 
-    @ApiModelProperty(value = "创建时间")
+    /**
+     * 创建时间
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
-    @ApiModelProperty(value = "employee_id")
+    /**
+     * employee_id
+     **/
     private Integer employeeId;
 
 
-
-
-
-    @ApiModelProperty(value = "字段类型")
+    /**
+     * 字段类型
+     **/
     @TableField(exist = false)
     private Integer type;
 

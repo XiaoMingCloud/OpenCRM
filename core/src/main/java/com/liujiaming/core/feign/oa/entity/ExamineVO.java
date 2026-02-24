@@ -3,7 +3,6 @@ package com.liujiaming.core.feign.oa.entity;
 import com.liujiaming.core.feign.admin.entity.SimpleUser;
 import com.liujiaming.core.feign.crm.entity.SimpleCrmEntity;
 import com.liujiaming.core.servlet.upload.FileEntity;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,13 +13,21 @@ import java.util.Map;
 @Setter
 public class ExamineVO extends OaExamine {
 
-    @ApiModelProperty("审批步骤id")
+    /**
+     * 审批步骤id
+     **/
     private Integer examineStepId;
-    @ApiModelProperty("审批类型标题")
+    /**
+     * 审批类型标题
+     **/
     private String categoryTitle;
-    @ApiModelProperty("审批类型")
+    /**
+     * 审批类型
+     **/
     private Integer type;
-    @ApiModelProperty("图标")
+    /**
+     * 图标
+     **/
     private String icon;
 
     private SimpleUser createUser;
@@ -33,7 +40,7 @@ public class ExamineVO extends OaExamine {
 
     private String causeTitle;
 
-    private Map<String,Integer> permission;
+    private Map<String, Integer> permission;
 
     private List<SimpleCrmEntity> customerList;
     private List<SimpleCrmEntity> contactsList;

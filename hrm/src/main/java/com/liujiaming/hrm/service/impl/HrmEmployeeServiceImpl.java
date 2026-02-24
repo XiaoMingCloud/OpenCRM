@@ -33,18 +33,13 @@ import com.liujiaming.hrm.cron.EmployeeChangeCron;
 import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.*;
-import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.VO.*;
 import com.liujiaming.hrm.mapper.HrmEmployeeMapper;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.actionrecord.impl.CandidateActionRecordServiceImpl;
 import com.liujiaming.hrm.service.actionrecord.impl.EmployeeActionRecordServiceImpl;
 import com.liujiaming.hrm.utils.EmployeeCacheUtil;
 import com.liujiaming.hrm.utils.EmployeeUtil;
 import com.liujiaming.hrm.utils.FieldUtil;
-import com.liujiaming.hrm.constant.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -60,7 +55,7 @@ import java.util.stream.Stream;
  * 员工表 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -556,7 +551,7 @@ public class HrmEmployeeServiceImpl extends BaseServiceImpl<HrmEmployeeMapper, H
                     field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(), field.getFieldValue(), value.toString()));
                     return BeanUtil.copyProperties(field, HrmEmployeeData.class);
                 }).collect(Collectors.toList());
-        Dict kv = Dict.create().set("key","employee_id").set("param","label_group").set("labelGroup",LabelGroupEnum.PERSONAL.getValue()).set("value", employeeId).set("dataTableName", "xiaomingcloud_hrm_employee_data");
+        Dict kv = Dict.create().set("key", "employee_id").set("param", "label_group").set("labelGroup", LabelGroupEnum.PERSONAL.getValue()).set("value", employeeId).set("dataTableName", "xiaomingcloud_hrm_employee_data");
         List<HrmModelFiledVO> oldFieldList = ApplicationContextHolder.getBean(IHrmActionRecordService.class).queryFieldValue(kv);
         employeeFieldService.saveEmployeeField(hrmEmployeeData, LabelGroupEnum.PERSONAL, employeeId);
         if (employee.getDateOfBirth() == null) {
@@ -608,13 +603,13 @@ public class HrmEmployeeServiceImpl extends BaseServiceImpl<HrmEmployeeMapper, H
         List<HrmEmployeeData> hrmEmployeeData = informationFieldBOS.stream()
                 .map(field -> {
                     Object value = field.getFieldValue();
-                    if (value == null){
+                    if (value == null) {
                         value = "";
                     }
-                    field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(),field.getFieldValue(),value.toString()));
+                    field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(), field.getFieldValue(), value.toString()));
                     return BeanUtil.copyProperties(field, HrmEmployeeData.class);
                 }).collect(Collectors.toList());
-        Dict set = Dict.create().set("key", "employee_id").set("value", employeeId).set("param","label_group").set("labelGroup",LabelGroupEnum.CONTACT_PERSON.getValue()).set("dataTableName", "xiaomingcloud_hrm_employee_data");
+        Dict set = Dict.create().set("key", "employee_id").set("value", employeeId).set("param", "label_group").set("labelGroup", LabelGroupEnum.CONTACT_PERSON.getValue()).set("dataTableName", "xiaomingcloud_hrm_employee_data");
         List<HrmModelFiledVO> oldFieldList = ApplicationContextHolder.getBean(IHrmActionRecordService.class).queryFieldValue(set);
         employeeFieldService.saveEmployeeField(hrmEmployeeData, LabelGroupEnum.CONTACT_PERSON, employeeId);
         //固定字段操作记录保存
@@ -734,13 +729,13 @@ public class HrmEmployeeServiceImpl extends BaseServiceImpl<HrmEmployeeMapper, H
             List<HrmEmployeeContactsData> hrmEmployeeContactsData = informationFieldBOS.stream()
                     .map(field -> {
                         Object value = field.getFieldValue();
-                        if (value == null){
+                        if (value == null) {
                             value = "";
                         }
-                        field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(),field.getFieldValue(),value.toString()));
+                        field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(), field.getFieldValue(), value.toString()));
                         return BeanUtil.copyProperties(field, HrmEmployeeContactsData.class);
                     }).collect(Collectors.toList());
-            Dict set =  Dict.create().set("key","contacts_id").set("value", contactsId).set("param","label_group").set("labelGroup",LabelGroupEnum.CONTACT_PERSON.getValue()).set("dataTableName", "xiaomingcloud_hrm_employee_contacts_data");
+            Dict set = Dict.create().set("key", "contacts_id").set("value", contactsId).set("param", "label_group").set("labelGroup", LabelGroupEnum.CONTACT_PERSON.getValue()).set("dataTableName", "xiaomingcloud_hrm_employee_contacts_data");
             List<HrmModelFiledVO> oldFieldList = ApplicationContextHolder.getBean(IHrmActionRecordService.class).queryFieldValue(set);
             employeeFieldService.saveEmployeeContactsField(hrmEmployeeContactsData, LabelGroupEnum.CONTACT_PERSON, employeeContacts.getContactsId());
             //非固定字段操作记录保存
@@ -850,7 +845,7 @@ public class HrmEmployeeServiceImpl extends BaseServiceImpl<HrmEmployeeMapper, H
 
     public Map<String, HrmEmployeeField> getEmployeeFieldMap() {
         List<HrmEmployeeField> hrmEmployeeFields = employeeFieldService.lambdaQuery().select(HrmEmployeeField::getName, HrmEmployeeField::getFieldName,
-                HrmEmployeeField::getType, HrmEmployeeField::getComponentType)
+                        HrmEmployeeField::getType, HrmEmployeeField::getComponentType)
                 .eq(HrmEmployeeField::getIsHeadField, 1).eq(HrmEmployeeField::getIsFixed, 0).eq(HrmEmployeeField::getIsHidden, 0)
                 .list();
         Map<String, HrmEmployeeField> employeeFieldMap = new HashMap<>();
@@ -1291,11 +1286,11 @@ public class HrmEmployeeServiceImpl extends BaseServiceImpl<HrmEmployeeMapper, H
         List<HrmEmployeeData> hrmEmployeeData = isFixedMap.get(FiledIsFixedEnum.NO_FIXED).stream()
                 .map(field -> {
                     Object value = field.getFieldValue();
-                    if (value == null){
+                    if (value == null) {
                         value = "";
                     }
-                    field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(),field.getFieldValue(),value.toString()));
-                    return BeanUtil.copyProperties(field,HrmEmployeeData.class);
+                    field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(), field.getFieldValue(), value.toString()));
+                    return BeanUtil.copyProperties(field, HrmEmployeeData.class);
                 }).collect(Collectors.toList());
         if (hrmEmployeeData.size() > 0) {
             List<HrmEmployeeData> personalData = hrmEmployeeData.stream().filter(employeeData -> employeeData.getLabelGroup().equals(LabelGroupEnum.PERSONAL.getValue())).collect(Collectors.toList());
@@ -1317,10 +1312,10 @@ public class HrmEmployeeServiceImpl extends BaseServiceImpl<HrmEmployeeMapper, H
                     informationFieldVO.setFieldValueDesc(employee.getMobile());
                 }
                 Object value = informationFieldVO.getFieldValue();
-                if (value == null){
+                if (value == null) {
                     value = "";
                 }
-                informationFieldVO.setFieldValue(employeeFieldService.convertObjectValueToString(informationFieldVO.getType(),informationFieldVO.getFieldValue(),value.toString()));
+                informationFieldVO.setFieldValue(employeeFieldService.convertObjectValueToString(informationFieldVO.getType(), informationFieldVO.getFieldValue(), value.toString()));
                 dataList.add(BeanUtil.copyProperties(informationFieldVO, UpdateInformationBO.InformationFieldBO.class));
             });
             Map<FiledIsFixedEnum, List<UpdateInformationBO.InformationFieldBO>> isInformationFixedMap = dataList.stream().collect(Collectors.groupingBy(employeeData -> FiledIsFixedEnum.parse(employeeData.getIsFixed())));
@@ -1328,10 +1323,10 @@ public class HrmEmployeeServiceImpl extends BaseServiceImpl<HrmEmployeeMapper, H
             List<HrmEmployeeData> hrmEmployeeInformationData = informationFieldBOS.stream()
                     .map(field -> {
                         Object value = field.getFieldValue();
-                        if (value == null){
+                        if (value == null) {
                             value = "";
                         }
-                        field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(),field.getFieldValue(),value.toString()));
+                        field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(), field.getFieldValue(), value.toString()));
                         return BeanUtil.copyProperties(field, HrmEmployeeData.class);
                     }).collect(Collectors.toList());
             employeeFieldService.saveEmployeeField(hrmEmployeeInformationData, LabelGroupEnum.COMMUNICATION, employee.getEmployeeId());
@@ -1412,11 +1407,11 @@ public class HrmEmployeeServiceImpl extends BaseServiceImpl<HrmEmployeeMapper, H
 
     @Override
     public SimpleHrmEmployeeVO querySimpleEmployee(Integer employeeId) {
-        if (employeeId==null) {
+        if (employeeId == null) {
             return new SimpleHrmEmployeeVO();
         }
         HrmEmployee hrmEmployee = lambdaQuery().select(HrmEmployee::getEmployeeId, HrmEmployee::getEmployeeName)
                 .eq(HrmEmployee::getEmployeeId, employeeId).eq(HrmEmployee::getIsDel, 0).one();
-        return BeanUtil.copyProperties(hrmEmployee,SimpleHrmEmployeeVO.class);
+        return BeanUtil.copyProperties(hrmEmployee, SimpleHrmEmployeeVO.class);
     }
 }

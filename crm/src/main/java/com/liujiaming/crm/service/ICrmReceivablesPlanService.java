@@ -45,6 +45,7 @@ public interface ICrmReceivablesPlanService extends BaseService<CrmReceivablesPl
 
     /**
      * 批量保存回款计划
+     *
      * @param receivablesPlans 回款计划列表
      */
     public void batchSave(List<CrmReceivablesPlanBO> receivablesPlans);
@@ -52,14 +53,16 @@ public interface ICrmReceivablesPlanService extends BaseService<CrmReceivablesPl
 
     /**
      * 根据合同ID删除回款计划
+     *
      * @param contractId 合同ID
      */
     public void deleteByContractId(Integer contractId);
 
     /**
      * 修改回款计划状态
-     * @param crmTypeEnum crmTypeEnum
-     * @param object 对应的PO对象
+     *
+     * @param crmTypeEnum   crmTypeEnum
+     * @param object        对应的PO对象
      * @param examineStatus 审批状态
      */
     public void updateReceivedStatus(CrmTypeEnum crmTypeEnum, Object object, Integer examineStatus);
@@ -80,12 +83,14 @@ public interface ICrmReceivablesPlanService extends BaseService<CrmReceivablesPl
 
     /**
      * 保存或修改
+     *
      * @param crmModel data
      */
     public void addOrUpdate(CrmBusinessSaveBO crmModel);
 
     /**
      * 查询详情页基本信息
+     *
      * @param receivablesPlanId id
      * @return data
      */
@@ -93,31 +98,36 @@ public interface ICrmReceivablesPlanService extends BaseService<CrmReceivablesPl
 
     /**
      * 删除ids
+     *
      * @param ids ids
      */
     public void deleteByIds(List<Integer> ids);
 
     /**
      * 修改基本信息
+     *
      * @param updateInformationBO data
      */
     public void updateInformation(CrmUpdateInformationBO updateInformationBO);
 
     /**
      * 查询新增所需字段
+     *
      * @param id id
      */
     public List<CrmModelFiledVO> queryField(Integer id);
 
     /**
      * 查询排序后字段
+     *
      * @param id id
      * @return list
      */
-    public  List<List<CrmModelFiledVO>> queryFormPositionField(Integer id);
+    public List<List<CrmModelFiledVO>> queryFormPositionField(Integer id);
 
     /**
      * 根据客户ID查询未被使用回款计划
+     *
      * @param crmReceivablesPlanBO param
      * @return data
      */
@@ -127,6 +137,7 @@ public interface ICrmReceivablesPlanService extends BaseService<CrmReceivablesPl
 
     /**
      * 查询文件列表
+     *
      * @param receivablesPlanId id
      * @return file
      */

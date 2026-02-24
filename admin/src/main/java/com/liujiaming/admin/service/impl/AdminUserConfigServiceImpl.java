@@ -94,6 +94,7 @@ public class AdminUserConfigServiceImpl extends BaseServiceImpl<AdminUserConfigM
 
     /**
      * 设置跟进类型常用语
+     *
      * @param stringList
      */
     @Override
@@ -113,7 +114,7 @@ public class AdminUserConfigServiceImpl extends BaseServiceImpl<AdminUserConfigM
             userConfig.setDescription(description);
             adminUserConfigList.add(userConfig);
         });
-      saveBatch(adminUserConfigList, AdminConst.BATCH_SAVE_SIZE);
+        saveBatch(adminUserConfigList, AdminConst.BATCH_SAVE_SIZE);
     }
 
 }

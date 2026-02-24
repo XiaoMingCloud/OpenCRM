@@ -56,22 +56,25 @@ public class EmployeeUtil {
 
     /**
      * 根据菜单id获取权限内的员工id
+     *
      * @param menuId
      * @return
      */
     public Collection<Integer> queryDataAuthEmpIdByMenuId(Integer menuId) {
         Collection<Integer> dataAuthEmployeeIds = null;
-        Integer dataAuthType = adminService.queryDataType(UserUtil.getUserId(),menuId).getData();
+        Integer dataAuthType = adminService.queryDataType(UserUtil.getUserId(), menuId).getData();
         if (!EmployeeHolder.isHrmAdmin() && !dataAuthType.equals(DataAuthEnum.ALL.getValue())) {
             dataAuthEmployeeIds = queryDataAuthEmpId(dataAuthType);
-        }else {
-            dataAuthEmployeeIds = employeeService.lambdaQuery().select(HrmEmployee::getEmployeeId).eq(HrmEmployee::getIsDel,0).list()
+        } else {
+            dataAuthEmployeeIds = employeeService.lambdaQuery().select(HrmEmployee::getEmployeeId).eq(HrmEmployee::getIsDel, 0).list()
                     .stream().map(HrmEmployee::getEmployeeId).collect(Collectors.toList());
         }
         return dataAuthEmployeeIds;
     }
+
     /**
      * 查询数据权限内的员工id
+     *
      * @param dataAuthType
      * @return
      */
@@ -100,10 +103,11 @@ public class EmployeeUtil {
             case MYSELF:
                 employeeIds.add(employeeInfo.getEmployeeId());
                 break;
-            default:break;
+            default:
+                break;
         }
-        if (CollUtil.isNotEmpty(deptIds)){
-            employeeIds.addAll(employeeService.lambdaQuery().select(HrmEmployee::getEmployeeId).in(HrmEmployee::getDeptId,deptIds).list()
+        if (CollUtil.isNotEmpty(deptIds)) {
+            employeeIds.addAll(employeeService.lambdaQuery().select(HrmEmployee::getEmployeeId).in(HrmEmployee::getDeptId, deptIds).list()
                     .stream().map(HrmEmployee::getEmployeeId).collect(Collectors.toList()));
         }
         return employeeIds;
@@ -111,14 +115,16 @@ public class EmployeeUtil {
 
     public Collection<Integer> queryDataAuthDeptIdByMenuId(Integer menuId) {
         Collection<Integer> dataAuthDeptIds = null;
-        Integer dataAuthType = adminService.queryDataType(UserUtil.getUserId(),menuId).getData();
+        Integer dataAuthType = adminService.queryDataType(UserUtil.getUserId(), menuId).getData();
         if (!EmployeeHolder.isHrmAdmin() && !dataAuthType.equals(DataAuthEnum.ALL.getValue())) {
             dataAuthDeptIds = queryDataAuthDeptId(dataAuthType);
         }
         return dataAuthDeptIds;
     }
+
     /**
      * 查询数据权限内的部门id
+     *
      * @param dataAuthType
      * @return
      */
@@ -146,11 +152,12 @@ public class EmployeeUtil {
             case MYSELF:
                 employeeIds.add(employeeInfo.getEmployeeId());
                 break;
-            default:break;
+            default:
+                break;
         }
-        if (CollUtil.isNotEmpty(employeeIds)){
-            deptIds.addAll(employeeService.lambdaQuery().select(HrmEmployee::getDeptId).in(HrmEmployee::getEmployeeId,employeeIds).list()
-                    .stream().filter(employee -> employee != null && employee.getDeptId()!=null).map(HrmEmployee::getDeptId).collect(Collectors.toList()));
+        if (CollUtil.isNotEmpty(employeeIds)) {
+            deptIds.addAll(employeeService.lambdaQuery().select(HrmEmployee::getDeptId).in(HrmEmployee::getEmployeeId, employeeIds).list()
+                    .stream().filter(employee -> employee != null && employee.getDeptId() != null).map(HrmEmployee::getDeptId).collect(Collectors.toList()));
         }
         return deptIds;
     }

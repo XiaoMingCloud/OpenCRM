@@ -1,4 +1,5 @@
 package com.liujiaming.hrm;
+
 import com.alicp.jetcache.anno.config.EnableCreateCacheAnnotation;
 import com.alicp.jetcache.anno.config.EnableMethodCache;
 import com.liujiaming.core.CoreApplication;
@@ -11,19 +12,19 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.ComponentScan;
 
 /**
- * @author huangmingbo
+ * @author liujiaming
  */
 @SpringBootApplication
 @EnableAutoDataSourceProxy
 @EnableDiscoveryClient
-@EnableFeignClients(basePackageClasses = {CoreApplication.class,HrmApplication.class})
-@ComponentScan(basePackageClasses = {CoreApplication.class,HrmApplication.class})
+@EnableFeignClients(basePackageClasses = {CoreApplication.class, HrmApplication.class})
+@ComponentScan(basePackageClasses = {CoreApplication.class, HrmApplication.class})
 @MapperScan(basePackages = "com.liujiaming.hrm.mapper")
-@EnableMethodCache(basePackages = "com.liujiaming.hrm",order = -9999)
+@EnableMethodCache(basePackages = "com.liujiaming.hrm", order = -9999)
 @EnableCreateCacheAnnotation
 public class HrmApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(HrmApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(HrmApplication.class, args);
+    }
 }

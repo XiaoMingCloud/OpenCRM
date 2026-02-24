@@ -19,14 +19,10 @@ public enum ExamineStatusEnum {
     IGNORE(10),
     ;
 
-    private ExamineStatusEnum(Integer status) {
-        this.status = status;
-    }
-
     private Integer status;
 
-    public Integer getStatus() {
-        return status;
+    private ExamineStatusEnum(Integer status) {
+        this.status = status;
     }
 
     public static ExamineStatusEnum valueOf(Integer status) {
@@ -36,5 +32,9 @@ public enum ExamineStatusEnum {
             }
         }
         throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
+    }
+
+    public Integer getStatus() {
+        return status;
     }
 }

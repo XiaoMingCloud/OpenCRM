@@ -1,7 +1,5 @@
 package com.liujiaming.admin.entity.BO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.ToString;
 
@@ -13,14 +11,18 @@ import javax.validation.constraints.NotEmpty;
  */
 @Data
 @ToString
-@ApiModel(value="AdminCompany对象", description="云平台公司配置表")
+/** AdminCompany对象 **/
 public class AdminCompanyBO {
 
-    @ApiModelProperty(value = "企业名称",required = true,example = "良心企业")
+    /**
+     * 企业名称
+     **/
     @NotEmpty
     private String companyName;
 
-    @ApiModelProperty(value = "企业LOGO", example = "/logo")
+    /**
+     * 企业LOGO
+     **/
     private String companyLogo;
 
 //    private String endTime;

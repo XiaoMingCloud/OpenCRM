@@ -54,16 +54,16 @@ public class BiCustomerServiceImpl implements BiCustomerService {
             timeList.add(beginTime);
             beginTime = BiTimeUtil.estimateTime(beginTime);
         }
-        List<JSONObject> customerNumObjectList = biEsStatisticsService.getStatisticsCustomerInfo(timeEntity,false);
+        List<JSONObject> customerNumObjectList = biEsStatisticsService.getStatisticsCustomerInfo(timeEntity, false);
 
-        if(customerNumObjectList.size() == 0){
+        if (customerNumObjectList.size() == 0) {
             for (Integer type : timeList) {
                 customerNumObjectList.add(new JSONObject().fluentPut("type", type).fluentPut("customerNum", 0));
             }
         }
-        List<JSONObject> dealNumList = biEsStatisticsService.getStatisticsCustomerInfo(timeEntity,true);
-        List<JSONObject> jsonObjectList = biEsStatisticsService.mergeJsonObjectList(customerNumObjectList,dealNumList);
-        BiPatch.supplementJsonList(jsonObjectList,"type",timeList, "customerNum","dealCustomerNum");
+        List<JSONObject> dealNumList = biEsStatisticsService.getStatisticsCustomerInfo(timeEntity, true);
+        List<JSONObject> jsonObjectList = biEsStatisticsService.mergeJsonObjectList(customerNumObjectList, dealNumList);
+        BiPatch.supplementJsonList(jsonObjectList, "type", timeList, "customerNum", "dealCustomerNum");
         jsonObjectList.sort(Comparator.comparing(jsonObject -> jsonObject.getString("type")));
         return jsonObjectList;
     }
@@ -71,22 +71,24 @@ public class BiCustomerServiceImpl implements BiCustomerService {
 
     /**
      * 处理需要的表名
-     * @date 2024/11/21 17:22
+     *
      * @param tableNameList
      * @return void
+     * @date 2024/11/21 17:22
      **/
-    private void handleTableName(List<String> tableNameList){
+    private void handleTableName(List<String> tableNameList) {
         String firstYear = biCustomerMapper.queryFirstCustomerCreteTime();
         Integer minYear;
-        if (StrUtil.isNotEmpty(firstYear)){
+        if (StrUtil.isNotEmpty(firstYear)) {
             minYear = Integer.valueOf(firstYear);
-        }else {
+        } else {
             minYear = DateUtil.thisYear();
         }
         Integer thisYear = DateUtil.thisYear();
-        List<String> tableNames = BiPatch.getYearsOrTableNameList(minYear,thisYear,true);
+        List<String> tableNames = BiPatch.getYearsOrTableNameList(minYear, thisYear, true);
         tableNameList.removeIf(t -> !tableNames.contains(t));
     }
+
     /**
      * 查询客户总量分析表
      *
@@ -205,9 +207,9 @@ public class BiCustomerServiceImpl implements BiCustomerService {
         map.put("timeList", timeList);
         JSONObject result = biCustomerMapper.customerConversionStats(map);
         //无数据
-        if (result == null){
+        if (result == null) {
             Map<String, Object> objectMap = new HashMap<>(8);
-            timeList.forEach(time -> objectMap.put(String.valueOf(time),0.0));
+            timeList.forEach(time -> objectMap.put(String.valueOf(time), 0.0));
             result = new JSONObject(objectMap);
         }
         List<JSONObject> recordList = new ArrayList<>();
@@ -308,7 +310,7 @@ public class BiCustomerServiceImpl implements BiCustomerService {
                 }
             });
         }
-        BiPatch.supplementJsonList(jsonObjectList,"type",timeList,"cycle","customerNum");
+        BiPatch.supplementJsonList(jsonObjectList, "type", timeList, "cycle", "customerNum");
         jsonObjectList.sort(Comparator.comparing(jsonObject -> jsonObject.getString("type")));
         return jsonObjectList;
     }
@@ -404,7 +406,7 @@ public class BiCustomerServiceImpl implements BiCustomerService {
         }
 
         JSONObject object = biCustomerMapper.querySatisfactionOptionList();
-        if (object == null){
+        if (object == null) {
             return new ArrayList<>();
         }
         Map<String, Object> map = record.toMap();
@@ -429,13 +431,13 @@ public class BiCustomerServiceImpl implements BiCustomerService {
             return new ArrayList<>();
         }
         JSONObject object = biCustomerMapper.querySatisfactionOptionList();
-        if(object == null){
+        if (object == null) {
             return new ArrayList<>();
         }
         String options = object.getString("options");
-        if(options.contains(",")){
-            object.put("options",Arrays.asList(options.split(",")));
-        }else {
+        if (options.contains(",")) {
+            object.put("options", Arrays.asList(options.split(",")));
+        } else {
             object.put("options", ListUtil.toList(options));
         }
         Map<String, Object> map = record.toMap();

@@ -4,12 +4,8 @@ import com.alibaba.fastjson.JSONObject;
 import com.liujiaming.core.common.ApiExplain;
 import com.liujiaming.core.common.Result;
 import com.liujiaming.core.entity.UserInfo;
-
-import com.liujiaming.core.feign.admin.entity.*;
 import com.liujiaming.core.feign.admin.entity.*;
 import com.liujiaming.core.feign.admin.fallback.AdminServiceFallback;
-
-import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +16,7 @@ import java.util.List;
  * @author liujiaming
  * 系统管理模块的一些请求
  */
-@FeignClient(name = "admin",contextId = "admin",fallbackFactory = AdminServiceFallback.class)
+@FeignClient(name = "admin", contextId = "admin", fallbackFactory = AdminServiceFallback.class)
 public interface AdminService {
 
     /**
@@ -61,15 +57,17 @@ public interface AdminService {
 
     /**
      * 查询企业所有用户
+     *
      * @param type 1或者不传为全部，2代表只查询状态为正常的员工
      * @return data
      */
     @PostMapping(value = "/adminUser/queryAllUserList")
-    public Result<List<Long>> queryUserList(@RequestParam(value = "type",required = false) Integer type);
+    public Result<List<Long>> queryUserList(@RequestParam(value = "type", required = false) Integer type);
 
     /**
      * 根据名称查询系统配置
-     *在AdminConfig表里面
+     * 在AdminConfig表里面
+     *
      * @param name 名称
      * @return data
      */
@@ -93,6 +91,7 @@ public interface AdminService {
      */
     @PostMapping(value = "/adminUser/queryNormalUserByIds")
     public Result<List<Long>> queryNormalUserByIds(@RequestBody Collection<Long> ids);
+
     /**
      * 根据ids查询用户信息
      *
@@ -122,6 +121,7 @@ public interface AdminService {
 
     /**
      * 查询数据权限
+     *
      * @param userId 用户ID
      * @param menuId 菜单ID
      * @return 权限
@@ -131,6 +131,7 @@ public interface AdminService {
 
     /**
      * 查询权限内用户
+     *
      * @param userId 用户ID
      * @param menuId 菜单Id
      * @return 权限
@@ -143,14 +144,16 @@ public interface AdminService {
 
     /**
      * 根据角色类型查询角色
+     *
      * @param type 角色类型
-     * @return  type
+     * @return type
      */
     @PostMapping(value = "/adminRole/queryRoleByRoleType")
     public Result<List<Integer>> queryRoleByRoleType(@RequestParam("type") Integer type);
 
     /**
      * 查询当前用户在某个模块下的角色
+     *
      * @param type 角色类型
      * @return
      */
@@ -166,8 +169,12 @@ public interface AdminService {
     @PostMapping(value = "/adminConfig/updateAdminConfig")
     public Result updateAdminConfig(@RequestBody AdminConfig adminConfig);
 
+    /**
+     * 角色权限
+     *
+     * @return
+     */
     @PostMapping("/adminRole/auth")
-    @ApiOperation("角色权限")
     Result<JSONObject> auth();
 
     @PostMapping("/adminMessage/saveOrUpdateMessage")
@@ -182,20 +189,25 @@ public interface AdminService {
                                                               @RequestParam("value") String value);
 
     @RequestMapping("/adminMenu/queryMenuId")
-    public Result<Integer> queryMenuId(@RequestParam("realm1") String realm1,@RequestParam("realm2") String realm2,
+    public Result<Integer> queryMenuId(@RequestParam("realm1") String realm1, @RequestParam("realm2") String realm2,
                                        @RequestParam("realm3") String realm3);
 
+    /**
+     * 查询用户id根据真实姓名
+     *
+     * @param realNames
+     * @return
+     */
     @PostMapping("/adminUser/queryUserIdByRealName")
-    @ApiOperation("查询用户id根据真实姓名")
-    public Result<List<Long>> queryUserIdByRealName(@RequestParam("realNames")List<String> realNames);
+    public Result<List<Long>> queryUserIdByRealName(@RequestParam("realNames") List<String> realNames);
 
     @PostMapping("/adminUser/queryLoginUserInfo")
     @ApiExplain("模拟查询登陆用户信息")
-    public Result<UserInfo> queryLoginUserInfo(@RequestParam("userId")Long userId);
+    public Result<UserInfo> queryLoginUserInfo(@RequestParam("userId") Long userId);
 
     @PostMapping("/adminUser/queryUserIdByUserName")
     @ApiExplain("查询用户id通过用户名")
-    Result<Long> queryUserIdByUserName(@RequestParam("userName")String userName);
+    Result<Long> queryUserIdByUserName(@RequestParam("userName") String userName);
 
     @PostMapping("/adminUser/queryAllUserInfoList")
     @ApiExplain("查询所有员工")

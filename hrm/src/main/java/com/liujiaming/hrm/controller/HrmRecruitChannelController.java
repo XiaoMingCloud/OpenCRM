@@ -4,8 +4,6 @@ package com.liujiaming.hrm.controller;
 import com.liujiaming.core.common.Result;
 import com.liujiaming.hrm.entity.PO.HrmRecruitChannel;
 import com.liujiaming.hrm.service.IHrmRecruitChannelService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,7 +21,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/hrmRecruitChannel")
-@Api(tags = "招聘渠道-下拉表单使用")
+/** 招聘渠道-下拉表单使用 **/
 public class HrmRecruitChannelController {
 
     @Autowired
@@ -31,8 +29,8 @@ public class HrmRecruitChannelController {
 
 
     @PostMapping("/queryRecruitChannelList")
-    @ApiOperation("查询招聘渠道列表")
-    public Result<List<HrmRecruitChannel>> queryRecruitChannelList(){
+    /** 查询招聘渠道列表 **/
+    public Result<List<HrmRecruitChannel>> queryRecruitChannelList() {
         List<HrmRecruitChannel> list = recruitChannelService.lambdaQuery()
                 .eq(HrmRecruitChannel::getStatus, 1).list();
         return Result.ok(list);

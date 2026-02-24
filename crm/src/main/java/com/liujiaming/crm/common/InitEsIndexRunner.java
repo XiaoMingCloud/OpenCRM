@@ -25,7 +25,6 @@ import com.liujiaming.crm.service.ICrmCustomerPoolRelationService;
 import com.liujiaming.crm.service.ICrmFieldService;
 import com.liujiaming.crm.service.ICrmTeamMembersService;
 import com.liujiaming.crm.service.impl.*;
-import com.liujiaming.crm.service.impl.*;
 import lombok.extern.slf4j.Slf4j;
 import org.elasticsearch.action.bulk.BulkRequest;
 import org.elasticsearch.action.bulk.BulkResponse;
@@ -66,7 +65,7 @@ public class InitEsIndexRunner implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         for (CrmTypeEnum value : CrmTypeEnum.values()) {
-            if (!Arrays.asList(CrmTypeEnum.MARKETING, CrmTypeEnum.CUSTOMER_POOL,CrmTypeEnum.NULL).contains(value) && !restTemplate.indexExists(value.getIndex())) {
+            if (!Arrays.asList(CrmTypeEnum.MARKETING, CrmTypeEnum.CUSTOMER_POOL, CrmTypeEnum.NULL).contains(value) && !restTemplate.indexExists(value.getIndex())) {
                 initData(value);
                 log.info("es {} index init success!", value.getIndex());
             }
@@ -109,7 +108,7 @@ public class InitEsIndexRunner implements ApplicationRunner {
                 Boolean result = future.get();
                 log.info("数据处理完成：{}", result);
             } catch (InterruptedException | ExecutionException e) {
-                log.error("数据错误错误",e);
+                log.error("数据错误错误", e);
                 throw new CrmException(SystemCodeEnum.SYSTEM_SERVER_ERROR);
             }
         }
@@ -136,6 +135,7 @@ public class InitEsIndexRunner implements ApplicationRunner {
         }
         restTemplate.refresh(crmTypeEnum.getIndex());
     }
+
     private Map<String, Integer> initField(CrmTypeEnum crmTypeEnum) {
         String index = crmTypeEnum.getIndex();
         GetIndexRequest indexRequest = new GetIndexRequest(index);
@@ -258,7 +258,7 @@ public class InitEsIndexRunner implements ApplicationRunner {
         filedList.add(new CrmModelFiledVO("createUserName", FieldEnum.TEXT, 1));
         filedList.add(new CrmModelFiledVO("updateTime", FieldEnum.DATETIME, 1));
         filedList.add(new CrmModelFiledVO("createTime", FieldEnum.DATETIME, 1));
-        if(CrmTypeEnum.RETURN_VISIT != crmTypeEnum) {
+        if (CrmTypeEnum.RETURN_VISIT != crmTypeEnum) {
             filedList.add(new CrmModelFiledVO("ownerUserId", FieldEnum.USER, 1));
             filedList.add(new CrmModelFiledVO("ownerUserName", FieldEnum.TEXT, 1));
             filedList.add(new CrmModelFiledVO("ownerDeptId", FieldEnum.STRUCTURE, 1));
@@ -436,10 +436,10 @@ public class InitEsIndexRunner implements ApplicationRunner {
                     default:
                         break;
                 }
-                if(map.containsKey("ownerUserId")){
+                if (map.containsKey("ownerUserId")) {
                     SimpleUser simpleUser = UserCacheUtil.getSimpleUser(TypeUtils.castToLong(map.get("ownerUserId")));
-                    map.put("ownerDeptId",simpleUser.getDeptId());
-                    map.put("ownerDeptName",simpleUser.getDeptName());
+                    map.put("ownerDeptId", simpleUser.getDeptId());
+                    map.put("ownerDeptName", simpleUser.getDeptName());
                 }
                 fieldMap.forEach((k, v) -> {
                     if (FieldEnum.DATE.getType().equals(v)) {
@@ -491,11 +491,11 @@ public class InitEsIndexRunner implements ApplicationRunner {
             BulkRequest bulkRequest = new BulkRequest();
             Map<String, List<CrmFieldDataBO>> listMap = fieldDataList.stream().collect(Collectors.groupingBy(CrmFieldDataBO::getBatchId));
             for (List<CrmFieldDataBO> valueList : listMap.values()) {
-                if(StrUtil.isEmpty(valueList.get(0).getTypeId())){
+                if (StrUtil.isEmpty(valueList.get(0).getTypeId())) {
                     continue;
                 }
                 UpdateRequest request = new UpdateRequest(crmTypeEnum.getIndex(), "_doc", valueList.get(0).getTypeId());
-                Map<String,Object> map = new HashMap<>(valueList.size());
+                Map<String, Object> map = new HashMap<>(valueList.size());
                 for (CrmFieldDataBO fieldDataBO : valueList) {
                     if (fieldDataBO.getName().startsWith("field_") && Arrays.asList(3, 8, 9, 10, 11, 12).contains(fieldDataBO.getType())) {
                         String value = fieldDataBO.getValue();

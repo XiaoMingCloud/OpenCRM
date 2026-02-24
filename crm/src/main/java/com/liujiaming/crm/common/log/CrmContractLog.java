@@ -117,7 +117,7 @@ public class CrmContractLog {
 
     public Content contractDiscard(Integer contractId) {
         String contractName = crmContractService.getContractName(contractId);
-        return new Content(contractName,"将合同：" + contractName + "作废",BehaviorEnum.CANCEL_EXAMINE);
+        return new Content(contractName, "将合同：" + contractName + "作废", BehaviorEnum.CANCEL_EXAMINE);
     }
 
     public List<Content> updateInformation(CrmUpdateInformationBO updateInformationBO) {
@@ -133,7 +133,7 @@ public class CrmContractLog {
                 contentList.add(sysLogUtil.updateRecord(oldContractMap, crmContractMap, CrmTypeEnum.CONTRACT, crmContract.getName()));
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
                 String formType = record.getString("formType");
-                if(formType == null){
+                if (formType == null) {
                     return;
                 }
                 String oldFieldValue = crmContractDataService.lambdaQuery().select(CrmContractData::getValue).eq(CrmContractData::getFieldId, record.getInteger("fieldId"))

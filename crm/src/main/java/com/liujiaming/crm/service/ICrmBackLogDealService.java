@@ -20,7 +20,7 @@ public interface ICrmBackLogDealService extends BaseService<CrmBackLogDeal> {
      * 更新对应的待办事项提醒
      *
      * @param userId         用户ID
-     * @param crmTypeEnum        类型
+     * @param crmTypeEnum    类型
      * @param crmBackLogEnum 模块
      * @param typeId         类型ID
      */
@@ -30,17 +30,18 @@ public interface ICrmBackLogDealService extends BaseService<CrmBackLogDeal> {
      * 更新对应的待办事项提醒
      *
      * @param userId         用户ID
-     * @param crmTypeEnum        类型
+     * @param crmTypeEnum    类型
      * @param crmBackLogEnum 模块
      * @param typeId         类型ID
      */
-    public void deleteByTypes(Long userId, CrmTypeEnum crmTypeEnum,Integer typeId, CrmBackLogModelEnum... crmBackLogEnum);
+    public void deleteByTypes(Long userId, CrmTypeEnum crmTypeEnum, Integer typeId, CrmBackLogModelEnum... crmBackLogEnum);
 
     /**
      * 查询代办事项ID
-     * @param model model
+     *
+     * @param model   model
      * @param crmType 类型
-     * @param userId 当前用户ID
+     * @param userId  当前用户ID
      * @return data
      */
     public List<String> queryTypeId(Integer model, Integer crmType, Long userId);

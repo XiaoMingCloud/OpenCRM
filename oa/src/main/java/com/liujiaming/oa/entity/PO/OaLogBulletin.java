@@ -1,8 +1,6 @@
 package com.liujiaming.oa.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -22,27 +20,34 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_oa_log_bulletin")
-@ApiModel(value="OaLogBulletin对象", description="工作日志与业务ID关联表")
+/** OaLogBulletin对象 **/
 public class OaLogBulletin implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    @ApiModelProperty(value = "日志ID")
+    /**
+     * 日志ID
+     **/
     private Integer logId;
 
-    @ApiModelProperty(value = "关联类型 1 客户 2 商机 3 合同 4 回款 5 跟进记录 ")
+    /**
+     * 关联类型 1 客户 2 商机 3 合同 4 回款 5 跟进记录
+     **/
     private Integer type;
 
-    @ApiModelProperty(value = "类型ID")
+    /**
+     * 类型ID
+     **/
     private Integer typeId;
 
-    @ApiModelProperty(value = "创建时间")
+    /**
+     * 创建时间
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
-
 
 
 }

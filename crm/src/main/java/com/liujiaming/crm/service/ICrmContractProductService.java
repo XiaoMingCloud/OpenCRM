@@ -16,18 +16,21 @@ import java.util.List;
 public interface ICrmContractProductService extends BaseService<CrmContractProduct> {
     /**
      * 根据合同ID删除合同产品关系表
+     *
      * @param contractId 合同ID
      */
     public void deleteByContractId(Integer... contractId);
 
     /**
      * 根据合同ID查询合同产品关系表
+     *
      * @param contractId 合同ID
      */
     public List<CrmContractProduct> queryByContractId(Integer contractId);
 
     /**
      * 查询合同下产品
+     *
      * @param contractId 商机ID
      * @return data
      */

@@ -37,32 +37,32 @@ public class AdminUserHisTableServiceImpl extends BaseServiceImpl<AdminUserHisTa
      * 员工坐席授权
      */
     @Override
-    public boolean authorize(List<Long> userIds, Integer status,Integer hisUse){
+    public boolean authorize(List<Long> userIds, Integer status, Integer hisUse) {
         AdminConfig adminConfig = adminConfigService.lambdaQuery()
-                .eq(AdminConfig::getName,"call").last(" limit 1").one();
-        if(adminConfig == null || adminConfig.getStatus() != 1){
+                .eq(AdminConfig::getName, "call").last(" limit 1").one();
+        if (adminConfig == null || adminConfig.getStatus() != 1) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
         }
-        if (userIds.size() == 0 ){
+        if (userIds.size() == 0) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
         }
         AdminUserHisTable userHisTable;
-        for (Long userId: userIds) {
+        for (Long userId : userIds) {
             userHisTable = this.lambdaQuery()
-                    .eq(AdminUserHisTable::getUserId,userId).last(" limit 1").one();
-            if (userHisTable == null){
+                    .eq(AdminUserHisTable::getUserId, userId).last(" limit 1").one();
+            if (userHisTable == null) {
                 userHisTable = new AdminUserHisTable();
             }
-            if(hisUse!=null && hisUse == 2){
+            if (hisUse != null && hisUse == 2) {
                 userHisTable.setType(2);
-            }else {
+            } else {
                 userHisTable.setType(1);
             }
             userHisTable.setUserId(userId);
             userHisTable.setHisTable(status);
-            if (userHisTable.getHisTableId() == null && status == 1){
+            if (userHisTable.getHisTableId() == null && status == 1) {
                 this.save(userHisTable);
-            }else if (userHisTable.getHisTableId() != null){
+            } else if (userHisTable.getHisTableId() != null) {
                 this.updateById(userHisTable);
             }
         }
@@ -72,21 +72,22 @@ public class AdminUserHisTableServiceImpl extends BaseServiceImpl<AdminUserHisTa
 
     /**
      * 判断用户是否为坐席
+     *
      * @return
      */
     @Override
-    public Integer checkAuth(){
-        Long userId= UserUtil.getUserId();
+    public Integer checkAuth() {
+        Long userId = UserUtil.getUserId();
         AdminUser adminUser = adminUserService.getById(userId);
-        if(adminUser==null){
+        if (adminUser == null) {
             throw new CrmException(AdminCodeEnum.ADMIN_USER_NOT_EXIST_ERROR);
         }
         AdminUserHisTable userHisTable = this.lambdaQuery()
-                .eq(AdminUserHisTable::getUserId,userId).last(" limit 1").one();
-        if(userHisTable == null){
+                .eq(AdminUserHisTable::getUserId, userId).last(" limit 1").one();
+        if (userHisTable == null) {
             return null;
         }
-        if(userHisTable.getHisTable() == 0){
+        if (userHisTable.getHisTable() == 0) {
             return null;
         }
         return userHisTable.getType();

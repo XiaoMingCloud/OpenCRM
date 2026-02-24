@@ -50,7 +50,7 @@ public class CrmReturnVisitLog {
         List<Content> contentList = new ArrayList<>();
         for (Integer id : ids) {
             CrmReturnVisit crmReturnVisit = crmReturnVisitService.getById(id);
-            contentList.add(sysLogUtil.addDeleteActionRecord(CrmTypeEnum.RETURN_VISIT,crmReturnVisit.getVisitNumber()));
+            contentList.add(sysLogUtil.addDeleteActionRecord(CrmTypeEnum.RETURN_VISIT, crmReturnVisit.getVisitNumber()));
         }
         return contentList;
     }
@@ -68,7 +68,7 @@ public class CrmReturnVisitLog {
                 contentList.add(sysLogUtil.updateRecord(oldReturnVisitMap, crmRetuenVisitMap, CrmTypeEnum.RETURN_VISIT, crmReturnVisit.getVisitNumber()));
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
                 String formType = record.getString("formType");
-                if(formType == null){
+                if (formType == null) {
                     return;
                 }
                 String oldFieldValue = crmReturnVisitDataService.lambdaQuery().select(CrmReturnVisitData::getValue).eq(CrmReturnVisitData::getFieldId, record.getInteger("fieldId"))
@@ -86,7 +86,7 @@ public class CrmReturnVisitLog {
                 }
                 String oldValue = StrUtil.isEmpty(oldFieldValue) ? "空" : oldFieldValue;
                 String detail = "将" + record.getString("name") + " 由" + oldValue + "修改为" + newValue + "。";
-                contentList.add(new Content(oldReturnVisit.getVisitNumber(),detail));
+                contentList.add(new Content(oldReturnVisit.getVisitNumber(), detail));
             }
         });
         return contentList;

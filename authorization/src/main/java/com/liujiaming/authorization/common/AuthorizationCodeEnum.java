@@ -22,14 +22,13 @@ public enum AuthorizationCodeEnum implements ResultCode {
     CODE_CANNOT_BE_EMPTY(1011, "code不能为空!");
 
 
+    private int code;
+    private String msg;
 
     AuthorizationCodeEnum(int code, String msg) {
         this.code = code;
         this.msg = msg;
     }
-
-    private int code;
-    private String msg;
 
     @Override
     public int getCode() {

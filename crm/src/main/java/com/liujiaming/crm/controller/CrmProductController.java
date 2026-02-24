@@ -19,10 +19,6 @@ import com.liujiaming.crm.entity.VO.CrmInfoNumVO;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.service.CrmUploadExcelService;
 import com.liujiaming.crm.service.ICrmProductService;
-import com.liujiaming.crm.entity.BO.*;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -44,16 +40,16 @@ import java.util.stream.Collectors;
  */
 @RestController
 @RequestMapping("/crmProduct")
-@Api(tags = "产品模块接口")
-@SysLog(subModel = SubModelType.CRM_PRODUCT,logClass = CrmProductLog.class)
+/** 产品模块接口 **/
+@SysLog(subModel = SubModelType.CRM_PRODUCT, logClass = CrmProductLog.class)
 public class CrmProductController {
 
     @Autowired
     private ICrmProductService crmProductService;
 
     @PostMapping("/queryById/{productId}")
-    @ApiOperation("根据ID查询")
-    public Result<CrmModel> queryById(@PathVariable("productId") @ApiParam(name = "id", value = "id") Integer productId) {
+    /** 根据ID查询 **/
+    public Result<CrmModel> queryById(@PathVariable("productId")  Integer productId) {
         CrmModel model = crmProductService.queryById(productId);
         return R.ok(model);
     }
@@ -66,55 +62,55 @@ public class CrmProductController {
     }
 
     @PostMapping("/deleteByIds")
-    @ApiOperation("根据ID删除数据")
+    /** 根据ID删除数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds(@ApiParam(name = "ids", value = "id列表") @RequestBody List<Integer> ids) {
+    public Result deleteByIds( @RequestBody List<Integer> ids) {
         crmProductService.deleteByIds(ids);
         return R.ok();
     }
 
     @PostMapping("/add")
-    @ApiOperation("保存数据")
-    @SysLogHandler(behavior = BehaviorEnum.SAVE,object = "#crmModel.entity[name]",detail = "'新建了产品:'+#crmModel.entity[name]")
+    /** 保存数据 **/
+    @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "#crmModel.entity[name]", detail = "'新建了产品:'+#crmModel.entity[name]")
     public Result add(@RequestBody CrmModelSaveBO crmModel) {
-        crmProductService.addOrUpdate(crmModel,false);
+        crmProductService.addOrUpdate(crmModel, false);
         return R.ok();
     }
 
     @PostMapping("/update")
-    @ApiOperation("修改数据")
+    /** 修改数据 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result update(@RequestBody CrmModelSaveBO crmModel) {
-        crmProductService.addOrUpdate(crmModel,false);
+        crmProductService.addOrUpdate(crmModel, false);
         return R.ok();
     }
 
     @PostMapping("/changeOwnerUser")
-    @ApiOperation("修改产品负责人")
+    /** 修改产品负责人 **/
     @SysLogHandler(behavior = BehaviorEnum.CHANGE_OWNER)
-    public Result changeOwnerUser(@RequestBody CrmChangeOwnerUserBO crmChangeOwnerUserBO){
-        crmProductService.changeOwnerUser(crmChangeOwnerUserBO.getIds(),crmChangeOwnerUserBO.getOwnerUserId());
+    public Result changeOwnerUser(@RequestBody CrmChangeOwnerUserBO crmChangeOwnerUserBO) {
+        crmProductService.changeOwnerUser(crmChangeOwnerUserBO.getIds(), crmChangeOwnerUserBO.getOwnerUserId());
         return R.ok();
     }
 
     @PostMapping("/downloadExcel")
-    @ApiOperation("下载导入模板")
+    /** 下载导入模板 **/
     public void downloadExcel(HttpServletResponse response) throws IOException {
         crmProductService.downloadExcel(response);
     }
 
     @PostMapping("/allExportExcel")
-    @ApiOperation("全部导出")
-    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT,object = "导出产品",detail = "全部导出")
+    /** 全部导出 **/
+    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "导出产品", detail = "全部导出")
     public void allExportExcel(@RequestBody CrmSearchBO search, HttpServletResponse response) {
         search.setPageType(0);
         crmProductService.exportExcel(response, search);
     }
 
     @PostMapping("/batchExportExcel")
-    @ApiOperation("选中导出")
-    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT,object = "导出产品",detail = "选中导出")
-    public void batchExportExcel(@RequestBody @ApiParam(name = "ids", value = "id列表") List<Integer> ids, HttpServletResponse response) {
+    /** 选中导出 **/
+    @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "导出产品", detail = "选中导出")
+    public void batchExportExcel(@RequestBody  List<Integer> ids, HttpServletResponse response) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.PRODUCT.getType());
@@ -128,7 +124,7 @@ public class CrmProductController {
     }
 
     @PostMapping("/queryPageList")
-    @ApiOperation("查询列表页数据")
+    /** 查询列表页数据 **/
     public Result<BasePage<Map<String, Object>>> queryPageList(@RequestBody CrmSearchBO search) {
         search.setPageType(1);
         BasePage<Map<String, Object>> mapBasePage = crmProductService.queryPageList(search);
@@ -136,8 +132,8 @@ public class CrmProductController {
     }
 
     @PostMapping("/field")
-    @ApiOperation("查询新增所需字段")
-    public Result<List> queryProductField(@RequestParam(value = "type",required = false) String type) {
+    /** 查询新增所需字段 **/
+    public Result<List> queryProductField(@RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmProductService.queryField(null));
         }
@@ -145,9 +141,9 @@ public class CrmProductController {
     }
 
     @PostMapping("/field/{id}")
-    @ApiOperation("查询修改数据所需信息")
-    public Result<List> queryField(@PathVariable("id") @ApiParam(name = "id", value = "id") Integer id,
-                                   @RequestParam(value = "type",required = false) String type) {
+    /** 查询修改数据所需信息 **/
+    public Result<List> queryField(@PathVariable("id")  Integer id,
+                                   @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmProductService.queryField(id));
         }
@@ -155,7 +151,7 @@ public class CrmProductController {
     }
 
     @PostMapping("/updateStatus")
-    @ApiOperation("修改产品状态")
+    /** 修改产品状态 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result updateStatus(@RequestBody CrmProductStatusBO productStatusBO) {
         crmProductService.updateStatus(productStatusBO);
@@ -163,23 +159,23 @@ public class CrmProductController {
     }
 
     @PostMapping("/information/{id}")
-    @ApiOperation("查询详情页信息")
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 查询详情页信息 **/
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer id) {
         List<CrmModelFiledVO> information = crmProductService.information(id);
         return R.ok(information);
     }
 
 
     @PostMapping("/queryFileList")
-    @ApiOperation("查询附件列表")
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 查询附件列表 **/
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
         List<FileEntity> fileEntities = crmProductService.queryFileList(id);
         return R.ok(fileEntities);
     }
 
     @PostMapping("/num")
-    @ApiOperation("详情页数量展示")
-    public Result<CrmInfoNumVO> num(@RequestParam("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 详情页数量展示 **/
+    public Result<CrmInfoNumVO> num(@RequestParam("id")  Integer id) {
         CrmInfoNumVO infoNumVO = crmProductService.num(id);
         return R.ok(infoNumVO);
     }
@@ -192,8 +188,8 @@ public class CrmProductController {
     }
 
     @PostMapping("/uploadExcel")
-    @ApiOperation("导入产品")
-    @SysLogHandler(behavior = BehaviorEnum.EXCEL_IMPORT,object = "导入产品",detail = "导入产品")
+    /** 导入产品 **/
+    @SysLogHandler(behavior = BehaviorEnum.EXCEL_IMPORT, object = "导入产品", detail = "导入产品")
     public Result<Long> uploadExcel(@RequestParam("file") MultipartFile file, @RequestParam("repeatHandling") Integer repeatHandling) {
         UploadExcelBO uploadExcelBO = new UploadExcelBO();
         uploadExcelBO.setUserInfo(UserUtil.getUser());
@@ -205,7 +201,7 @@ public class CrmProductController {
     }
 
     @PostMapping("/updateInformation")
-    @ApiOperation("基本信息保存修改")
+    /** 基本信息保存修改 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result updateInformation(@RequestBody CrmUpdateInformationBO updateInformationBO) {
         crmProductService.updateInformation(updateInformationBO);
@@ -213,8 +209,8 @@ public class CrmProductController {
     }
 
     @PostMapping("/querySaleProductPageList")
-    @ApiOperation("获取上架产品列表页")
-    public Result<BasePage<Map<String, Object>>> querySaleProductPageList(@RequestBody CrmQuerySaleProductPageBO querySaleProductPageBO){
+    /** 获取上架产品列表页 **/
+    public Result<BasePage<Map<String, Object>>> querySaleProductPageList(@RequestBody CrmQuerySaleProductPageBO querySaleProductPageBO) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.PRODUCT.getType());

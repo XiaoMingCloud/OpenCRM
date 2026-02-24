@@ -12,10 +12,10 @@ import org.apache.ibatis.annotations.Param;
  * 工资条 Mapper 接口
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-03
  */
 public interface HrmSalarySlipMapper extends BaseMapper<HrmSalarySlip> {
 
-    BasePage<QuerySalarySlipListVO> querySalarySlipList(BasePage<QuerySalarySlipListVO> parse, @Param("data") QuerySalarySlipListBO querySalarySlipListBO,@Param("employeeId") Integer employeeId);
+    BasePage<QuerySalarySlipListVO> querySalarySlipList(BasePage<QuerySalarySlipListVO> parse, @Param("data") QuerySalarySlipListBO querySalarySlipListBO, @Param("employeeId") Integer employeeId);
 }

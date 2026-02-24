@@ -10,16 +10,15 @@ import com.liujiaming.core.common.ResultCode;
 public enum BiCodeEnum implements ResultCode {
     //客户模块管理
     BI_DATE_PARSE_ERROR(3101, "日期解析错误！"),
-    BI_ACHIEVEMEN_DATA_PARSE_ERROR(3102, "错误的金额设置，请核实！")
-    ;
+    BI_ACHIEVEMEN_DATA_PARSE_ERROR(3102, "错误的金额设置，请核实！");
+
+    private int code;
+    private String msg;
 
     BiCodeEnum(int code, String msg) {
         this.code = code;
         this.msg = msg;
     }
-
-    private int code;
-    private String msg;
 
     @Override
     public int getCode() {

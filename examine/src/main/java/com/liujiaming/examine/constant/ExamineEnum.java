@@ -13,24 +13,16 @@ import java.util.Objects;
 public enum ExamineEnum {
     CRM_CONTRACT(1, "合同"),
     CRM_RECEIVABLES(2, "回款"),
-    CRM_INVOICE(3,"发票"),
+    CRM_INVOICE(3, "发票"),
 
     ;
-
-    private ExamineEnum(Integer type, String remark) {
-        this.type = type;
-        this.remark = remark;
-    }
 
     private Integer type;
     private String remark;
 
-    public Integer getType() {
-        return type;
-    }
-
-    public String getRemark() {
-        return remark;
+    private ExamineEnum(Integer type, String remark) {
+        this.type = type;
+        this.remark = remark;
     }
 
     public static ExamineEnum valueOf(Integer type) {
@@ -56,5 +48,13 @@ public enum ExamineEnum {
             return ExamineModuleTypeEnum.Oa;
         }
         throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
+    }
+
+    public Integer getType() {
+        return type;
+    }
+
+    public String getRemark() {
+        return remark;
     }
 }

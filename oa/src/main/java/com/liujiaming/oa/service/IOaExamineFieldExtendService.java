@@ -17,18 +17,18 @@ public interface IOaExamineFieldExtendService extends BaseService<OaExamineField
 
     /**
      * 查询自定义字段扩展表
-     * */
+     */
     List<OaExamineFieldExtend> queryOaExamineFieldExtend(Integer parentFieldId);
 
 
     /**
      * 保存或修改自定义字段扩展表
-     * */
-    boolean saveOrUpdateOaExamineFieldExtend(List<OaExamineFieldExtend> oaExamineFieldExtendList, Integer parentFieldId,boolean isUpdate);
+     */
+    boolean saveOrUpdateOaExamineFieldExtend(List<OaExamineFieldExtend> oaExamineFieldExtendList, Integer parentFieldId, boolean isUpdate);
 
 
     /**
      * 删除或添加自定义字段扩展表
-     * */
+     */
     boolean deleteOaExamineFieldExtend(Integer parentFieldId);
 }

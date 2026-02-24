@@ -25,9 +25,7 @@ import com.liujiaming.hrm.common.HrmCodeEnum;
 import com.liujiaming.hrm.common.tax.TaxRuleContext;
 import com.liujiaming.hrm.constant.*;
 import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.DTO.ComputeSalaryDTO;
-import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.QueryHistorySalaryDetailVO;
 import com.liujiaming.hrm.entity.VO.QueryHistorySalaryListVO;
@@ -37,10 +35,8 @@ import com.liujiaming.hrm.mapper.HrmEmployeeMapper;
 import com.liujiaming.hrm.mapper.HrmSalaryMonthEmpRecordMapper;
 import com.liujiaming.hrm.mapper.HrmSalaryMonthRecordMapper;
 import com.liujiaming.hrm.service.*;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.actionrecord.impl.SalaryActionRecordServiceImpl;
 import com.liujiaming.hrm.utils.EmployeeUtil;
-import com.liujiaming.hrm.constant.*;
 import io.seata.spring.annotation.GlobalTransactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -116,6 +112,8 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
 
     @Autowired
     private EmployeeUtil employeeUtil;
+    @Autowired
+    private IHrmSalaryArchivesService salaryArchivesService;
 
     @Override
     public List<SalaryOptionHeadVO> querySalaryOptionHead() {
@@ -143,7 +141,7 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
     public List<Map<String, Object>> queryPaySalaryEmployeeListByType(Integer type, TaxType taxType) {
         HrmSalaryMonthRecord salaryMonthRecord = lambdaQuery().orderByDesc(HrmSalaryMonthRecord::getCreateTime).last("limit 1").one();
         Collection<Integer> dataAuthEmployeeIds = employeeUtil.queryDataAuthEmpIdByMenuId(MenuIdConstant.SALARY_MENU_ID);
-        List<Map<String, Object>> list = salaryMonthEmpRecordMapper.queryPaySalaryEmployeeList(salaryMonthRecord.getEndTime(),dataAuthEmployeeIds);
+        List<Map<String, Object>> list = salaryMonthEmpRecordMapper.queryPaySalaryEmployeeList(salaryMonthRecord.getEndTime(), dataAuthEmployeeIds);
         List<HrmSalaryGroup> salaryGroupList;
         if (taxType != null) {
             salaryGroupList = salaryGroupService.querySalaryGroupByTaxType(taxType.getValue());
@@ -172,7 +170,6 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
         });
         return employeeList;
     }
-
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -274,7 +271,7 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
             Map<Integer, String> additionalDeductionData = additionalDeductionDataMap.get(jobNumber);
             if (additionalDeductionData != null) {
                 salaryMonthOptionValueService.lambdaUpdate().in(HrmSalaryMonthOptionValue::getCode, Arrays.asList(
-                        260101, 260102, 260103, 260104, 260105))
+                                260101, 260102, 260103, 260104, 260105))
                         .eq(HrmSalaryMonthOptionValue::getSEmpRecordId, salaryMonthEmpRecord.getSEmpRecordId()).remove();
                 additionalDeductionData.forEach((code, value) -> {
                     HrmSalaryMonthOptionValue salaryMonthOptionValue = new HrmSalaryMonthOptionValue();
@@ -373,10 +370,6 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
         }
         //TODO 删除审核记录
     }
-
-    @Autowired
-    private IHrmSalaryArchivesService salaryArchivesService;
-
 
     /**
      * 获取非固定性value(除了社保项)
@@ -588,7 +581,7 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
     @Override
     public BasePage<QuerySalaryPageListVO> querySalaryPageList(QuerySalaryPageListBO querySalaryPageListBO) {
         Collection<Integer> dataAuthEmployeeIds = employeeUtil.queryDataAuthEmpIdByMenuId(MenuIdConstant.SALARY_MENU_ID);
-        BasePage<QuerySalaryPageListVO> page = salaryMonthEmpRecordMapper.querySalaryPageList(querySalaryPageListBO.parse(), querySalaryPageListBO,dataAuthEmployeeIds);
+        BasePage<QuerySalaryPageListVO> page = salaryMonthEmpRecordMapper.querySalaryPageList(querySalaryPageListBO.parse(), querySalaryPageListBO, dataAuthEmployeeIds);
         page.getList().forEach(querySalaryPageListVO -> {
             List<ComputeSalaryDTO> list = salaryMonthOptionValueService.querySalaryOptionValue(querySalaryPageListVO.getSEmpRecordId());
             List<QuerySalaryPageListVO.SalaryValue> salaryValues = TransferUtil.transferList(list, QuerySalaryPageListVO.SalaryValue.class);
@@ -596,13 +589,13 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
             salaryValues.add(new QuerySalaryPageListVO.SalaryValue(0, 2, querySalaryPageListVO.getActualWorkDay().toString(), 1, "实际计薪天数"));
             querySalaryPageListVO.setSalary(salaryValues);
         });
-        List<Integer> sEmpRecordIds = salaryMonthEmpRecordMapper.querysEmpRecordIds(querySalaryPageListBO,dataAuthEmployeeIds);
-        if (sEmpRecordIds.size() == 0){
+        List<Integer> sEmpRecordIds = salaryMonthEmpRecordMapper.querysEmpRecordIds(querySalaryPageListBO, dataAuthEmployeeIds);
+        if (sEmpRecordIds.size() == 0) {
             sEmpRecordIds.add(0);
         }
-        List<Map<String, Object>> salaryOption = querySalaryByIds(sEmpRecordIds,querySalaryPageListBO.getSRecordId());
+        List<Map<String, Object>> salaryOption = querySalaryByIds(sEmpRecordIds, querySalaryPageListBO.getSRecordId());
         JSONObject json = new JSONObject();
-        json.put("salaryOption",salaryOption);
+        json.put("salaryOption", salaryOption);
         page.setExtraData(json);
         return page;
     }
@@ -651,19 +644,19 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
     @Override
     public BasePage<QueryHistorySalaryListVO> queryHistorySalaryList(QueryHistorySalaryListBO queryHistorySalaryListBO) {
         Collection<Integer> employeeIds = employeeUtil.queryDataAuthEmpIdByMenuId(MenuIdConstant.SALARY_MENU_ID);
-        if (CollUtil.isEmpty(employeeIds)){
+        if (CollUtil.isEmpty(employeeIds)) {
             return new BasePage<>();
         }
-        return salaryMonthRecordMapper.queryHistorySalaryList(queryHistorySalaryListBO.parse(), queryHistorySalaryListBO,employeeIds);
+        return salaryMonthRecordMapper.queryHistorySalaryList(queryHistorySalaryListBO.parse(), queryHistorySalaryListBO, employeeIds);
     }
 
     @Override
     public QueryHistorySalaryDetailVO queryHistorySalaryDetail(QueryHistorySalaryDetailBO queryHistorySalaryDetailBO) {
         HrmSalaryMonthRecord monthRecord = getById(queryHistorySalaryDetailBO.getSRecordId());
         Collection<Integer> employeeIds = employeeUtil.queryDataAuthEmpIdByMenuId(MenuIdConstant.SALARY_MENU_ID);
-        QueryHistorySalaryDetailVO historySalaryDetailVO  = salaryMonthRecordMapper.queryHistorySalaryDetail(queryHistorySalaryDetailBO.getSRecordId(),employeeIds);
+        QueryHistorySalaryDetailVO historySalaryDetailVO = salaryMonthRecordMapper.queryHistorySalaryDetail(queryHistorySalaryDetailBO.getSRecordId(), employeeIds);
         List<SalaryOptionHeadVO> salaryOptionHeadVOList = JSON.parseArray(monthRecord.getOptionHead(), SalaryOptionHeadVO.class);
-        BasePage<QuerySalaryPageListVO> page = salaryMonthEmpRecordMapper.querySalaryPageListByRecordId(queryHistorySalaryDetailBO.parse(), queryHistorySalaryDetailBO,employeeIds);
+        BasePage<QuerySalaryPageListVO> page = salaryMonthEmpRecordMapper.querySalaryPageListByRecordId(queryHistorySalaryDetailBO.parse(), queryHistorySalaryDetailBO, employeeIds);
         page.getList().forEach(querySalaryPageListVO -> {
             List<ComputeSalaryDTO> list = salaryMonthOptionValueService.querySalaryOptionValue(querySalaryPageListVO.getSEmpRecordId());
             List<QuerySalaryPageListVO.SalaryValue> salaryValues = TransferUtil.transferList(list, QuerySalaryPageListVO.SalaryValue.class);
@@ -684,7 +677,7 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
         }
 
         ExamineRecordSaveBO examineRecordSaveBO = submitExamineBO.getExamineFlowData();
-        this.supplementFieldInfo(submitExamineBO.getSRecordId(),submitExamineBO.getExamineRecordId(),examineRecordSaveBO);
+        this.supplementFieldInfo(submitExamineBO.getSRecordId(), submitExamineBO.getExamineRecordId(), examineRecordSaveBO);
         ExamineRecordReturnVO recordReturnVO = examineService.addExamineRecord(examineRecordSaveBO).getData();
 
 //        Result<CrmExamineData> crmExamineDataResult = crmExamineService.saveExamineRecord(new CrmSaveExamineRecordBO(4, submitExamineBO.getCheckUserId(), UserUtil.getUserId(), submitExamineBO.getExamineRecordId(), submitExamineBO.getCheckStatus()));
@@ -696,15 +689,15 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
         updateById(salaryMonthRecord);
     }
 
-    private void supplementFieldInfo(Integer typeId ,Integer recordId ,ExamineRecordSaveBO examineRecordSaveBO){
+    private void supplementFieldInfo(Integer typeId, Integer recordId, ExamineRecordSaveBO examineRecordSaveBO) {
         examineRecordSaveBO.setLabel(4);
         examineRecordSaveBO.setTypeId(typeId);
         examineRecordSaveBO.setRecordId(recordId);
-        if(examineRecordSaveBO.getDataMap() != null){
-            examineRecordSaveBO.getDataMap().put("createUserId" , UserUtil.getUserId());
-        }else {
+        if (examineRecordSaveBO.getDataMap() != null) {
+            examineRecordSaveBO.getDataMap().put("createUserId", UserUtil.getUserId());
+        } else {
             Map<String, Object> entityMap = new HashMap<>(1);
-            entityMap.put("createUserId" ,UserUtil.getUserId());
+            entityMap.put("createUserId", UserUtil.getUserId());
             examineRecordSaveBO.setDataMap(entityMap);
         }
     }
@@ -748,7 +741,7 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
     public Map<Integer, Long> queryEmployeeChangeNum() {
         HrmSalaryMonthRecord salaryMonthRecord = queryLastSalaryMonthRecord();
         Collection<Integer> dataAuthEmployeeIds = employeeUtil.queryDataAuthEmpIdByMenuId(MenuIdConstant.SALARY_MENU_ID);
-        Collection<Integer> employeeIds = salaryMonthEmpRecordService.queryEmployeeIds(salaryMonthRecord.getSRecordId(),dataAuthEmployeeIds);
+        Collection<Integer> employeeIds = salaryMonthEmpRecordService.queryEmployeeIds(salaryMonthRecord.getSRecordId(), dataAuthEmployeeIds);
         Map<Integer, Long> collect = new TreeMap<>();
         for (AbnormalChangeType value : AbnormalChangeType.values()) {
             List<HrmEmployeeAbnormalChangeRecord> changeRecordList = abnormalChangeRecordService.queryListByDate(salaryMonthRecord.getStartTime(), salaryMonthRecord.getEndTime(), employeeIds, value.getValue());
@@ -781,7 +774,7 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
     public List<Map<String, Object>> queryNoPaySalaryEmployee() {
         List<Map<String, Object>> list = queryPaySalaryEmployeeListByType(0, null);
         List<Integer> employeeIds = list.stream().map(map -> (Integer) map.get("employeeId")).collect(Collectors.toList());
-        if (CollUtil.isEmpty(employeeIds)){
+        if (CollUtil.isEmpty(employeeIds)) {
             return new ArrayList<>();
         }
         return employeeMapper.queryNoPaySalaryEmployee(employeeIds);
@@ -792,8 +785,8 @@ public class HrmSalaryMonthRecordServiceImpl extends BaseServiceImpl<HrmSalaryMo
         return salaryMonthRecordMapper.querySalaryOptionCount(sRecordId);
     }
 
-    private List<Map<String, Object>> querySalaryByIds( List<Integer> sEmpRecordIds,Integer sRecordId) {
-        return salaryMonthRecordMapper.querySalaryByIds(sEmpRecordIds,sRecordId);
+    private List<Map<String, Object>> querySalaryByIds(List<Integer> sEmpRecordIds, Integer sRecordId) {
+        return salaryMonthRecordMapper.querySalaryByIds(sEmpRecordIds, sRecordId);
     }
 
     @Override

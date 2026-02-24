@@ -1,8 +1,6 @@
 package com.liujiaming.admin.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -22,30 +20,42 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_admin_language_pack")
-@ApiModel(value="AdminLanguagePack对象", description="语言包表")
+/** AdminLanguagePack对象 **/
 public class AdminLanguagePack implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty(value = "语言包id")
+    /**
+     * 语言包id
+     **/
     @TableId(value = "language_pack_id", type = IdType.AUTO)
     private Integer languagePackId;
 
-    @ApiModelProperty(value = "语言包名称")
+    /**
+     * 语言包名称
+     **/
     private String languagePackName;
 
-    @ApiModelProperty(value = "语言包内容")
+    /**
+     * 语言包内容
+     **/
     private String languagePackContext;
 
-    @ApiModelProperty(value = "创建时间")
+    /**
+     * 创建时间
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
-    @ApiModelProperty(value = "创建人ID")
+    /**
+     * 创建人ID
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Long createUserId;
 
-    @ApiModelProperty(value = "更新时间")
+    /**
+     * 更新时间
+     **/
     @TableField(fill = FieldFill.UPDATE)
     private Date updateTime;
 }

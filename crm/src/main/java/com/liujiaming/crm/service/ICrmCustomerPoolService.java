@@ -25,32 +25,35 @@ public interface ICrmCustomerPoolService extends BaseService<CrmCustomerPool> {
 
     /**
      * 查询公海规则列表
+     *
      * @param pageEntity entity
      */
     public BasePage<CrmCustomerPoolVO> queryPoolSettingList(PageEntity pageEntity);
 
     /**
      * 公海选择列表
+     *
      * @return data
      */
     public List<CrmCustomerPool> queryPoolNameList();
 
     /**
      * 修改公海状态
+     *
      * @param poolId 公海ID
      * @param status 状态
      */
     public void changeStatus(Integer poolId, Integer status);
 
     /**
-     *
-     * @param prePoolId 原公海ID
+     * @param prePoolId  原公海ID
      * @param postPoolId 转移的公海ID
      */
     public void transfer(Integer prePoolId, Integer postPoolId);
 
     /**
      * 根据ID查询公海信息
+     *
      * @param poolId 公海ID
      * @return data
      */
@@ -66,22 +69,25 @@ public interface ICrmCustomerPoolService extends BaseService<CrmCustomerPool> {
      *
      * @param ids ids
      */
-    public void deleteByIds(List<Integer> ids,Integer poolId);
+    public void deleteByIds(List<Integer> ids, Integer poolId);
 
     /**
      * 获取客户级别选项
+     *
      * @return data
      */
     public List<String> queryCustomerLevel();
 
     /**
      * 设置公海规则
+     *
      * @param jsonObject obj
      */
     public void setCustomerPool(JSONObject jsonObject);
 
     /**
      * 查询公海字段配置
+     *
      * @param poolId 公海ID
      * @return data
      */
@@ -89,6 +95,7 @@ public interface ICrmCustomerPoolService extends BaseService<CrmCustomerPool> {
 
     /**
      * 公海展示配置
+     *
      * @param object obj
      */
     public void poolFieldConfig(JSONObject object);
@@ -120,6 +127,7 @@ public interface ICrmCustomerPoolService extends BaseService<CrmCustomerPool> {
 
     /**
      * 查询公海权限
+     *
      * @param poolId 公海ID
      * @return auth
      */
@@ -127,6 +135,7 @@ public interface ICrmCustomerPoolService extends BaseService<CrmCustomerPool> {
 
     /**
      * 获取用户拥有最多权限的公海  如果没有默认取第一个
+     *
      * @param poolIdList 公海ID列表
      * @return auth
      */

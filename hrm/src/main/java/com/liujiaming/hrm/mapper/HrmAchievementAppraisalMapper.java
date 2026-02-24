@@ -20,12 +20,12 @@ import java.util.Map;
  * 绩效考核 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmAchievementAppraisalMapper extends BaseMapper<HrmAchievementAppraisal> {
 
-    BasePage<AppraisalPageListVO> queryAppraisalPageList(BasePage<AppraisalPageListVO> parse,@Param("data") QueryAppraisalPageListBO queryAppraisalPageListBO);
+    BasePage<AppraisalPageListVO> queryAppraisalPageList(BasePage<AppraisalPageListVO> parse, @Param("data") QueryAppraisalPageListBO queryAppraisalPageListBO);
 
     BasePage<EmployeeListByAppraisalIdVO> queryEmployeeListByAppraisalId(BasePage<EmployeeListByAppraisalIdVO> page,
                                                                          @Param("data") QueryEmployeeListByAppraisalIdBO employeeListByAppraisalIdBO);
@@ -35,5 +35,5 @@ public interface HrmAchievementAppraisalMapper extends BaseMapper<HrmAchievement
 
     Map<String, Object> queryEmployeeLastAppraisal(Integer employeeId);
 
-    BasePage<EmployeeAppraisalVO> queryEmployeeAppraisal(BasePage<EmployeeAppraisalVO> parse,@Param("employeeId") Integer employeeId);
+    BasePage<EmployeeAppraisalVO> queryEmployeeAppraisal(BasePage<EmployeeAppraisalVO> parse, @Param("employeeId") Integer employeeId);
 }

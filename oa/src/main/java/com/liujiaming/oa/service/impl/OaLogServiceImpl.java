@@ -34,10 +34,8 @@ import com.liujiaming.core.utils.UserUtil;
 import com.liujiaming.oa.common.OaCodeEnum;
 import com.liujiaming.oa.entity.BO.LogBO;
 import com.liujiaming.oa.entity.PO.*;
-import com.liujiaming.oa.entity.PO.*;
 import com.liujiaming.oa.entity.VO.OaBusinessNumVO;
 import com.liujiaming.oa.mapper.OaLogMapper;
-import com.liujiaming.oa.service.*;
 import com.liujiaming.oa.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -386,9 +384,9 @@ public class OaLogServiceImpl extends BaseServiceImpl<OaLogMapper, OaLog> implem
         if (StrUtil.isNotEmpty(createUserIdTwo) && !",".equals(createUserIdTwo)) {
             createUserIdTwoList = Arrays.stream(createUserIdTwo.split(",")).map(Long::parseLong).collect(Collectors.toList());
         }
-        if(CollUtil.isNotEmpty(bo.getDeptIds())){
+        if (CollUtil.isNotEmpty(bo.getDeptIds())) {
             List<Long> userIds = adminService.queryUserByDeptIds(bo.getDeptIds()).getData();
-            if(!UserUtil.isAdmin()){
+            if (!UserUtil.isAdmin()) {
                 userIds.retainAll(longList);
             }
             createUserIdOneList.addAll(userIds);
@@ -418,8 +416,8 @@ public class OaLogServiceImpl extends BaseServiceImpl<OaLogMapper, OaLog> implem
         object.put("userIds", userIds);
         if (bo.getType() == null) {
             //type== null 是自定义时间 需要把时间放到参数中
-            BeanUtil.beanToMap(bo).forEach((key,value) -> {
-                if(value != null){
+            BeanUtil.beanToMap(bo).forEach((key, value) -> {
+                if (value != null) {
                     object.put(key, value);
                 }
             });
@@ -475,7 +473,7 @@ public class OaLogServiceImpl extends BaseServiceImpl<OaLogMapper, OaLog> implem
         } else {
             userIdList.addAll(Arrays.stream(rule.getMemberUserId().split(",")).map(Long::parseLong).collect(Collectors.toList()));
         }
-        if(!UserUtil.isAdmin()) {
+        if (!UserUtil.isAdmin()) {
             List<Long> data = adminService.queryChildUserId(UserUtil.getUserId()).getData();
             userIdList.retainAll(data);
         }
@@ -522,17 +520,17 @@ public class OaLogServiceImpl extends BaseServiceImpl<OaLogMapper, OaLog> implem
             object.put("file", new ArrayList<>());
         } else {
             object.putAll(collect);
-            if(collect.get("img") == null){
+            if (collect.get("img") == null) {
                 object.put("img", new ArrayList<>());
             }
-            if(collect.get("file") == null){
+            if (collect.get("file") == null) {
                 object.put("file", new ArrayList<>());
             }
         }
 
         Integer logId = object.getInteger("logId");
-        object.put("favourUser",oaLogUserFavourService.queryFavourLogUserList(logId));
-        object.put("isFavour",oaLogUserFavourService.queryUserWhetherFavourLog(logId));
+        object.put("favourUser", oaLogUserFavourService.queryFavourLogUserList(logId));
+        object.put("isFavour", oaLogUserFavourService.queryUserWhetherFavourLog(logId));
 
         List<String> sendUserIds = StrUtil.splitTrim(object.getString("sendUserIds"), Const.SEPARATOR);
         if (sendUserIds.size() > 0) {
@@ -542,7 +540,7 @@ public class OaLogServiceImpl extends BaseServiceImpl<OaLogMapper, OaLog> implem
         }
         List<String> sendDeptIds = StrUtil.splitTrim(object.getString("sendDeptIds"), Const.SEPARATOR);
         if (sendDeptIds.size() > 0) {
-            object.put("sendDeptList",adminService.queryDeptByIds(sendDeptIds.stream().map(Integer::valueOf).collect(Collectors.toList())).getData());
+            object.put("sendDeptList", adminService.queryDeptByIds(sendDeptIds.stream().map(Integer::valueOf).collect(Collectors.toList())).getData());
         } else {
             object.put("sendDeptList", new ArrayList<>());
         }
@@ -657,12 +655,12 @@ public class OaLogServiceImpl extends BaseServiceImpl<OaLogMapper, OaLog> implem
     @Override
     public OaBusinessNumVO queryOaBusinessNum() {
         Dict dict = Dict.create();
-        dict.put("userId",UserUtil.getUserId());
+        dict.put("userId", UserUtil.getUserId());
         Date date = new Date();
-        dict.put("startTime",DateUtil.offsetDay(date,-30));
-        dict.put("stopTime",date);
-        dict.put("beginTime",DateUtil.beginOfMonth(date));
-        dict.put("endTime",DateUtil.endOfMonth(date));
+        dict.put("startTime", DateUtil.offsetDay(date, -30));
+        dict.put("stopTime", date);
+        dict.put("beginTime", DateUtil.beginOfMonth(date));
+        dict.put("endTime", DateUtil.endOfMonth(date));
         return getBaseMapper().queryOaBusinessNum(dict);
     }
 }

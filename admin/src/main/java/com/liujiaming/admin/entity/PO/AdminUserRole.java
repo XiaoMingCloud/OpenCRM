@@ -3,8 +3,6 @@ package com.liujiaming.admin.entity.PO;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -23,20 +21,23 @@ import java.io.Serializable;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_admin_user_role")
-@ApiModel(value="AdminUserRole对象", description="用户角色对应关系表")
+/** AdminUserRole对象 **/
 public class AdminUserRole implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    @ApiModelProperty(value = "用户ID")
+    /**
+     * 用户ID
+     **/
     private Long userId;
 
-    @ApiModelProperty(value = "角色ID")
+    /**
+     * 角色ID
+     **/
     private Integer roleId;
-
 
 
 }

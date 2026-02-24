@@ -60,19 +60,19 @@ public class HrmSalaryGroupServiceImpl extends BaseServiceImpl<HrmSalaryGroupMap
             HrmSalaryTaxRule taxRule = taxRuleService.lambdaQuery().select(HrmSalaryTaxRule::getRuleName)
                     .eq(HrmSalaryTaxRule::getRuleId, salaryGroup.getRuleId()).last("limit 1").one();
             SalaryGroupPageListVO salaryGroupPageListVO = new SalaryGroupPageListVO();
-            BeanUtil.copyProperties(salaryGroup,salaryGroupPageListVO);
+            BeanUtil.copyProperties(salaryGroup, salaryGroupPageListVO);
             salaryGroupPageListVO.setRuleName(taxRule.getRuleName());
             Set<Integer> deptIds = TagUtil.toSet(salaryGroup.getDeptIds());
-            if (CollUtil.isNotEmpty(deptIds)){
+            if (CollUtil.isNotEmpty(deptIds)) {
                 salaryGroupPageListVO.setDeptList(deptService.querySimpleDeptList(deptIds));
             }
             Set<Integer> employeeIds = TagUtil.toSet(salaryGroup.getEmployeeIds());
-            if (CollUtil.isNotEmpty(employeeIds)){
+            if (CollUtil.isNotEmpty(employeeIds)) {
                 salaryGroupPageListVO.setEmployeeList(employeeService.querySimpleEmployeeList(employeeIds));
             }
             salaryGroupPageListVOList.add(salaryGroupPageListVO);
         });
-        BasePage<SalaryGroupPageListVO> page = new BasePage<>(salaryGroupBasePage.getCurrent(),salaryGroupBasePage.getSize(),salaryGroupBasePage.getTotal());
+        BasePage<SalaryGroupPageListVO> page = new BasePage<>(salaryGroupBasePage.getCurrent(), salaryGroupBasePage.getSize(), salaryGroupBasePage.getTotal());
         page.setList(salaryGroupPageListVOList);
         return page;
     }
@@ -81,7 +81,7 @@ public class HrmSalaryGroupServiceImpl extends BaseServiceImpl<HrmSalaryGroupMap
     public HrmSalaryTaxRule queryEmployeeTaxRule(Integer employeeId) {
         HrmEmployee employee = employeeService.getById(employeeId);
         HrmSalaryGroup salaryGroup = salaryGroupMapper.queryEmployeeSalaryGroupByEmpId(employeeId);
-        if (salaryGroup == null){
+        if (salaryGroup == null) {
             Set<Integer> deptIds = deptService.queryParentDeptId(employee.getDeptId());
             salaryGroup = salaryGroupMapper.queryEmployeeSalaryGroupByDId(deptIds);
         }
@@ -91,24 +91,24 @@ public class HrmSalaryGroupServiceImpl extends BaseServiceImpl<HrmSalaryGroupMap
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void setSalaryGroup(SetSalaryGroupBO salaryGroup) {
-        if (!UserUtil.isAdmin()){
+        if (!UserUtil.isAdmin()) {
             //todo 待完善
             throw new CrmException(null);
         }
-        List<HrmSalaryGroup> salaryGroupList = lambdaQuery().ne(salaryGroup.getGroupId() != null,HrmSalaryGroup::getGroupId,salaryGroup.getGroupId()).list();
+        List<HrmSalaryGroup> salaryGroupList = lambdaQuery().ne(salaryGroup.getGroupId() != null, HrmSalaryGroup::getGroupId, salaryGroup.getGroupId()).list();
         List<Integer> addDeptIds = salaryGroup.getDeptIds();
         List<Integer> addEmployeeIds = salaryGroup.getEmployeeIds();
         salaryGroupList.forEach(salaryGroup1 -> {
             Set<Integer> deptIds = TagUtil.toSet(salaryGroup1.getDeptIds());
             Set<Integer> employeeIds = TagUtil.toSet(salaryGroup1.getEmployeeIds());
             Collection<Integer> empIntersection = CollUtil.intersection(addEmployeeIds, employeeIds);
-            if (empIntersection.size()>0){
+            if (empIntersection.size() > 0) {
                 throw new CrmException(HrmCodeEnum.THE_SALARY_GROUP_ALREADY_HAS_SELECTED_EMPLOYEE);
             }
             Set<Integer> list = deptService.queryChildDeptId(deptIds);
             Set<Integer> addList = deptService.queryChildDeptId(addDeptIds);
             Collection<Integer> deptIntersection = CollUtil.intersection(list, addList);
-            if (deptIntersection.size()>0){
+            if (deptIntersection.size() > 0) {
                 throw new CrmException(HrmCodeEnum.THE_SALARY_GROUP_ALREADY_HAS_SELECTED_DEPT);
             }
         });

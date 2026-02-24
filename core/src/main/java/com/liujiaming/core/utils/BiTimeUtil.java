@@ -19,6 +19,7 @@ import java.util.stream.Collectors;
 public class BiTimeUtil {
     /**
      * 自动化分析类型
+     *
      * @param biParams
      * @return
      */
@@ -51,16 +52,17 @@ public class BiTimeUtil {
     /**
      * 分析类型 这里负责处理时间问题，开始时间到结束时间，计算这段时间封装到返回对象里面
      * 再拿着biParams构建SQL去数据库查找
+     *
      * @param biParams
      * @return
      */
     public static BiTimeEntity analyzeType(BiParams biParams) {
         BiTimeEntity biTimeEntity;
-        if (biParams.getYear() != null){
-           //传了年份
+        if (biParams.getYear() != null) {
+            //传了年份
             biTimeEntity = analyzeTimeByYear(biParams);
-        }else {
-           //没有传年份
+        } else {
+            //没有传年份
             biTimeEntity = analyzeTime(biParams);
         }
         biTimeEntity.setUserIds(analyzeAuth(biParams));
@@ -69,6 +71,7 @@ public class BiTimeUtil {
 
     /**
      * 分析授权
+     *
      * @param biParams
      * @return
      */
@@ -103,6 +106,7 @@ public class BiTimeUtil {
 
     /**
      * 数据权限过滤
+     *
      * @param menuId
      * @param userId
      * @return
@@ -149,14 +153,6 @@ public class BiTimeUtil {
         }
     }
 
-
-
-    public String dataFilter(Integer menuId, String userIds) {
-        List<Long> userIdList = Arrays.stream(userIds.split(",")).map(Long::parseLong).collect(Collectors.toList());
-        dataFilter(menuId, userIdList);
-        return CollectionUtil.join(userIdList, ",");
-    }
-
     //日期分析， yealr参数为空
     public static BiTimeEntity analyzeTime(BiParams biParams) {
         Date beginDate = DateUtil.date();
@@ -168,7 +164,7 @@ public class BiTimeUtil {
         String startTime = biParams.getStartTime();
         String endTime = biParams.getEndTime();
         if (StrUtil.isNotEmpty(type)) {
-            if (type.matches("^[\\d]{8}$")){
+            if (type.matches("^[\\d]{8}$")) {
                 sqlDateFormat = "%Y%m%d";
                 dateFormat = "yyyyMMdd";
             }
@@ -178,24 +174,24 @@ public class BiTimeUtil {
                     beginDate = DateUtil.beginOfYear(DateUtil.date());
                     endDate = DateUtil.endOfYear(DateUtil.date());
                     break;
-                    //去年
+                //去年
                 case "lastYear":
                     beginDate = DateUtil.beginOfYear(DateUtil.offsetMonth(DateUtil.date(), -12));
                     endDate = DateUtil.endOfYear(DateUtil.offsetMonth(DateUtil.date(), -12));
                     break;
-                    //季
+                //季
                 case "quarter":
                     beginDate = DateUtil.beginOfQuarter(DateUtil.date());
                     endDate = DateUtil.endOfQuarter(DateUtil.date());
                     cycleNum = 3;
                     break;
-                    //上一季
+                //上一季
                 case "lastQuarter":
                     beginDate = DateUtil.beginOfQuarter(DateUtil.offsetMonth(DateUtil.date(), -3));
                     endDate = DateUtil.endOfQuarter(DateUtil.offsetMonth(DateUtil.date(), -3));
                     cycleNum = 3;
                     break;
-                    //月
+                //月
                 case "month":
                     beginDate = DateUtil.beginOfMonth(DateUtil.date());
                     endDate = DateUtil.endOfMonth(DateUtil.date());
@@ -203,7 +199,7 @@ public class BiTimeUtil {
                     dateFormat = "yyyyMMdd";
                     cycleNum = (int) DateUtil.between(beginDate, endDate, DateUnit.DAY) + 1;
                     break;
-                    //上一月
+                //上一月
                 case "lastMonth":
                     beginDate = DateUtil.beginOfMonth(DateUtil.offsetMonth(DateUtil.date(), -1));
                     endDate = DateUtil.endOfMonth(DateUtil.offsetMonth(DateUtil.date(), -1));
@@ -211,7 +207,7 @@ public class BiTimeUtil {
                     dateFormat = "yyyyMMdd";
                     cycleNum = (int) DateUtil.between(beginDate, endDate, DateUnit.DAY) + 1;
                     break;
-                    //周
+                //周
                 case "week":
                     beginDate = DateUtil.beginOfWeek(DateUtil.date());
                     endDate = DateUtil.endOfWeek(DateUtil.date());
@@ -219,7 +215,7 @@ public class BiTimeUtil {
                     dateFormat = "yyyyMMdd";
                     cycleNum = 7;
                     break;
-                    //上周
+                //上周
                 case "lastWeek":
                     beginDate = DateUtil.beginOfWeek(DateUtil.offsetWeek(DateUtil.date(), -1));
                     endDate = DateUtil.endOfWeek(DateUtil.offsetWeek(DateUtil.date(), -1));
@@ -227,7 +223,7 @@ public class BiTimeUtil {
                     dateFormat = "yyyyMMdd";
                     cycleNum = 7;
                     break;
-                    //今天
+                //今天
                 case "today":
                     beginDate = DateUtil.beginOfDay(DateUtil.date());
                     endDate = DateUtil.endOfDay(DateUtil.date());
@@ -235,7 +231,7 @@ public class BiTimeUtil {
                     dateFormat = "yyyyMMdd";
                     cycleNum = 1;
                     break;
-                    //昨天
+                //昨天
                 case "yesterday":
                     beginDate = DateUtil.beginOfDay(new Date(System.currentTimeMillis() - 86400000));
                     endDate = DateUtil.endOfDay(new Date(System.currentTimeMillis() - 86400000));
@@ -246,49 +242,49 @@ public class BiTimeUtil {
 
                 case "nextYear":
                     beginDate = DateUtil.beginOfYear(DateUtil.date());
-                    beginDate =  DateUtil.offset(beginDate, DateField.YEAR,1);
+                    beginDate = DateUtil.offset(beginDate, DateField.YEAR, 1);
                     endDate = DateUtil.endOfYear(DateUtil.date());
-                    endDate = DateUtil.offset(endDate, DateField.YEAR,1);
+                    endDate = DateUtil.offset(endDate, DateField.YEAR, 1);
                     break;
                 case "firstHalfYear":
                     beginDate = DateUtil.beginOfYear(DateUtil.date());
-                    endDate = DateUtil.offsetMonth(DateUtil.endOfYear(DateUtil.date()),-6);
+                    endDate = DateUtil.offsetMonth(DateUtil.endOfYear(DateUtil.date()), -6);
                     break;
                 case "nextHalfYear":
-                    beginDate = DateUtil.offsetMonth(DateUtil.beginOfYear(DateUtil.date()),6);
+                    beginDate = DateUtil.offsetMonth(DateUtil.beginOfYear(DateUtil.date()), 6);
                     endDate = DateUtil.endOfYear(DateUtil.date());
                     break;
                 case "nextQuarter":
-                    beginDate = DateUtil.beginOfQuarter(DateUtil.date().offset(DateField.MONTH,3));
-                    endDate = DateUtil.endOfQuarter(DateUtil.date().offset(DateField.MONTH,3));
+                    beginDate = DateUtil.beginOfQuarter(DateUtil.date().offset(DateField.MONTH, 3));
+                    endDate = DateUtil.endOfQuarter(DateUtil.date().offset(DateField.MONTH, 3));
                     break;
                 case "nextMonth":
-                    beginDate = DateUtil.beginOfMonth(DateUtil.date().offset(DateField.MONTH,1));
-                    endDate = DateUtil.beginOfMonth(DateUtil.date().offset(DateField.MONTH,1));
+                    beginDate = DateUtil.beginOfMonth(DateUtil.date().offset(DateField.MONTH, 1));
+                    endDate = DateUtil.beginOfMonth(DateUtil.date().offset(DateField.MONTH, 1));
                     break;
                 case "nextWeek":
-                    beginDate = DateUtil.beginOfWeek(DateUtil.date().offset(DateField.DAY_OF_YEAR,7));
-                    endDate = DateUtil.endOfWeek(DateUtil.date().offset(DateField.DAY_OF_YEAR,7));
+                    beginDate = DateUtil.beginOfWeek(DateUtil.date().offset(DateField.DAY_OF_YEAR, 7));
+                    endDate = DateUtil.endOfWeek(DateUtil.date().offset(DateField.DAY_OF_YEAR, 7));
                     break;
                 case "tomorrow":
-                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,1));
-                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,1));
+                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 1));
+                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 1));
                     break;
                 case "previous7day":
-                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,-7));
-                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,-1));
+                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, -7));
+                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, -1));
                     break;
                 case "previous30day":
-                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,-30));
-                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,-1));
+                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, -30));
+                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, -1));
                     break;
                 case "future7day":
-                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,1));
-                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,7));
+                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 1));
+                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 7));
                     break;
                 case "future30day":
-                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,1));
-                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,30));
+                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 1));
+                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 30));
                     break;
                 default:
                     break;
@@ -328,12 +324,13 @@ public class BiTimeUtil {
 
     /**
      * 按年分析时间
+     *
      * @param biParams
      * @return
      */
     public static BiTimeEntity analyzeTimeByYear(BiParams biParams) {
         Date date = DateUtil.parse(biParams.getYear().toString(), "yyyy");
-         // 方法获取该年份的起始和结束日期
+        // 方法获取该年份的起始和结束日期
         Date beginDate = DateUtil.beginOfYear(date);
         Date endDate = DateUtil.endOfYear(date);
         int cycleNum = 12;
@@ -343,7 +340,7 @@ public class BiTimeUtil {
         String startTime = biParams.getStartTime();
         String endTime = biParams.getEndTime();
         if (StrUtil.isNotEmpty(type)) {
-            if (type.matches("^[\\d]{8}$")){
+            if (type.matches("^[\\d]{8}$")) {
                 sqlDateFormat = "%Y%m%d";
                 dateFormat = "yyyyMMdd";
             }
@@ -356,19 +353,19 @@ public class BiTimeUtil {
                     beginDate = DateUtil.beginOfYear(DateUtil.offsetMonth(date, -12));
                     endDate = DateUtil.endOfYear(DateUtil.offsetMonth(date, -12));
                     break;
-                    //本季度
+                //本季度
                 case "quarter":
                     beginDate = DateUtil.beginOfQuarter(date);
                     endDate = DateUtil.endOfQuarter(date);
                     cycleNum = 3;
                     break;
-                    //上一个季度
+                //上一个季度
                 case "lastQuarter":
                     beginDate = DateUtil.beginOfQuarter(DateUtil.offsetMonth(date, -3));
                     endDate = DateUtil.endOfQuarter(DateUtil.offsetMonth(date, -3));
                     cycleNum = 3;
                     break;
-                    //月
+                //月
                 case "month":
                     beginDate = DateUtil.beginOfMonth(DateUtil.date());
                     endDate = DateUtil.endOfMonth(DateUtil.date());
@@ -376,7 +373,7 @@ public class BiTimeUtil {
                     dateFormat = "yyyyMMdd";
                     cycleNum = (int) DateUtil.between(beginDate, endDate, DateUnit.DAY) + 1;
                     break;
-                  //  上一个月
+                //  上一个月
                 case "lastMonth":
                     beginDate = DateUtil.beginOfMonth(DateUtil.offsetMonth(DateUtil.date(), -1));
                     endDate = DateUtil.endOfMonth(DateUtil.offsetMonth(DateUtil.date(), -1));
@@ -384,7 +381,7 @@ public class BiTimeUtil {
                     dateFormat = "yyyyMMdd";
                     cycleNum = (int) DateUtil.between(beginDate, endDate, DateUnit.DAY) + 1;
                     break;
-                    //周
+                //周
                 case "week":
                     beginDate = DateUtil.beginOfWeek(DateUtil.date());
                     endDate = DateUtil.endOfWeek(DateUtil.date());
@@ -392,7 +389,7 @@ public class BiTimeUtil {
                     dateFormat = "yyyyMMdd";
                     cycleNum = 7;
                     break;
-                    //上一周
+                //上一周
                 case "lastWeek":
                     beginDate = DateUtil.beginOfWeek(DateUtil.offsetWeek(DateUtil.date(), -1));
                     endDate = DateUtil.endOfWeek(DateUtil.offsetWeek(DateUtil.date(), -1));
@@ -400,7 +397,7 @@ public class BiTimeUtil {
                     dateFormat = "yyyyMMdd";
                     cycleNum = 7;
                     break;
-                    //今天
+                //今天
                 case "today":
                     beginDate = DateUtil.beginOfDay(DateUtil.date());
                     endDate = DateUtil.endOfDay(DateUtil.date());
@@ -408,7 +405,7 @@ public class BiTimeUtil {
                     dateFormat = "yyyyMMdd";
                     cycleNum = 1;
                     break;
-                    //昨天
+                //昨天
                 case "yesterday":
                     beginDate = DateUtil.beginOfDay(new Date(System.currentTimeMillis() - 86400000));
                     endDate = DateUtil.endOfDay(new Date(System.currentTimeMillis() - 86400000));
@@ -416,52 +413,52 @@ public class BiTimeUtil {
                     dateFormat = "yyyyMMdd";
                     cycleNum = 1;
                     break;
-                    //明年
+                //明年
                 case "nextYear":
                     beginDate = DateUtil.beginOfYear(DateUtil.date());
-                    beginDate =  DateUtil.offset(beginDate, DateField.YEAR,1);
+                    beginDate = DateUtil.offset(beginDate, DateField.YEAR, 1);
                     endDate = DateUtil.endOfYear(DateUtil.date());
-                    endDate = DateUtil.offset(endDate, DateField.YEAR,1);
+                    endDate = DateUtil.offset(endDate, DateField.YEAR, 1);
                     break;
                 case "firstHalfYear":
                     beginDate = DateUtil.beginOfYear(DateUtil.date());
-                    endDate = DateUtil.offsetMonth(DateUtil.endOfYear(DateUtil.date()),-6);
+                    endDate = DateUtil.offsetMonth(DateUtil.endOfYear(DateUtil.date()), -6);
                     break;
                 case "nextHalfYear":
-                    beginDate = DateUtil.offsetMonth(DateUtil.beginOfYear(DateUtil.date()),6);
+                    beginDate = DateUtil.offsetMonth(DateUtil.beginOfYear(DateUtil.date()), 6);
                     endDate = DateUtil.endOfYear(DateUtil.date());
                     break;
                 case "nextQuarter":
-                    beginDate = DateUtil.beginOfQuarter(DateUtil.date().offset(DateField.MONTH,3));
-                    endDate = DateUtil.endOfQuarter(DateUtil.date().offset(DateField.MONTH,3));
+                    beginDate = DateUtil.beginOfQuarter(DateUtil.date().offset(DateField.MONTH, 3));
+                    endDate = DateUtil.endOfQuarter(DateUtil.date().offset(DateField.MONTH, 3));
                     break;
                 case "nextMonth":
-                    beginDate = DateUtil.beginOfMonth(DateUtil.date().offset(DateField.MONTH,1));
-                    endDate = DateUtil.beginOfMonth(DateUtil.date().offset(DateField.MONTH,1));
+                    beginDate = DateUtil.beginOfMonth(DateUtil.date().offset(DateField.MONTH, 1));
+                    endDate = DateUtil.beginOfMonth(DateUtil.date().offset(DateField.MONTH, 1));
                     break;
                 case "nextWeek":
-                    beginDate = DateUtil.beginOfWeek(DateUtil.date().offset(DateField.DAY_OF_YEAR,7));
-                    endDate = DateUtil.endOfWeek(DateUtil.date().offset(DateField.DAY_OF_YEAR,7));
+                    beginDate = DateUtil.beginOfWeek(DateUtil.date().offset(DateField.DAY_OF_YEAR, 7));
+                    endDate = DateUtil.endOfWeek(DateUtil.date().offset(DateField.DAY_OF_YEAR, 7));
                     break;
                 case "tomorrow":
-                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,1));
-                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,1));
+                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 1));
+                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 1));
                     break;
                 case "previous7day":
-                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,-7));
-                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,-1));
+                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, -7));
+                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, -1));
                     break;
                 case "previous30day":
-                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,-30));
-                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,-1));
+                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, -30));
+                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, -1));
                     break;
                 case "future7day":
-                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,1));
-                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,7));
+                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 1));
+                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 7));
                     break;
                 case "future30day":
-                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,1));
-                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR,30));
+                    beginDate = DateUtil.beginOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 1));
+                    endDate = DateUtil.endOfDay(DateUtil.date().offset(DateField.DAY_OF_YEAR, 30));
                     break;
                 default:
                     break;
@@ -499,13 +496,12 @@ public class BiTimeUtil {
         return new BiTimeEntity(sqlDateFormat, dateFormat, beginDate, endDate, cycleNum, beginTime, finalTime, new ArrayList<>());
     }
 
-
     /**
      * 对给定的日期进行某种形式的调整
+     *
      * @param beginTime 计算出下一个日期
      *                  如果精确到天就是下一天的日期值
      *                  如果精确到月，就是下一个月的日期值
-     *
      * @return
      */
     public static Integer estimateTime(Integer beginTime) {
@@ -678,6 +674,11 @@ public class BiTimeUtil {
         return timeEntity;
     }
 
+    public String dataFilter(Integer menuId, String userIds) {
+        List<Long> userIdList = Arrays.stream(userIds.split(",")).map(Long::parseLong).collect(Collectors.toList());
+        dataFilter(menuId, userIdList);
+        return CollectionUtil.join(userIdList, ",");
+    }
 
     @Data
     @Accessors(chain = true)
@@ -721,6 +722,8 @@ public class BiTimeUtil {
          * user列表
          */
         private List<Long> userIds = new ArrayList<>();
+        private Integer page;
+        private Integer limit;
 
         public BiTimeEntity(String sqlDateFormat, String dateFormat, Date beginDate, Date endDate, Integer cycleNum, Integer beginTime, Integer finalTime, List<Long> userIds) {
             this.sqlDateFormat = sqlDateFormat;
@@ -735,10 +738,6 @@ public class BiTimeUtil {
 
         public BiTimeEntity() {
         }
-
-        private Integer page;
-
-        private Integer limit;
 
         public Map<String, Object> toMap() {
             return BeanUtil.beanToMap(this);

@@ -11,8 +11,8 @@ public class HrmSalarySlipTemplateLog {
 
     private IHrmSalarySlipTemplateService salarySlipTemplateService = ApplicationContextHolder.getBean(IHrmSalarySlipTemplateService.class);
 
-    public Content deleteSlipTemplate(@PathVariable Integer templateId){
+    public Content deleteSlipTemplate(@PathVariable Integer templateId) {
         HrmSalarySlipTemplate template = salarySlipTemplateService.getById(templateId);
-        return new Content(template.getTemplateName(),"删除了"+template.getTemplateName(), BehaviorEnum.DELETE);
+        return new Content(template.getTemplateName(), "删除了" + template.getTemplateName(), BehaviorEnum.DELETE);
     }
 }

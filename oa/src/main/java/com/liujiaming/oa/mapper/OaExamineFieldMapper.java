@@ -16,7 +16,7 @@ import java.util.List;
  */
 public interface OaExamineFieldMapper extends BaseMapper<OaExamineField> {
 
-    void deleteByChooseId(@Param("ids") List<Integer> arr,@Param("categoryId") Integer categoryId);
+    void deleteByChooseId(@Param("ids") List<Integer> arr, @Param("categoryId") Integer categoryId);
 
-    void deleteByFieldValue(@Param("ids") List<Integer> arr,@Param("categoryId") Integer categoryId);
+    void deleteByFieldValue(@Param("ids") List<Integer> arr, @Param("categoryId") Integer categoryId);
 }

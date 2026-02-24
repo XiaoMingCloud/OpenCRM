@@ -3,7 +3,7 @@ package com.liujiaming.gateway.config;
 import com.liujiaming.core.common.Const;
 
 /**
- * @author gateway网关的一些常量配置
+ * gateway网关的一些常量配置
  */
 public class GatewayConst extends Const {
 

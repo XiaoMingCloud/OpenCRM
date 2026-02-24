@@ -1,8 +1,6 @@
 package com.liujiaming.oa.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -22,53 +20,76 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_oa_log")
-@ApiModel(value="OaLog对象", description="工作日志表")
+/** OaLog对象 **/
 public class OaLog implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "log_id", type = IdType.AUTO)
     private Integer logId;
 
-    @ApiModelProperty(value = "日志类型（1日报，2周报，3月报）")
+    /**
+     * 日志类型（1日报，2周报，3月报）
+     **/
     private Integer categoryId;
 
-    @ApiModelProperty(value = "日志标题")
+    /**
+     * 日志标题
+     **/
     private String title;
 
-    @ApiModelProperty(value = "日志内容")
+    /**
+     * 日志内容
+     **/
     private String content;
 
-    @ApiModelProperty(value = "明日工作内容")
+    /**
+     * 明日工作内容
+     **/
     private String tomorrow;
 
-    @ApiModelProperty(value = "遇到问题")
+    /**
+     * 遇到问题
+     **/
     private String question;
 
-    @ApiModelProperty(value = "创建人ID")
+    /**
+     * 创建人ID
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Long createUserId;
 
-    @ApiModelProperty(value = "创建时间")
+    /**
+     * 创建时间
+     **/
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
-    @ApiModelProperty(value = "更新时间")
+    /**
+     * 更新时间
+     **/
     @TableField(fill = FieldFill.UPDATE)
     private Date updateTime;
 
-    @ApiModelProperty(value = "通知人")
+    /**
+     * 通知人
+     **/
     private String sendUserIds;
 
-    @ApiModelProperty(value = "通知部门")
+    /**
+     * 通知部门
+     **/
     private String sendDeptIds;
 
-    @ApiModelProperty(value = "已读人")
+    /**
+     * 已读人
+     **/
     private String readUserIds;
 
-    @ApiModelProperty(value = "文件批次ID")
+    /**
+     * 文件批次ID
+     **/
     private String batchId;
-
 
 
 }

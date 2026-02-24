@@ -4,7 +4,7 @@
     <select id="queryById" resultType="com.liujiaming.crm.common.CrmModel">
         select ccp.*, sc.name as category_name
         from xiaomingcloud_crm_product as ccp
-                 LEFT JOIN xiaomingcloud_crm_product_category as sc on sc.category_id = ccp.category_id
-        where ccp.product_id = #{id}  and ccp.status != 3
+        LEFT JOIN xiaomingcloud_crm_product_category as sc on sc.category_id = ccp.category_id
+        where ccp.product_id = #{id} and ccp.status != 3
     </select>
 </mapper>

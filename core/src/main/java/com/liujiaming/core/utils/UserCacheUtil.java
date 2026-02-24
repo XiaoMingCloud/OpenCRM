@@ -24,12 +24,8 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class UserCacheUtil {
     static UserCacheUtil ME;
-
-    @PostConstruct
-    public void init() {
-        ME = this;
-    }
-
+    @Autowired
+    Redis redis;
     @CreateCache(name = Const.ADMIN_USER_NAME_CACHE_NAME, expire = 3, timeUnit = TimeUnit.DAYS)
     private Cache<Long, SimpleUser> userCache;
 
@@ -38,9 +34,6 @@ public class UserCacheUtil {
 
     @Autowired
     private AdminService adminService;
-
-    @Autowired
-    Redis redis;
 
     /**
      * 根据用户ID获取用户名列表，使用，号合并
@@ -90,13 +83,13 @@ public class UserCacheUtil {
     }
 
     public static SimpleUser getSimpleUser(Long userId) {
-        if(userId == null){
+        if (userId == null) {
             return new SimpleUser();
         }
         SimpleUser simpleUser = ME.userCache.get(userId);
         if (simpleUser == null) {
             simpleUser = ME.adminService.queryUserById(userId).getData();
-            if(simpleUser != null) {
+            if (simpleUser != null) {
                 ME.userCache.put(userId, simpleUser);
             } else {
                 simpleUser = new SimpleUser();
@@ -107,11 +100,12 @@ public class UserCacheUtil {
 
     /**
      * 根据用户id集，获取用户简单信息集
+     *
      * @param ids
      * @return
      */
     public static List<SimpleUser> getSimpleUsers(Collection<Long> ids) {
-        if(ids == null || ids.isEmpty()){
+        if (ids == null || ids.isEmpty()) {
             return Collections.emptyList();
         }
         List<SimpleUser> simpleUserList = new ArrayList<>(ids.size());
@@ -119,7 +113,7 @@ public class UserCacheUtil {
             SimpleUser simpleUser = ME.userCache.get(userId);
             if (simpleUser == null) {
                 simpleUser = ME.adminService.queryUserById(userId).getData();
-                if(simpleUser != null) {
+                if (simpleUser != null) {
                     ME.userCache.put(userId, simpleUser);
                 } else {
                     continue;
@@ -190,5 +184,10 @@ public class UserCacheUtil {
      */
     public static List<Integer> queryChildDeptId(Integer deptId) {
         return ME.adminService.queryChildDeptId(deptId).getData();
+    }
+
+    @PostConstruct
+    public void init() {
+        ME = this;
     }
 }

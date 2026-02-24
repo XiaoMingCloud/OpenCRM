@@ -10,15 +10,15 @@ import java.util.Set;
 
 public class TagUtil {
 
-    private static final String SEPARATOR =",";
+    private static final String SEPARATOR = ",";
 
-    public static Set<Integer> toSet(String tagStr){
-        Set<Integer> tag=new HashSet<>();
-        if(null==tagStr){
+    public static Set<Integer> toSet(String tagStr) {
+        Set<Integer> tag = new HashSet<>();
+        if (null == tagStr) {
             return tag;
         }
         for (String str : tagStr.split(SEPARATOR)) {
-            if(StrUtil.isEmpty(str)){
+            if (StrUtil.isEmpty(str)) {
                 continue;
             }
             tag.add(Integer.valueOf(str));
@@ -26,13 +26,13 @@ public class TagUtil {
         return tag;
     }
 
-    public static Set<Long> toLongSet(String tagStr){
-        Set<Long> tag=new HashSet<>();
-        if(null==tagStr){
+    public static Set<Long> toLongSet(String tagStr) {
+        Set<Long> tag = new HashSet<>();
+        if (null == tagStr) {
             return tag;
         }
         for (String str : tagStr.split(SEPARATOR)) {
-            if(StrUtil.isEmpty(str)){
+            if (StrUtil.isEmpty(str)) {
                 continue;
             }
             tag.add(Long.valueOf(str));
@@ -41,14 +41,13 @@ public class TagUtil {
     }
 
 
-
-    public static String fromSet(Collection<Integer> tag){
-        if(CollectionUtil.isEmpty(tag)){
+    public static String fromSet(Collection<Integer> tag) {
+        if (CollectionUtil.isEmpty(tag)) {
             return "";
         }
-        StringBuilder sb=new StringBuilder(SEPARATOR);
+        StringBuilder sb = new StringBuilder(SEPARATOR);
         for (Integer integer : tag) {
-            if(integer==null){
+            if (integer == null) {
                 continue;
             }
             sb.append(integer).append(SEPARATOR);
@@ -56,13 +55,13 @@ public class TagUtil {
         return sb.toString();
     }
 
-    public static String fromLongSet(Collection<Long> tag){
-        if(CollectionUtil.isEmpty(tag)){
+    public static String fromLongSet(Collection<Long> tag) {
+        if (CollectionUtil.isEmpty(tag)) {
             return "";
         }
-        StringBuilder sb=new StringBuilder(SEPARATOR);
+        StringBuilder sb = new StringBuilder(SEPARATOR);
         for (Long integer : tag) {
-            if(integer==null){
+            if (integer == null) {
                 continue;
             }
             sb.append(integer).append(SEPARATOR);
@@ -70,20 +69,21 @@ public class TagUtil {
         return sb.toString();
     }
 
-    public static String fromString(String tagStr){
-        if(StrUtil.isEmpty(tagStr)){
+    public static String fromString(String tagStr) {
+        if (StrUtil.isEmpty(tagStr)) {
             return "";
         }
-        StringBuilder sb=new StringBuilder();
-        if(!tagStr.substring(0,1).equals(SEPARATOR)){
+        StringBuilder sb = new StringBuilder();
+        if (!tagStr.substring(0, 1).equals(SEPARATOR)) {
             sb.append(SEPARATOR);
         }
         sb.append(tagStr);
-        if(!tagStr.substring(tagStr.length()-1).equals(SEPARATOR)){
+        if (!tagStr.substring(tagStr.length() - 1).equals(SEPARATOR)) {
             sb.append(SEPARATOR);
         }
         return sb.toString();
     }
+
     public static boolean isSetEqual(Set set1, Set set2) {
 
         if (set1 == null && set2 == null) {

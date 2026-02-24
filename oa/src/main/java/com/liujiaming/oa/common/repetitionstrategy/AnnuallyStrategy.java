@@ -14,10 +14,10 @@ import java.util.List;
 /**
  * 每年重复策略
  *
- * @author hmb
+ * @author liujiaming
  */
 @Component("Annually")
-public class  AnnuallyStrategy extends AbstractRepetitionStrategy {
+public class AnnuallyStrategy extends AbstractRepetitionStrategy {
 
 
     @Override
@@ -28,22 +28,22 @@ public class  AnnuallyStrategy extends AbstractRepetitionStrategy {
         for (DateTime day : dateTimes) {
             for (OaEvent oaEvent : oaEventList) {
                 Date endDate = oaEvent.getRepeatEndTime();
-                DateTime offStartTime = DateUtil.parseDateTime(day.year()+"-"+ DateUtil.format(oaEvent.getStartTime(),"MM-dd HH:mm:ss"));
+                DateTime offStartTime = DateUtil.parseDateTime(day.year() + "-" + DateUtil.format(oaEvent.getStartTime(), "MM-dd HH:mm:ss"));
                 if (isContinue(oaEvent, offStartTime, endDate)) {
                     continue;
                 }
                 //日程开始时间大于当前天就跳过
-                if (oaEvent.getStartTime().getTime() > day.getTime()){
+                if (oaEvent.getStartTime().getTime() > day.getTime()) {
                     continue;
                 }
-                long betweenYear = DateUtil.betweenYear(oaEvent.getStartTime(),offStartTime, true);
+                long betweenYear = DateUtil.betweenYear(oaEvent.getStartTime(), offStartTime, true);
                 Integer repeatRate = oaEvent.getRepeatRate();
                 //余数不等于0修跳过
                 if (betweenYear % repeatRate != 0) {
                     continue;
                 }
                 //不是同一天就跳过
-                if (!DateUtil.isSameDay(day,offStartTime)){
+                if (!DateUtil.isSameDay(day, offStartTime)) {
                     continue;
                 }
                 long duration = oaEvent.getEndTime().getTime() - oaEvent.getStartTime().getTime();

@@ -82,7 +82,7 @@ public class CrmContactsLog {
                 contentList.add(sysLogUtil.updateRecord(oldContactsMap, crmContactsMap, CrmTypeEnum.CONTACTS, crmContacts.getName()));
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
                 String formType = record.getString("formType");
-                if(formType == null){
+                if (formType == null) {
                     return;
                 }
                 String oldFieldValue = crmContactsDataService.lambdaQuery().select(CrmContactsData::getValue).eq(CrmContactsData::getFieldId, record.getInteger("fieldId"))

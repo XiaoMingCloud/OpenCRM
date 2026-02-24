@@ -36,7 +36,7 @@ public interface CrmActivityMapper extends BaseMapper<CrmActivity> {
     BasePage<CrmActivity> queryRecordList(BasePage<Object> parse, @Param("data") Dict data);
 
     @SqlParser(filter = true)
-    List<Map<String,Object>> exportRecordList( @Param("data") Dict data);
+    List<Map<String, Object>> exportRecordList(@Param("data") Dict data);
 
     public BasePage<JSONObject> queryOutworkStats(BasePage<JSONObject> parse, @Param("startTime") String startTime, @Param("endTime") String endTime, @Param("userIds") List<Long> userIds);
 

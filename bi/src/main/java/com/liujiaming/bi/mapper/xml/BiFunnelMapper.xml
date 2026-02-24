@@ -9,7 +9,7 @@
         FROM xiaomingcloud_crm_business as ccb
         LEFT JOIN xiaomingcloud_crm_business_status as ccbs ON ccbs.status_id = ccb.status_id and ccb.status = 1
         where ccbs.type_id = #{typeId} and ccb.is_end = 0
-        and  ccb.owner_user_id in
+        and ccb.owner_user_id in
         <foreach collection="userIds" item="item" open="(" close=")" separator=",">
             #{item}
         </foreach>
@@ -19,121 +19,121 @@
 
     <select id="addBusinessAnalyze" resultType="com.alibaba.fastjson.JSONObject">
         SELECT
-            a.type,
-            a.businessMoney,
-            b.businessNum
+        a.type,
+        a.businessMoney,
+        b.businessNum
         FROM
-            (
-                SELECT
-                t.type,
-                IFNULL( sum( t.money ), 0 ) AS businessMoney
-                FROM
-            (
-            SELECT
-                DATE_FORMAT(create_time,#{sqlDateFormat}) AS type,
-                money
-                FROM
-                xiaomingcloud_crm_business
-            WHERE
-            status = 1
-            AND (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
-            AND owner_user_id IN
-            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
-                #{item}
-            </foreach>
-            ) t
+        (
+        SELECT
+        t.type,
+        IFNULL( sum( t.money ), 0 ) AS businessMoney
+        FROM
+        (
+        SELECT
+        DATE_FORMAT(create_time,#{sqlDateFormat}) AS type,
+        money
+        FROM
+        xiaomingcloud_crm_business
+        WHERE
+        status = 1
+        AND (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
+        AND owner_user_id IN
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        ) t
         GROUP BY t.type
         ) a
         LEFT JOIN (
-            SELECT
-            t.type,
-            IFNULL( COUNT( 1 ), 0 ) AS businessNum
-            FROM
-            (
-            SELECT
-                DATE_FORMAT(create_time,#{sqlDateFormat}) type
-                FROM
-                xiaomingcloud_crm_business
-            WHERE
-            status = 1
-            AND (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
-            AND owner_user_id IN
-            <foreach collection="userIds" item="item" open="(" close=")" separator=",">
-                #{item}
-            </foreach>
-            ) t
+        SELECT
+        t.type,
+        IFNULL( COUNT( 1 ), 0 ) AS businessNum
+        FROM
+        (
+        SELECT
+        DATE_FORMAT(create_time,#{sqlDateFormat}) type
+        FROM
+        xiaomingcloud_crm_business
+        WHERE
+        status = 1
+        AND (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
+        AND owner_user_id IN
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        ) t
         GROUP BY t.type
         ) b ON a.type = b.type
     </select>
 
     <select id="win" resultType="com.alibaba.fastjson.JSONObject">
         SELECT
-            a.type,
-            a.businessNum,
-            b.businessEnd,
-            round( IFNULL( c.proportion * 100 / a.businessNum, 0 ), 2 ) AS proportion
+        a.type,
+        a.businessNum,
+        b.businessEnd,
+        round( IFNULL( c.proportion * 100 / a.businessNum, 0 ), 2 ) AS proportion
         FROM
-            (
-            SELECT
-                t.type,
-                COUNT( 1 ) AS businessNum
-            FROM
-            (
-            SELECT
-                DATE_FORMAT( create_time, #{sqlDateFormat} ) AS type
-            FROM
-                xiaomingcloud_crm_business
-            WHERE
-                (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
-                AND owner_user_id IN
-                <foreach collection="userIds" item="item" open="(" close=")" separator=",">
-                    #{item}
-                </foreach>
-                AND STATUS = 1
-            ) t
-            GROUP BY t.type
+        (
+        SELECT
+        t.type,
+        COUNT( 1 ) AS businessNum
+        FROM
+        (
+        SELECT
+        DATE_FORMAT( create_time, #{sqlDateFormat} ) AS type
+        FROM
+        xiaomingcloud_crm_business
+        WHERE
+        (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
+        AND owner_user_id IN
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        AND STATUS = 1
+        ) t
+        GROUP BY t.type
         ) a
         LEFT JOIN (
-            SELECT
-                t.type,
-                round( IFNULL( count( 1 ), 0 ), 2 ) AS businessEnd
-            FROM
-            (
-            SELECT
-                DATE_FORMAT( create_time, #{sqlDateFormat}) type
-            FROM
-                xiaomingcloud_crm_business
-            WHERE
-                (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
-                AND is_end = 1
-                AND owner_user_id IN
-                <foreach collection="userIds" item="item" open="(" close=")" separator=",">
-                    #{item}
-                </foreach>
-                AND STATUS = 1
-            ) t
-            GROUP BY t.type
+        SELECT
+        t.type,
+        round( IFNULL( count( 1 ), 0 ), 2 ) AS businessEnd
+        FROM
+        (
+        SELECT
+        DATE_FORMAT( create_time, #{sqlDateFormat}) type
+        FROM
+        xiaomingcloud_crm_business
+        WHERE
+        (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
+        AND is_end = 1
+        AND owner_user_id IN
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        AND STATUS = 1
+        ) t
+        GROUP BY t.type
         ) b ON a.type = b.type
         LEFT JOIN (
-            SELECT
-                t.type,
-                count( 1 ) AS proportion
-            FROM
-            (
-            SELECT
-                DATE_FORMAT( create_time, #{sqlDateFormat}) type
-            FROM
-                xiaomingcloud_crm_business
-            WHERE
-                (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
-                AND is_end = 1
-                AND owner_user_id IN
-                <foreach collection="userIds" item="item" open="(" close=")" separator=",">
-                    #{item}
-                </foreach>
-                AND STATUS = 1
-            ) t
-            GROUP BY t.type
+        SELECT
+        t.type,
+        count( 1 ) AS proportion
+        FROM
+        (
+        SELECT
+        DATE_FORMAT( create_time, #{sqlDateFormat}) type
+        FROM
+        xiaomingcloud_crm_business
+        WHERE
+        (DATE_FORMAT(create_time,#{sqlDateFormat}) between #{beginTime} and #{finalTime})
+        AND is_end = 1
+        AND owner_user_id IN
+        <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        AND STATUS = 1
+        ) t
+        GROUP BY t.type
         ) c ON a.type = c.type
     </select>
 

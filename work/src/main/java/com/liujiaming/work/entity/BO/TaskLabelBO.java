@@ -1,24 +1,33 @@
 package com.liujiaming.work.entity.BO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
  * @author liujiaming
  */
+
+/**
+ * 任务标签信息
+ **/
 @Data
-@ApiModel("任务标签信息")
 public class TaskLabelBO {
-    @ApiModelProperty(value = "任务id")
+    /**
+     * 任务id
+     **/
     private Integer taskId;
 
-    @ApiModelProperty(value = "标签id")
+    /**
+     * 标签id
+     **/
     private Integer labelId;
 
-    @ApiModelProperty(value = "标签名称")
+    /**
+     * 标签名称
+     **/
     private String labelName;
 
-    @ApiModelProperty(value = "标签颜色")
+    /**
+     * 标签颜色
+     **/
     private String color;
 }

@@ -10,7 +10,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.liujiaming.admin.common.AdminCodeEnum;
 import com.liujiaming.admin.common.AdminConst;
 import com.liujiaming.admin.common.AdminModuleEnum;
-import com.liujiaming.admin.common.AuthPasswordUtil;
+import com.liujiaming.admin.common.PasswordEncryptionUtil;
 import com.liujiaming.admin.entity.BO.AdminCompanyBO;
 import com.liujiaming.admin.entity.BO.AdminInitDataBO;
 import com.liujiaming.admin.entity.BO.LogWelcomeSpeechBO;
@@ -33,7 +33,6 @@ import com.liujiaming.core.feign.work.service.WorkService;
 import com.liujiaming.core.servlet.BaseServiceImpl;
 import com.liujiaming.core.utils.BaseUtil;
 import com.liujiaming.core.utils.UserUtil;
-import com.liujiaming.admin.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -56,14 +55,12 @@ import java.util.stream.Collectors;
 @Slf4j
 public class AdminConfigServiceImpl extends BaseServiceImpl<AdminConfigMapper, AdminConfig> implements IAdminConfigService {
 
+    private static final String INIT_AUTH_URL = "/adminConfig/moduleInitData";
+    private static String logConfigName = "logWelcomeSpeech";
     @Autowired
     private IAdminRoleService adminRoleService;
     @Autowired
     private IAdminUserService adminUserService;
-
-    private static String logConfigName = "logWelcomeSpeech";
-
-
     @Autowired
     private IAdminAttentionService adminAttentionService;
     @Autowired
@@ -92,7 +89,7 @@ public class AdminConfigServiceImpl extends BaseServiceImpl<AdminConfigMapper, A
 
     /**
      * 设置企业配置
-     *企业logo 企业名称等
+     * 企业logo 企业名称等
      */
     @Override
     public void setAdminConfig(AdminCompanyBO adminCompanyBO) {
@@ -220,7 +217,6 @@ public class AdminConfigServiceImpl extends BaseServiceImpl<AdminConfigMapper, A
         return moduleSettingVO;
     }
 
-
     @Override
     public void updateAdminConfig(AdminConfig adminConfig) {
         saveOrUpdate(adminConfig);
@@ -265,8 +261,8 @@ public class AdminConfigServiceImpl extends BaseServiceImpl<AdminConfigMapper, A
     public String verifyPassword(AdminInitDataBO adminInitDataBO) {
         Long userId = UserUtil.getUserId();
         AdminUser user = adminUserService.getById(userId);
-         String userName = user.getUsername();
-         boolean isPass = AuthPasswordUtil.verify(userName + adminInitDataBO.getPassword(), user.getSalt(), user.getPassword());
+        String userName = user.getUsername();
+        boolean isPass = PasswordEncryptionUtil.verify(userName + adminInitDataBO.getPassword(), user.getSalt(), user.getPassword());
         if (isPass) {
             String cacheName = AdminCacheKey.TEMPORARY_ACCESS_CODE_CACHE_KEY + userId;
             String value = String.valueOf(RandomUtil.randomInt(100000, 999999));
@@ -275,7 +271,6 @@ public class AdminConfigServiceImpl extends BaseServiceImpl<AdminConfigMapper, A
         }
         throw new CrmException(AdminCodeEnum.ADMIN_PASSWORD_INVALID_ERROR);
     }
-
 
     @Override
     public boolean moduleInitData(AdminInitDataBO adminInitDataBO) {
@@ -320,12 +315,12 @@ public class AdminConfigServiceImpl extends BaseServiceImpl<AdminConfigMapper, A
                         log.info("开始初始化通讯录模块数据！");
                         List<AdminUser> adminUsers = adminUserService.lambdaQuery().select(AdminUser::getUserId)
                                 .ne(AdminUser::getUserId, UserUtil.getUserId()).list();
-                        if (CollUtil.isNotEmpty(adminUsers)){
+                        if (CollUtil.isNotEmpty(adminUsers)) {
                             List<Long> userIds = adminUsers.stream().map(AdminUser::getUserId).collect(Collectors.toList());
-                            adminAttentionService.lambdaUpdate().in(AdminAttention::getBeUserId,userIds)
-                                    .or().in(AdminAttention::getAttentionUserId,userIds)
+                            adminAttentionService.lambdaUpdate().in(AdminAttention::getBeUserId, userIds)
+                                    .or().in(AdminAttention::getAttentionUserId, userIds)
                                     .remove();
-                            adminUserRoleService.lambdaUpdate().in(AdminUserRole::getUserId,userIds)
+                            adminUserRoleService.lambdaUpdate().in(AdminUserRole::getUserId, userIds)
                                     .remove();
                             adminUserService.removeByIds(userIds);
                         }
@@ -352,9 +347,9 @@ public class AdminConfigServiceImpl extends BaseServiceImpl<AdminConfigMapper, A
         return true;
     }
 
-
     /**
      * 设置跟进记录类型
+     *
      * @param stringList
      */
     @Override
@@ -362,7 +357,7 @@ public class AdminConfigServiceImpl extends BaseServiceImpl<AdminConfigMapper, A
     public void setRecordOptions(List<String> stringList) {
         String name = "followRecordOption";
         String description = "跟进记录选项";
-      removeByMap(new JSONObject().fluentPut("name", name));
+        removeByMap(new JSONObject().fluentPut("name", name));
         List<AdminConfig> adminUserConfigList = new ArrayList<>(stringList.size());
         stringList.forEach(str -> {
             AdminConfig userConfig = new AdminConfig();
@@ -374,10 +369,6 @@ public class AdminConfigServiceImpl extends BaseServiceImpl<AdminConfigMapper, A
         });
         saveBatch(adminUserConfigList, AdminConst.BATCH_SAVE_SIZE);
     }
-
-
-    private static final String INIT_AUTH_URL = "/adminConfig/moduleInitData";
-
 
     /**
      * 验证非管理员有无权限

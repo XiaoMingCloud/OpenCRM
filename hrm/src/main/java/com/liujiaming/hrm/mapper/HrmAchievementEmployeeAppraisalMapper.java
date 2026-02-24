@@ -18,12 +18,12 @@ import java.util.Map;
  * 员工绩效考核 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmAchievementEmployeeAppraisalMapper extends BaseMapper<HrmAchievementEmployeeAppraisal> {
 
-    BasePage<QueryMyAppraisalVO> queryMyAppraisal(BasePage<QueryMyAppraisalVO> parse, @Param("employeeId") Integer employeeId,@Param("status") Integer status);
+    BasePage<QueryMyAppraisalVO> queryMyAppraisal(BasePage<QueryMyAppraisalVO> parse, @Param("employeeId") Integer employeeId, @Param("status") Integer status);
 
     BasePage<EvaluatoListVO> evaluatoList(BasePage<Object> parse,
                                           @Param("employeeId") Integer employeeId,
@@ -34,7 +34,8 @@ public interface HrmAchievementEmployeeAppraisalMapper extends BaseMapper<HrmAch
                                                              @Param("status") Integer status,
                                                              @Param("search") String search,
                                                              @Param("appraisalId") Integer appraisalId);
-    BasePage<ResultConfirmListVO> queryResultConfirmList(BasePage<Object> parse, @Param("employeeId") Integer employeeId,@Param("search") String search);
+
+    BasePage<ResultConfirmListVO> queryResultConfirmList(BasePage<Object> parse, @Param("employeeId") Integer employeeId, @Param("search") String search);
 
     List<Map<String, Object>> queryScoreLevels(Integer appraisalId);
 
@@ -50,5 +51,5 @@ public interface HrmAchievementEmployeeAppraisalMapper extends BaseMapper<HrmAch
     List<TargetConfirmListVO> queryTargetConfirmScreen(@Param("employeeId") Integer employeeId,
                                                        @Param("status") Integer status);
 
-    List<EvaluatoListVO> queryEvaluatoScreen(@Param("employeeId")Integer employeeId,@Param("status") Integer status);
+    List<EvaluatoListVO> queryEvaluatoScreen(@Param("employeeId") Integer employeeId, @Param("status") Integer status);
 }

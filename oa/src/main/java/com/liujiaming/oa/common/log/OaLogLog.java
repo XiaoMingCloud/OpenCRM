@@ -17,16 +17,14 @@ public class OaLogLog {
     private SysLogUtil sysLogUtil = ApplicationContextHolder.getBean(SysLogUtil.class);
 
 
-
-
     public Content addOrUpdate(JSONObject jsonObject) {
         OaLog oaLog = jsonObject.toJavaObject(OaLog.class);
         if (oaLog.getLogId() != null) {
             OaLog oldLog = oaLogService.getById(oaLog.getLogId());
             List<String> list = sysLogUtil.searchChange(BeanUtil.beanToMap(oldLog), BeanUtil.beanToMap(oaLog), "log");
-            return new Content("","修改了日志:"+ StrUtil.join("",list), BehaviorEnum.SAVE);
+            return new Content("", "修改了日志:" + StrUtil.join("", list), BehaviorEnum.SAVE);
         } else {
-            return new Content("","新增了日志", BehaviorEnum.SAVE);
+            return new Content("", "新增了日志", BehaviorEnum.SAVE);
         }
     }
 }

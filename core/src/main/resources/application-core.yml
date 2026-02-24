@@ -44,7 +44,7 @@ jetcache:
     default:
       type: redis
       keyConvertor: fastjson
-      poolConfig:   #Redis 连接池配置
+      poolConfig: #Redis 连接池配置
         minIdle: 5  #最小空闲连接数为 5
         maxIdle: 20  #最大空闲连接数为 20
         maxTotal: 50  #最大连接数为 50

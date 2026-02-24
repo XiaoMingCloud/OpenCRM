@@ -8,7 +8,7 @@
         a.city,
         a.scheme_type,
         (select count(*) from `xiaomingcloud_hrm_employee_social_security_info` d
-        left join  `xiaomingcloud_hrm_employee` e on d.employee_id = e.employee_id
+        left join `xiaomingcloud_hrm_employee` e on d.employee_id = e.employee_id
         where d.scheme_id = a.scheme_id
         and e.is_del = 0
         ) as use_count,
@@ -25,10 +25,11 @@
     </select>
 
     <sql id="InsuranceSchemeCount">
-                               (select sum(personal_amount)
-                        from `xiaomingcloud_hrm_insurance_project` b
-                        where b.scheme_id = a.scheme_id
-                          and b.type not in (10,11))                                                                             as personal_insurance_amount,
+        (select sum(personal_amount)
+         from `xiaomingcloud_hrm_insurance_project` b
+         where b.scheme_id = a.scheme_id
+           and b.type not in (10, 11))
+        as personal_insurance_amount,
                        (select sum(personal_amount)
                         from `xiaomingcloud_hrm_insurance_project` c
                         where c.scheme_id = a.scheme_id

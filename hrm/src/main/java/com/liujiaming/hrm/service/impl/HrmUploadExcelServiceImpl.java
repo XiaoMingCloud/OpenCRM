@@ -31,11 +31,8 @@ import com.liujiaming.hrm.constant.*;
 import com.liujiaming.hrm.entity.BO.UploadExcelBO;
 import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.service.*;
-import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.actionrecord.impl.EmployeeActionRecordServiceImpl;
 import com.liujiaming.hrm.utils.EmployeeCacheUtil;
-import com.liujiaming.hrm.constant.*;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,22 +53,17 @@ import java.util.stream.Collectors;
 @Slf4j
 public class HrmUploadExcelServiceImpl implements HrmUploadExcelService {
 
-    @Autowired
-    private AdminService adminService;
-
-    @Autowired
-    private Redis redis;
-
-    private String uploadPath = ApplicationContextHolder.getBean(UploadConfig.class).getLocal().getUploadPath().get("0");
-
     /**
      * 上传excel可查询时间
      */
     protected static final int UPLOAD_EXCEL_EXIST_TIME = 7200;
-
+    @Autowired
+    private AdminService adminService;
+    @Autowired
+    private Redis redis;
+    private String uploadPath = ApplicationContextHolder.getBean(UploadConfig.class).getLocal().getUploadPath().get("0");
     @Resource
     private ThreadPoolTaskExecutor hrmThreadPoolExecutor;
-
 
 
     /**
@@ -175,7 +167,7 @@ public class HrmUploadExcelServiceImpl implements HrmUploadExcelService {
             } else {
                 for (int i = 0; i < rowList.size(); i++) {
                     kv.put(nameMap.get(rowList.get(i).toString()), i);
-                    if (Objects.equals(1,isNullMap.get(rowList.get(i).toString()))) {
+                    if (Objects.equals(1, isNullMap.get(rowList.get(i).toString()))) {
                         isNullList.add(i);
                     }
                 }

@@ -13,7 +13,6 @@ import java.io.IOException;
 import java.io.PrintWriter;
 
 /**
- * @author z
  * 未登录或提供了无效的凭证时会触发，这个拦过滤器要安排在过滤器链的末尾
  */
 

@@ -1,8 +1,6 @@
 package com.liujiaming.crm.entity.BO;
 
 import com.liujiaming.core.entity.PageEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -11,18 +9,26 @@ import lombok.ToString;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString
-@ApiModel("联系人查询")
+/** 联系人查询 **/
 public class CrmContactsPageBO extends PageEntity {
 
-    @ApiModelProperty("客户ID")
+    /**
+     * 客户ID
+     **/
     private Integer customerId;
 
-    @ApiModelProperty("商机ID")
+    /**
+     * 商机ID
+     **/
     private Integer businessId;
 
-    @ApiModelProperty("搜索条件")
+    /**
+     * 搜索条件
+     **/
     private String search;
 
-    @ApiModelProperty("审核状态")
+    /**
+     * 审核状态
+     **/
     private Integer checkStatus;
 }

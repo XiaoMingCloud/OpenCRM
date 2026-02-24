@@ -82,7 +82,7 @@ public class CrmLeadsLog {
                 contentList.add(sysLogUtil.updateRecord(oldLeadsMap, crmLeadsMap, CrmTypeEnum.LEADS, crmLeads.getLeadsName()));
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
                 String formType = record.getString("formType");
-                if(formType == null){
+                if (formType == null) {
                     return;
                 }
                 String oldFieldValue = crmLeadsDataService.lambdaQuery().select(CrmLeadsData::getValue).eq(CrmLeadsData::getFieldId, record.getInteger("fieldId"))

@@ -26,7 +26,7 @@ public class ExamineLogUserVO {
     private ExamineUserVO examineUser;
 
     @Builder
-    public static class ExamineUserVO{
+    public static class ExamineUserVO {
         @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
         private Date examineTime;
 

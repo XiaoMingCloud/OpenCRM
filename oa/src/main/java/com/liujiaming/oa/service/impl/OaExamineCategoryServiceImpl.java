@@ -60,7 +60,7 @@ public class OaExamineCategoryServiceImpl extends BaseServiceImpl<OaExamineCateg
     private OaExamineSortMapper oaExamineSortMapper;
 
     @Override
-    public Map<String,Integer> setExamineCategory(SetExamineCategoryBO setExamineCategoryBO) {
+    public Map<String, Integer> setExamineCategory(SetExamineCategoryBO setExamineCategoryBO) {
         OaExamineCategory oaExamineCategory = new OaExamineCategory();
         List<OaExamineStep> oaExamineSteps = new ArrayList<>();
         oaExamineCategory.setCategoryId(setExamineCategoryBO.getId());
@@ -116,7 +116,7 @@ public class OaExamineCategoryServiceImpl extends BaseServiceImpl<OaExamineCateg
             Integer isSys = newOaExamineCategory.getIsSys();
             Integer type = newOaExamineCategory.getType();
             deleteExamineCategory(oldCategoryId);
-            BeanUtil.copyProperties(oaExamineCategory, newOaExamineCategory,"createTime");
+            BeanUtil.copyProperties(oaExamineCategory, newOaExamineCategory, "createTime");
             newOaExamineCategory.setIsSys(isSys);
             newOaExamineCategory.setType(type);
             newOaExamineCategory.setUpdateTime(new Date());
@@ -131,51 +131,51 @@ public class OaExamineCategoryServiceImpl extends BaseServiceImpl<OaExamineCateg
         }
         //设置审批步骤
         if (oaExamineCategory.getExamineType() == 1 && oaExamineSteps.size() != 0) {
-            examineStepService.lambdaUpdate().eq(OaExamineStep::getCategoryId,categoryId).remove();
+            examineStepService.lambdaUpdate().eq(OaExamineStep::getCategoryId, categoryId).remove();
             oaExamineSteps.forEach(x -> {
                 x.setCategoryId(categoryId);
             });
-            examineStepService.saveBatch(oaExamineSteps,50);
+            examineStepService.saveBatch(oaExamineSteps, 50);
         }
-        Map<String,Integer> map = new HashMap<>();
-        map.put("categoryId",categoryId);
+        Map<String, Integer> map = new HashMap<>();
+        map.put("categoryId", categoryId);
         return map;
     }
 
     @Override
     public BasePage<OaExamineCategoryVO> queryExamineCategoryList(PageEntity pageEntity) {
-        BasePage<OaExamineCategoryVO> pageVO = new BasePage<>(pageEntity.getPage(),pageEntity.getLimit());
-        BasePage<OaExamineCategory> page = lambdaQuery().eq(OaExamineCategory::getIsDeleted,0).orderByDesc(OaExamineCategory::getCreateTime)
+        BasePage<OaExamineCategoryVO> pageVO = new BasePage<>(pageEntity.getPage(), pageEntity.getLimit());
+        BasePage<OaExamineCategory> page = lambdaQuery().eq(OaExamineCategory::getIsDeleted, 0).orderByDesc(OaExamineCategory::getCreateTime)
                 .orderByAsc(OaExamineCategory::getIsSys).page(pageEntity.parse());
         List<OaExamineCategoryVO> list = new ArrayList<>();
-        page.getList().forEach(category->{
+        page.getList().forEach(category -> {
             List<OaExamineStep> stepList = examineStepService.lambdaQuery().eq(OaExamineStep::getCategoryId, category.getCategoryId()).list();
             stepList.forEach(step -> {
                 Set<Long> checkUserIds = TagUtil.toLongSet(step.getCheckUserId());
-                if(CollUtil.isNotEmpty(checkUserIds)){
+                if (CollUtil.isNotEmpty(checkUserIds)) {
                     List<SimpleUser> listResult = UserCacheUtil.getSimpleUsers(checkUserIds);
                     step.setUserList(listResult);
-                }else{
+                } else {
                     step.setUserList(new ArrayList<>());
                 }
             });
             category.setStepList(stepList);
             Set<Long> userIds = TagUtil.toLongSet(category.getUserIds());
-            if(CollUtil.isNotEmpty(userIds)){
+            if (CollUtil.isNotEmpty(userIds)) {
                 List<SimpleUser> listResult = UserCacheUtil.getSimpleUsers(userIds);
                 category.setUserList(listResult);
-            }else{
+            } else {
                 category.setUserList(new ArrayList<>());
             }
             Set<Integer> deptIds = TagUtil.toSet(category.getDeptIds());
-            if(CollUtil.isNotEmpty(deptIds)){
+            if (CollUtil.isNotEmpty(deptIds)) {
                 Result<List<SimpleDept>> listResult = adminService.queryDeptByIds(deptIds);
                 category.setDeptList(listResult.getData());
-            }else{
+            } else {
                 category.setDeptList(new ArrayList<>());
             }
             OaExamineCategoryVO oaExamineCategoryVO = new OaExamineCategoryVO();
-            BeanUtils.copyProperties(category,oaExamineCategoryVO);
+            BeanUtils.copyProperties(category, oaExamineCategoryVO);
             oaExamineCategoryVO.setUserList(category.getUserList());
             oaExamineCategoryVO.setDeptList(category.getDeptList());
             list.add(oaExamineCategoryVO);
@@ -190,14 +190,14 @@ public class OaExamineCategoryServiceImpl extends BaseServiceImpl<OaExamineCateg
     @Override
     public List<OaExamineCategory> queryAllExamineCategoryList() {
         UserInfo user = UserUtil.getUser();
-        return examineCategoryMapper.queryAllExamineCategoryList(UserUtil.isAdmin(),user.getUserId(),user.getDeptId());
+        return examineCategoryMapper.queryAllExamineCategoryList(UserUtil.isAdmin(), user.getUserId(), user.getDeptId());
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void saveOrUpdateOaExamineSort(List<OaExamineSort> oaExamineSortList) {
         LambdaQueryWrapper<OaExamineSort> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-        lambdaQueryWrapper.eq(OaExamineSort::getUserId,UserUtil.getUserId());
+        lambdaQueryWrapper.eq(OaExamineSort::getUserId, UserUtil.getUserId());
         oaExamineSortMapper.delete(lambdaQueryWrapper);
         for (int i = 0; i < oaExamineSortList.size(); i++) {
             OaExamineSort oaExamineSort = oaExamineSortList.get(i);
@@ -215,6 +215,6 @@ public class OaExamineCategoryServiceImpl extends BaseServiceImpl<OaExamineCateg
 
     @Override
     public void updateStatus(UpdateCategoryStatus updateCategoryStatus) {
-        lambdaUpdate().set(OaExamineCategory::getStatus,updateCategoryStatus.getStatus()).eq(OaExamineCategory::getCategoryId,updateCategoryStatus.getId()).update();
+        lambdaUpdate().set(OaExamineCategory::getStatus, updateCategoryStatus.getStatus()).eq(OaExamineCategory::getCategoryId, updateCategoryStatus.getId()).update();
     }
 }

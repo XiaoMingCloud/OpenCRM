@@ -45,10 +45,6 @@ import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
 import com.liujiaming.crm.mapper.CrmContractMapper;
 import com.liujiaming.crm.mapper.CrmReceivablesPlanMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.constant.*;
-import com.liujiaming.crm.entity.BO.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.elasticsearch.action.search.SearchRequest;
 import org.elasticsearch.action.search.SearchResponse;
@@ -129,6 +125,12 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
 
     @Autowired
     private FieldService fieldService;
+    @Autowired
+    private ElasticsearchRestTemplate elasticsearchRestTemplate;
+    @Autowired
+    private ICrmBusinessService crmBusinessService;
+    @Autowired
+    private ICrmContactsService crmContactsService;
 
     /**
      * 大的搜索框的搜索字段
@@ -180,26 +182,26 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
      */
     @Override
     public List<CrmModelFiledVO> queryField(Integer id) {
-        return queryField(id,false);
+        return queryField(id, false);
     }
 
-    private List<CrmModelFiledVO> queryField(Integer id,boolean appendInformation) {
+    private List<CrmModelFiledVO> queryField(Integer id, boolean appendInformation) {
         CrmModel crmModel = queryById(id);
         if (id != null) {
             List<JSONObject> customerList = new ArrayList<>();
-            if (crmModel.get("customerId")!=null){
+            if (crmModel.get("customerId") != null) {
                 JSONObject customer = new JSONObject();
                 customerList.add(customer.fluentPut("customerId", crmModel.get("customerId")).fluentPut("customerName", crmModel.get("customerName")));
             }
             crmModel.put("customerId", customerList);
-            if (crmModel.get("businessId") != null){
+            if (crmModel.get("businessId") != null) {
                 crmModel.put("businessId", Collections.singletonList(new JSONObject().fluentPut("businessId", crmModel.get("businessId")).fluentPut("businessName", crmModel.get("businessName"))));
-            }else {
+            } else {
                 crmModel.put("businessId", new ArrayList<>());
             }
-            if (crmModel.get("contactsId") != null){
+            if (crmModel.get("contactsId") != null) {
                 crmModel.put("contactsId", Collections.singletonList(new JSONObject().fluentPut("contactsId", crmModel.get("contactsId")).fluentPut("name", crmModel.get("contactsName"))));
-            }else {
+            } else {
                 crmModel.put("contactsId", new ArrayList<>());
             }
         }
@@ -207,7 +209,7 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
         JSONObject object = new JSONObject();
         object.fluentPut("discountRate", crmModel.get("discountRate")).fluentPut("product", crmContractProductService.queryList(id)).fluentPut("totalPrice", crmModel.get("totalPrice"));
         vos.add(new CrmModelFiledVO().setFieldName("product").setName("产品").setValue(object).setFormType("product").setSetting(new ArrayList<>()).setIsNull(0).setFieldType(1));
-        if(appendInformation){
+        if (appendInformation) {
             List<CrmModelFiledVO> modelFiledVOS = appendInformation(crmModel);
             vos.addAll(modelFiledVOS);
         }
@@ -219,19 +221,19 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
         CrmModel crmModel = queryById(id);
         if (id != null) {
             List<JSONObject> customerList = new ArrayList<>();
-            if (crmModel.get("customerId")!=null){
+            if (crmModel.get("customerId") != null) {
                 JSONObject customer = new JSONObject();
                 customerList.add(customer.fluentPut("customerId", crmModel.get("customerId")).fluentPut("customerName", crmModel.get("customerName")));
             }
             crmModel.put("customerId", customerList);
-            if (crmModel.get("businessId") != null){
+            if (crmModel.get("businessId") != null) {
                 crmModel.put("businessId", Collections.singletonList(new JSONObject().fluentPut("businessId", crmModel.get("businessId")).fluentPut("businessName", crmModel.get("businessName"))));
-            }else {
+            } else {
                 crmModel.put("businessId", new ArrayList<>());
             }
-            if (crmModel.get("contactsId") != null){
+            if (crmModel.get("contactsId") != null) {
                 crmModel.put("contactsId", Collections.singletonList(new JSONObject().fluentPut("contactsId", crmModel.get("contactsId")).fluentPut("name", crmModel.get("contactsName"))));
-            }else {
+            } else {
                 crmModel.put("contactsId", new ArrayList<>());
             }
         }
@@ -253,14 +255,14 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
     @Override
     public BasePage<Map<String, Object>> queryPageList(CrmSearchBO search) {
         CrmSearchBO search1 = ObjectUtil.cloneByStream(search);
-        BasePage<Map<String, Object>> basePage = queryList(search,false);
+        BasePage<Map<String, Object>> basePage = queryList(search, false);
         for (Map<String, Object> map : basePage.getList()) {
-            Double contractMoney =StrUtil.isNotEmpty(map.get("money").toString()) ? Double.parseDouble(map.get("money").toString()):0D;
+            Double contractMoney = StrUtil.isNotEmpty(map.get("money").toString()) ? Double.parseDouble(map.get("money").toString()) : 0D;
             BigDecimal receivedProgress = new BigDecimal(100);
-            if (!contractMoney.equals(0D)){
+            if (!contractMoney.equals(0D)) {
                 receivedProgress = BigDecimal.valueOf(map.get("receivedMoney") != null ? Double.parseDouble(map.get("receivedMoney").toString()) : 0D).divide(new BigDecimal(contractMoney), 4, BigDecimal.ROUND_HALF_UP).multiply(new BigDecimal(100));
             }
-            map.put("receivedProgress",receivedProgress);
+            map.put("receivedProgress", receivedProgress);
         }
         SearchRequest searchRequest = new SearchRequest(getIndex());
         searchRequest.types(getDocType());
@@ -309,20 +311,17 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
             crmContractDataService.setDataByBatchId(crmModel);
             List<String> stringList = ApplicationContextHolder.getBean(ICrmRoleFieldService.class).queryNoAuthField(crmModel.getLabel());
             stringList.forEach(crmModel::remove);
-            Double contractMoney =crmModel.get("money")!=null?Double.parseDouble(crmModel.get("money").toString()):0D;
+            Double contractMoney = crmModel.get("money") != null ? Double.parseDouble(crmModel.get("money").toString()) : 0D;
             BigDecimal receivedProgress = new BigDecimal(100);
-            if (!contractMoney.equals(0D)){
-                receivedProgress = new BigDecimal(crmModel.get("receivedMoney")!=null?Double.parseDouble(crmModel.get("receivedMoney").toString()):0D).divide(new BigDecimal(contractMoney), 4, BigDecimal.ROUND_HALF_UP).multiply(new BigDecimal(100));
+            if (!contractMoney.equals(0D)) {
+                receivedProgress = new BigDecimal(crmModel.get("receivedMoney") != null ? Double.parseDouble(crmModel.get("receivedMoney").toString()) : 0D).divide(new BigDecimal(contractMoney), 4, BigDecimal.ROUND_HALF_UP).multiply(new BigDecimal(100));
             }
-            crmModel.put("receivedProgress",receivedProgress);
+            crmModel.put("receivedProgress", receivedProgress);
         } else {
             crmModel = new CrmModel(CrmTypeEnum.CONTRACT.getType());
         }
         return crmModel;
     }
-
-    @Autowired
-    private ElasticsearchRestTemplate elasticsearchRestTemplate;
 
     /**
      * 保存或新增信息
@@ -342,7 +341,7 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
         if (crmContract.getDiscountRate() == null) {
             crmContract.setDiscountRate(new BigDecimal("0"));
         }
-        if(crmContract.getMoney() == null){
+        if (crmContract.getMoney() == null) {
             crmContract.setMoney(BigDecimal.ZERO);
         }
         ExamineRecordSaveBO examineRecordSaveBO = crmModel.getExamineFlowData();
@@ -400,12 +399,12 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
             if (contract.getCheckStatus() == 8) {
                 throw new CrmException(CrmCodeEnum.CRM_CONTRACT_CANCELLATION_ERROR);
             }
-            if (!Arrays.asList(2,4,5,10).contains(contract.getCheckStatus())) {
+            if (!Arrays.asList(2, 4, 5, 10).contains(contract.getCheckStatus())) {
                 throw new CrmException(CrmCodeEnum.CRM_CONTRACT_EDIT_ERROR);
             }
             if (crmContract.getCheckStatus() != null && crmContract.getCheckStatus() == 5) {
                 crmContract.setCheckStatus(5);
-            }else {
+            } else {
                 this.supplementFieldInfo(1, crmContract.getContractId(), contract.getExamineRecordId(), examineRecordSaveBO);
                 examineRecordSaveBO.setTitle(crmContract.getName());
                 examineData = examineService.addExamineRecord(examineRecordSaveBO).getData();
@@ -415,7 +414,7 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
             BigDecimal decimal = getBaseMapper().queryReceivablesMoney(crmContract.getContractId());
             crmContract.setUnreceivedMoney(crmContract.getMoney().subtract(decimal));
             crmContract.setReceivedMoney(decimal);
-            crmBackLogDealService.deleteByTypes(null, CrmTypeEnum.CONTRACT, crmContract.getContractId(), CrmBackLogModelEnum.END_CONTRACT,CrmBackLogModelEnum.REMIND_RETURN_VISIT_CONTRACT,CrmBackLogModelEnum.CHECK_CONTRACT);
+            crmBackLogDealService.deleteByTypes(null, CrmTypeEnum.CONTRACT, crmContract.getContractId(), CrmBackLogModelEnum.END_CONTRACT, CrmBackLogModelEnum.REMIND_RETURN_VISIT_CONTRACT, CrmBackLogModelEnum.CHECK_CONTRACT);
             crmContract.setUpdateTime(DateUtil.date());
             actionRecordUtil.updateRecord(BeanUtil.beanToMap(contract), BeanUtil.beanToMap(crmContract), CrmTypeEnum.CONTRACT, crmContract.getName(), crmContract.getContractId());
             updateById(crmContract);
@@ -430,17 +429,17 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
                 actionRecordUtil.addCrmExamineActionRecord(CrmTypeEnum.CONTRACT, examineData.getRecordId(), BehaviorEnum.SUBMIT_EXAMINE, crmContract.getNum());
             }
         }
-        if (3 == crmContract.getCheckStatus()||0 == crmContract.getCheckStatus()||10== crmContract.getCheckStatus()) {
+        if (3 == crmContract.getCheckStatus() || 0 == crmContract.getCheckStatus() || 10 == crmContract.getCheckStatus()) {
             List<Integer> statuss = new ArrayList<>();
             statuss.add(3);
-            List<CrmReceivablesPlan> planList = crmReceivablesPlanService.lambdaQuery().eq(CrmReceivablesPlan::getContractId,crmContract.getContractId())
-                    .in(CrmReceivablesPlan::getReceivedStatus,statuss).list();
+            List<CrmReceivablesPlan> planList = crmReceivablesPlanService.lambdaQuery().eq(CrmReceivablesPlan::getContractId, crmContract.getContractId())
+                    .in(CrmReceivablesPlan::getReceivedStatus, statuss).list();
             if (planList.size() > 0) {
                 crmReceivablesPlanService.lambdaUpdate().set(CrmReceivablesPlan::getReceivedStatus, 5)
                         .eq(CrmReceivablesPlan::getContractId, crmContract.getContractId())
                         .in(CrmReceivablesPlan::getReceivedStatus, statuss).update();
                 for (CrmReceivablesPlan plan : planList) {
-                    Map<String,Object> map = new HashMap<>();
+                    Map<String, Object> map = new HashMap<>();
                     map.put("receivedStatus", 5);
                     map.put("updateTime", DateUtil.formatDateTime(new Date()));
                     ElasticUtil.updateField(getRestTemplate(), map, plan.getReceivablesPlanId(), CrmTypeEnum.RECEIVABLES_PLAN.getIndex());
@@ -467,12 +466,6 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
         crmModel.setEntity(BeanUtil.beanToMap(crmContract));
         savePage(crmModel, crmContract.getContractId(), false);
     }
-
-    @Autowired
-    private ICrmBusinessService crmBusinessService;
-
-    @Autowired
-    private ICrmContactsService crmContactsService;
 
     @Override
     public void setOtherField(Map<String, Object> map) {
@@ -509,7 +502,7 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
 
     @Override
     public Dict getSearchTransferMap() {
-        return Dict.create().set("customerId", "customerName").set("businessId", "businessName").set("contactsId", "contactsName").set("customer_id","customerId");
+        return Dict.create().set("customerId", "customerName").set("businessId", "businessName").set("contactsId", "contactsName").set("customer_id", "customerId");
     }
 
     /**
@@ -572,9 +565,9 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
             }
             contract = getById(id);
             if (2 == changOwnerUserBO.getTransferType() && !changOwnerUserBO.getOwnerUserId().equals(contract.getOwnerUserId())) {
-                ApplicationContextHolder.getBean(ICrmTeamMembersService.class).addSingleMember(getLabel(),contract.getContractId(),contract.getOwnerUserId(),changOwnerUserBO.getPower(),changOwnerUserBO.getExpiresTime(),contract.getName());
+                ApplicationContextHolder.getBean(ICrmTeamMembersService.class).addSingleMember(getLabel(), contract.getContractId(), contract.getOwnerUserId(), changOwnerUserBO.getPower(), changOwnerUserBO.getExpiresTime(), contract.getName());
             }
-            ApplicationContextHolder.getBean(ICrmTeamMembersService.class).deleteMember(getLabel(),new CrmMemberSaveBO(id,changOwnerUserBO.getOwnerUserId()));
+            ApplicationContextHolder.getBean(ICrmTeamMembersService.class).deleteMember(getLabel(), new CrmMemberSaveBO(id, changOwnerUserBO.getOwnerUserId()));
             contract.setOwnerUserId(changOwnerUserBO.getOwnerUserId());
             updateById(contract);
             actionRecordUtil.addConversionRecord(id, CrmTypeEnum.CONTRACT, changOwnerUserBO.getOwnerUserId(), contract.getName());
@@ -596,13 +589,13 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
      */
     @Override
     public void exportExcel(HttpServletResponse response, CrmSearchBO search) {
-        List<Map<String, Object>> dataList = queryList(search,true).getList();
+        List<Map<String, Object>> dataList = queryList(search, true).getList();
         List<CrmFieldSortVO> headList = crmFieldService.queryListHead(getLabel().getType());
         ExcelParseUtil.exportExcel(dataList, new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
                 for (String fieldName : headMap.keySet()) {
-                    record.put(fieldName,ActionRecordUtil.parseValue(record.get(fieldName),headMap.get(fieldName),false));
+                    record.put(fieldName, ActionRecordUtil.parseValue(record.get(fieldName), headMap.get(fieldName), false));
                 }
                 if (ObjectUtil.isEmpty(record.get("checkStatus"))) {
                     return;
@@ -633,16 +626,17 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
                 }
                 record.put("checkStatus", checkStatus);
             }
+
             @Override
             public String getExcelName() {
                 return "合同";
             }
-        },headList,response);
+        }, headList, response);
     }
 
     @Override
     public List<CrmModelFiledVO> information(Integer contractId) {
-        return queryField(contractId,true);
+        return queryField(contractId, true);
     }
 
     /**
@@ -694,9 +688,9 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
         }
         batchIdList.add(crmContract.getBatchId());
         batchIdList.addAll(crmActivityService.queryFileBatchId(crmContract.getContractId(), getLabel().getType()));
-        String receivableCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.RECEIVABLES, 1,CrmAuthEnum.READ);
-        String returnVisitCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.RETURN_VISIT, 1,CrmAuthEnum.READ);
-        String invoiceCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.INVOICE, 1,CrmAuthEnum.READ);
+        String receivableCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.RECEIVABLES, 1, CrmAuthEnum.READ);
+        String returnVisitCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.RETURN_VISIT, 1, CrmAuthEnum.READ);
+        String invoiceCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.INVOICE, 1, CrmAuthEnum.READ);
         Map<String, Object> map = new HashMap<>();
         map.put("contractId", contractId);
         map.put("receivableCon", receivableCon);
@@ -704,7 +698,7 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
         map.put("invoiceCon", invoiceCon);
         CrmInfoNumVO infoNumVO = getBaseMapper().queryNum(map);
         infoNumVO.setFileCount(adminFileService.queryNum(batchIdList).getData());
-        infoNumVO.setMemberCount(ApplicationContextHolder.getBean(ICrmTeamMembersService.class).queryMemberCount(getLabel(),crmContract.getContractId(),crmContract.getOwnerUserId()));
+        infoNumVO.setMemberCount(ApplicationContextHolder.getBean(ICrmTeamMembersService.class).queryMemberCount(getLabel(), crmContract.getContractId(), crmContract.getOwnerUserId()));
         return infoNumVO;
     }
 
@@ -759,7 +753,7 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
         if (ids.size() == 0) {
             return new ArrayList<>();
         }
-        List<CrmContract> list = lambdaQuery().select(CrmContract::getContractId,CrmContract::getName).in(CrmContract::getContractId, ids).list();
+        List<CrmContract> list = lambdaQuery().select(CrmContract::getContractId, CrmContract::getName).in(CrmContract::getContractId, ids).list();
         return list.stream().map(crmContract -> {
             SimpleCrmEntity simpleCrmEntity = new SimpleCrmEntity();
             simpleCrmEntity.setId(crmContract.getContractId());
@@ -786,30 +780,30 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
         if (contract.getCheckStatus() == 1) {
             throw new CrmException(CrmCodeEnum.CRM_CONTRACT_EXAMINE_PASS_ERROR);
         }
-        if (!Arrays.asList(2,4,5,10).contains(contract.getCheckStatus())) {
+        if (!Arrays.asList(2, 4, 5, 10).contains(contract.getCheckStatus())) {
             throw new CrmException(CrmCodeEnum.CRM_CONTRACT_EDIT_ERROR);
         }
         updateInformationBO.getList().forEach(record -> {
             CrmContract oldContract = getById(updateInformationBO.getId());
-            uniqueFieldIsAbnormal(record.getString("name"),record.getInteger("fieldId"),record.getString("value"),batchId);
+            uniqueFieldIsAbnormal(record.getString("name"), record.getInteger("fieldId"), record.getString("value"), batchId);
             Map<String, Object> oldContractMap = BeanUtil.beanToMap(oldContract);
             if (record.getInteger("fieldType") == 1) {
                 Map<String, Object> crmContractMap = new HashMap<>(oldContractMap);
                 crmContractMap.put(record.getString("fieldName"), record.get("value"));
                 CrmContract crmContract = BeanUtil.mapToBean(crmContractMap, CrmContract.class, true);
                 actionRecordUtil.updateRecord(oldContractMap, crmContractMap, CrmTypeEnum.CONTRACT, crmContract.getName(), crmContract.getContractId());
-                update().set(StrUtil.toUnderlineCase(record.getString("fieldName")), record.get("value")).eq("contract_id",updateInformationBO.getId()).update();
+                update().set(StrUtil.toUnderlineCase(record.getString("fieldName")), record.get("value")).eq("contract_id", updateInformationBO.getId()).update();
                 if ("name".equals(record.getString("fieldName"))) {
                     ElasticUtil.batchUpdateEsData(elasticsearchRestTemplate.getClient(), "contract", crmContract.getContractId().toString(), crmContract.getName());
                 }
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
                 CrmContractData contractData = crmContractDataService.lambdaQuery()
-                        .select(CrmContractData::getValue,CrmContractData::getId)
+                        .select(CrmContractData::getValue, CrmContractData::getId)
                         .eq(CrmContractData::getFieldId, record.getInteger("fieldId"))
                         .eq(CrmContractData::getBatchId, batchId).last("limit 1").one();
                 String value = contractData != null ? contractData.getValue() : null;
-                actionRecordUtil.publicContentRecord(CrmTypeEnum.CONTRACT, BehaviorEnum.UPDATE, contractId, oldContract.getName(), record,value);
-                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"),record.get("value"),record.getString("value"));
+                actionRecordUtil.publicContentRecord(CrmTypeEnum.CONTRACT, BehaviorEnum.UPDATE, contractId, oldContract.getName(), record, value);
+                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"), record.get("value"), record.getString("value"));
                 CrmContractData crmContractData = new CrmContractData();
                 crmContractData.setId(contractData != null ? contractData.getId() : null);
                 crmContractData.setFieldId(record.getInteger("fieldId"));
@@ -822,13 +816,13 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
             }
             updateField(record, contractId);
         });
-        this.lambdaUpdate().set(CrmContract::getUpdateTime,new Date()).eq(CrmContract::getContractId,contractId).update();
+        this.lambdaUpdate().set(CrmContract::getUpdateTime, new Date()).eq(CrmContract::getContractId, contractId).update();
     }
 
 
     @Override
     public BasePage<JSONObject> queryListByContractId(CrmRelationPageBO crmRelationPageBO) {
-        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.RECEIVABLES, "rec", 1,CrmAuthEnum.READ);
+        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.RECEIVABLES, "rec", 1, CrmAuthEnum.READ);
         return crmReceivablesService.queryListByContractId(crmRelationPageBO.parse(), crmRelationPageBO.getContractId(), conditions);
     }
 
@@ -848,7 +842,7 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
     public BasePage<JSONObject> queryReturnVisit(CrmRelationPageBO crmRelationPageBO) {
         List<CrmField> nameList = crmFieldService.lambdaQuery().select(CrmField::getFieldId, CrmField::getFieldName).eq(CrmField::getLabel, CrmTypeEnum.RETURN_VISIT.getType())
                 .eq(CrmField::getIsHidden, 0).ne(CrmField::getFieldType, 1).list();
-        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.RECEIVABLES, "a", 1,CrmAuthEnum.READ);
+        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.RECEIVABLES, "a", 1, CrmAuthEnum.READ);
         BasePage<JSONObject> basePage = getBaseMapper().queryReturnVisit(crmRelationPageBO.parse(), crmRelationPageBO.getContractId(), conditions, nameList);
         for (JSONObject jsonObject : basePage.getList()) {
             String ownerUserName = UserCacheUtil.getUserName(jsonObject.getLong("ownerUserId"));
@@ -869,12 +863,12 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
         List<Integer> statuss = new ArrayList<>();
         statuss.add(0);
         statuss.add(5);
-        List<CrmReceivablesPlan> planList = crmReceivablesPlanService.lambdaQuery().eq(CrmReceivablesPlan::getContractId,contractId)
-                .in(CrmReceivablesPlan::getReceivedStatus,statuss).list();
-        crmReceivablesPlanService.lambdaUpdate().set(CrmReceivablesPlan::getReceivedStatus,3)
-                .eq(CrmReceivablesPlan::getContractId,contractId)
-                .in(CrmReceivablesPlan::getReceivedStatus,statuss).update();
-        for (CrmReceivablesPlan plan: planList) {
+        List<CrmReceivablesPlan> planList = crmReceivablesPlanService.lambdaQuery().eq(CrmReceivablesPlan::getContractId, contractId)
+                .in(CrmReceivablesPlan::getReceivedStatus, statuss).list();
+        crmReceivablesPlanService.lambdaUpdate().set(CrmReceivablesPlan::getReceivedStatus, 3)
+                .eq(CrmReceivablesPlan::getContractId, contractId)
+                .in(CrmReceivablesPlan::getReceivedStatus, statuss).update();
+        for (CrmReceivablesPlan plan : planList) {
             map = new HashMap<>();
             map.put("receivedStatus", 3);
             map.put("updateTime", DateUtil.formatDateTime(new Date()));
@@ -949,7 +943,7 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
     public BasePage<Map<String, Object>> queryListByProductId(BiParams biParams) {
         List<CrmContractProduct> products = crmContractProductService
                 .lambdaQuery()
-                 .select(CrmContractProduct::getContractId)
+                .select(CrmContractProduct::getContractId)
                 .eq(CrmContractProduct::getProductId, biParams.getTypeId()).list();
         Integer menuId = 118;
         biParams.setMenuId(menuId);
@@ -964,10 +958,10 @@ public class CrmContractServiceImpl extends BaseServiceImpl<CrmContractMapper, C
         searchBo.setSortField(biParams.getSortField());
         List<String> stringList = products.stream().map(crmContractProduct -> crmContractProduct.getContractId().toString()).collect(Collectors.toList());
         List<CrmSearchBO.Search> searchList = searchBo.getSearchList();
-        searchList.add(new CrmSearchBO.Search("contractId","text",CrmSearchBO.FieldSearchEnum.ID,stringList));
+        searchList.add(new CrmSearchBO.Search("contractId", "text", CrmSearchBO.FieldSearchEnum.ID, stringList));
         List<String> userIds = timeEntity.getUserIds().stream().map(Object::toString).collect(Collectors.toList());
-        searchList.add(new CrmSearchBO.Search("ownerUserId","text",CrmSearchBO.FieldSearchEnum.IS,userIds));
-        searchList.add(new CrmSearchBO.Search("orderDate", "date", CrmSearchBO.FieldSearchEnum.RANGE, Arrays.asList(DateUtil.formatDate(timeEntity.getBeginDate()), DateUtil.formatDate(DateUtil.offsetDay(timeEntity.getEndDate(),1)))));
+        searchList.add(new CrmSearchBO.Search("ownerUserId", "text", CrmSearchBO.FieldSearchEnum.IS, userIds));
+        searchList.add(new CrmSearchBO.Search("orderDate", "date", CrmSearchBO.FieldSearchEnum.RANGE, Arrays.asList(DateUtil.formatDate(timeEntity.getBeginDate()), DateUtil.formatDate(DateUtil.offsetDay(timeEntity.getEndDate(), 1)))));
         return queryPageList(searchBo);
     }
 }

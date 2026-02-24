@@ -10,10 +10,8 @@ import com.liujiaming.core.servlet.BaseServiceImpl;
 import com.liujiaming.hrm.common.HrmCodeEnum;
 import com.liujiaming.hrm.constant.ConfigType;
 import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.QueryInItConfigVO;
 import com.liujiaming.hrm.mapper.HrmSalaryConfigMapper;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -69,11 +67,11 @@ public class HrmSalaryConfigServiceImpl extends BaseServiceImpl<HrmSalaryConfigM
                 salaryConfig.setLastSalaryYear(hrmSalaryMonthRecord.getYear());
                 salaryConfig.setLastSalaryMonth(hrmSalaryMonthRecord.getMonth());
             });
-            HrmSalarySlipRecord slipRecord = slipRecordService.lambdaQuery().orderByDesc(HrmSalarySlipRecord::getYear,HrmSalarySlipRecord::getMonth).last("limit 1").one();
-            if (slipRecord == null){
-                salaryConfig.setLastSalarySlipMonth(DateUtil.format(new Date(),"yyyy-MM"));
-            }else {
-                salaryConfig.setLastSalarySlipMonth(slipRecord.getYear()+"-"+slipRecord.getMonth());
+            HrmSalarySlipRecord slipRecord = slipRecordService.lambdaQuery().orderByDesc(HrmSalarySlipRecord::getYear, HrmSalarySlipRecord::getMonth).last("limit 1").one();
+            if (slipRecord == null) {
+                salaryConfig.setLastSalarySlipMonth(DateUtil.format(new Date(), "yyyy-MM"));
+            } else {
+                salaryConfig.setLastSalarySlipMonth(slipRecord.getYear() + "-" + slipRecord.getMonth());
             }
             data.setOtherInitConfig(salaryConfig);
         }

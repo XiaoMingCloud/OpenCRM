@@ -24,10 +24,10 @@ spring:
       datasource:
         flow:
           nacos:
-             server-addr: 100.75.29.25:8848
-             dataId: ${spring.application.name}-flow-rules
-             groupId: SENTINEL_GROUP
-             rule-type: flow
+            server-addr: 100.75.29.25:8848
+            dataId: ${spring.application.name}-flow-rules
+            groupId: SENTINEL_GROUP
+            rule-type: flow
   boot:
     admin:
       client:

@@ -25,9 +25,6 @@ import com.liujiaming.work.entity.VO.TaskInfoVO;
 import com.liujiaming.work.entity.VO.WorkInfoVo;
 import com.liujiaming.work.service.IWorkCommonService;
 import com.liujiaming.work.service.IWorkService;
-import com.liujiaming.work.entity.BO.*;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.*;
 import org.apache.poi.ss.usermodel.*;
@@ -54,9 +51,9 @@ import java.util.*;
  */
 @RestController
 @RequestMapping("/work")
-@Api(tags = "项目")
+/** 项目 **/
 @Slf4j
-@SysLog(subModel = SubModelType.WORK_PROJECT,logClass = WorkLog.class)
+@SysLog(subModel = SubModelType.WORK_PROJECT, logClass = WorkLog.class)
 public class WorkController {
     @Autowired
     private IWorkService workService;
@@ -72,30 +69,30 @@ public class WorkController {
 
 
     @PostMapping("/addWork")
-    @ApiOperation("新建项目")
-    @SysLogHandler(behavior = BehaviorEnum.SAVE,object = "#work.name",detail = "'添加了项目:'+#work.name")
+    /** 新建项目 **/
+    @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "#work.name", detail = "'添加了项目:'+#work.name")
     public Result<Work> addWork(@RequestBody Work work) {
         Work work1 = workService.addWork(work);
         return R.ok(work1);
     }
 
     @PostMapping("/updateWork")
-    @ApiOperation("编辑项目")
-    @SysLogHandler(behavior = BehaviorEnum.UPDATE,object = "#work.name",detail = "'编辑了项目:'+#work.name")
+    /** 编辑项目 **/
+    @SysLogHandler(behavior = BehaviorEnum.UPDATE, object = "#work.name", detail = "'编辑了项目:'+#work.name")
     public Result<Work> updateWork(@RequestBody Work work) {
         Work work1 = workService.updateWork(work);
         return R.ok(work1);
     }
 
     @PostMapping("/getWorkById")
-    @ApiOperation("获取项目详情")
+    /** 获取项目详情 **/
     public Result<WorkInfoVo> getWorkById(@RequestParam("workId") Integer workId) {
         WorkInfoVo workInfoVo = workService.queryById(workId);
         return R.ok(workInfoVo);
     }
 
     @PostMapping("/deleteWork/{workId}")
-    @ApiOperation("删除项目")
+    /** 删除项目 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
     public Result deleteWork(@PathVariable @NotNull Integer workId) {
         workService.deleteWork(workId);
@@ -105,83 +102,86 @@ public class WorkController {
 
     /**
      * workSort 为排序方式
+     *
      * @param workTaskQueryBO
      * @return
      */
     @PostMapping("/queryWorkNameList")
-    @ApiOperation("查询项目信息列表")
+    /** 查询项目信息列表 **/
     public Result queryWorkNameList(@RequestBody WorkTaskQueryBO workTaskQueryBO) {
         return R.ok(workService.queryWorkNameList(workTaskQueryBO));
     }
 
     @PostMapping("/queryWorkTaskList")
-    @ApiOperation("查询项目信息列表")
+    /** 查询项目信息列表 **/
     public Result<List<TaskInfoVO>> queryWorkAndTaskList(@RequestBody WorkTaskQueryBO workTaskQueryBO) {
         return R.ok(workService.queryWorkTaskList(workTaskQueryBO));
     }
 
     /**
      * 在做，要做，待做，不知道
+     *
      * @param workTaskTemplateBO
      * @return
      */
     @PostMapping("/queryTaskByWorkId")
-    @ApiOperation("查询项目任务模板")
+    /** 查询项目任务模板 **/
     public Result queryTaskByWorkId(@RequestBody WorkTaskTemplateBO workTaskTemplateBO) {
         return R.ok(workService.queryTaskByWorkId(workTaskTemplateBO));
     }
 
     @PostMapping("/queryOwnerTaskListByWorkId")
-    @ApiOperation("查询项目任务模板（负责人视图）")
+    /** 查询项目任务模板（负责人视图） **/
     public Result queryOwnerTaskListByWorkId(@RequestBody WorkTaskTemplateBO workTaskTemplateBO) {
         return R.ok(workService.queryOwnerTaskListByWorkId(workTaskTemplateBO));
     }
 
     @PostMapping("/queryTaskFileByWorkId")
-    @ApiOperation("根据项目id查询项目附件")
+    /** 根据项目id查询项目附件 **/
     public Result<BasePage<FileEntity>> queryTaskFileByWorkId(@RequestBody QueryTaskFileByWorkIdBO QueryTaskFileByWorkIdBO) {
         BasePage<FileEntity> page = workService.queryTaskFileByWorkId(QueryTaskFileByWorkIdBO);
         return R.ok(page);
     }
 
     @PostMapping("/queryArchiveWorkList")
-    @ApiOperation("查询归档项目列表")
+    /** 查询归档项目列表 **/
     public Result queryArchiveWorkList(@RequestBody PageEntity pageEntity) {
         return R.ok(workService.queryArchiveWorkList(pageEntity));
     }
 
     /**
      * workId 为id或者all
+     *
      * @param workId
      * @return
      */
     @PostMapping("/workStatistics/{workId}")
-    @ApiOperation("查询项目任务统计")
+    /** 查询项目任务统计 **/
     public Result workStatistics(@PathVariable @NotNull String workId) {
         return R.ok(workService.workStatistics(workId));
     }
 
     @PostMapping("/queryWorkOwnerList/{workId}")
-    @ApiOperation("查询项目成员列表")
+    /** 查询项目成员列表 **/
     public Result queryWorkOwnerList(@PathVariable @NotNull Integer workId) {
         return R.ok(workService.queryWorkOwnerList(workId));
     }
 
     @PostMapping("/queryMemberList")
-    @ApiOperation("查询项目成员列表")
+    /** 查询项目成员列表 **/
     public Result queryMemberListByParticipateWork() {
         return R.ok(workService.queryMemberListByWorkOrTask(false));
     }
 
     @PostMapping("/updateOrder")
-    @ApiOperation("移动项目任务")
+    /** 移动项目任务 **/
     public Result updateOrder(@RequestBody UpdateTaskClassBO updateTaskClassBO) {
         workService.updateOrder(updateTaskClassBO);
         return R.ok();
     }
 
     @PostMapping("/leave/{workId}")
-    @ApiOperation("退出项目")
+    /** 退出项目 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result leave(@PathVariable @NotNull Integer workId) {
         workService.leave(workId, UserUtil.getUserId());
@@ -189,7 +189,7 @@ public class WorkController {
     }
 
     @PostMapping("/removeWorkOwnerUser")
-    @ApiOperation("移除项目成员")
+    /** 移除项目成员 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result removeWorkOwnerUser(@RequestBody RemoveWorkOwnerUserBO workOwnerUserBO) {
         workService.leave(workOwnerUserBO.getWorkId(), workOwnerUserBO.getOwnerUserId());
@@ -197,20 +197,20 @@ public class WorkController {
     }
 
     @PostMapping("/queryOwnerRoleList/{workId}")
-    @ApiOperation("查询项目成员角色列表")
+    /** 查询项目成员角色列表 **/
     public Result queryOwnerRoleList(@PathVariable @NotNull Integer workId) {
         return R.ok(workService.queryOwnerRoleList(workId));
     }
 
 
     @PostMapping("/setOwnerRole")
-    @ApiOperation("设置项目成员角色")
+    /** 设置项目成员角色 **/
     public Result setOwnerRole(@RequestBody SetWorkOwnerRoleBO setWorkOwnerRoleBO) {
         return R.ok(workService.setOwnerRole(setWorkOwnerRoleBO));
     }
 
     @PostMapping("/deleteTaskList")
-    @ApiOperation("删除任务列表")
+    /** 删除任务列表 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
     public Result deleteTaskList(@RequestBody DeleteTaskClassBO deleteTaskClassBO) {
         workService.deleteTaskList(deleteTaskClassBO);
@@ -218,45 +218,45 @@ public class WorkController {
     }
 
     @PostMapping("/archiveTask/{classId}")
-    @ApiOperation("归档已完成任务")
-    @SysLogHandler(behavior = BehaviorEnum.ARCHIVE,object = "归档已完成任务",detail = "归档已完成任务")
+    /** 归档已完成任务 **/
+    @SysLogHandler(behavior = BehaviorEnum.ARCHIVE, object = "归档已完成任务", detail = "归档已完成任务")
     public Result archiveTask(@PathVariable Integer classId) {
         workService.archiveTask(classId);
         return R.ok();
     }
 
     @PostMapping("/archiveTaskByOwner")
-    @ApiOperation("归档已完成任务")
-    @SysLogHandler(behavior = BehaviorEnum.ARCHIVE,object = "归档已完成任务",detail = "归档已完成任务")
+    /** 归档已完成任务 **/
+    @SysLogHandler(behavior = BehaviorEnum.ARCHIVE, object = "归档已完成任务", detail = "归档已完成任务")
     public Result archiveTaskByOwner(@RequestBody ArchiveTaskByOwnerBO archiveTaskByOwnerBO) {
         workService.archiveTask(archiveTaskByOwnerBO);
         return R.ok();
     }
 
     @PostMapping("/archList/{workId}")
-    @ApiOperation("查询项目归档任务")
+    /** 查询项目归档任务 **/
     public Result<List<TaskInfoVO>> archList(@PathVariable Integer workId) {
         List<TaskInfoVO> taskInfoVOS = workService.archList(workId);
         return R.ok(taskInfoVOS);
     }
 
     @PostMapping("/updateClassOrder")
-    @ApiOperation("移动任务列表")
+    /** 移动任务列表 **/
     public Result updateClassOrder(@RequestBody UpdateClassOrderBO updateClassOrderBO) {
         workService.updateClassOrder(updateClassOrderBO);
         return R.ok();
     }
 
     @PostMapping("/activation/{taskId}")
-    @ApiOperation("激活已归档任务")
-    @SysLogHandler(subModel = SubModelType.WORK_TASK,behavior = BehaviorEnum.ACTIVE)
+    /** 激活已归档任务 **/
+    @SysLogHandler(subModel = SubModelType.WORK_TASK, behavior = BehaviorEnum.ACTIVE)
     public Result activation(@PathVariable Integer taskId) {
         workService.activation(taskId);
         return R.ok();
     }
 
     @PostMapping("/downloadExcel")
-    @ApiOperation("导入模板")
+    /** 导入模板 **/
     public void downloadExcel(HttpServletResponse response) {
         List<JSONObject> recordList = new LinkedList<>();
         recordList.add(new JSONObject().fluentPut("name", "任务名称").fluentPut("is_null", 1).fluentPut("type", 1));
@@ -337,15 +337,15 @@ public class WorkController {
      * excel导入任务
      */
     @PostMapping("/excelImport")
-    @ApiOperation("导入模板")
-    @SysLogHandler(behavior = BehaviorEnum.EXCEL_IMPORT,object = "导入任务",detail = "导入任务")
+    /** 导入模板 **/
+    @SysLogHandler(behavior = BehaviorEnum.EXCEL_IMPORT, object = "导入任务", detail = "导入任务")
     public Result<Dict> excelImport(@RequestParam("file") MultipartFile file, @RequestParam("workId") Integer workId) throws IOException {
         Dict dict = workService.excelImport(file, workId);
         return Result.ok(dict);
     }
 
     @PostMapping("/downloadErrorExcel")
-    @ApiOperation("下载错误数据")
+    /** 下载错误数据 **/
     public void downloadErrorExcel(@RequestParam("token") String token, HttpServletResponse response) {
         File file = new File(BaseUtil.UPLOAD_PATH + "excel/" + token);
         try {
@@ -356,7 +356,7 @@ public class WorkController {
     }
 
     @PostMapping("/workTaskExport")
-    @ApiOperation("导出任务数据")
+    /** 导出任务数据 **/
     public void workTaskExport(@RequestParam("workId") Integer workId, HttpServletResponse response) {
         List<Map<String, Object>> list = workService.workTaskExport(workId);
         List<ExcelParseUtil.ExcelDataEntity> dataList = new ArrayList<>();
@@ -376,11 +376,12 @@ public class WorkController {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
             }
+
             @Override
             public String getExcelName() {
                 return "项目任务";
             }
-        }, dataList,response);
+        }, dataList, response);
     }
 
 }

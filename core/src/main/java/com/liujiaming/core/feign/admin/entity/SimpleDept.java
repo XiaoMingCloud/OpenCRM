@@ -1,7 +1,5 @@
 package com.liujiaming.core.feign.admin.entity;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -11,15 +9,19 @@ import java.io.Serializable;
  * 简单的部门对象
  */
 @Data
-@ApiModel("简单部门对象")
+/** 简单部门对象 **/
 public class SimpleDept implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("id")
+    /**
+     * id
+     **/
     private Integer id;
 
-    @ApiModelProperty("名称")
+    /**
+     * 名称
+     **/
     private String name;
 
 }

@@ -18,12 +18,14 @@ public interface IHrmSalaryTaxRuleService extends BaseService<HrmSalaryTaxRule> 
 
     /**
      * 查询计税规则列表
+     *
      * @return
      */
     List<HrmSalaryTaxRule> queryTaxRuleList();
 
     /**
      * 修改计规则
+     *
      * @param setTaxRuleBO
      */
     void setTaxRule(SetTaxRuleBO setTaxRuleBO);

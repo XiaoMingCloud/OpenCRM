@@ -23,6 +23,7 @@ public interface IAdminRoleAuthService extends BaseService<AdminRoleAuth> {
 
     /**
      * 根据roleId查询
+     *
      * @param roleId roleId
      * @return data
      */
@@ -30,6 +31,7 @@ public interface IAdminRoleAuthService extends BaseService<AdminRoleAuth> {
 
     /**
      * 查询当前用户的能访问角色列表
+     *
      * @return
      */
     public Set<Integer> queryAuthByUser();
@@ -37,6 +39,7 @@ public interface IAdminRoleAuthService extends BaseService<AdminRoleAuth> {
 
     /**
      * 是否可以查询全部角色
+     *
      * @return true为可以
      */
     public boolean isQueryAllRole();

@@ -1,6 +1,5 @@
 package com.liujiaming.examine.entity.VO;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.List;
@@ -13,12 +12,14 @@ import java.util.List;
 public class ExaminePreviewVO {
 
 
-    @ApiModelProperty(value = "备注")
+    /**
+     * 备注
+     **/
     private String remarks;
 
     /**
      * 审批流预览信息
-     * */
-    private List<ExamineFlowVO>  examineFlowList;
+     */
+    private List<ExamineFlowVO> examineFlowList;
 
 }

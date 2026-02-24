@@ -5,8 +5,6 @@ import com.liujiaming.core.common.Result;
 import com.liujiaming.hrm.entity.BO.QueryRecordListBO;
 import com.liujiaming.hrm.entity.VO.QueryRecordListVO;
 import com.liujiaming.hrm.service.IHrmActionRecordService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,7 +17,8 @@ import java.util.List;
  * <p>
  * hrm员工操作记录表 前端控制器
  * </p>
- * @author huangmingbo
+ *
+ * @author liujiaming
  * @since 2024-05-12
  */
 
@@ -28,7 +27,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/hrmActionRecord")
-@Api(tags = "人力资源-操作记录接口")
+/** 人力资源-操作记录接口 **/
 public class HrmActionRecordController {
 
     @Autowired
@@ -36,7 +35,7 @@ public class HrmActionRecordController {
 
 
     @PostMapping("/queryRecordList")
-    @ApiOperation("查询操作记录列表")
+    /** 查询操作记录列表 **/
     public Result<List<QueryRecordListVO>> queryRecordList(@RequestBody QueryRecordListBO queryRecordListBO) {
         List<QueryRecordListVO> list = actionRecordService.queryRecordList(queryRecordListBO);
         return Result.ok(list);

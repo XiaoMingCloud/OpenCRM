@@ -34,12 +34,8 @@ import com.liujiaming.examine.entity.BO.ExaminePreviewBO;
 import com.liujiaming.examine.entity.BO.ExamineSaveBO;
 import com.liujiaming.examine.entity.PO.*;
 import com.liujiaming.examine.entity.VO.*;
-import com.liujiaming.examine.entity.PO.*;
 import com.liujiaming.examine.mapper.ExamineMapper;
 import com.liujiaming.examine.mapper.ExamineRecordLogMapper;
-import com.liujiaming.examine.service.*;
-import com.liujiaming.examine.constant.*;
-import com.liujiaming.examine.entity.VO.*;
 import com.liujiaming.examine.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -89,6 +85,7 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
 
     /**
      * 查询可供设置的审批类型
+     *
      * @param label      字段类型 0 OA 1 合同 2 回款 3发票 4薪资 5 采购审核 6采购退货审核 7销售审核 8 销售退货审核 9付款单审核10 回款单审核11盘点审核12调拨审核
      * @param categoryId 审批分类，只有OA审批需要
      * @return data
@@ -101,19 +98,20 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
 
     /**
      * 查询审批列表
+     *
      * @param examinePageBo 分页对象
      * @return data
      */
     @Override
     public BasePage<ExamineVO> queryList(ExaminePageBO examinePageBo) {
         UserInfo user = UserUtil.getUser();
-        BasePage<Examine> basePage = this.getBaseMapper().selectPartExaminePage(examinePageBo.parse(),examinePageBo.getLabel(),UserUtil.isAdmin(),
-                examinePageBo.getIsPart(),user.getUserId(),user.getDeptId());
+        BasePage<Examine> basePage = this.getBaseMapper().selectPartExaminePage(examinePageBo.parse(), examinePageBo.getLabel(), UserUtil.isAdmin(),
+                examinePageBo.getIsPart(), user.getUserId(), user.getDeptId());
         BasePage<ExamineVO> page = new BasePage<>(basePage.getCurrent(), basePage.getSize(), basePage.getTotal(), basePage.isSearchCount());
         List<ExamineVO> examineVoList = new ArrayList<>();
         for (Examine examine : basePage.getList()) {
             ExamineVO examineVO = new ExamineVO();
-            BeanUtil.copyProperties(examine,examineVO);
+            BeanUtil.copyProperties(examine, examineVO);
             if (!examinePageBo.getIsPart()) {
                 examineVO.setCreateUserName(UserCacheUtil.getUserName(examine.getCreateUserId()));
                 examineVO.setUpdateUserName(UserCacheUtil.getUserName(examine.getUpdateUserId()));
@@ -205,27 +203,27 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
             /*
               如果是修改审批直接将原来停用
              */
-            oldExamine = updateStatus(examineSaveBO.getExamineId(), 3,false);
+            oldExamine = updateStatus(examineSaveBO.getExamineId(), 3, false);
         }
         String examineName = examineSaveBO.getExamineName();
         Integer count;
         if (examineSaveBO.getLabel() == 0) {
-            count = lambdaQuery().eq(Examine::getExamineName, examineName).eq(Examine::getLabel,0).ne(Examine::getStatus, 3).count();
-        }else {
-            count = lambdaQuery().eq(Examine::getExamineName, examineName).ne(Examine::getLabel,0).ne(Examine::getStatus, 3).count();
+            count = lambdaQuery().eq(Examine::getExamineName, examineName).eq(Examine::getLabel, 0).ne(Examine::getStatus, 3).count();
+        } else {
+            count = lambdaQuery().eq(Examine::getExamineName, examineName).ne(Examine::getLabel, 0).ne(Examine::getStatus, 3).count();
         }
         if (count > 0) {
             throw new CrmException(ExamineCodeEnum.EXAMINE_NAME_NO_USER_ERROR);
         }
         Examine examine = new Examine();
         //修改启用的审批或者创建新的直接置为启用
-        if (examineSaveBO.getLabel() == 0){
-            examine.setStatus(oldExamine!=null && oldExamine.getStatus() == 2 ? 2 : 1);
-        }else {
-            examine.setStatus(oldExamine!=null && oldExamine.getStatus() == 1 ? 1 : 2);
+        if (examineSaveBO.getLabel() == 0) {
+            examine.setStatus(oldExamine != null && oldExamine.getStatus() == 2 ? 2 : 1);
+        } else {
+            examine.setStatus(oldExamine != null && oldExamine.getStatus() == 1 ? 1 : 2);
         }
         examine.setExamineName(examineName);
-        if(oldExamine != null) {
+        if (oldExamine != null) {
             examine.setExamineInitId(oldExamine.getExamineInitId());
         }
         examine.setLabel(examineSaveBO.getLabel());
@@ -247,17 +245,17 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
             examine.setDeptIds(TagUtil.fromSet(list));
         }
         save(examine);
-        if(examine.getLabel() == 0){
+        if (examine.getLabel() == 0) {
             if (examineSaveBO.getExamineId() != null) {
                 oaService.updateFieldCategoryId(examine.getExamineId(), examineSaveBO.getExamineId());
-            }else {
+            } else {
                 oaService.saveDefaultField(examine.getExamineId());
             }
         }
-        if(oldExamine == null) {
+        if (oldExamine == null) {
             lambdaUpdate()
-                    .set(Examine::getExamineInitId,examine.getExamineId())
-                    .eq(Examine::getExamineId,examine.getExamineId())
+                    .set(Examine::getExamineInitId, examine.getExamineId())
+                    .eq(Examine::getExamineId, examine.getExamineId())
                     .update();
         }
         return examine;
@@ -294,7 +292,7 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
      * @param status    1 正常 2 停用 3 删除
      */
     @Override
-    public Examine updateStatus(Long examineId, Integer status,boolean isRequest) {
+    public Examine updateStatus(Long examineId, Integer status, boolean isRequest) {
         if (!ObjectUtil.isAllNotEmpty(examineId, status)) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
         }
@@ -306,7 +304,7 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
             return null;
         }
         //默认办公审批禁止删除
-        if (isRequest && Objects.equals(3, status) && ListUtil.toList(1,2,3,4,5,6).contains(examine.getOaType())){
+        if (isRequest && Objects.equals(3, status) && ListUtil.toList(1, 2, 3, 4, 5, 6).contains(examine.getOaType())) {
             throw new CrmException(ExamineCodeEnum.EXAMINE_SPECIAL_TYPE_NOT_DELETE_ERROR);
         }
         /*
@@ -350,13 +348,13 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
     @Override
     public List<ExamineFlowVO> previewExamineFlow(Integer label) {
         Examine examine = lambdaQuery().eq(Examine::getLabel, label).eq(Examine::getStatus, 1).last(" limit 1").one();
-        return getExamineFlowVOList(examine,null);
+        return getExamineFlowVOList(examine, null);
     }
 
     @Override
     public List<ExamineFlowVO> queryExamineFlow(Long examineId) {
         Examine examine = this.getById(examineId);
-        return getExamineFlowVOList(examine,null);
+        return getExamineFlowVOList(examine, null);
     }
 
     @Override
@@ -371,28 +369,29 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
                 Long exId = Optional.ofNullable(record).orElse(new ExamineRecord()).getExamineId();
                 examine = this.getById(exId);
             }
-        }else {
+        } else {
             //OA办公审批专用
             examine = this.getById(examineId);
         }
-        if (examine == null){
+        if (examine == null) {
             return null;
         }
-        List<ExamineFlowVO> examineFlowVOList = getExamineFlowVOList(examine,null);
+        List<ExamineFlowVO> examineFlowVOList = getExamineFlowVOList(examine, null);
         List<ExamineFlowConditionDataVO> conditionDataVoS = new ArrayList<>();
-        this.getAllFiledName(examineFlowVOList,conditionDataVoS);
+        this.getAllFiledName(examineFlowVOList, conditionDataVoS);
         conditionDataVoS.removeIf(conditionDataVo -> ConditionTypeEnum.PERSONNEL.getType().equals(conditionDataVo.getConditionType()));
         return conditionDataVoS;
     }
 
     /**
      * 获取条件字段名称
-     * @date 2024/12/16 11:12
+     *
      * @param examineFlowVOList
      * @param conditionDataVoS
      * @return void
+     * @date 2024/12/16 11:12
      **/
-    private void getAllFiledName(List<ExamineFlowVO> examineFlowVOList,List<ExamineFlowConditionDataVO> conditionDataVoS){
+    private void getAllFiledName(List<ExamineFlowVO> examineFlowVOList, List<ExamineFlowConditionDataVO> conditionDataVoS) {
         for (ExamineFlowVO examineFlowVO : examineFlowVOList) {
             List<ExamineFlowConditionVO> conditionList = examineFlowVO.getConditionList();
             if (CollUtil.isNotEmpty(conditionList)) {
@@ -402,14 +401,14 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
                         for (ExamineFlowConditionDataVO examineFlowConditionDataVO : conditionDataList) {
                             examineFlowConditionDataVO.setValues(null);
                             //ExamineFlowConditionDataVO的equals方法已重写，故直接判断
-                            if (!conditionDataVoS.contains(examineFlowConditionDataVO)){
+                            if (!conditionDataVoS.contains(examineFlowConditionDataVO)) {
                                 conditionDataVoS.add(examineFlowConditionDataVO);
                             }
                         }
                     }
                     List<ExamineFlowVO> examineDataList = examineFlowConditionVO.getExamineDataList();
                     if (CollUtil.isNotEmpty(examineDataList)) {
-                        this.getAllFiledName(examineDataList,conditionDataVoS);
+                        this.getAllFiledName(examineDataList, conditionDataVoS);
                     }
                 }
             }
@@ -429,21 +428,21 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
                 Long examineId = Optional.ofNullable(record).orElse(new ExamineRecord()).getExamineId();
                 examine = this.getById(examineId);
             }
-        }else {
+        } else {
             //OA审批
             examine = this.getById(examinePreviewBO.getExamineId());
         }
-        if (examine == null){
+        if (examine == null) {
             return examinePreviewVO;
         }
         examinePreviewVO.setRemarks(examine.getRemarks());
-        List<ExamineFlowVO> examineFlowVOList = getExamineFlowVOList(examine,examinePreviewBO.getOwnerUserId());
+        List<ExamineFlowVO> examineFlowVOList = getExamineFlowVOList(examine, examinePreviewBO.getOwnerUserId());
         Map<String, Object> dataMap = examinePreviewBO.getDataMap();
         List<ExamineFlowVO> examineFlowVoS = new ArrayList<>();
-        this.getAllConformExamineFlow(examineFlowVOList,dataMap,examineFlowVoS);
-        if (Objects.equals(examinePreviewBO.getStatus(),1)){
+        this.getAllConformExamineFlow(examineFlowVOList, dataMap, examineFlowVoS);
+        if (Objects.equals(examinePreviewBO.getStatus(), 1)) {
             //非初始审批 - 新建数据之后预览流程时补充自选用户信息
-            this.supplementOptionalUserInfo(examineFlowVoS,examinePreviewBO.getRecordId(),examine.getExamineId());
+            this.supplementOptionalUserInfo(examineFlowVoS, examinePreviewBO.getRecordId(), examine.getExamineId());
         }
         examinePreviewVO.setExamineFlowList(examineFlowVoS);
         return examinePreviewVO;
@@ -452,21 +451,22 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
 
     /**
      * 预览审批流程时补充自选用户信息
+     *
      * @param examineFlowVoS
      * @param recordId
      * @param examineId
      * @return void
      **/
-    private void supplementOptionalUserInfo(List<ExamineFlowVO> examineFlowVoS,Integer recordId,Long examineId){
+    private void supplementOptionalUserInfo(List<ExamineFlowVO> examineFlowVoS, Integer recordId, Long examineId) {
         for (ExamineFlowVO examineFlowVO : examineFlowVoS) {
             if (ExamineTypeEnum.OPTIONAL.getType().equals(examineFlowVO.getExamineType())) {
                 List<ExamineRecordOptional> optionalUsers = examineRecordOptionalService.lambdaQuery()
                         .eq(ExamineRecordOptional::getFlowId, examineFlowVO.getFlowId())
-                        .eq(ExamineRecordOptional::getRecordId,recordId)
+                        .eq(ExamineRecordOptional::getRecordId, recordId)
                         .orderByAsc(ExamineRecordOptional::getSort).list();
                 if (CollUtil.isNotEmpty(optionalUsers)) {
                     List<Long> userIds = optionalUsers.stream().map(ExamineRecordOptional::getUserId).collect(Collectors.toList());
-                    List<SimpleUser> simpleUsers = UserCacheUtil.getSimpleUsers(handleUserList(userIds,examineId));
+                    List<SimpleUser> simpleUsers = UserCacheUtil.getSimpleUsers(handleUserList(userIds, examineId));
                     examineFlowVO.setUserList(simpleUsers);
                 }
             }
@@ -474,13 +474,13 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
     }
 
     @Override
-    public List<Long> handleUserList(List<Long> userIds, Long examineId){
+    public List<Long> handleUserList(List<Long> userIds, Long examineId) {
         List<Long> userList = new ArrayList<>();
-        if (CollUtil.isNotEmpty(userIds)){
+        if (CollUtil.isNotEmpty(userIds)) {
             AdminService adminService = ApplicationContextHolder.getBean(AdminService.class);
             userList = adminService.queryNormalUserByIds(userIds).getData();
         }
-        if (userList.size() == 0){
+        if (userList.size() == 0) {
             IExamineManagerUserService examineManagerUserService = ApplicationContextHolder.getBean(IExamineManagerUserService.class);
             userList = examineManagerUserService.queryExamineUser(examineId);
         }
@@ -490,12 +490,13 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
 
     /**
      * 获取最终的审批流程
+     *
      * @param examineFlowVOList
      * @param dataMap
      * @param examineFlowVoS
      * @return void
      **/
-    private void getAllConformExamineFlow(List<ExamineFlowVO> examineFlowVOList,Map<String, Object> dataMap,List<ExamineFlowVO> examineFlowVoS){
+    private void getAllConformExamineFlow(List<ExamineFlowVO> examineFlowVOList, Map<String, Object> dataMap, List<ExamineFlowVO> examineFlowVoS) {
         for (ExamineFlowVO examineFlowVO : examineFlowVOList) {
             List<ExamineFlowConditionVO> conditionList = examineFlowVO.getConditionList();
             if (CollUtil.isNotEmpty(conditionList)) {
@@ -505,7 +506,7 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
                         List<ExamineConditionData> conditions = new ArrayList<>();
                         conditionDataList.forEach(examineFlowConditionDataVO -> {
                             ExamineConditionData examineConditionData = new ExamineConditionData();
-                            BeanUtil.copyProperties(examineFlowConditionDataVO,examineConditionData);
+                            BeanUtil.copyProperties(examineFlowConditionDataVO, examineConditionData);
                             examineConditionData.setValue(JSON.toJSONString(examineFlowConditionDataVO.getValues()));
                             //此处备份一下json字符串值 留作后面判断使用
                             examineConditionData.setBackupValue(JSON.toJSONString(examineFlowConditionDataVO.getBackupValue()));
@@ -513,22 +514,22 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
                         });
                         Object createUserId = dataMap.get(ExamineConst.CREATE_USER_ID);
                         UserInfo userInfo;
-                        if (createUserId != null){
+                        if (createUserId != null) {
                             userInfo = UserCacheUtil.getUserInfo(TypeUtils.castToLong(createUserId));
-                        }else {
+                        } else {
                             userInfo = UserUtil.getUser();
                         }
-                        boolean isPass = examineConditionService.handleExamineConditionData(conditions, dataMap,userInfo);
-                        if (isPass){
+                        boolean isPass = examineConditionService.handleExamineConditionData(conditions, dataMap, userInfo);
+                        if (isPass) {
                             List<ExamineFlowVO> examineDataList = examineFlowConditionVO.getExamineDataList();
                             if (CollUtil.isNotEmpty(examineDataList)) {
-                                this.getAllConformExamineFlow(examineDataList,dataMap,examineFlowVoS);
+                                this.getAllConformExamineFlow(examineDataList, dataMap, examineFlowVoS);
                             }
                             break;
                         }
                     }
                 }
-            }else {
+            } else {
                 examineFlowVoS.add(examineFlowVO);
             }
         }
@@ -537,11 +538,12 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
 
     /**
      * 获取所有的节点
+     *
      * @param examine
      * @param ownerUserId
      * @return java.util.List<com.liujiaming.examine.entity.VO.ExamineFlowVO>
      **/
-    private List<ExamineFlowVO> getExamineFlowVOList(Examine examine,Long ownerUserId){
+    private List<ExamineFlowVO> getExamineFlowVOList(Examine examine, Long ownerUserId) {
         if (examine == null) {
             return new ArrayList<>();
         }
@@ -552,7 +554,7 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
         Map<Integer, List<ExamineFlow>> listMap = examineFlowList.stream().collect(Collectors.groupingBy(ExamineFlow::getConditionId));
         //获取条件ID为0的数据，即最上级的审批流
         List<ExamineFlow> examineFlows = listMap.remove(0);
-        if (CollUtil.isEmpty(examineFlows)){
+        if (CollUtil.isEmpty(examineFlows)) {
             return new ArrayList<>();
         }
         //排序，升序
@@ -572,7 +574,7 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
         List<UserInfo> data = adminService.queryUserInfoList().getData();
         for (ExamineFlow examineFlow : examineFlows) {
             ExamineTypeService examineTypeService = ApplicationContextHolder.getBean(ExamineTypeEnum.valueOf(examineFlow.getExamineType()).getServerName());
-            ExamineFlowVO flowInfo = examineTypeService.createFlowInfo(examineFlow, map, data,ownerUserId);
+            ExamineFlowVO flowInfo = examineTypeService.createFlowInfo(examineFlow, map, data, ownerUserId);
             examineFlowVOList.add(flowInfo);
         }
 
@@ -583,17 +585,17 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
     @Override
     public BasePage<com.liujiaming.core.feign.oa.entity.ExamineVO> queryOaExamineList(ExaminePageBO examinePageBo) {
         UserInfo user = UserUtil.getUser();
-        if(examinePageBo.getCategoryId() != null){
+        if (examinePageBo.getCategoryId() != null) {
             Examine examine = getById(examinePageBo.getCategoryId());
-            examinePageBo.setCategoryId(examine!=null?examine.getExamineInitId().intValue():null);
+            examinePageBo.setCategoryId(examine != null ? examine.getExamineInitId().intValue() : null);
         }
         examinePageBo.setLabel(0);
-        BasePage<ExamineRecord> basePage = examineRecordLogMapper.selectRecordLogListByUser(examinePageBo.parse(),examinePageBo, user.getUserId(), user.getRoles());
+        BasePage<ExamineRecord> basePage = examineRecordLogMapper.selectRecordLogListByUser(examinePageBo.parse(), examinePageBo, user.getUserId(), user.getRoles());
         BasePage<com.liujiaming.core.feign.oa.entity.ExamineVO> page = new BasePage<>(basePage.getCurrent(), basePage.getSize(), basePage.getTotal(), basePage.isSearchCount());
         List<com.liujiaming.core.feign.oa.entity.ExamineVO> examineVoList = new ArrayList<>();
         for (ExamineRecord examineRecord : basePage.getList()) {
             Integer typeId = examineRecord.getTypeId();
-            if(typeId == null){
+            if (typeId == null) {
                 continue;
             }
             com.liujiaming.core.feign.oa.entity.ExamineVO examineVO = oaService.getOaExamineById(typeId).getData();
@@ -608,22 +610,22 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
     @Override
     public BasePage<ExamineRecordInfoVO> queryCrmExamineList(ExaminePageBO examinePageBo) {
         UserInfo user = UserUtil.getUser();
-        BasePage<ExamineRecord> basePage = examineRecordLogMapper.selectRecordLogListByUser(examinePageBo.parse(),examinePageBo, user.getUserId(), user.getRoles());
+        BasePage<ExamineRecord> basePage = examineRecordLogMapper.selectRecordLogListByUser(examinePageBo.parse(), examinePageBo, user.getUserId(), user.getRoles());
         BasePage<ExamineRecordInfoVO> page = new BasePage<>(basePage.getCurrent(), basePage.getSize(), basePage.getTotal(), basePage.isSearchCount());
         List<ExamineRecordInfoVO> examineRecordInfoVoS = new ArrayList<>();
         for (ExamineRecord examineRecord : basePage.getList()) {
             ExamineRecordInfoVO examineRecordInfoVO = new ExamineRecordInfoVO();
-            BeanUtil.copyProperties(examineRecord,examineRecordInfoVO);
+            BeanUtil.copyProperties(examineRecord, examineRecordInfoVO);
             Integer typeId = examineRecord.getTypeId();
             ExamineConditionDataBO examineConditionDataBO = new ExamineConditionDataBO();
             examineConditionDataBO.setLabel(examinePageBo.getLabel());
             examineConditionDataBO.setTypeId(typeId);
             SimpleCrmInfo simpleCrmInfo = crmExamineService.getCrmSimpleInfo(examineConditionDataBO).getData();
             //忽略历史错误数据
-            if (simpleCrmInfo == null){
+            if (simpleCrmInfo == null) {
                 continue;
             }
-            BeanUtil.copyProperties(simpleCrmInfo,examineRecordInfoVO);
+            BeanUtil.copyProperties(simpleCrmInfo, examineRecordInfoVO);
             examineRecordInfoVoS.add(examineRecordInfoVO);
         }
         page.setList(examineRecordInfoVoS);
@@ -635,7 +637,7 @@ public class ExamineServiceImpl extends BaseServiceImpl<ExamineMapper, Examine> 
         ExaminePageBO examinePageBo = new ExaminePageBO();
         UserInfo user = UserUtil.getUser();
         examinePageBo.setLabel(0);
-        if (status != null && status < 0){
+        if (status != null && status < 0) {
             status = null;
         }
         examinePageBo.setStatus(status);

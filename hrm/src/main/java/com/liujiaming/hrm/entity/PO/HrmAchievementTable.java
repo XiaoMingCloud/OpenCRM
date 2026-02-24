@@ -1,8 +1,6 @@
 package com.liujiaming.hrm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -15,34 +13,44 @@ import java.util.Date;
  * 绩效考核表模板
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_hrm_achievement_table")
-@ApiModel(value="HrmAchievementTable对象", description="绩效考核表模板")
+/** HrmAchievementTable对象 **/
 public class HrmAchievementTable implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "table_id", type = IdType.AUTO)
     private Integer tableId;
 
-    @ApiModelProperty(value = "考核名称")
+    /**
+     * 考核名称
+     **/
     private String tableName;
 
-    @ApiModelProperty(value = "1 OKR模板 2 KPI模板")
+    /**
+     * 1 OKR模板 2 KPI模板
+     **/
     private Integer type;
 
-    @ApiModelProperty(value = "考核表描述")
+    /**
+     * 考核表描述
+     **/
     private String description;
 
-    @ApiModelProperty(value = " 1 使用 0 删除")
+    /**
+     * 1 使用 0 删除
+     **/
     private Integer status;
 
-    @ApiModelProperty("是否员工填写权重 0 否 1 是")
+    /**
+     * 是否员工填写权重 0 否 1 是
+     **/
     private Integer isEmpWeight;
 
     @TableField(fill = FieldFill.INSERT)
@@ -50,8 +58,6 @@ public class HrmAchievementTable implements Serializable {
 
     @TableField(fill = FieldFill.INSERT)
     private Long createUserId;
-
-
 
 
 }

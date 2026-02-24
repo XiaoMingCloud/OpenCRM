@@ -7,7 +7,7 @@ import org.apache.ibatis.annotations.Param;
 
 /**
  * <p>
- *  Mapper 接口
+ * Mapper 接口
  * </p>
  *
  * @author liujiaming
@@ -15,7 +15,7 @@ import org.apache.ibatis.annotations.Param;
  */
 public interface CrmInvoiceMapper extends BaseMapper<CrmInvoice> {
 
-    CrmInvoice queryById(@Param("id")Integer id);
+    CrmInvoice queryById(@Param("id") Integer id);
 
     CrmModel queryByIds(@Param("id") Integer id, @Param("userId") Long userId);
 }

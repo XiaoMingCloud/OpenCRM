@@ -21,8 +21,9 @@ public interface CrmActionRecordMapper extends BaseMapper<CrmActionRecord> {
 
     /**
      * 查询字段操作记录列表
+     *
      * @param actionId 类型
-     * @param types type
+     * @param types    type
      * @return data
      */
     public List<CrmActionRecordVO> queryRecordList(@Param("actionId") Integer actionId, @Param("types") Integer types);

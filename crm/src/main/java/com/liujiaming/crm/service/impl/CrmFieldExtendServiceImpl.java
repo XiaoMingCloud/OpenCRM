@@ -32,13 +32,13 @@ public class CrmFieldExtendServiceImpl extends BaseServiceImpl<CrmFieldExtendMap
     @Override
     public List<CrmFieldExtend> queryCrmFieldExtend(Integer parentFieldId) {
         List<CrmFieldExtend> fieldExtends = lambdaQuery().eq(CrmFieldExtend::getParentFieldId, parentFieldId).list();
-        fieldExtends.forEach(fieldExtend -> recordToFormType(fieldExtend,FieldEnum.parse(fieldExtend.getType())));
+        fieldExtends.forEach(fieldExtend -> recordToFormType(fieldExtend, FieldEnum.parse(fieldExtend.getType())));
         return fieldExtends;
     }
 
     @Override
-    public boolean saveOrUpdateCrmFieldExtend(List<CrmFieldExtend> crmFieldExtendList, Integer parentFieldId,boolean isUpdate) {
-        if (parentFieldId == null){
+    public boolean saveOrUpdateCrmFieldExtend(List<CrmFieldExtend> crmFieldExtendList, Integer parentFieldId, boolean isUpdate) {
+        if (parentFieldId == null) {
             return false;
         }
         if (isUpdate) {
@@ -65,9 +65,8 @@ public class CrmFieldExtendServiceImpl extends BaseServiceImpl<CrmFieldExtendMap
 
     @Override
     public boolean deleteCrmFieldExtend(Integer parentFieldId) {
-        return lambdaUpdate().eq(CrmFieldExtend::getParentFieldId,parentFieldId).remove();
+        return lambdaUpdate().eq(CrmFieldExtend::getParentFieldId, parentFieldId).remove();
     }
-
 
 
     private void recordToFormType(CrmFieldExtend record, FieldEnum typeEnum) {
@@ -76,11 +75,11 @@ public class CrmFieldExtendServiceImpl extends BaseServiceImpl<CrmFieldExtendMap
             case CHECKBOX:
                 record.setDefaultValue(StrUtil.splitTrim((CharSequence) record.getDefaultValue(), Const.SEPARATOR));
             case SELECT:
-                if(Objects.equals(record.getRemark(),FieldEnum.OPTIONS_TYPE.getFormType())) {
+                if (Objects.equals(record.getRemark(), FieldEnum.OPTIONS_TYPE.getFormType())) {
                     LinkedHashMap<String, Object> optionsData = JSON.parseObject(record.getOptions(), LinkedHashMap.class);
                     record.setOptionsData(optionsData);
                     record.setSetting(new ArrayList<>(optionsData.keySet()));
-                }else {
+                } else {
                     record.setSetting(StrUtil.splitTrim(record.getOptions(), Const.SEPARATOR));
                 }
                 break;

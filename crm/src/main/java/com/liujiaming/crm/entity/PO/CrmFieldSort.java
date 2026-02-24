@@ -3,8 +3,6 @@ package com.liujiaming.crm.entity.PO;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
@@ -22,40 +20,60 @@ import java.util.Objects;
 @Data
 @Accessors(chain = true)
 @TableName("xiaomingcloud_crm_field_sort")
-@ApiModel(value="CrmFieldSort对象", description="字段排序表")
+/** CrmFieldSort对象 **/
 public class CrmFieldSort implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty(value = "id")
+    /**
+     * id
+     **/
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    @ApiModelProperty(value = "字段ID")
+    /**
+     * 字段ID
+     **/
     private Integer fieldId;
 
-    @ApiModelProperty(value = "字段名称")
+    /**
+     * 字段名称
+     **/
     private String fieldName;
 
-    @ApiModelProperty(value = "名称")
+    /**
+     * 名称
+     **/
     private String name;
 
-    @ApiModelProperty(value = "标签 1 线索 2 客户 3 联系人 4 产品 5 商机 6 合同 7回款8.回款计划 18 发票")
+    /**
+     * 标签 1 线索 2 客户 3 联系人 4 产品 5 商机 6 合同 7回款8.回款计划 18 发票
+     **/
     private Integer label;
 
-    @ApiModelProperty(value = "字段类型")
+    /**
+     * 字段类型
+     **/
     private Integer type;
 
-    @ApiModelProperty(value = "字段宽度")
+    /**
+     * 字段宽度
+     **/
     private Integer style;
 
-    @ApiModelProperty(value = "字段排序")
+    /**
+     * 字段排序
+     **/
     private Integer sort;
 
-    @ApiModelProperty(value = "用户id")
+    /**
+     * 用户id
+     **/
     private Long userId;
 
-    @ApiModelProperty(value = "是否隐藏 0、不隐藏 1、隐藏")
+    /**
+     * 是否隐藏 0、不隐藏 1、隐藏
+     **/
     private Integer isHide;
 
 

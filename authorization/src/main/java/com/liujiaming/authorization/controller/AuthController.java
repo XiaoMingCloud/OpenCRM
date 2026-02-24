@@ -8,8 +8,6 @@ import com.liujiaming.authorization.service.LoginService;
 import com.liujiaming.core.common.Const;
 import com.liujiaming.core.common.ParamAspect;
 import com.liujiaming.core.common.Result;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +20,7 @@ import java.util.Arrays;
 
 
 @RestController
-@Api(tags = "用户登录相关接口")
+/** 用户登录相关接口 **/
 @Slf4j
 public class AuthController {
 
@@ -31,6 +29,7 @@ public class AuthController {
 
     /**
      * 判断用户是否有权限访问url,暴露给微服务网关去远程调用
+     *
      * @param url
      * @param method
      * @param request
@@ -50,16 +49,15 @@ public class AuthController {
      * 登录方法，限流由sentinel处理
      */
     @PostMapping(value = "/login")
-    @ApiOperation(tags = "用户登录", httpMethod = "POST", value = "/doLogin")
-    public Result doLogin(@Valid @RequestBody AuthorizationUser user,HttpServletResponse response,HttpServletRequest request) {
-        if (StrUtil.isNotEmpty(user.getUsername())){
+    public Result doLogin(@Valid @RequestBody AuthorizationUser user, HttpServletResponse response, HttpServletRequest request) {
+        if (StrUtil.isNotEmpty(user.getUsername())) {
             if (StrUtil.trimToNull(user.getUsername()) == null) {
                 return Result.error(AuthorizationCodeEnum.AUTHORIZATION_USERNAME_REQUIRED);
             }
             if (StrUtil.trimToNull(user.getPassword()) == null && StrUtil.trimToNull(user.getSmscode()) == null) {
                 return Result.error(AuthorizationCodeEnum.AUTHORIZATION_PASSWORD_REQUIRED);
             }
-            return loginService.doLogin(user,response,request);
+            return loginService.doLogin(user, response, request);
         }
         return Result.error(AuthorizationCodeEnum.AUTHORIZATION_USERNAME_REQUIRED);
     }
@@ -67,12 +65,12 @@ public class AuthController {
     /**
      * 用户注销 服务端删除缓存里面的用户信息，
      * 设置清空浏览器相关cookie
+     *
      * @param request
      * @param response
      * @return
      */
     @RequestMapping(value = "/logout")
-    @ApiOperation(tags = "用户注销", httpMethod = "GET", value = "/logout")
     @ParamAspect
     public Result logout(HttpServletRequest request, HttpServletResponse response) {
         String token = request.getHeader(Const.TOKEN_NAME);
@@ -100,7 +98,7 @@ public class AuthController {
 
     //todo
     @GetMapping("/authtest")
-    private Result auth(){
+    private Result auth() {
         return Result.ok("ok");
     }
 }

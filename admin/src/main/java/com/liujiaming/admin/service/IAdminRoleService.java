@@ -34,11 +34,12 @@ public interface IAdminRoleService extends BaseService<AdminRole> {
      *
      * @param userIds ids
      */
-    @CacheInvalidate(name = AdminConst.DEFAULT_AUTH_CACHE_NAME, key = "args[0]",multi = true)
+    @CacheInvalidate(name = AdminConst.DEFAULT_AUTH_CACHE_NAME, key = "args[0]", multi = true)
     public void authInvalidate(List<Long> userIds);
 
     /**
      * 通过用户ID查询角色列表
+     *
      * @param userId 用户ID
      * @return data
      */
@@ -46,6 +47,7 @@ public interface IAdminRoleService extends BaseService<AdminRole> {
 
     /**
      * 通过用户ID查询角色列表
+     *
      * @param userIds 用户ID
      * @return data
      */
@@ -53,6 +55,7 @@ public interface IAdminRoleService extends BaseService<AdminRole> {
 
     /**
      * 根据类型查询角色
+     *
      * @param roleTypeEnum type
      * @return data
      */
@@ -60,26 +63,30 @@ public interface IAdminRoleService extends BaseService<AdminRole> {
 
     /**
      * 查询全部角色
+     *
      * @return data
      */
     public List<AdminRoleVO> getAllRoleList();
 
     /**
      * 查询新增员工时的可查询角色
+     *
      * @return 角色列表
      */
     public List<AdminRoleVO> getRoleList();
 
     /**
      * 查询数据权限
+     *
      * @param userId 用户ID
      * @param menuId 菜单ID
      * @return 权限
      */
-    public Integer queryDataType(Long userId,Integer menuId);
+    public Integer queryDataType(Long userId, Integer menuId);
 
     /**
      * 查询下属用户
+     *
      * @param userId 用户ID
      * @param menuId 菜单ID
      * @return 权限
@@ -88,24 +95,28 @@ public interface IAdminRoleService extends BaseService<AdminRole> {
 
     /**
      * 保存角色
+     *
      * @param adminRole role
      */
     public void add(AdminRole adminRole);
 
     /**
      * 删除角色
+     *
      * @param roleId roleId
      */
     public void delete(Integer roleId);
 
     /**
      * 复制角色
+     *
      * @param roleId roleId
      */
     public void copy(Integer roleId);
 
     /**
      * 用户关联角色
+     *
      * @param userIds 用户列表
      * @param roleIds 角色列表
      */
@@ -115,6 +126,7 @@ public interface IAdminRoleService extends BaseService<AdminRole> {
 
     /**
      * 取消用户关联角色
+     *
      * @param userId 用户ID
      * @param roleId 角色ID
      */
@@ -122,12 +134,14 @@ public interface IAdminRoleService extends BaseService<AdminRole> {
 
     /**
      * 修改角色菜单关系
+     *
      * @param adminRole adminrole
      */
     public void updateRoleMenu(AdminRole adminRole);
 
     /**
      * 查询项目管理的角色
+     *
      * @param label label
      * @return roleId
      */
@@ -136,18 +150,21 @@ public interface IAdminRoleService extends BaseService<AdminRole> {
 
     /**
      * 保存项目管理角色
+     *
      * @param object obj
      */
     public void setWorkRole(JSONObject object);
 
     /**
      * 删除项目管理角色
+     *
      * @param roleId roleId
      */
     public void deleteWorkRole(Integer roleId);
 
     /**
      * 查询项目管理角色
+     *
      * @return
      */
     public List<AdminRole> queryProjectRoleList();
@@ -156,13 +173,14 @@ public interface IAdminRoleService extends BaseService<AdminRole> {
 
     /**
      * 获取用户未授权菜单
-     * */
+     */
     List<String> queryNoAuthMenu(Long userId);
 
     List<AdminRole> queryRoleByRoleTypeAndUserId(Integer type);
 
     /**
      * 跟进角色ID查询下属员工
+     *
      * @param roleId 角色ID
      * @return userIds
      */

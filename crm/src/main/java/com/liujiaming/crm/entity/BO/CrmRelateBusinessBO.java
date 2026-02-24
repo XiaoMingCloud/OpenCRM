@@ -9,7 +9,7 @@ import java.util.List;
 @Setter
 public class CrmRelateBusinessBO {
 
-    private  Integer contactsId;
+    private Integer contactsId;
 
     private List<Integer> businessIds;
 }

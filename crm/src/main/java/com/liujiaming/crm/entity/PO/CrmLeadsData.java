@@ -1,8 +1,6 @@
 package com.liujiaming.crm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -22,10 +20,10 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_crm_leads_data")
-@ApiModel(value="CrmLeadsData对象", description="线索自定义字段存值表")
+/** CrmLeadsData对象 **/
 public class CrmLeadsData implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
@@ -35,7 +33,9 @@ public class CrmLeadsData implements Serializable {
     @TableField(exist = false)
     private String fieldName;
 
-    @ApiModelProperty(value = "字段名称")
+    /**
+     * 字段名称
+     **/
     private String name;
 
     private String value;
@@ -44,7 +44,6 @@ public class CrmLeadsData implements Serializable {
     private Date createTime;
 
     private String batchId;
-
 
 
 }

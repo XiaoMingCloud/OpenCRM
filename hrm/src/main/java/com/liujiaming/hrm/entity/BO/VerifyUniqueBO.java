@@ -1,6 +1,5 @@
 package com.liujiaming.hrm.entity.BO;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -8,14 +7,20 @@ import lombok.Setter;
 @Setter
 public class VerifyUniqueBO {
 
-    @ApiModelProperty("字段id")
+    /**
+     * 字段id
+     **/
     private Integer fieldId;
 
-    @ApiModelProperty("值")
+    /**
+     * 值
+     **/
     private String value;
 
     private Integer id;
-    @ApiModelProperty("状态")
+    /**
+     * 状态
+     **/
     private Integer status = 0;
 
 }

@@ -19,8 +19,6 @@ import com.liujiaming.crm.entity.BO.CrmActivityBO;
 import com.liujiaming.crm.entity.PO.CrmActivity;
 import com.liujiaming.crm.entity.VO.CrmActivityVO;
 import com.liujiaming.crm.service.ICrmActivityService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,7 +34,7 @@ import javax.validation.Valid;
  */
 @RestController
 @RequestMapping("/crmActivity")
-@Api(tags = "活动模块")
+/** 活动模块 **/
 @SysLog(logClass = CrmActivityLog.class)
 public class CrmActivityController {
 
@@ -44,17 +42,17 @@ public class CrmActivityController {
     private ICrmActivityService crmActivityService;
 
     @PostMapping("/getCrmActivityPageList")
-    @ApiOperation("查询跟进记录列表")
+    /** 查询跟进记录列表 **/
     public Result<CrmActivityVO> getCrmActivityPageList(@RequestBody CrmActivityBO crmActivityBO) {
         CrmActivityVO pageList = crmActivityService.getCrmActivityPageList(crmActivityBO);
         return Result.ok(pageList);
     }
 
     @PostMapping("/addCrmActivityRecord")
-    @ApiOperation("添加跟进记录")
+    /** 添加跟进记录 **/
     @SysLogHandler(behavior = BehaviorEnum.FOLLOW_UP)
     public Result addCrmActivityRecord(@RequestBody @Valid CrmActivity crmActivity) {
-        boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.parse(crmActivity.getActivityType()), crmActivity.getActivityTypeId(),CrmAuthEnum.READ);
+        boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.parse(crmActivity.getActivityType()), crmActivity.getActivityTypeId(), CrmAuthEnum.READ);
         if (auth) {
             return R.noAuth();
         }
@@ -71,10 +69,11 @@ public class CrmActivityController {
 
     /**
      * 删除跟进记录
+     *
      * @param activityId
      */
     @PostMapping("/deleteCrmActivityRecord/{activityId}")
-    @ApiOperation("删除跟进记录")
+    /** 删除跟进记录 **/
     public Result deleteCrmActivityRecord(@PathVariable("activityId") Integer activityId) {
         crmActivityService.deleteCrmActivityRecord(activityId);
         return Result.ok();
@@ -84,14 +83,14 @@ public class CrmActivityController {
      * 修改跟进记录
      */
     @PostMapping("/updateActivityRecord")
-    @ApiOperation("修改跟进记录")
+    /** 修改跟进记录 **/
     public Result<CrmActivity> updateActivityRecord(@RequestBody CrmActivity crmActivity) {
         CrmActivity data = crmActivityService.updateActivityRecord(crmActivity);
         return Result.ok(data);
     }
 
     @PostMapping("/outworkSign")
-    @ApiOperation("外勤签到")
+    /** 外勤签到 **/
     public Result outworkSign(CrmActivity crmActivity) {
         crmActivityService.outworkSign(crmActivity);
         return R.ok();
@@ -99,14 +98,14 @@ public class CrmActivityController {
 
 
     @PostMapping("/queryOutworkStats")
-    @ApiOperation("app外勤统计")
+    /** app外勤统计 **/
     public Result<BasePage<JSONObject>> queryOutworkStats(PageEntity pageEntity, String startTime, String endTime) {
         BasePage<JSONObject> basePage = crmActivityService.queryOutworkStats(pageEntity, startTime, endTime);
         return R.ok(basePage);
     }
 
     @PostMapping("/queryOutworkList")
-    @ApiOperation("app外勤详情")
+    /** app外勤详情 **/
     public Result<BasePage<CrmActivity>> queryOutworkList(PageEntity pageEntity, String startTime, String endTime, Long userId) {
         BasePage<CrmActivity> basePage = crmActivityService.queryOutworkList(pageEntity, startTime, endTime, userId);
         return R.ok(basePage);
@@ -114,7 +113,7 @@ public class CrmActivityController {
 
 
     @PostMapping("/queryPictureSetting")
-    @ApiOperation("app查询签到照片上传设置")
+    /** app查询签到照片上传设置 **/
     public Result<Integer> queryPictureSetting() {
         Integer integer = crmActivityService.queryPictureSetting();
         return R.ok(integer);
@@ -122,7 +121,7 @@ public class CrmActivityController {
 
 
     @PostMapping("/setPictureSetting")
-    @ApiOperation("app设置签到照片上传")
+    /** app设置签到照片上传 **/
     public Result setPictureSetting(Integer status) {
         crmActivityService.setPictureSetting(status);
         return R.ok();
@@ -130,7 +129,7 @@ public class CrmActivityController {
 
 
     @PostMapping("/deleteOutworkSign")
-    @ApiOperation("删除外勤签到")
+    /** 删除外勤签到 **/
     public Result deleteOutworkSign(@RequestParam("activityId") Integer activityId) {
         crmActivityService.deleteOutworkSign(activityId);
         return R.ok();

@@ -11,6 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Collection;
 import java.util.List;
+
 @Slf4j
 @Component
 public class AdminFileServiceFallbackFactory implements FallbackFactory<AdminFileService> {

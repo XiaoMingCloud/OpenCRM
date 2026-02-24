@@ -6,7 +6,6 @@ import com.liujiaming.core.common.ResultCode;
  * @author liujiaming
  * 管理后台响应错误代码枚举类
  */
-
 public enum AdminCodeEnum implements ResultCode {
     //客户模块管理
     ADMIN_MODULE_CLOSE_ERROR(1101, "客户管理模块不能关闭"),
@@ -53,13 +52,13 @@ public enum AdminCodeEnum implements ResultCode {
     ADMIN_CP_DOES_NOT_EXIST(1201, "企业不存在,请先绑定应用!"),
     ;
 
+    private int code;
+    private String msg;
+
     AdminCodeEnum(int code, String msg) {
         this.code = code;
         this.msg = msg;
     }
-
-    private int code;
-    private String msg;
 
     @Override
     public int getCode() {

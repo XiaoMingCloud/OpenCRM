@@ -20,11 +20,6 @@ import com.liujiaming.hrm.entity.VO.PersonalInformationVO;
 import com.liujiaming.hrm.entity.VO.SimpleHrmEmployeeVO;
 import com.liujiaming.hrm.service.HrmUploadExcelService;
 import com.liujiaming.hrm.service.IHrmEmployeeService;
-import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.PO.*;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.*;
 import org.apache.poi.ss.usermodel.*;
@@ -46,12 +41,12 @@ import java.util.*;
  * 员工表 前端控制器
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @RestController
 @RequestMapping("/hrmEmployee")
-@Api(tags = "员工管理")
+/** 员工管理 **/
 @Slf4j
 public class HrmEmployeeController {
 
@@ -62,21 +57,21 @@ public class HrmEmployeeController {
     private HrmUploadExcelService excelService;
 
     @PostMapping("/queryLoginEmployee")
-    @ApiOperation("查询登录员工")
+    /** 查询登录员工 **/
     public Result<EmployeeInfo> queryLoginEmployee() {
         return Result.ok(EmployeeHolder.getEmployeeInfo());
     }
 
     @PostMapping("/addEmployee")
-    @ApiOperation("新建员工")
+    /** 新建员工 **/
     public Result addEmployee(@Valid @RequestBody AddEmployeeBO employeeVO) {
         employeeService.add(employeeVO);
         return Result.ok();
     }
 
     @PostMapping("/confirmEntry")
-    @ApiOperation("确认入职")
-    public Result confirmEntry(@RequestBody AddEmployeeFieldManageBO employeeBO){
+    /** 确认入职 **/
+    public Result confirmEntry(@RequestBody AddEmployeeFieldManageBO employeeBO) {
         employeeService.confirmEntry(employeeBO);
         return Result.ok();
     }
@@ -84,19 +79,20 @@ public class HrmEmployeeController {
 
     /**
      * 查询每个员工状态的数量（推测应该是统计的时候用到这个数据）
+     *
      * @return
      */
     @PostMapping("/queryEmployeeStatusNum")
-    @ApiOperation("查询每个员工状态的数量")
-    public Result<Map<Integer,Long>> queryEmployeeStatusNum(){
-        Map<Integer,Long> statusMap = employeeService.queryEmployeeStatusNum();
+    /** 查询每个员工状态的数量 **/
+    public Result<Map<Integer, Long>> queryEmployeeStatusNum() {
+        Map<Integer, Long> statusMap = employeeService.queryEmployeeStatusNum();
         return Result.ok(statusMap);
     }
 
     @PostMapping("/queryPageList")
-    @ApiOperation("分页查询员工列表")
-    public Result<BasePage<Map<String,Object>>> queryPageList(@RequestBody QueryEmployeePageListBO employeePageListBO){
-        BasePage<Map<String,Object>> map = employeeService.queryPageList(employeePageListBO);
+    /** 分页查询员工列表 **/
+    public Result<BasePage<Map<String, Object>>> queryPageList(@RequestBody QueryEmployeePageListBO employeePageListBO) {
+        BasePage<Map<String, Object>> map = employeeService.queryPageList(employeePageListBO);
         return Result.ok(map);
     }
 
@@ -104,53 +100,54 @@ public class HrmEmployeeController {
     /**
      * 表单选择使用
      * 下拉表单选择中使用
+     *
      * @return
      */
     @PostMapping("/queryAllEmployeeList")
-    @ApiOperation("查询所用员工")
-    public Result<List<SimpleHrmEmployeeVO>> queryAllEmployeeList(){
+    /** 查询所用员工 **/
+    public Result<List<SimpleHrmEmployeeVO>> queryAllEmployeeList() {
         List<SimpleHrmEmployeeVO> list = employeeService.queryAllEmployeeList();
         return Result.ok(list);
     }
 
     @PostMapping("/queryDeptEmployeeList/{deptId}")
-    @ApiOperation("查询部门员工列表")
-    public Result<DeptEmployeeListVO> queryDeptEmployeeList(@PathVariable Integer deptId){
+    /** 查询部门员工列表 **/
+    public Result<DeptEmployeeListVO> queryDeptEmployeeList(@PathVariable Integer deptId) {
         DeptEmployeeListVO deptEmployeeListVO = employeeService.queryDeptEmployeeList(deptId);
         return Result.ok(deptEmployeeListVO);
     }
 
     @PostMapping("/queryDeptEmpListByUser")
-    @ApiOperation("查询部门用户列表(hrm添加员工使用)")
-    public Result<Set<SimpleHrmEmployeeVO>> queryDeptEmpListByUser(@RequestBody DeptUserListByUserBO deptUserListByUserBO){
+    /** 查询部门用户列表(hrm添加员工使用) **/
+    public Result<Set<SimpleHrmEmployeeVO>> queryDeptEmpListByUser(@RequestBody DeptUserListByUserBO deptUserListByUserBO) {
         Set<SimpleHrmEmployeeVO> userList = employeeService.queryDeptUserListByUser(deptUserListByUserBO);
         return Result.ok(userList);
     }
 
     @PostMapping("/queryInEmployeeList")
-    @ApiOperation("查询在职员工(表单选择使用)")
-    public Result<List<SimpleHrmEmployeeVO>> queryInEmployeeList(){
+    /** 查询在职员工(表单选择使用) **/
+    public Result<List<SimpleHrmEmployeeVO>> queryInEmployeeList() {
         List<SimpleHrmEmployeeVO> list = employeeService.queryInEmployeeList();
         return Result.ok(list);
     }
 
 
     @PostMapping("/personalInformation/{employeeId}")
-    @ApiOperation("个人基本信息")
+    /** 个人基本信息 **/
     public Result<PersonalInformationVO> personalInformation(@PathVariable("employeeId") Integer employeeId) {
         PersonalInformationVO personalInformationVO = employeeService.personalInformation(employeeId);
         return Result.ok(personalInformationVO);
     }
 
     @PostMapping("/queryById/{employeeId}")
-    @ApiOperation("查询员工详情")
+    /** 查询员工详情 **/
     public Result<HrmEmployee> queryById(@PathVariable("employeeId") Integer employeeId) {
-       HrmEmployee hrmEmployee =  employeeService.queryById(employeeId);
-       return Result.ok(hrmEmployee);
+        HrmEmployee hrmEmployee = employeeService.queryById(employeeId);
+        return Result.ok(hrmEmployee);
     }
 
     @PostMapping("/updateInformation")
-    @ApiOperation("修改员工基本信息")
+    /** 修改员工基本信息 **/
     public Result updateInformation(@RequestBody UpdateInformationBO updateInformationBO) {
         employeeService.updateInformation(updateInformationBO);
         return Result.ok();
@@ -158,7 +155,7 @@ public class HrmEmployeeController {
 
 
     @PostMapping("/updateCommunication")
-    @ApiOperation("修改通讯信息")
+    /** 修改通讯信息 **/
     public Result updateCommunication(@RequestBody UpdateInformationBO updateInformationBO) {
         employeeService.updateCommunication(updateInformationBO);
         return Result.ok();
@@ -166,14 +163,14 @@ public class HrmEmployeeController {
 
 
     @PostMapping("/addExperience")
-    @ApiOperation("添加教育经历")
+    /** 添加教育经历 **/
     public Result addOrUpdateEduExperience(@Validated @RequestBody HrmEmployeeEducationExperience educationExperience) {
         employeeService.addOrUpdateEduExperience(educationExperience);
         return Result.ok();
     }
 
     @PostMapping("/setEduExperience")
-    @ApiOperation("修改教育经历")
+    /** 修改教育经历 **/
     public Result setEduExperience(@Validated @RequestBody HrmEmployeeEducationExperience educationExperience) {
         employeeService.addOrUpdateEduExperience(educationExperience);
         return Result.ok();
@@ -181,21 +178,21 @@ public class HrmEmployeeController {
 
 
     @PostMapping("/deleteEduExperience/{educationId}")
-    @ApiOperation("教删除育经历")
+    /** 教删除育经历 **/
     public Result deleteEduExperience(@PathVariable("educationId") Integer educationId) {
         employeeService.deleteEduExperience(educationId);
         return Result.ok();
     }
 
     @PostMapping("/addWorkExperience")
-    @ApiOperation("添加工作经历")
+    /** 添加工作经历 **/
     public Result addWorkExperience(@Validated @RequestBody HrmEmployeeWorkExperience workExperience) {
         employeeService.addOrUpdateWorkExperience(workExperience);
         return Result.ok();
     }
 
     @PostMapping("/setWorkExperience")
-    @ApiOperation("修改工作经历")
+    /** 修改工作经历 **/
     public Result setWorkExperience(@Validated @RequestBody HrmEmployeeWorkExperience workExperience) {
         employeeService.addOrUpdateWorkExperience(workExperience);
         return Result.ok();
@@ -203,7 +200,7 @@ public class HrmEmployeeController {
 
 
     @PostMapping("/deleteWorkExperience/{workExpId}")
-    @ApiOperation("删除工作经历")
+    /** 删除工作经历 **/
     public Result deleteWorkExperience(@PathVariable("workExpId") Integer workExpId) {
         employeeService.deleteWorkExperience(workExpId);
         return Result.ok();
@@ -211,21 +208,21 @@ public class HrmEmployeeController {
 
 
     @PostMapping("/addCertificate")
-    @ApiOperation("添加证书")
+    /** 添加证书 **/
     public Result addCertificate(@Validated @RequestBody HrmEmployeeCertificate certificate) {
         employeeService.addOrUpdateCertificate(certificate);
         return Result.ok();
     }
 
     @PostMapping("/setCertificate")
-    @ApiOperation("修改证书")
+    /** 修改证书 **/
     public Result setCertificate(@Validated @RequestBody HrmEmployeeCertificate certificate) {
         employeeService.addOrUpdateCertificate(certificate);
         return Result.ok();
     }
 
     @PostMapping("/deleteCertificate/{certificateId}")
-    @ApiOperation("删除证书")
+    /** 删除证书 **/
     public Result deleteCertificate(@PathVariable Integer certificateId) {
         employeeService.deleteCertificate(certificateId);
         return Result.ok();
@@ -233,43 +230,43 @@ public class HrmEmployeeController {
 
 
     @PostMapping("/addTrainingExperience")
-    @ApiOperation("添加培训经历")
+    /** 添加培训经历 **/
     public Result addTrainingExperience(@Validated @RequestBody HrmEmployeeTrainingExperience trainingExperience) {
         employeeService.addOrUpdateTrainingExperience(trainingExperience);
         return Result.ok();
     }
 
     @PostMapping("/setTrainingExperience")
-    @ApiOperation("修改培训经历")
+    /** 修改培训经历 **/
     public Result setTrainingExperience(@Validated @RequestBody HrmEmployeeTrainingExperience trainingExperience) {
         employeeService.addOrUpdateTrainingExperience(trainingExperience);
         return Result.ok();
     }
 
     @PostMapping("/deleteTrainingExperience/{trainingId}")
-    @ApiOperation("删除培训经历")
+    /** 删除培训经历 **/
     public Result deleteTrainingExperience(@PathVariable Integer trainingId) {
         employeeService.deleteTrainingExperience(trainingId);
         return Result.ok();
     }
 
     @PostMapping("/queryContactsAddField")
-    @ApiOperation("查询联系人添加字段")
-    public Result<List<HrmEmployeeField>> queryContactsAddField(){
+    /** 查询联系人添加字段 **/
+    public Result<List<HrmEmployeeField>> queryContactsAddField() {
         List<HrmEmployeeField> hrmEmployeeFieldList = employeeService.queryContactsAddField();
         return Result.ok(hrmEmployeeFieldList);
     }
 
 
     @PostMapping("/addContacts")
-    @ApiOperation("添加联系人")
+    /** 添加联系人 **/
     public Result addContacts(@RequestBody UpdateInformationBO updateInformationBO) {
         employeeService.addOrUpdateContacts(updateInformationBO);
         return Result.ok();
     }
 
     @PostMapping("/setContacts")
-    @ApiOperation("修改联系人")
+    /** 修改联系人 **/
     public Result setContacts(@RequestBody UpdateInformationBO updateInformationBO) {
         employeeService.addOrUpdateContacts(updateInformationBO);
         return Result.ok();
@@ -277,14 +274,14 @@ public class HrmEmployeeController {
 
 
     @PostMapping("/deleteContacts/{contractsId}")
-    @ApiOperation("删除联系人")
+    /** 删除联系人 **/
     public Result deleteContacts(@PathVariable("contractsId") Integer contractsId) {
         employeeService.deleteContacts(contractsId);
         return Result.ok();
     }
 
     @PostMapping("/deleteByIds")
-    @ApiOperation("删除员工")
+    /** 删除员工 **/
     public Result deleteByIds(@RequestBody List<Integer> employeeIds) {
         employeeService.deleteByIds(employeeIds);
         return Result.ok();
@@ -292,37 +289,37 @@ public class HrmEmployeeController {
 
 
     @PostMapping("/become")
-    @ApiOperation("转正")
+    /** 转正 **/
     public Result become(@RequestBody HrmEmployeeChangeRecord hrmEmployeeChangeRecord) {
         employeeService.change(hrmEmployeeChangeRecord);
         return Result.ok();
     }
 
     @PostMapping("/changePost")
-    @ApiOperation("调整部门/岗位")
+    /** 调整部门/岗位 **/
     public Result changePost(@RequestBody HrmEmployeeChangeRecord hrmEmployeeChangeRecord) {
         employeeService.change(hrmEmployeeChangeRecord);
         return Result.ok();
     }
 
     @PostMapping("/promotion")
-    @ApiOperation("晋升/降级")
+    /** 晋升/降级 **/
     public Result promotion(@RequestBody HrmEmployeeChangeRecord hrmEmployeeChangeRecord) {
         employeeService.change(hrmEmployeeChangeRecord);
         return Result.ok();
     }
 
     @PostMapping("/updateInsuranceScheme")
-    @ApiOperation("修改社保方案")
-    public Result updateInsuranceScheme(@RequestBody UpdateInsuranceSchemeBO updateInsuranceSchemeBO){
+    /** 修改社保方案 **/
+    public Result updateInsuranceScheme(@RequestBody UpdateInsuranceSchemeBO updateInsuranceSchemeBO) {
         employeeService.updateInsuranceScheme(updateInsuranceSchemeBO);
         return Result.ok();
     }
 
 
     @PostMapping("/againOnboarding")
-    @ApiOperation("再入职")
-    public Result againOnboarding(@RequestBody AddEmployeeFieldManageBO employeeBO){
+    /** 再入职 **/
+    public Result againOnboarding(@RequestBody AddEmployeeFieldManageBO employeeBO) {
         employeeService.againOnboarding(employeeBO);
         return Result.ok();
     }
@@ -332,7 +329,7 @@ public class HrmEmployeeController {
      * 获取导入模板
      */
     @PostMapping("/downloadExcel")
-    @ApiOperation("获取导入模板")
+    /** 获取导入模板 **/
     public void downloadExcel(HttpServletResponse response) {
         List<HrmEmployeeField> hrmEmployeeFields = employeeService.downloadExcelFiled();
         HSSFWorkbook wb = new HSSFWorkbook();
@@ -388,10 +385,10 @@ public class HrmEmployeeController {
                 if (StrUtil.isNotEmpty(hrmEmployeeField.getRemark())) {
                     cellValue += "(" + hrmEmployeeField.getRemark() + ")";
                 }
-                if (hrmEmployeeField.getType().equals(FieldTypeEnum.DATE.getValue())){
+                if (hrmEmployeeField.getType().equals(FieldTypeEnum.DATE.getValue())) {
                     cellValue += "-例:[2020年10月1日]";
                 }
-                if ("dept_id".equals(hrmEmployeeField.getFieldName())){
+                if ("dept_id".equals(hrmEmployeeField.getFieldName())) {
                     cellValue += "-(组织编码)";
                 }
                 cell.setCellValue(cellValue);
@@ -427,7 +424,7 @@ public class HrmEmployeeController {
             wb.write(response.getOutputStream());
 
         } catch (Exception e) {
-            log.error("error",e);
+            log.error("error", e);
         } finally {
             try {
                 wb.close();
@@ -442,7 +439,7 @@ public class HrmEmployeeController {
      * 员工导入
      */
     @PostMapping("/uploadExcel")
-    @ApiOperation("员工导入")
+    /** 员工导入 **/
     public Result<Long> uploadExcel(@RequestParam("file") MultipartFile file, @RequestParam("repeatHandling") Integer repeatHandling) {
         UploadExcelBO uploadExcelBO = new UploadExcelBO();
         uploadExcelBO.setRepeatHandling(repeatHandling);
@@ -452,8 +449,8 @@ public class HrmEmployeeController {
 
 
     @PostMapping("/export")
-    @ApiOperation("导出员工")
-    public void export(@RequestBody QueryEmployeePageListBO employeePageListBO,HttpServletResponse response) {
+    /** 导出员工 **/
+    public void export(@RequestBody QueryEmployeePageListBO employeePageListBO, HttpServletResponse response) {
         List<Map<String, Object>> list = employeeService.export(employeePageListBO);
         try (ExcelWriter writer = ExcelUtil.getWriter()) {
             writer.addHeaderAlias("employeeName", "姓名");
@@ -497,25 +494,27 @@ public class HrmEmployeeController {
     }
 
     @PostMapping("/adminAddEmployee")
-    @ApiOperation("从系统用户添加员工")
-    public Result adminAddEmployee(@RequestBody List<AddEmployeeBO> employeeList){
+    /** 从系统用户添加员工 **/
+    public Result adminAddEmployee(@RequestBody List<AddEmployeeBO> employeeList) {
         employeeService.adminAddEmployee(employeeList);
         return Result.ok();
     }
 
     @PostMapping("/queryIsInHrm")
-    @ApiOperation("查询登陆用户是否在人资员工中")
-    public Result<Boolean> queryIsInHrm(){
+    /** 查询登陆用户是否在人资员工中 **/
+    public Result<Boolean> queryIsInHrm() {
         EmployeeInfo employeeInfo = employeeService.queryEmployeeInfoByMobile(UserUtil.getUser().getUsername());
         return Result.ok(Objects.nonNull(employeeInfo));
     }
+
     @PostMapping("/field")
-    @ApiOperation("查询新增所需字段")
-    public Result<List> queryEmployeeField(@ApiParam("入职状态 1 在职 2 待入职")@RequestParam(value = "entryStatus") Integer entryStatus ) {
+    /** 查询新增所需字段 **/
+    public Result<List> queryEmployeeField( @RequestParam(value = "entryStatus") Integer entryStatus) {
         return R.ok(employeeService.queryEmployeeField(entryStatus));
     }
+
     @PostMapping("/addEmployeeField")
-    @ApiOperation("新建员工字段")
+    /** 新建员工字段 **/
     public Result addEmployee(@RequestBody AddEmployeeFieldManageBO addEmployeeFieldManageBO) {
         employeeService.addEmployeeField(addEmployeeFieldManageBO);
         return Result.ok();

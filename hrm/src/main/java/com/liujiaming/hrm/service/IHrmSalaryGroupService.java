@@ -22,6 +22,7 @@ public interface IHrmSalaryGroupService extends BaseService<HrmSalaryGroup> {
 
     /**
      * 查询薪资组列表
+     *
      * @param pageEntity
      * @return
      */
@@ -29,6 +30,7 @@ public interface IHrmSalaryGroupService extends BaseService<HrmSalaryGroup> {
 
     /**
      * 查询员工计税规则
+     *
      * @param employeeId
      * @return
      */
@@ -36,12 +38,14 @@ public interface IHrmSalaryGroupService extends BaseService<HrmSalaryGroup> {
 
     /**
      * 添加修改薪资组
+     *
      * @param salaryGroup
      */
     void setSalaryGroup(SetSalaryGroupBO salaryGroup);
 
     /**
      * 根据计税类型查询薪资组
+     *
      * @param taxType
      * @return
      */

@@ -9,6 +9,7 @@ public interface BiRankService {
 
     /**
      * 城市分布分析
+     *
      * @param biParams params
      * @return data
      */
@@ -16,6 +17,7 @@ public interface BiRankService {
 
     /**
      * 城市分布分析
+     *
      * @param biParams params
      * @return data
      */
@@ -23,6 +25,7 @@ public interface BiRankService {
 
     /**
      * 城市级别分析
+     *
      * @param biParams params
      * @return data
      */
@@ -30,6 +33,7 @@ public interface BiRankService {
 
     /**
      * 城市来源分析
+     *
      * @param biParams params
      * @return data
      */
@@ -45,6 +49,7 @@ public interface BiRankService {
 
     /**
      * 合同金额排行榜
+     *
      * @param biParams params
      * @return data
      */
@@ -52,6 +57,7 @@ public interface BiRankService {
 
     /**
      * 回款金额排行榜
+     *
      * @param biParams params
      * @return data
      */
@@ -59,6 +65,7 @@ public interface BiRankService {
 
     /**
      * 签约合同排行榜
+     *
      * @param biParams params
      * @return data
      */
@@ -66,6 +73,7 @@ public interface BiRankService {
 
     /**
      * 产品销量排行榜
+     *
      * @param biParams params
      * @return data
      */
@@ -73,6 +81,7 @@ public interface BiRankService {
 
     /**
      * 新增客户数排行榜
+     *
      * @param biParams params
      * @return data
      */
@@ -80,6 +89,7 @@ public interface BiRankService {
 
     /**
      * 新增联系人排行榜
+     *
      * @param biParams params
      * @return data
      */
@@ -87,6 +97,7 @@ public interface BiRankService {
 
     /**
      * 排行榜
+     *
      * @param biParams params
      * @return data
      */
@@ -94,6 +105,7 @@ public interface BiRankService {
 
     /**
      * 跟进客户数排行榜
+     *
      * @param biParams params
      * @return data
      */
@@ -101,6 +113,7 @@ public interface BiRankService {
 
     /**
      * 跟进次数排行榜
+     *
      * @param biParams params
      * @return data
      */
@@ -108,6 +121,7 @@ public interface BiRankService {
 
     /**
      * 出差次数排行
+     *
      * @param biParams params
      * @return data
      */

@@ -33,6 +33,6 @@ public class CrmCustomerUserStarServiceImpl extends BaseServiceImpl<CrmCustomerU
 
     @Override
     public List<Integer> starList(Long userId) {
-        return lambdaQuery().select(CrmCustomerUserStar::getCustomerId).eq(CrmCustomerUserStar::getUserId,userId).list().stream().map(CrmCustomerUserStar::getCustomerId).collect(Collectors.toList());
+        return lambdaQuery().select(CrmCustomerUserStar::getCustomerId).eq(CrmCustomerUserStar::getUserId, userId).list().stream().map(CrmCustomerUserStar::getCustomerId).collect(Collectors.toList());
     }
 }

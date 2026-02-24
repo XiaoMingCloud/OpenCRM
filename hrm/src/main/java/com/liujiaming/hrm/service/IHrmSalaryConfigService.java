@@ -16,22 +16,24 @@ public interface IHrmSalaryConfigService extends BaseService<HrmSalaryConfig> {
 
     /**
      * 查询薪资/社保初始化配置是否存在
+     *
      * @return
      */
     QueryInItConfigVO queryInItConfig();
 
     /**
      * 保存初始化配置
+     *
      * @param salaryConfig
      */
     void saveInitConfig(HrmSalaryConfig salaryConfig);
 
     /**
      * 修改初始化配置状态为已配置
+     *
      * @param type
      */
     void updateInitStatus(Integer type);
-
 
 
 }

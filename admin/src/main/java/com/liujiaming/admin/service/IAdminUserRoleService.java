@@ -17,9 +17,10 @@ public interface IAdminUserRoleService extends BaseService<AdminUserRole> {
 
     /**
      * 通过userID删除该用户的所有
-     * @param userId 用户ID
+     *
+     * @param userId   用户ID
      * @param isRemove 是否删除原有角色
-     * @param roleId 角色列表
+     * @param roleId   角色列表
      */
     public void saveByUserId(Long userId, boolean isRemove, List<String> roleId);
 }

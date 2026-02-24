@@ -30,8 +30,6 @@ import com.liujiaming.crm.entity.VO.CrmQueryExamineStepVO;
 import com.liujiaming.crm.mapper.CrmExamineLogMapper;
 import com.liujiaming.crm.mapper.CrmExamineMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -205,7 +203,7 @@ public class CrmExamineServiceImpl extends BaseServiceImpl<CrmExamineMapper, Crm
     public CrmQueryExamineStepVO queryExamineStep(CrmQueryExamineStepBO queryExamineStepBO) {
         Integer categoryType = queryExamineStepBO.getCategoryType();
         Integer id = queryExamineStepBO.getId();
-        CrmExamine examine = examineMapper.selectCrmExamineByUser(categoryType,UserUtil.isAdmin(),UserUtil.getUserId(),UserUtil.getUser().getDeptId());
+        CrmExamine examine = examineMapper.selectCrmExamineByUser(categoryType, UserUtil.isAdmin(), UserUtil.getUserId(), UserUtil.getUser().getDeptId());
         if (examine != null) {
             CrmQueryExamineStepVO examineStepVO = BeanUtil.copyProperties(examine, CrmQueryExamineStepVO.class);
             if (examine.getExamineType() == 1) {
@@ -267,40 +265,40 @@ public class CrmExamineServiceImpl extends BaseServiceImpl<CrmExamineMapper, Crm
 
     @Override
     public BasePage<JSONObject> myExamine(CrmMyExamineBO crmMyExamineBO) {
-         BasePage<JSONObject> page = getBaseMapper().myExamine(crmMyExamineBO.parse(),crmMyExamineBO,UserUtil.isAdmin(),UserUtil.getUserId());
-         transfer(page.getList());
-         return page;
+        BasePage<JSONObject> page = getBaseMapper().myExamine(crmMyExamineBO.parse(), crmMyExamineBO, UserUtil.isAdmin(), UserUtil.getUserId());
+        transfer(page.getList());
+        return page;
     }
 
-    public void transfer(List<JSONObject> recordList){
-        Long userId= UserUtil.getUserId();
+    public void transfer(List<JSONObject> recordList) {
+        Long userId = UserUtil.getUserId();
         recordList.forEach(record -> {
             List<CrmExamineLog> list = examineLogService.lambdaQuery().select(CrmExamineLog::getExamineUser)
                     .eq(CrmExamineLog::getRecordId, record.getInteger("recordId"))
                     .eq(CrmExamineLog::getExamineStatus, record.getInteger("examineStatus"))
                     .eq(record.containsKey("examineStepId") && record.getInteger("examineStepId") != null, CrmExamineLog::getExamineStepId, record.getInteger("examineStepId"))
                     .list();
-            if (CollUtil.isNotEmpty(list)){
-                List<Long> examineUserIds = list.stream().filter(log->log != null && log.getExamineUser()!=null).map(CrmExamineLog::getExamineUser).collect(Collectors.toList());
+            if (CollUtil.isNotEmpty(list)) {
+                List<Long> examineUserIds = list.stream().filter(log -> log != null && log.getExamineUser() != null).map(CrmExamineLog::getExamineUser).collect(Collectors.toList());
                 String examineName = UserCacheUtil.getSimpleUsers(examineUserIds).stream().map(SimpleUser::getRealname).collect(Collectors.joining(","));
-                record.put("examineName",examineName);
-            }else {
-                record.put("examineName","");
+                record.put("examineName", examineName);
+            } else {
+                record.put("examineName", "");
             }
             record.put("createUser", UserCacheUtil.getSimpleUser(record.getLong("createUserId")));
             Integer examineStatus = record.getInteger("examineStatus");
-            Map<String,Integer> permission = new HashMap<>();
+            Map<String, Integer> permission = new HashMap<>();
             Long createUserId = record.getLong("createUserId");
 
-            if((createUserId.equals(userId) || userId.equals(UserUtil.getSuperUser())) && (examineStatus == 0 ||examineStatus == 3)){
+            if ((createUserId.equals(userId) || userId.equals(UserUtil.getSuperUser())) && (examineStatus == 0 || examineStatus == 3)) {
                 permission.put("isRecheck", 1);
-            }else{
+            } else {
                 permission.put("isRecheck", 0);
             }
             JSONObject examineLog = ApplicationContextHolder.getBean(CrmExamineLogMapper.class).queryExamineLog(userId, record.getInteger("recordId"), record.getLong("examineStepId"));
-            if(examineLog != null){
+            if (examineLog != null) {
                 permission.put("isCheck", 1);
-            }else{
+            } else {
                 permission.put("isCheck", 0);
             }
             record.put("permission", permission);

@@ -10,20 +10,20 @@ public enum EmployeeStatusEnum {
      * 员工状态
      */
     OFFICIAL(1, 1, "正式"), TRY_OUT(1, 2, "试用"),
-    INTERNSHIP(2, 3, "实习"), PART_TIME(2,4,"兼职"),
+    INTERNSHIP(2, 3, "实习"), PART_TIME(2, 4, "兼职"),
     SERVICE(2, 5, "劳务"), CONSULTANT(2, 6, "顾问"),
     RETURN(2, 7, "返聘"), OUTSOURCING(2, 8, "外包"),
     ;
+
+    private int type;
+    private int value;
+    private String name;
 
     EmployeeStatusEnum(int type, int value, String name) {
         this.type = type;
         this.value = value;
         this.name = name;
     }
-
-    private int type;
-    private int value;
-    private String name;
 
     public static String parseName(int type) {
         for (EmployeeStatusEnum value : EmployeeStatusEnum.values()) {

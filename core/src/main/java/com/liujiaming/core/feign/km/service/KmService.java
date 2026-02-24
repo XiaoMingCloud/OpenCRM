@@ -6,7 +6,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 
 
-@FeignClient(name = "km",contextId = "knowledgeLibrary",fallbackFactory = KmServiceFallback.class)
+@FeignClient(name = "km", contextId = "knowledgeLibrary", fallbackFactory = KmServiceFallback.class)
 public interface KmService {
 
     @PostMapping("/kmKnowledgeLibrary/initKmData")

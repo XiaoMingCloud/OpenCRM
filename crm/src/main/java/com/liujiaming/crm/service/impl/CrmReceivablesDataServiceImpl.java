@@ -56,7 +56,7 @@ public class CrmReceivablesDataServiceImpl extends BaseServiceImpl<CrmReceivable
         Date date = new Date();
         for (CrmModelFiledVO obj : array) {
             CrmReceivablesData receivablesData = BeanUtil.copyProperties(obj, CrmReceivablesData.class);
-            receivablesData.setValue(fieldService.convertObjectValueToString(obj.getType(),obj.getValue(),receivablesData.getValue()));
+            receivablesData.setValue(fieldService.convertObjectValueToString(obj.getType(), obj.getValue(), receivablesData.getValue()));
             receivablesData.setName(obj.getFieldName());
             receivablesData.setCreateTime(date);
             receivablesData.setBatchId(batchId);
@@ -73,7 +73,7 @@ public class CrmReceivablesDataServiceImpl extends BaseServiceImpl<CrmReceivable
     @Override
     public void deleteByBatchId(List<String> batchId) {
         LambdaQueryWrapper<CrmReceivablesData> wrapper = new LambdaQueryWrapper<>();
-        wrapper.in(CrmReceivablesData::getBatchId,batchId);
+        wrapper.in(CrmReceivablesData::getBatchId, batchId);
         remove(wrapper);
     }
 }

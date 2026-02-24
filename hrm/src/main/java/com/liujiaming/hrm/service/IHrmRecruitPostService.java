@@ -15,25 +15,28 @@ import java.util.Map;
  * 招聘职位表 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmRecruitPostService extends BaseService<HrmRecruitPost> {
 
     /**
      * 添加职位
+     *
      * @param recruitPost
      */
     void addRecruitPost(HrmRecruitPost recruitPost);
 
     /**
      * 修改职位
+     *
      * @param recruitPost
      */
     void setRecruitPost(HrmRecruitPost recruitPost);
 
     /**
      * 获取职位详情
+     *
      * @param postId
      * @return
      */
@@ -41,6 +44,7 @@ public interface IHrmRecruitPostService extends BaseService<HrmRecruitPost> {
 
     /**
      * 查询职位列表
+     *
      * @param queryRecruitPostPageListBO
      * @return
      */
@@ -48,12 +52,14 @@ public interface IHrmRecruitPostService extends BaseService<HrmRecruitPost> {
 
     /**
      * 修改职位状态
+     *
      * @param updateRecruitPostStatusBO
      */
     void updateRecruitPostStatus(UpdateRecruitPostStatusBO updateRecruitPostStatusBO);
 
     /**
      * 查询每个职位状态的数量
+     *
      * @return
      */
     Map<Integer, Long> queryPostStatusNum();
@@ -61,6 +67,7 @@ public interface IHrmRecruitPostService extends BaseService<HrmRecruitPost> {
 
     /**
      * 查询所有职位列表(表单使用)
+     *
      * @return
      */
     List<HrmRecruitPost> queryAllRecruitPostList();

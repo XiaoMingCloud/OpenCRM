@@ -5,8 +5,6 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.liujiaming.authorization.entity.PO.WkAdminUser;
 import com.liujiaming.core.entity.UserInfo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -31,48 +29,63 @@ import java.util.stream.Collectors;
 @AllArgsConstructor
 @NoArgsConstructor
 @Accessors(chain = true)
-@ApiModel(value = "权限认证对象")
+/** 权限认证对象 **/
 public class AuthorizationUser extends UserInfo implements UserDetails {
 
 
-   private WkAdminUser wkAdminUser;
+    private WkAdminUser wkAdminUser;
     /**
      * 短信验证码
      */
-    @ApiModelProperty("短信验证码")
+    /**
+     * 短信验证码
+     **/
     private String smscode;
 
-    @ApiModelProperty("用户密码")
+    /**
+     * 用户密码
+     **/
     private String password;
 
-    @ApiModelProperty("salt")
+    /**
+     * salt
+     **/
     private String salt;
 
     /**
      * 登录类型 1 密码登录 2 验证码登录 3 企业微信登录 4 企业微信扫码登录
      */
-    @ApiModelProperty(value = "登录类型", allowableValues = "1,2,3,4")
+    /**
+     * 登录类型
+     **/
     private Integer loginType = 1;
 
-    @ApiModelProperty(value = "类型 1 pc 2 ", allowableValues = "1,2")
+    /**
+     * 类型 1 pc 2
+     **/
     private Integer type = 1;
 
     private List<UserInfo> userInfoList = new ArrayList<>();
     //存储权限信息
     private List<String> permissions;
-   public AuthorizationUser(WkAdminUser wkAdminUser, List<String> permissions){
-       this.wkAdminUser =wkAdminUser;
-       this.permissions = permissions;
-   }
     @JSONField(serialize = false)
     private List<GrantedAuthority> authorities;
 
+    public AuthorizationUser(WkAdminUser wkAdminUser, List<String> permissions) {
+        this.wkAdminUser = wkAdminUser;
+        this.permissions = permissions;
+    }
+
+    public static AuthorizationUser toAuthorizationUser(UserInfo systemUser) {
+        return BeanUtil.copyProperties(systemUser, AuthorizationUser.class);
+    }
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        if(authorities!=null){
+        if (authorities != null) {
             return authorities;
         }
-                authorities = permissions.stream().
+        authorities = permissions.stream().
                 map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
         return authorities;
@@ -82,6 +95,7 @@ public class AuthorizationUser extends UserInfo implements UserDetails {
     public boolean isAccountNonExpired() {
         return true;
     }
+
     @Override
     public boolean isAccountNonLocked() {
         return true;
@@ -95,10 +109,6 @@ public class AuthorizationUser extends UserInfo implements UserDetails {
     @Override
     public boolean isEnabled() {
         return true;
-    }
-
-    public static AuthorizationUser toAuthorizationUser(UserInfo systemUser) {
-        return BeanUtil.copyProperties(systemUser, AuthorizationUser.class);
     }
 
     public UserInfo toUserInfo() {

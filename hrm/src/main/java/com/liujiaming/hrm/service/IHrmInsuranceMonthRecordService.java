@@ -21,12 +21,14 @@ public interface IHrmInsuranceMonthRecordService extends BaseService<HrmInsuranc
 
     /**
      * 核算社保数据
+     *
      * @return
      */
     Integer computeInsuranceData();
 
     /**
      * 查询社保统计数据列表
+     *
      * @param recordListBO
      * @return
      */
@@ -34,6 +36,7 @@ public interface IHrmInsuranceMonthRecordService extends BaseService<HrmInsuranc
 
     /**
      * 查询社保数据列表
+     *
      * @param queryInsurancePageListBO
      * @return
      */
@@ -41,6 +44,7 @@ public interface IHrmInsuranceMonthRecordService extends BaseService<HrmInsuranc
 
     /**
      * 查询社保详情统计数据(详情统计)
+     *
      * @param iRecordId
      * @return
      */
@@ -48,6 +52,7 @@ public interface IHrmInsuranceMonthRecordService extends BaseService<HrmInsuranc
 
     /**
      * 删除社保记录
+     *
      * @param iRecordId
      */
     void deleteInsurance(Integer iRecordId);

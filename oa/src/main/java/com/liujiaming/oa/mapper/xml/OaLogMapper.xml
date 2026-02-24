@@ -175,20 +175,24 @@
 
     <select id="queryBulletinByLog" resultType="com.alibaba.fastjson.JSONObject">
         select
-        (SELECT COUNT(*) FROM xiaomingcloud_crm_business as c WHERE TO_DAYS(create_time)=TO_DAYS(NOW()) AND owner_user_id in
+        (SELECT COUNT(*) FROM xiaomingcloud_crm_business as c WHERE TO_DAYS(create_time)=TO_DAYS(NOW()) AND
+        owner_user_id in
         <foreach collection="userIds" index="i" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>) as business_num,
         COUNT(*) as contract_num,
-        (SELECT COUNT(*) FROM xiaomingcloud_crm_customer as c WHERE TO_DAYS(create_time)=TO_DAYS(NOW()) and status != 3 AND owner_user_id in
+        (SELECT COUNT(*) FROM xiaomingcloud_crm_customer as c WHERE TO_DAYS(create_time)=TO_DAYS(NOW()) and status != 3
+        AND owner_user_id in
         <foreach collection="userIds" index="i" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>) as customer_num,
-        (SELECT IFNULL(SUM(money),0) FROM xiaomingcloud_crm_receivables as c WHERE check_status='1' and TO_DAYS(return_time)=TO_DAYS(NOW()) AND owner_user_id in
+        (SELECT IFNULL(SUM(money),0) FROM xiaomingcloud_crm_receivables as c WHERE check_status='1' and
+        TO_DAYS(return_time)=TO_DAYS(NOW()) AND owner_user_id in
         <foreach collection="userIds" index="i" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>) as receivables_money,
-        (SELECT COUNT(*) FROM xiaomingcloud_crm_activity as c WHERE type = 1 and TO_DAYS(create_time)=TO_DAYS(NOW()) AND create_user_id in
+        (SELECT COUNT(*) FROM xiaomingcloud_crm_activity as c WHERE type = 1 and TO_DAYS(create_time)=TO_DAYS(NOW()) AND
+        create_user_id in
         <foreach collection="userIds" index="i" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>) as activity_num
@@ -196,30 +200,38 @@
         WHERE TO_DAYS(create_time)=TO_DAYS(NOW()) AND owner_user_id in
         <foreach collection="userIds" index="i" item="id" open="(" separator="," close=")">
             #{id}
-        </foreach> and check_status='1'
+        </foreach>
+        and check_status='1'
     </select>
     <select id="queryBulletinByLogInfo" resultType="com.liujiaming.oa.entity.PO.OaLogBulletin">
-        SELECT business_id as type_id,2 as type FROM xiaomingcloud_crm_business WHERE TO_DAYS(create_time) = TO_DAYS(NOW()) AND owner_user_id IN
+        SELECT business_id as type_id,2 as type FROM xiaomingcloud_crm_business WHERE TO_DAYS(create_time) =
+        TO_DAYS(NOW()) AND owner_user_id IN
         <foreach collection="userIds" index="i" item="id" open="(" separator="," close=")">
             #{id}
-        </foreach> and status != 3
+        </foreach>
+        and status != 3
         union all
-        SELECT contract_id as type_id,3 as type FROM xiaomingcloud_crm_contract WHERE TO_DAYS(create_time) = TO_DAYS(NOW()) AND owner_user_id IN
+        SELECT contract_id as type_id,3 as type FROM xiaomingcloud_crm_contract WHERE TO_DAYS(create_time) =
+        TO_DAYS(NOW()) AND owner_user_id IN
         <foreach collection="userIds" index="i" item="id" open="(" separator="," close=")">
             #{id}
-        </foreach> and check_status != 7
+        </foreach>
+        and check_status != 7
         union all
-        SELECT customer_id as type_id,1 as type FROM xiaomingcloud_crm_customer WHERE TO_DAYS(create_time) = TO_DAYS(NOW()) and status != 3 AND owner_user_id IN
+        SELECT customer_id as type_id,1 as type FROM xiaomingcloud_crm_customer WHERE TO_DAYS(create_time) =
+        TO_DAYS(NOW()) and status != 3 AND owner_user_id IN
         <foreach collection="userIds" index="i" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>
         union all
-        SELECT receivables_id as type_id,4 as type FROM xiaomingcloud_crm_receivables WHERE check_status = '1' AND TO_DAYS(return_time) = TO_DAYS(NOW()) AND owner_user_id IN
+        SELECT receivables_id as type_id,4 as type FROM xiaomingcloud_crm_receivables WHERE check_status = '1' AND
+        TO_DAYS(return_time) = TO_DAYS(NOW()) AND owner_user_id IN
         <foreach collection="userIds" index="i" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>
         union all
-        SELECT activity_id as type_id,5 as type FROM xiaomingcloud_crm_activity WHERE type in (1,4) AND TO_DAYS(create_time) = TO_DAYS(NOW()) AND create_user_id IN
+        SELECT activity_id as type_id,5 as type FROM xiaomingcloud_crm_activity WHERE type in (1,4) AND
+        TO_DAYS(create_time) = TO_DAYS(NOW()) AND create_user_id IN
         <foreach collection="userIds" index="i" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>
@@ -228,8 +240,10 @@
     <select id="queryLogBulletinByType" resultType="com.alibaba.fastjson.JSONObject">
         <choose>
             <when test="data.type == 1">
-                select a.customer_id, a.customer_name, a.deal_status, a.create_time, a.owner_user_id,b.realname as owner_user_name,a.last_time
-                from `xiaomingcloud_crm_customer` a left join `xiaomingcloud_admin_user` b on a.owner_user_id = b.user_id
+                select a.customer_id, a.customer_name, a.deal_status, a.create_time, a.owner_user_id,b.realname as
+                owner_user_name,a.last_time
+                from `xiaomingcloud_crm_customer` a left join `xiaomingcloud_admin_user` b on a.owner_user_id =
+                b.user_id
                 where a.customer_id in
                 <foreach collection="data.typeIds" index="i" item="id" open="(" separator="," close=")">
                     #{id}
@@ -239,7 +253,8 @@
                 </if>
             </when>
             <when test="data.type==2">
-                select a.business_id,a.business_name,a.create_time, a.owner_user_id,b.realname as owner_user_name,a.last_time,c.name as statusName
+                select a.business_id,a.business_name,a.create_time, a.owner_user_id,b.realname as
+                owner_user_name,a.last_time,c.name as statusName
                 from `xiaomingcloud_crm_business` as a
                 left join `xiaomingcloud_admin_user` b on a.owner_user_id = b.user_id
                 left join xiaomingcloud_crm_business_status c on a.status_id = c.status_id
@@ -253,8 +268,10 @@
             </when>
             <when test="data.type==3">
                 select a.contract_id,a.check_status,a.create_time,a.name,a.last_time,
-                (select group_concat(realname) from `xiaomingcloud_admin_user` where find_in_set(user_id,a.company_user_id)) as company_user_name
-                from `xiaomingcloud_crm_contract` a left join `xiaomingcloud_crm_contacts` b on a.contacts_id = b.contacts_id
+                (select group_concat(realname) from `xiaomingcloud_admin_user` where
+                find_in_set(user_id,a.company_user_id)) as company_user_name
+                from `xiaomingcloud_crm_contract` a left join `xiaomingcloud_crm_contacts` b on a.contacts_id =
+                b.contacts_id
                 where a.contract_id in
                 <foreach collection="data.typeIds" index="i" item="id" open="(" separator="," close=")">
                     #{id}
@@ -265,7 +282,8 @@
             </when>
             <when test="data.type==4">
                 select a.receivables_id,a.number,a.return_time, a.owner_user_id,b.realname as owner_user_name
-                from `xiaomingcloud_crm_receivables` a left join `xiaomingcloud_admin_user` b on a.owner_user_id = b.user_id
+                from `xiaomingcloud_crm_receivables` a left join `xiaomingcloud_admin_user` b on a.owner_user_id =
+                b.user_id
                 where a.receivables_id in
                 <foreach collection="data.typeIds" index="i" item="id" open="(" separator="," close=")">
                     #{id}
@@ -275,15 +293,19 @@
                 </if>
             </when>
             <when test="data.type==5">
-                select a.activity_id,b.img as userImg,b.realname,a.create_time,a.content,a.category,a.next_time,a.batch_id,a.business_ids,a.contacts_ids,a.activity_type,a.activity_type_id,a.status,
+                select a.activity_id,b.img as
+                userImg,b.realname,a.create_time,a.content,a.category,a.next_time,a.batch_id,a.business_ids,a.contacts_ids,a.activity_type,a.activity_type_id,a.status,
                 (case a.activity_type
-                when 2 then (select customer_name from `xiaomingcloud_crm_customer` where customer_id = a.activity_type_id)
+                when 2 then (select customer_name from `xiaomingcloud_crm_customer` where customer_id =
+                a.activity_type_id)
                 when 1 then (select leads_name from `xiaomingcloud_crm_leads` where leads_id = a.activity_type_id)
-                when 5 then (select business_name from `xiaomingcloud_crm_business` where business_id = a.activity_type_id)
+                when 5 then (select business_name from `xiaomingcloud_crm_business` where business_id =
+                a.activity_type_id)
                 when 6 then (select name from `xiaomingcloud_crm_contract` where contract_id = a.activity_type_id)
                 when 3 then (select name from `xiaomingcloud_crm_contacts` where contacts_id = a.activity_type_id)
                 end) as crm_type_name
-                from xiaomingcloud_crm_activity as a inner join xiaomingcloud_admin_user as b on a.create_user_id = b.user_id
+                from xiaomingcloud_crm_activity as a inner join xiaomingcloud_admin_user as b on a.create_user_id =
+                b.user_id
                 where a.activity_id in
                 <foreach collection="data.typeIds" index="i" item="id" open="(" separator="," close=")">
                     #{id}
@@ -331,19 +353,26 @@
     <select id="queryExportList" resultType="com.alibaba.fastjson.JSONObject">
         SELECT
         a.log_id,a.content,a.tomorrow,a.question,a.create_time,
-        (CASE WHEN a.category_id = 1 THEN '日报' WHEN a.category_id = 2 THEN '周报' WHEN a.category_id = 3 THEN '月报' END) as category,
-        (select GROUP_CONCAT(realname) from xiaomingcloud_admin_user where find_in_set(user_id,a.send_user_ids)) as send_user_name,
-        (select GROUP_CONCAT(name) from xiaomingcloud_admin_dept where find_in_set(dept_id,a.send_dept_ids)) as send_dept_name,
+        (CASE WHEN a.category_id = 1 THEN '日报' WHEN a.category_id = 2 THEN '周报' WHEN a.category_id = 3 THEN '月报'
+        END) as category,
+        (select GROUP_CONCAT(realname) from xiaomingcloud_admin_user where find_in_set(user_id,a.send_user_ids)) as
+        send_user_name,
+        (select GROUP_CONCAT(name) from xiaomingcloud_admin_dept where find_in_set(dept_id,a.send_dept_ids)) as
+        send_dept_name,
         b.dept_id,
         b.realname as create_user_name,
         soal.customer_ids,
         soal.contacts_ids,
         soal.business_ids,
         soal.contract_ids,
-        if(soal.customer_ids is null,null,(select GROUP_CONCAT(customer_name SEPARATOR'】、【') from xiaomingcloud_crm_customer where find_in_set(customer_id,soal.customer_ids))) as customer_name,
-        if(soal.contacts_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contacts where find_in_set(contacts_id,soal.contacts_ids))) as contacts_name,
-        if(soal.business_ids is null,null,(select GROUP_CONCAT(business_name SEPARATOR'】、【') from xiaomingcloud_crm_business where find_in_set(business_id,soal.business_ids))) as business_name,
-        if(soal.contract_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contract where find_in_set(contract_id,soal.contract_ids))) as contract_name,
+        if(soal.customer_ids is null,null,(select GROUP_CONCAT(customer_name SEPARATOR'】、【') from
+        xiaomingcloud_crm_customer where find_in_set(customer_id,soal.customer_ids))) as customer_name,
+        if(soal.contacts_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contacts
+        where find_in_set(contacts_id,soal.contacts_ids))) as contacts_name,
+        if(soal.business_ids is null,null,(select GROUP_CONCAT(business_name SEPARATOR'】、【') from
+        xiaomingcloud_crm_business where find_in_set(business_id,soal.business_ids))) as business_name,
+        if(soal.contract_ids is null,null,(select GROUP_CONCAT(name SEPARATOR'】、【') from xiaomingcloud_crm_contract
+        where find_in_set(contract_id,soal.contract_ids))) as contract_name,
         (SELECT COUNT(*) FROM xiaomingcloud_work_task_comment WHERE type_id=a.log_id and type='2') as replyNum
         FROM
         xiaomingcloud_oa_log as a
@@ -436,7 +465,8 @@
         (
         select count(1) from xiaomingcloud_crm_activity as a
         WHERE
-        a.create_user_id = #{userId} and `status` = '1' and create_time  BETWEEN #{beginTime} AND #{endTime} and type in (1,4)
+        a.create_user_id = #{userId} and `status` = '1' and create_time BETWEEN #{beginTime} AND #{endTime} and type in
+        (1,4)
         ) as activityNum
     </select>
 </mapper>

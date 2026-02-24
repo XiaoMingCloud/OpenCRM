@@ -92,9 +92,9 @@ public class ExamineFlowSuperiorServiceImpl extends BaseServiceImpl<ExamineFlowS
         ExamineUserBO examineUserBO = new ExamineUserBO();
         Integer examineErrorHandling = examineFlow.getExamineErrorHandling();
         List<Long> ids;
-        if (userInfo.getParentId() == null || userInfo.getParentId() == 0){
+        if (userInfo.getParentId() == null || userInfo.getParentId() == 0) {
             ids = new ArrayList<>();
-        }else {
+        } else {
             List<Long> longList = queryUser(userInfoList, userInfo.getParentId());
             /*
             说明该员工并没有那么多上级
@@ -106,7 +106,7 @@ public class ExamineFlowSuperiorServiceImpl extends BaseServiceImpl<ExamineFlowS
                 ids.add(longList.get(flowSuperior.getParentLevel() - 1));
             }
         }
-        examineUserBO.setUserList(handleUserList(ids,examineFlow.getExamineId()));
+        examineUserBO.setUserList(handleUserList(ids, examineFlow.getExamineId()));
         examineUserBO.setType(3);
         return examineUserBO;
     }
@@ -135,9 +135,9 @@ public class ExamineFlowSuperiorServiceImpl extends BaseServiceImpl<ExamineFlowS
     @SuppressWarnings("unchecked")
     public ExamineFlowVO createFlowInfo(ExamineFlow examineFlow, Map<String, Object> map, List<UserInfo> userInfoList, Long ownerUserId) {
         UserInfo userInfo;
-        if (ownerUserId != null){
+        if (ownerUserId != null) {
             userInfo = adminService.getUserInfo(ownerUserId).getData();
-        }else {
+        } else {
             userInfo = adminService.getUserInfo(UserUtil.getUserId()).getData();
         }
         ExamineFlowVO examineFlowVO = new ExamineFlowVO();
@@ -153,9 +153,9 @@ public class ExamineFlowSuperiorServiceImpl extends BaseServiceImpl<ExamineFlowS
         examineFlowVO.setExamineErrorHandling(examineErrorHandling);
         examineFlowVO.setType(continuousSuperior.getType());
         List<Long> userIds;
-        if (userInfo.getParentId() == null || userInfo.getParentId() == 0){
+        if (userInfo.getParentId() == null || userInfo.getParentId() == 0) {
             userIds = new ArrayList<>();
-        }else {
+        } else {
             List<Long> longList = queryUser(userInfoList, userInfo.getParentId());
             /*
             说明该员工并没有那么多上级
@@ -169,7 +169,7 @@ public class ExamineFlowSuperiorServiceImpl extends BaseServiceImpl<ExamineFlowS
             userIds = new ArrayList<>();
             userIds.add(userId);
         }
-        Long userId = handleUserList(userIds,examineFlow.getExamineId()).get(0);
+        Long userId = handleUserList(userIds, examineFlow.getExamineId()).get(0);
         for (UserInfo info : userInfoList) {
             if (userId.equals(info.getUserId())) {
                 userList.add(toSimPleUser(info));

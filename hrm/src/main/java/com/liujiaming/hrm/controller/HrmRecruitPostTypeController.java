@@ -3,8 +3,6 @@ package com.liujiaming.hrm.controller;
 import com.liujiaming.core.common.Result;
 import com.liujiaming.hrm.entity.PO.HrmRecruitPostType;
 import com.liujiaming.hrm.service.IHrmRecruitPostTypeService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,12 +15,12 @@ import java.util.List;
  * 职位类型 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @RequestMapping("/hrmRecruitPostType")
 @RestController
-@Api(tags = "招聘管理-职位类型")
+/** 招聘管理-职位类型 **/
 public class HrmRecruitPostTypeController {
 
 
@@ -31,8 +29,8 @@ public class HrmRecruitPostTypeController {
 
 
     @PostMapping("/queryPostType")
-    @ApiOperation("查询职位类型")
-    public Result<List<HrmRecruitPostType>> queryPostType(){
+    /** 查询职位类型 **/
+    public Result<List<HrmRecruitPostType>> queryPostType() {
         List<HrmRecruitPostType> list = recruitPostTypeService.queryPostType();
         return Result.ok(list);
     }

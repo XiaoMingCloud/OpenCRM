@@ -18,10 +18,10 @@ public interface ICrmFieldConfigService extends BaseService<CrmFieldConfig> {
 
     /**
      * @param label         标签
-     * @param fieldType 字段类型
+     * @param fieldType     字段类型
      * @param existNameList 已存在的标签
      * @param isCreateField 是否创建
      * @return fieldName
      */
-    public String getNextFieldName(Integer label, Integer fieldType, List<String> existNameList, Integer depth,boolean isCreateField);
+    public String getNextFieldName(Integer label, Integer fieldType, List<String> existNameList, Integer depth, boolean isCreateField);
 }

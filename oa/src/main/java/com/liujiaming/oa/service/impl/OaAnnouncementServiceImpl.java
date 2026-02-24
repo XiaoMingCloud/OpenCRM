@@ -47,6 +47,7 @@ public class OaAnnouncementServiceImpl extends BaseServiceImpl<OaAnnouncementMap
 
     /**
      * 添加公告 发送通知
+     *
      * @param oaAnnouncement
      */
     @Override
@@ -56,18 +57,18 @@ public class OaAnnouncementServiceImpl extends BaseServiceImpl<OaAnnouncementMap
         oaAnnouncement.setCreateTime(DateUtil.date());
         oaAnnouncement.setUpdateTime(DateUtil.date());
         save(oaAnnouncement);
-        System.out.println("标记打印oaAnnouncement.getOwnerUserIds()"+oaAnnouncement.getOwnerUserIds());
-       //ids算法有问题
+        System.out.println("标记打印oaAnnouncement.getOwnerUserIds()" + oaAnnouncement.getOwnerUserIds());
+        //ids算法有问题
         List<Long> ids = new ArrayList<>();
         if (StrUtil.isAllEmpty(oaAnnouncement.getOwnerUserIds(), oaAnnouncement.getDeptIds())) {
             ids.addAll(adminService.queryUserList(2).getData());
         } else {
 
-            System.out.println("标记打印ids"+StrUtil.splitTrim(oaAnnouncement.getOwnerUserIds(), Const.SEPARATOR).stream().map(Long::valueOf).collect(Collectors.toList()));
+            System.out.println("标记打印ids" + StrUtil.splitTrim(oaAnnouncement.getOwnerUserIds(), Const.SEPARATOR).stream().map(Long::valueOf).collect(Collectors.toList()));
             ids.addAll(StrUtil.splitTrim(oaAnnouncement.getOwnerUserIds(), Const.SEPARATOR).stream().map(Long::valueOf).collect(Collectors.toList()));
             List<Integer> deptIds = StrUtil.splitTrim(oaAnnouncement.getDeptIds(), Const.SEPARATOR).stream().map(Integer::valueOf).collect(Collectors.toList());
             if (deptIds.size() > 0) {
-                System.out.println("deptIds"+deptIds);
+                System.out.println("deptIds" + deptIds);
                 System.out.println();
                 ids.addAll(adminService.queryUserByDeptIds(deptIds).getData());
                 System.out.println(adminService.queryUserByDeptIds(deptIds).getData());
@@ -100,16 +101,17 @@ public class OaAnnouncementServiceImpl extends BaseServiceImpl<OaAnnouncementMap
 
     /**
      * 查看公告内容
+     *
      * @param announcementId
      * @return
      */
     @Override
     public OaAnnouncement queryById(Integer announcementId) {
         OaAnnouncement announcement = getById(announcementId);
-        if (announcement == null){
+        if (announcement == null) {
             throw new CrmException(OaCodeEnum.ANNOUNCEMENT_ALREADY_DELETE);
         }
-        if (UserUtil.isAdmin()){
+        if (UserUtil.isAdmin()) {
             List<SimpleDept> deptList = adminService.queryDeptByIds(TagUtil.toSet(announcement.getDeptIds())).getData();
             announcement.setDeptList(deptList);
             List<SimpleUser> userList = UserCacheUtil.getSimpleUsers(TagUtil.toLongSet(announcement.getOwnerUserIds()));

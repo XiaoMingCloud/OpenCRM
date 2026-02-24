@@ -1,13 +1,13 @@
 package com.liujiaming.core.common;
 
 import com.alibaba.fastjson.JSON;
-import io.swagger.annotations.ApiModelProperty;
 
 import java.io.Serializable;
 import java.util.Objects;
 
 /**
  * 返回数据统一封装
+ *
  * @param <T>
  */
 
@@ -15,10 +15,14 @@ public class Result<T> implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty(value = "code", required = true, example = "0")
+    /**
+     * code
+     **/
     private Integer code;
 
-    @ApiModelProperty(value = "msg", required = true, example = "success")
+    /**
+     * msg
+     **/
     private String msg;
 
     private T data;
@@ -33,23 +37,14 @@ public class Result<T> implements Serializable {
         this.msg = resultCode.getMsg();
     }
 
-    private Result(ResultCode resultCode,String msg) {
+    private Result(ResultCode resultCode, String msg) {
         this.code = resultCode.getCode();
         this.msg = msg;
     }
 
-    private Result(int code,String msg) {
+    private Result(int code, String msg) {
         this.code = code;
         this.msg = msg;
-    }
-
-
-    public Integer getCode() {
-        return code;
-    }
-
-    public String getMsg() {
-        return msg;
     }
 
     public static Result noAuth() {
@@ -60,12 +55,12 @@ public class Result<T> implements Serializable {
         return new Result<>(resultCode);
     }
 
-    public static Result error(int code,String msg) {
-        return new Result(code,msg);
+    public static Result error(int code, String msg) {
+        return new Result(code, msg);
     }
 
-    public static Result error(ResultCode resultCode,String msg) {
-        return new Result(resultCode,msg);
+    public static Result error(ResultCode resultCode, String msg) {
+        return new Result(resultCode, msg);
     }
 
     public static <T> Result<T> ok(T data) {
@@ -78,15 +73,22 @@ public class Result<T> implements Serializable {
         return new Result(SystemCodeEnum.SYSTEM_OK);
     }
 
+    public Integer getCode() {
+        return code;
+    }
 
-    public Result setData(T data) {
-        this.data = data;
-        return this;
+    public String getMsg() {
+        return msg;
     }
 
     @SuppressWarnings("unchecked")
     public T getData() {
         return this.data;
+    }
+
+    public Result setData(T data) {
+        this.data = data;
+        return this;
     }
 
     public boolean hasSuccess() {

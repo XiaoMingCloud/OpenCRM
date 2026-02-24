@@ -26,14 +26,10 @@ import com.liujiaming.hrm.entity.BO.QueryNotesByTimeBO;
 import com.liujiaming.hrm.entity.BO.QueryNotesStatusBO;
 import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.*;
-import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.VO.*;
 import com.liujiaming.hrm.mapper.HrmAchievementEmployeeAppraisalMapper;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.utils.AchievementUtil;
 import com.liujiaming.hrm.utils.EmployeeUtil;
-import com.liujiaming.hrm.constant.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -344,13 +340,13 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
         JSONObject recruitObject = data.getJSONObject("hrm").getJSONObject("recruit");
         Date time = queryNotesByTimeBO.getTime();
         List<NotesVO> notesVOList = new ArrayList<>();
-        List<HrmNotes> notesList = notesService.queryNoteListByTime(time,employeeIds);
+        List<HrmNotes> notesList = notesService.queryNoteListByTime(time, employeeIds);
         notesList.forEach(notes -> {
             NotesVO notesVO = new NotesVO(notes.getNotesId(), NotesType.NOTES.getValue(), notes.getContent(), null);
             notesVOList.add(notesVO);
         });
         if (employeeObject != null && !employeeObject.isEmpty() && employeeObject.containsKey("index")) {
-            List<HrmEmployee> birthdayList = employeeService.queryBirthdayListByTime(time,employeeIds);
+            List<HrmEmployee> birthdayList = employeeService.queryBirthdayListByTime(time, employeeIds);
             birthdayList.forEach(employee -> {
                 String content = employee.getEmployeeName() + "生日";
                 if (employee.getAge() != null) {
@@ -359,19 +355,19 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
                 NotesVO notesVO = new NotesVO(null, NotesType.BIRTHDAY.getValue(), content, employee.getEmployeeId());
                 notesVOList.add(notesVO);
             });
-            List<HrmEmployee> entryList = employeeService.queryEntryEmpListByTime(time,employeeIds);
+            List<HrmEmployee> entryList = employeeService.queryEntryEmpListByTime(time, employeeIds);
             entryList.forEach(employee -> {
                 String content = employee.getEmployeeName() + "入职日";
                 NotesVO notesVO = new NotesVO(null, NotesType.ENTRY.getValue(), content, employee.getEmployeeId());
                 notesVOList.add(notesVO);
             });
-            List<HrmEmployee> becomeList = employeeService.queryBecomeEmpListByTime(time,employeeIds);
+            List<HrmEmployee> becomeList = employeeService.queryBecomeEmpListByTime(time, employeeIds);
             becomeList.forEach(employee -> {
                 String content = employee.getEmployeeName() + "转正日";
                 NotesVO notesVO = new NotesVO(null, NotesType.BECOME.getValue(), content, employee.getEmployeeId());
                 notesVOList.add(notesVO);
             });
-            List<HrmEmployee> leaveList = employeeService.queryLeaveEmpListByTime(time,employeeIds);
+            List<HrmEmployee> leaveList = employeeService.queryLeaveEmpListByTime(time, employeeIds);
             leaveList.forEach(employee -> {
                 String content = employee.getEmployeeName() + "离职日";
                 NotesVO notesVO = new NotesVO(null, NotesType.LEAVE.getValue(), content, employee.getEmployeeId());
@@ -380,7 +376,7 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
         }
         if (recruitObject != null && !recruitObject.isEmpty() && recruitObject.containsKey("manage")) {
             Collection<Integer> deptIds = employeeUtil.queryDataAuthDeptIdByMenuId(MenuIdConstant.RECRUIT_MENU_ID);
-            List<Map<String, Object>> recruitList = candidateService.queryRecruitListByTime(time,deptIds);
+            List<Map<String, Object>> recruitList = candidateService.queryRecruitListByTime(time, deptIds);
             recruitList.forEach(candidate -> {
                 Date interviewTime = (Date) candidate.get("interviewTime");
                 boolean isAm = DateUtil.isAM(interviewTime);
@@ -400,12 +396,12 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
         JSONObject data = auth.getData();
         JSONObject employeeObject = data.getJSONObject("hrm").getJSONObject("employee");
         JSONObject recruitObject = data.getJSONObject("hrm").getJSONObject("recruit");
-        Set<String> notesStatusList = notesService.queryNoteStatusList(queryNotesStatusBO,employeeIds);
+        Set<String> notesStatusList = notesService.queryNoteStatusList(queryNotesStatusBO, employeeIds);
         Set<String> timeList = new TreeSet<>(notesStatusList);
         if (employeeObject != null && !employeeObject.isEmpty() && employeeObject.containsKey("index")) {
             DateRange dateTimes = new DateRange(queryNotesStatusBO.getStartTime(), queryNotesStatusBO.getEndTime(), DateField.DAY_OF_YEAR);
             dateTimes.forEach(dateTime -> {
-                List<HrmEmployee> birthdayList = employeeService.queryBirthdayListByTime(dateTime,employeeIds);
+                List<HrmEmployee> birthdayList = employeeService.queryBirthdayListByTime(dateTime, employeeIds);
                 if (birthdayList.size() > 0) {
                     timeList.add(DateUtil.formatDate(dateTime));
                 }
@@ -436,7 +432,7 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
         }
         Collection<Integer> employeeIds = employeeUtil.queryDataAuthEmpIdByMenuId(MenuIdConstant.EMPLOYEE_MENU_ID);
         List<HrmEmployee> list = new ArrayList<>();
-        if (CollUtil.isNotEmpty(employeeIds)){
+        if (CollUtil.isNotEmpty(employeeIds)) {
             //在职
             list = employeeService.lambdaQuery()
                     .select(HrmEmployee::getStatus)
@@ -470,9 +466,9 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
         Collection<Integer> employeeIds = employeeUtil.queryDataAuthEmpIdByMenuId(MenuIdConstant.EMPLOYEE_MENU_ID);
         BigDecimal allNum = new BigDecimal(employeeIds.size());
         List<HrmEmployee> employeeList = new ArrayList<>();
-        if (CollUtil.isNotEmpty(employeeIds)){
+        if (CollUtil.isNotEmpty(employeeIds)) {
             employeeList = employeeService.lambdaQuery().select(HrmEmployee::getEmployeeId, HrmEmployee::getStatus, HrmEmployee::getSex, HrmEmployee::getAge, HrmEmployee::getCompanyAge)
-                    .in(HrmEmployee::getEmployeeId, employeeIds).eq(HrmEmployee::getIsDel,0).in(HrmEmployee::getEntryStatus,1,3).list();
+                    .in(HrmEmployee::getEmployeeId, employeeIds).eq(HrmEmployee::getIsDel, 0).in(HrmEmployee::getEntryStatus, 1, 3).list();
         }
         result.setStatusAnalysis(getStatusAnalysisList(allNum, employeeList));
         result.setSexAnalysis(getSexAnalysisList(allNum, employeeList));
@@ -490,11 +486,11 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
         List<TeamSurveyPropertiesVO> statusAnalysis = new ArrayList<>();
         for (EmployeeStatusEnum value : EmployeeStatusEnum.values()) {
             Long count = 0L;
-            if (statusMap.containsKey(value.getValue())){
+            if (statusMap.containsKey(value.getValue())) {
                 count = statusMap.get(value.getValue());
             }
             BigDecimal proportion = BigDecimal.ZERO;
-            if (!allNum.equals(BigDecimal.ZERO)){
+            if (!allNum.equals(BigDecimal.ZERO)) {
                 proportion = new BigDecimal(count).divide(allNum, 2, BigDecimal.ROUND_HALF_UP);
             }
             TeamSurveyPropertiesVO statusProperties = TeamSurveyPropertiesVO.builder().name(value.getName())
@@ -517,11 +513,11 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
         List<TeamSurveyPropertiesVO> sexAnalysis = new ArrayList<>();
         for (SexEnum value : SexEnum.values()) {
             Long count = 0L;
-            if (sexMap.containsKey(value.getValue())){
+            if (sexMap.containsKey(value.getValue())) {
                 count = sexMap.get(value.getValue());
             }
             BigDecimal proportion = BigDecimal.ZERO;
-            if (!allNum.equals(BigDecimal.ZERO)){
+            if (!allNum.equals(BigDecimal.ZERO)) {
                 proportion = new BigDecimal(count).divide(allNum, 2, BigDecimal.ROUND_HALF_UP);
             }
             TeamSurveyPropertiesVO sexProperties = TeamSurveyPropertiesVO.builder().name(value.getName())
@@ -555,11 +551,11 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
         Collection<String> values = ageRangeMap.asMapOfRanges().values();
         for (String name : values) {
             Long count = 0L;
-            if (ageMap.containsKey(name)){
+            if (ageMap.containsKey(name)) {
                 count = ageMap.get(name);
             }
             BigDecimal proportion = BigDecimal.ZERO;
-            if (!allNum.equals(BigDecimal.ZERO)){
+            if (!allNum.equals(BigDecimal.ZERO)) {
                 proportion = new BigDecimal(count).divide(allNum, 2, BigDecimal.ROUND_HALF_UP);
             }
             TeamSurveyPropertiesVO ageProperties = TeamSurveyPropertiesVO.builder().name(name)
@@ -581,10 +577,10 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
         companyAgeRangeMap.put(Range.closed(0, 89), "3个月内");
         companyAgeRangeMap.put(Range.closed(90, 179), "3-6个月");
         companyAgeRangeMap.put(Range.closed(180, 364), "6个月-1年");
-        companyAgeRangeMap.put(Range.closed(365, 365*3-1), "1-3年");
-        companyAgeRangeMap.put(Range.closed(365*3, 365*5-1), "3-5年");
-        companyAgeRangeMap.put(Range.closed(365*5, 365*10-1), "5-10年");
-        companyAgeRangeMap.put(Range.atLeast(365*10), "10年以上");
+        companyAgeRangeMap.put(Range.closed(365, 365 * 3 - 1), "1-3年");
+        companyAgeRangeMap.put(Range.closed(365 * 3, 365 * 5 - 1), "3-5年");
+        companyAgeRangeMap.put(Range.closed(365 * 5, 365 * 10 - 1), "5-10年");
+        companyAgeRangeMap.put(Range.atLeast(365 * 10), "10年以上");
         TreeMap<String, Long> companyAgeMap = employeeList.stream().collect(Collectors.groupingBy(employee -> {
             Integer companyAge = Optional.ofNullable(employee.getCompanyAge()).orElse(-1);
             return companyAgeRangeMap.get(companyAge);
@@ -592,11 +588,11 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
         Collection<String> values = companyAgeRangeMap.asMapOfRanges().values();
         for (String name : values) {
             Long count = 0L;
-            if (companyAgeMap.containsKey(name)){
+            if (companyAgeMap.containsKey(name)) {
                 count = companyAgeMap.get(name);
             }
             BigDecimal proportion = BigDecimal.ZERO;
-            if (!allNum.equals(BigDecimal.ZERO)){
+            if (!allNum.equals(BigDecimal.ZERO)) {
                 proportion = new BigDecimal(count).divide(allNum, 2, BigDecimal.ROUND_HALF_UP);
             }
             TeamSurveyPropertiesVO companyAgeProperties = TeamSurveyPropertiesVO.builder().name(name)
@@ -609,8 +605,8 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
     }
 
     @Override
-    public MySurveyVO  mySurvey() {
-        if (EmployeeHolder.getEmployeeId() == null){
+    public MySurveyVO mySurvey() {
+        if (EmployeeHolder.getEmployeeId() == null) {
             return null;
         }
         HrmEmployee employee = employeeService.getById(EmployeeHolder.getEmployeeId());
@@ -619,17 +615,17 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
         HrmDept dept = deptService.getById(employee.getDeptId());
         mySurveyVO.setDeptName(Optional.ofNullable(dept).map(HrmDept::getName).orElse(""));
         AdminConfig companyInfo = adminService.queryFirstConfigByName("companyInfo").getData();
-        if (companyInfo!= null) {
+        if (companyInfo != null) {
             String companyName = JSON.parseObject(companyInfo.getValue()).getString("companyName");
             mySurveyVO.setCompanyName(companyName);
         }
         mySurveyVO.setImg(user.getImg());
-        mySurveyVO.setEntryDay(DateUtil.betweenDay(employee.getEntryTime(),new Date(),true));
+        mySurveyVO.setEntryDay(DateUtil.betweenDay(employee.getEntryTime(), new Date(), true));
         HrmSalarySlip salarySlip = salarySlipService.lambdaQuery().eq(HrmSalarySlip::getEmployeeId, employee.getEmployeeId())
                 .last(" limit 1").one();
-        if (salarySlip != null && salarySlip.getReadStatus() == 0){
+        if (salarySlip != null && salarySlip.getReadStatus() == 0) {
             String slipRemarks = UserCacheUtil.getUserName(salarySlip.getCreateUserId())
-                    + "更新了您"+salarySlip.getMonth() +"月的工资条，前往查看>>";
+                    + "更新了您" + salarySlip.getMonth() + "月的工资条，前往查看>>";
             mySurveyVO.setSlipRemarks(slipRemarks);
         }
         return mySurveyVO;
@@ -637,9 +633,9 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
 
     @Override
     public Set<String> myNotesStatus(QueryNotesStatusBO queryNotesStatusBO) {
-        Set<String> notesStatusList = notesService.queryNoteStatusList(queryNotesStatusBO,Lists.newArrayList(EmployeeHolder.getEmployeeId()));
+        Set<String> notesStatusList = notesService.queryNoteStatusList(queryNotesStatusBO, Lists.newArrayList(EmployeeHolder.getEmployeeId()));
         Set<String> timeList = new TreeSet<>(notesStatusList);
-        Set<String> clockStatusList = attendanceClockService.queryClockStatusList(queryNotesStatusBO,Lists.newArrayList(EmployeeHolder.getEmployeeId()));
+        Set<String> clockStatusList = attendanceClockService.queryClockStatusList(queryNotesStatusBO, Lists.newArrayList(EmployeeHolder.getEmployeeId()));
         timeList.addAll(clockStatusList);
         return timeList;
     }
@@ -655,7 +651,7 @@ public class HrmDashboardServiceImpl implements IHrmDashboardService {
             notesVOList.add(notesVO);
         });
         clockList.forEach(clock -> {
-            String content = clock.getEmployeeName() + ClockType.valueOfName(clock.getClockType())+"打卡";
+            String content = clock.getEmployeeName() + ClockType.valueOfName(clock.getClockType()) + "打卡";
             NotesVO notesVO = new NotesVO(null, NotesType.CLOCK.getValue(), content, clock.getClockEmployeeId());
             notesVOList.add(notesVO);
         });

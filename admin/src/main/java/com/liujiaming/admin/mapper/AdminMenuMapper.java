@@ -27,11 +27,12 @@ public interface AdminMenuMapper extends BaseMapper<AdminMenu> {
 
     /**
      * 查询公海菜单权限
+     *
      * @param userId 用户ID
      * @param deptId 部门ID
      * @return data
      */
     public Map<String, Long> queryPoolReadAuth(@Param("userId") Long userId, @Param("deptId") Integer deptId);
 
-    Integer queryMenuId(@Param("realm1") String realm1,@Param("realm2") String realm2,@Param("realm3") String realm3);
+    Integer queryMenuId(@Param("realm1") String realm1, @Param("realm2") String realm2, @Param("realm3") String realm3);
 }

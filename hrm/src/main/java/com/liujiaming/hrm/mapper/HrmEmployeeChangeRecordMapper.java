@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmEmployeeChangeRecord;
  * 员工岗位/职位变更记录 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmEmployeeChangeRecordMapper extends BaseMapper<HrmEmployeeChangeRecord> {

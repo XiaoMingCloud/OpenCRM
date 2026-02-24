@@ -31,17 +31,19 @@ public class WorkUtil {
 
 
     /**
-    * 判断集合有无交集
-    * @date 2024/11/17 11:09
-    * @param commaSplice
-    * @param ids
-    * @return 
-    **/
-    public static boolean verifyIntersection(String commaSplice, List<Long> ids){
-        if (CollUtil.isEmpty(ids)){
+     * 判断集合有无交集
+     *
+     * @param commaSplice
+     * @param ids
+     * @return
+     * @date 2024/11/17 11:09
+     **/
+    public static boolean verifyIntersection(String commaSplice, List<Long> ids) {
+        if (CollUtil.isEmpty(ids)) {
             return true;
         }
-        List<Long> ownerUserIds = StrUtil.splitTrim(commaSplice, Const.SEPARATOR).stream().map(Long::valueOf).collect(Collectors.toList());;
+        List<Long> ownerUserIds = StrUtil.splitTrim(commaSplice, Const.SEPARATOR).stream().map(Long::valueOf).collect(Collectors.toList());
+        ;
         List<Long> intersection = ownerUserIds.stream().filter(ids::contains).collect(Collectors.toList());
         return intersection.size() > 0;
     }

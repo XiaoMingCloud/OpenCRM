@@ -8,8 +8,6 @@ import com.liujiaming.hrm.entity.VO.PostInformationVO;
 import com.liujiaming.hrm.service.IHrmEmployeeFieldService;
 import com.liujiaming.hrm.service.IHrmEmployeePostService;
 import com.liujiaming.hrm.service.IHrmEmployeeService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,7 +19,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/hrmEmployeeArchives")
-@Api(tags = "员工管理-员工档案")
+/** 员工管理-员工档案 **/
 @Slf4j
 public class HrmEmployeeArchivesController {
 
@@ -36,34 +34,35 @@ public class HrmEmployeeArchivesController {
 
 
     @PostMapping("/queryEmployeeArchivesField")
-    @ApiOperation("查询员工档案设置字段列表")
-    public Result<List<EmployeeArchivesFieldVO>> queryEmployeeArchivesField(){
+    /** 查询员工档案设置字段列表 **/
+    public Result<List<EmployeeArchivesFieldVO>> queryEmployeeArchivesField() {
         List<EmployeeArchivesFieldVO> archivesFields = employeeFieldService.queryEmployeeArchivesField();
         return Result.ok(archivesFields);
     }
+
     @PostMapping("/setEmployeeArchivesField")
-    @ApiOperation("修改/保存员工档案字段")
-    public Result setEmployeeArchivesField(@RequestBody List<EmployeeArchivesFieldVO> archivesFields){
+    /** 修改/保存员工档案字段 **/
+    public Result setEmployeeArchivesField(@RequestBody List<EmployeeArchivesFieldVO> archivesFields) {
         employeeFieldService.setEmployeeArchivesField(archivesFields);
         return Result.ok();
     }
 
     @PostMapping("/sendWriteArchives")
-    @ApiOperation("邀请员工填写档案-发送填写档案信息")
-    public Result sendWriteArchives(@RequestBody SendWriteArchivesBO writeArchivesBO){
+    /** 邀请员工填写档案-发送填写档案信息 **/
+    public Result sendWriteArchives(@RequestBody SendWriteArchivesBO writeArchivesBO) {
         employeeFieldService.sendWriteArchives(writeArchivesBO);
         return Result.ok();
     }
 
     @PostMapping("/postArchives")
-    @ApiOperation("我的岗位档案信息")
-    public Result<PostInformationVO>  postArchives(){
+    /** 我的岗位档案信息 **/
+    public Result<PostInformationVO> postArchives() {
         PostInformationVO information = employeePostService.postArchives();
         return Result.ok(information);
     }
 
     @PostMapping("/personalArchives")
-    @ApiOperation("我的档案信息")
+    /** 我的档案信息 **/
     public Result<PersonalInformationVO> personalArchives() {
         PersonalInformationVO personalInformationVO = employeeService.personalArchives();
         return Result.ok(personalInformationVO);

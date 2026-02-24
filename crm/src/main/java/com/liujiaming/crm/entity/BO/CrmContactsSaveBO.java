@@ -1,7 +1,5 @@
 package com.liujiaming.crm.entity.BO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -12,8 +10,10 @@ import lombok.ToString;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString
-@ApiModel("crm联系人保存对象")
+/** crm联系人保存对象 **/
 public class CrmContactsSaveBO extends CrmModelSaveBO {
-    @ApiModelProperty("商机ID")
+    /**
+     * 商机ID
+     **/
     private Integer businessId;
 }

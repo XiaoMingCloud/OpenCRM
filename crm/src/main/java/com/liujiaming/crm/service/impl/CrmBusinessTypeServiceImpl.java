@@ -25,7 +25,6 @@ import com.liujiaming.crm.entity.VO.CrmBusinessStatusVO;
 import com.liujiaming.crm.entity.VO.CrmListBusinessStatusVO;
 import com.liujiaming.crm.mapper.CrmBusinessTypeMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -128,12 +127,12 @@ public class CrmBusinessTypeServiceImpl extends BaseServiceImpl<CrmBusinessTypeM
      */
     @Override
     public CrmListBusinessStatusVO queryListBusinessStatus(Integer typeId, Integer statusId, Integer isEnd) {
-        if (isEnd == null){
+        if (isEnd == null) {
             isEnd = 0;
         }
         CrmListBusinessStatusVO crmListBusinessStatusVO = new CrmListBusinessStatusVO();
         crmListBusinessStatusVO.setIsEnd(isEnd);
-        if (isEnd == 0){
+        if (isEnd == 0) {
             List<CrmBusinessStatus> list = crmBusinessStatusService.lambdaQuery().select(CrmBusinessStatus::getStatusId, CrmBusinessStatus::getName, CrmBusinessStatus::getOrderNum)
                     .eq(CrmBusinessStatus::getTypeId, typeId).list();
             Optional<CrmBusinessStatus> optional = list.stream().filter(businessStatus -> businessStatus.getStatusId().equals(statusId)).findAny();

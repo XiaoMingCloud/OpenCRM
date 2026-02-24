@@ -73,7 +73,7 @@ public class ExamineFlowRoleServiceImpl extends BaseServiceImpl<ExamineFlowRoleM
                 userList.add(userInfo.getUserId());
             }
         }
-        examineUserBO.setUserList(handleUserList(userList,examineFlow.getExamineId()));
+        examineUserBO.setUserList(handleUserList(userList, examineFlow.getExamineId()));
         return examineUserBO;
     }
 
@@ -120,10 +120,10 @@ public class ExamineFlowRoleServiceImpl extends BaseServiceImpl<ExamineFlowRoleM
                 userIdList.add(userInfo.getUserId());
             }
         }
-        userIdList = handleUserList(userIdList,examineFlow.getExamineId());
+        userIdList = handleUserList(userIdList, examineFlow.getExamineId());
         for (Long userId : userIdList) {
             for (UserInfo userInfo : userInfoList) {
-                if (Objects.equals(userInfo.getUserId(),userId)) {
+                if (Objects.equals(userInfo.getUserId(), userId)) {
                     userList.add(toSimPleUser(userInfo));
                     break;
                 }

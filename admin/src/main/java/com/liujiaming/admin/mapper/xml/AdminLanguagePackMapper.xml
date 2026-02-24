@@ -3,7 +3,9 @@
 <mapper namespace="com.liujiaming.admin.mapper.AdminLanguagePackMapper">
 
     <select id="queryLanguagePackList" resultType="com.liujiaming.admin.entity.VO.AdminLanguagePackVO">
-    select * from xiaomingcloud_admin_language_pack order by language_pack_id
+        select *
+        from xiaomingcloud_admin_language_pack
+        order by language_pack_id
     </select>
 
 </mapper>

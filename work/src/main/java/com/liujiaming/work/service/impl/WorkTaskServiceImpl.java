@@ -37,14 +37,11 @@ import com.liujiaming.work.common.WorkAuthUtil;
 import com.liujiaming.work.common.WorkCodeEnum;
 import com.liujiaming.work.entity.BO.*;
 import com.liujiaming.work.entity.PO.*;
-import com.liujiaming.work.entity.PO.*;
 import com.liujiaming.work.entity.VO.MyTaskVO;
 import com.liujiaming.work.entity.VO.OaTaskListVO;
 import com.liujiaming.work.entity.VO.TaskDetailVO;
 import com.liujiaming.work.entity.VO.TaskInfoVO;
 import com.liujiaming.work.mapper.WorkTaskMapper;
-import com.liujiaming.work.service.*;
-import com.liujiaming.work.entity.BO.*;
 import com.liujiaming.work.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -104,29 +101,29 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
         }
         result.forEach(myTaskVO -> {
             Integer userId = UserUtil.getUserId().intValue();
-            if (CollUtil.isNotEmpty(workTaskNameBO.getUserIdList())){
+            if (CollUtil.isNotEmpty(workTaskNameBO.getUserIdList())) {
                 workTaskNameBO.getUserIdList().remove(userId);
             }
-            List<TaskInfoVO> taskList = getBaseMapper().queryMyTaskList(myTaskVO.getIsTop(), UserUtil.getUserId(),workTaskNameBO);
+            List<TaskInfoVO> taskList = getBaseMapper().queryMyTaskList(myTaskVO.getIsTop(), UserUtil.getUserId(), workTaskNameBO);
             myTaskVO.setCount(taskList.size());
             if (taskList.size() > 0) {
-                if (Objects.equals(workTaskNameBO.getSort(),1)) {
+                if (Objects.equals(workTaskNameBO.getSort(), 1)) {
                     taskList.sort(Comparator.comparingInt(TaskInfoVO::getTopOrderNum));
                 }
                 boolean completedTask = Optional.ofNullable(workTaskNameBO.getCompletedTask()).orElse(false);
-                if (completedTask){
+                if (completedTask) {
                     List<TaskInfoVO> taskInfoVoS = taskList.stream().filter(t -> t.getStatus() == 5).collect(Collectors.toList());
                     taskList.removeIf(t -> t.getStatus() == 5);
                     taskList.addAll(taskInfoVoS);
                 }
                 taskList.forEach(taskInfo -> {
-                    if (taskInfo.getWorkId() != null){
+                    if (taskInfo.getWorkId() != null) {
                         Work work = workService.getById(taskInfo.getWorkId());
                         if (work != null) {
                             taskInfo.setWorkName(work.getName());
                         }
                     }
-                    if (taskInfo.getBatchId() != null){
+                    if (taskInfo.getBatchId() != null) {
                         List<FileEntity> fileEntities = adminFileService.queryFileList(taskInfo.getBatchId()).getData();
                         taskInfo.setFileNum(fileEntities.size());
                     }
@@ -140,6 +137,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
 
     /**
      * 任务列表转移
+     *
      * @param taskList
      */
 
@@ -186,6 +184,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
 
     /**
      * 工作台移动任务
+     *
      * @param updateTaskClassBo
      */
 
@@ -222,7 +221,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
             task.setOwnerUserId("," + user.getUserId() + ",");
         }
         task.setCreateUserId(user.getUserId());
-        if(StrUtil.isEmpty(task.getBatchId())){
+        if (StrUtil.isEmpty(task.getBatchId())) {
             task.setBatchId(IdUtil.simpleUUID());
         }
         //标签
@@ -258,7 +257,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
             ApplicationContextHolder.getBean(AdminMessageService.class).sendMessage(adminMessageBO);
             //子任务
             List<TaskInfoVO> taskInfoList = task.getTaskInfoList();
-            if (CollUtil.isNotEmpty(taskInfoList)){
+            if (CollUtil.isNotEmpty(taskInfoList)) {
                 List<WorkTask> childTaskList = new ArrayList<>();
                 for (TaskInfoVO taskInfo : taskInfoList) {
                     WorkTask childTask = new WorkTask()
@@ -298,34 +297,34 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
     public boolean updateWorkTask(WorkTask task) {
         Integer taskId = task.getTaskId();
         WorkTask oldWorkTask = getById(taskId);
-        if(oldWorkTask == null){
+        if (oldWorkTask == null) {
             throw new CrmException(WorkCodeEnum.WORK_TASK_EXIST_ERROR);
         }
 
         //任务名称
-        if (!Objects.equals(oldWorkTask.getName(),task.getName())){
-            this.saveWorkTaskLog(taskId,"将标题修改为:" + task.getName());
+        if (!Objects.equals(oldWorkTask.getName(), task.getName())) {
+            this.saveWorkTaskLog(taskId, "将标题修改为:" + task.getName());
         }
         //描述
-        if (!Objects.equals(oldWorkTask.getDescription(),task.getDescription())){
-            this.saveWorkTaskLog(taskId,"将描述信息修改为:" + task.getDescription());
+        if (!Objects.equals(oldWorkTask.getDescription(), task.getDescription())) {
+            this.saveWorkTaskLog(taskId, "将描述信息修改为:" + task.getDescription());
         }
         //负责人
         Long mainUserId = task.getMainUserId();
-        if (!Objects.equals(oldWorkTask.getMainUserId(),mainUserId)){
+        if (!Objects.equals(oldWorkTask.getMainUserId(), mainUserId)) {
             if (mainUserId == null) {
-                this.saveWorkTaskLog(taskId,"将负责人修改为:无");
+                this.saveWorkTaskLog(taskId, "将负责人修改为:无");
             } else {
-                this.saveWorkTaskLog(taskId,"将负责人修改为:" + UserCacheUtil.getUserName(mainUserId));
+                this.saveWorkTaskLog(taskId, "将负责人修改为:" + UserCacheUtil.getUserName(mainUserId));
             }
         }
         //任务开始时间
-        if (!Objects.equals(oldWorkTask.getStartTime(),task.getStartTime())) {
-            this.saveWorkTaskLog(taskId,"把任务开始时间修改为:" + DateUtil.formatDate(task.getStartTime()));
+        if (!Objects.equals(oldWorkTask.getStartTime(), task.getStartTime())) {
+            this.saveWorkTaskLog(taskId, "把任务开始时间修改为:" + DateUtil.formatDate(task.getStartTime()));
         }
         //任务结束时间
-        if (!Objects.equals(oldWorkTask.getStopTime(),task.getStopTime())) {
-            this.saveWorkTaskLog(taskId,"把任务结束时间修改为:" + DateUtil.formatDate(task.getStopTime()));
+        if (!Objects.equals(oldWorkTask.getStopTime(), task.getStopTime())) {
+            this.saveWorkTaskLog(taskId, "把任务结束时间修改为:" + DateUtil.formatDate(task.getStopTime()));
         }
         //参与人
         if (StrUtil.isEmpty(oldWorkTask.getOwnerUserId())) {
@@ -334,7 +333,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
             for (String id : userIds) {
                 if (StrUtil.isNotBlank(id)) {
                     String userName = UserCacheUtil.getUserName(Long.valueOf(id));
-                    this.saveWorkTaskLog(taskId,"添加" + userName + "参与任务");
+                    this.saveWorkTaskLog(taskId, "添加" + userName + "参与任务");
                 }
             }
         } else {
@@ -347,7 +346,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
                         if (!oldWorkTask.getOwnerUserId().contains("," + id + ",")) {
                             ids.add(Long.valueOf(id));
                             String userName = UserCacheUtil.getUserName(Long.valueOf(id));
-                            this.saveWorkTaskLog(taskId,"添加" + userName + "参与任务");
+                            this.saveWorkTaskLog(taskId, "添加" + userName + "参与任务");
                         }
                     }
                 }
@@ -373,7 +372,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
             for (String id : labelName) {
                 if (StrUtil.isNotBlank(id)) {
                     WorkTaskLabel workTaskLabel = workTaskLabelService.getById(id);
-                    this.saveWorkTaskLog(taskId,"增加了标签:" + workTaskLabel.getName());
+                    this.saveWorkTaskLog(taskId, "增加了标签:" + workTaskLabel.getName());
                 }
             }
         } else {
@@ -384,7 +383,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
                     if (StrUtil.isNotBlank(id)) {
                         if (!oldWorkTask.getLabelId().contains("," + id + ",")) {
                             WorkTaskLabel workTaskLabel = workTaskLabelService.getById(id);
-                            this.saveWorkTaskLog(taskId,"增加了标签:" + workTaskLabel.getName());
+                            this.saveWorkTaskLog(taskId, "增加了标签:" + workTaskLabel.getName());
                         }
                     }
                 }
@@ -395,7 +394,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
             task.setLabelId(SeparatorUtil.fromString(labelId));
         }
         //优先级
-        if (!Objects.equals(oldWorkTask.getPriority(),task.getPriority())) {
+        if (!Objects.equals(oldWorkTask.getPriority(), task.getPriority())) {
             this.saveWorkTaskLog(taskId, "将优先级修改为:" + this.getPriorityDesc(task.getPriority()));
         }
         //关联业务
@@ -413,10 +412,10 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
         }
         //子任务
         List<TaskInfoVO> taskInfoList = task.getTaskInfoList();
-        if (CollUtil.isNotEmpty(taskInfoList)){
+        if (CollUtil.isNotEmpty(taskInfoList)) {
             LambdaQueryWrapper<WorkTask> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-            lambdaQueryWrapper.eq(WorkTask::getPid,taskId);
-            lambdaQueryWrapper.eq(WorkTask::getBatchId,task.getBatchId());
+            lambdaQueryWrapper.eq(WorkTask::getPid, taskId);
+            lambdaQueryWrapper.eq(WorkTask::getBatchId, task.getBatchId());
             this.remove(lambdaQueryWrapper);
             UserInfo user = UserUtil.getUser();
             List<WorkTask> childTaskList = new ArrayList<>();
@@ -439,15 +438,15 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
     }
 
 
-
     /**
      * 保存任务日志
-     * @date 2024/11/11 16:15
+     *
      * @param taskId
      * @param content
      * @return void
+     * @date 2024/11/11 16:15
      **/
-    private void saveWorkTaskLog(Integer taskId,String content){
+    private void saveWorkTaskLog(Integer taskId, String content) {
         WorkTaskLog workTaskLog = new WorkTaskLog();
         workTaskLog.setUserId(UserUtil.getUserId());
         workTaskLog.setTaskId(taskId);
@@ -457,12 +456,13 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
 
     /**
      * 获取优先级描述
-     * @date 2024/11/12 10:22
+     *
      * @param priority
      * @return java.lang.String
+     * @date 2024/11/12 10:22
      **/
     @Override
-    public String getPriorityDesc(Integer priority){
+    public String getPriorityDesc(Integer priority) {
         String priorityDesc = "";
         switch (priority) {
             case 0:
@@ -607,7 +607,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
 
     @Override
     public void setWorkTaskTime(WorkTask workTask) {
-        if(workTask.getStartTime() == null && workTask.getStopTime() == null){
+        if (workTask.getStartTime() == null && workTask.getStopTime() == null) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
         }
         LambdaUpdateChainWrapper<WorkTask> lambdaUpdate = lambdaUpdate();
@@ -617,7 +617,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
             workTaskLog.setTaskId(workTask.getTaskId());
             workTaskLog.setContent("把任务开始时间修改为:" + DateUtil.formatDate(workTask.getStartTime()));
             workTaskLogService.saveWorkTaskLog(workTaskLog);
-            lambdaUpdate.set(WorkTask::getStartTime,workTask.getStartTime());
+            lambdaUpdate.set(WorkTask::getStartTime, workTask.getStartTime());
         }
         if (workTask.getStopTime() != null) {
             WorkTaskLog workTaskLog = new WorkTaskLog();
@@ -625,14 +625,14 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
             workTaskLog.setTaskId(workTask.getTaskId());
             workTaskLog.setContent("把任务结束时间修改为:" + DateUtil.formatDate(workTask.getStopTime()));
             workTaskLogService.saveWorkTaskLog(workTaskLog);
-            lambdaUpdate.set(WorkTask::getStopTime,workTask.getStopTime());
-            if(workTask.getStopTime().getTime() < System.currentTimeMillis()){
-                lambdaUpdate.set(WorkTask::getStatus,2);
-            } else if(workTask.getStopTime().getTime() > System.currentTimeMillis()) {
-                lambdaUpdate.set(WorkTask::getStatus,1);
+            lambdaUpdate.set(WorkTask::getStopTime, workTask.getStopTime());
+            if (workTask.getStopTime().getTime() < System.currentTimeMillis()) {
+                lambdaUpdate.set(WorkTask::getStatus, 2);
+            } else if (workTask.getStopTime().getTime() > System.currentTimeMillis()) {
+                lambdaUpdate.set(WorkTask::getStatus, 1);
             }
         }
-        lambdaUpdate.eq(WorkTask::getTaskId,workTask.getTaskId());
+        lambdaUpdate.eq(WorkTask::getTaskId, workTask.getTaskId());
         lambdaUpdate.update();
     }
 
@@ -720,7 +720,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
         WorkTask task = new WorkTask().setTaskId(workTask.getTaskId()).setStopTime(workTask.getStopTime()).setName(workTask.getName());
         if (workTask.getMainUserId() == null) {
             update(null, Wrappers.<WorkTask>lambdaUpdate().set(WorkTask::getMainUserId, null).eq(WorkTask::getTaskId, workTask.getTaskId()));
-        }else {
+        } else {
             task.setMainUserId(workTask.getMainUserId());
         }
         updateById(task.setTaskId(workTask.getTaskId()));
@@ -804,7 +804,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
         if (StrUtil.isNotEmpty(taskDetailVO.getBatchId())) {
             List<FileEntity> data = adminFileService.queryFileList(taskDetailVO.getBatchId()).getData();
             taskDetailVO.setFile(data);
-        }else {
+        } else {
             taskDetailVO.setFile(new ArrayList<>());
         }
         List<Integer> childTaskIdList = listObjs(new QueryWrapper<WorkTask>().select("task_id").eq("pid", taskId), o -> Integer.valueOf(o.toString()));
@@ -812,7 +812,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
         if (CollectionUtil.isNotEmpty(childTaskIdList)) {
             childTaskIdList.forEach(childTaskId -> {
                 TaskDetailVO childTask = transfer(childTaskId);
-                if(StrUtil.isNotEmpty(taskDetailVO.getBatchId())){
+                if (StrUtil.isNotEmpty(taskDetailVO.getBatchId())) {
                     List<FileEntity> file = adminFileService.queryFileList(taskDetailVO.getBatchId()).getData();
                     childTask.setFile(file);
                 }
@@ -880,6 +880,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
 
     /**
      * 删除任务
+     *
      * @param taskId
      */
 
@@ -908,6 +909,7 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
 
     /**
      * 查询回收站任务列表
+     *
      * @return
      */
     @Override
@@ -938,12 +940,13 @@ public class WorkTaskServiceImpl extends BaseServiceImpl<WorkTaskMapper, WorkTas
         }
 //        Db.delete("delete from xiaomingcloud_crm_activity where type = 2 and activity_type = 11 and activity_type_id = ?",taskId);
         removeById(taskId);
-        lambdaUpdate().eq(WorkTask::getPid,taskId).remove();
+        lambdaUpdate().eq(WorkTask::getPid, taskId).remove();
 
     }
 
     /**
      * 还原任务
+     *
      * @param taskId
      */
 

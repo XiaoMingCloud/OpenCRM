@@ -31,10 +31,6 @@ import com.liujiaming.crm.service.ICrmBackLogDealService;
 import com.liujiaming.crm.service.ICrmContractService;
 import com.liujiaming.crm.service.ICrmInvoiceService;
 import com.liujiaming.crm.service.ICrmTeamMembersService;
-import com.liujiaming.crm.entity.BO.*;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -54,7 +50,7 @@ import java.util.stream.Collectors;
  */
 @RestController
 @RequestMapping("/crmContract")
-@Api(tags = "合同模块接口")
+/** 合同模块接口 **/
 @SysLog(subModel = SubModelType.CRM_CONTRACT, logClass = CrmContractLog.class)
 public class CrmContractController {
 
@@ -71,7 +67,7 @@ public class CrmContractController {
     private ICrmInvoiceService crmInvoiceService;
 
     @PostMapping("/queryPageList")
-    @ApiOperation("查询列表页数据")
+    /** 查询列表页数据 **/
     public Result<BasePage<Map<String, Object>>> queryPageList(@RequestBody CrmSearchBO search) {
         search.setPageType(1);
         BasePage<Map<String, Object>> mapBasePage = crmContractService.queryPageList(search);
@@ -80,8 +76,8 @@ public class CrmContractController {
 
 
     @PostMapping("/queryById/{contractId}")
-    @ApiOperation("根据ID查询")
-    public Result<CrmModel> queryById(@PathVariable("contractId") @ApiParam(name = "id", value = "id") Integer contractId) {
+    /** 根据ID查询 **/
+    public Result<CrmModel> queryById(@PathVariable("contractId")  Integer contractId) {
         Integer number = crmContractService.lambdaQuery().eq(CrmContract::getContractId, contractId).ne(CrmContract::getCheckStatus, 7).count();
         if (number == 0) {
             throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED, "合同");
@@ -92,16 +88,16 @@ public class CrmContractController {
 
 
     @PostMapping("/deleteByIds")
-    @ApiOperation("根据ID删除数据")
+    /** 根据ID删除数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds(@ApiParam(name = "ids", value = "id列表") @RequestBody List<Integer> ids) {
+    public Result deleteByIds( @RequestBody List<Integer> ids) {
         crmContractService.deleteByIds(ids);
         return R.ok();
     }
 
     @PostMapping("/field")
-    @ApiOperation("查询新增所需字段")
-    public Result<List> queryContractField(@RequestParam(value = "type",required = false) String type) {
+    /** 查询新增所需字段 **/
+    public Result<List> queryContractField(@RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmContractService.queryField(null));
         }
@@ -109,9 +105,9 @@ public class CrmContractController {
     }
 
     @PostMapping("/field/{id}")
-    @ApiOperation("查询修改数据所需信息")
-    public Result<List> queryField(@PathVariable("id") @ApiParam(name = "id", value = "id") Integer id,
-                                   @RequestParam(value = "type",required = false) String type) {
+    /** 查询修改数据所需信息 **/
+    public Result<List> queryField(@PathVariable("id")  Integer id,
+                                   @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmContractService.queryField(id));
         }
@@ -119,7 +115,7 @@ public class CrmContractController {
     }
 
     @PostMapping("/changeOwnerUser")
-    @ApiOperation("修改合同负责人")
+    /** 修改合同负责人 **/
     @SysLogHandler(behavior = BehaviorEnum.CHANGE_OWNER)
     public Result changeOwnerUser(@RequestBody CrmChangeOwnerUserBO crmChangeOwnerUserBO) {
         crmContractService.changeOwnerUser(crmChangeOwnerUserBO);
@@ -127,7 +123,7 @@ public class CrmContractController {
     }
 
     @PostMapping("/add")
-    @ApiOperation("保存数据")
+    /** 保存数据 **/
     @SysLogHandler(behavior = BehaviorEnum.SAVE, object = "#crmModel.entity[name]", detail = "'新增了合同:' + #crmModel.entity[name]")
     public Result add(@RequestBody CrmContractSaveBO crmModel) {
         crmContractService.addOrUpdate(crmModel);
@@ -135,7 +131,7 @@ public class CrmContractController {
     }
 
     @PostMapping("/update")
-    @ApiOperation("修改数据")
+    /** 修改数据 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result update(@RequestBody CrmContractSaveBO crmModel) {
         crmContractService.addOrUpdate(crmModel);
@@ -144,53 +140,53 @@ public class CrmContractController {
 
 
     @PostMapping("/getMembers/{contractId}")
-    @ApiOperation("获取团队成员")
-    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("contractId") @ApiParam("合同ID") Integer contractId) {
+    /** 获取团队成员 **/
+    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("contractId")  Integer contractId) {
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.CONTRACT;
         CrmContract contract = crmContractService.getById(contractId);
         if (contract == null) {
             throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED, crmTypeEnum.getRemarks());
         }
-        List<CrmMembersSelectVO> members = teamMembersService.getMembers(crmTypeEnum,contractId,contract.getOwnerUserId());
+        List<CrmMembersSelectVO> members = teamMembersService.getMembers(crmTypeEnum, contractId, contract.getOwnerUserId());
         return R.ok(members);
     }
 
     @PostMapping("/addMembers")
-    @ApiOperation("新增团队成员")
+    /** 新增团队成员 **/
     @SysLogHandler(behavior = BehaviorEnum.ADD_MEMBER)
     public Result addMembers(@RequestBody CrmMemberSaveBO crmMemberSaveBO) {
-        teamMembersService.addMember(CrmTypeEnum.CONTRACT,crmMemberSaveBO);
+        teamMembersService.addMember(CrmTypeEnum.CONTRACT, crmMemberSaveBO);
         return R.ok();
     }
 
     @PostMapping("/updateMembers")
-    @ApiOperation("新增团队成员")
+    /** 新增团队成员 **/
     @SysLogHandler(behavior = BehaviorEnum.ADD_MEMBER)
     public Result updateMembers(@RequestBody CrmMemberSaveBO crmMemberSaveBO) {
-        teamMembersService.addMember(CrmTypeEnum.CONTRACT,crmMemberSaveBO);
+        teamMembersService.addMember(CrmTypeEnum.CONTRACT, crmMemberSaveBO);
         return R.ok();
     }
 
     @PostMapping("/deleteMembers")
-    @ApiOperation("删除团队成员")
+    /** 删除团队成员 **/
     @SysLogHandler
     public Result deleteMembers(@RequestBody CrmMemberSaveBO crmMemberSaveBO) {
-        teamMembersService.deleteMember(CrmTypeEnum.CONTRACT,crmMemberSaveBO);
+        teamMembersService.deleteMember(CrmTypeEnum.CONTRACT, crmMemberSaveBO);
         return R.ok();
     }
 
     @PostMapping("/exitTeam/{contractId}")
-    @ApiOperation("退出团队")
+    /** 退出团队 **/
     @SysLogHandler
-    public Result exitTeam(@PathVariable("contractId") @ApiParam("合同ID") Integer contractId) {
-        teamMembersService.exitTeam(CrmTypeEnum.CONTRACT,contractId);
+    public Result exitTeam(@PathVariable("contractId")  Integer contractId) {
+        teamMembersService.exitTeam(CrmTypeEnum.CONTRACT, contractId);
         return R.ok();
     }
 
     @PostMapping("/qureyReceivablesListByContractId")
-    @ApiOperation("查询回款列表")
+    /** 查询回款列表 **/
     public Result<BasePage<JSONObject>> queryReceivablesListByContractId(@RequestBody CrmRelationPageBO crmRelationPageBO) {
-        boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.CONTRACT, crmRelationPageBO.getContractId(),CrmAuthEnum.LIST);
+        boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.CONTRACT, crmRelationPageBO.getContractId(), CrmAuthEnum.LIST);
         if (auth) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
         }
@@ -199,9 +195,9 @@ public class CrmContractController {
     }
 
     @PostMapping("/queryProductListByContractId")
-    @ApiOperation("查询合同下产品")
+    /** 查询合同下产品 **/
     public Result<JSONObject> queryProductListByContractId(@RequestBody CrmRelationPageBO crmRelationPageBO) {
-        boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.CONTRACT, crmRelationPageBO.getContractId(),CrmAuthEnum.READ);
+        boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.CONTRACT, crmRelationPageBO.getContractId(), CrmAuthEnum.READ);
         if (auth) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
         }
@@ -211,9 +207,9 @@ public class CrmContractController {
 
 
     @PostMapping("/queryReturnVisit")
-    @ApiOperation("查询合同下产品")
+    /** 查询合同下产品 **/
     public Result<BasePage<JSONObject>> queryReturnVisit(@RequestBody CrmRelationPageBO crmRelationPageBO) {
-        boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.CONTRACT, crmRelationPageBO.getContractId(),CrmAuthEnum.READ);
+        boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.CONTRACT, crmRelationPageBO.getContractId(), CrmAuthEnum.READ);
         if (auth) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
         }
@@ -222,9 +218,9 @@ public class CrmContractController {
     }
 
     @PostMapping("/queryReceivablesPlanListByContractId")
-    @ApiOperation("查询合同下回款计划")
+    /** 查询合同下回款计划 **/
     public Result<BasePage<CrmReceivablesPlan>> queryReceivablesPlanListByContractId(@RequestBody CrmRelationPageBO crmRelationPageBO) {
-        boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.CONTRACT, crmRelationPageBO.getContractId(),CrmAuthEnum.READ);
+        boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.CONTRACT, crmRelationPageBO.getContractId(), CrmAuthEnum.READ);
         if (auth) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
         }
@@ -233,14 +229,14 @@ public class CrmContractController {
     }
 
     @PostMapping("/queryReceivablesPlansByContractId")
-    @ApiOperation("查询合同下回款计划")
+    /** 查询合同下回款计划 **/
     public Result<List<CrmReceivablesPlan>> queryReceivablesPlansByContractId(@RequestParam("contractId") Integer contractId, @RequestParam(value = "receivablesId", required = false) Integer receivablesId) {
         List<CrmReceivablesPlan> receivablesPlanList = crmContractService.queryReceivablesPlansByContractId(contractId, receivablesId);
         return R.ok(receivablesPlanList);
     }
 
     @PostMapping("/queryInvoiceByContractId")
-    @ApiOperation("查询合同下发票")
+    /** 查询合同下发票 **/
     public Result<BasePage<Map<String, Object>>> queryInvoiceByContractId(@RequestBody CrmRelationPageBO crmRelationPageBO) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
@@ -258,7 +254,9 @@ public class CrmContractController {
         return R.ok(mapBasePage);
     }
 
-    @ApiOperation(value = "查询合同到期提醒设置")
+    /**
+     * 查询合同到期提醒设置
+     **/
     @PostMapping("/queryContractConfig")
     public Result<AdminConfig> queryContractConfig() {
         AdminConfig config = ApplicationContextHolder.getBean(AdminService.class).queryFirstConfigByName("expiringContractDays").getData();
@@ -272,7 +270,9 @@ public class CrmContractController {
         return R.ok(config);
     }
 
-    @ApiOperation(value = "设置合同到期提醒设置")
+    /**
+     * 设置合同到期提醒设置
+     **/
     @PostMapping("/setContractConfig")
     @SysLogHandler(applicationName = "admin", subModel = SubModelType.ADMIN_CUSTOMER_MANAGEMENT, behavior = BehaviorEnum.UPDATE, object = "设置合同到期提醒设置", detail = "设置合同到期提醒设置")
     public Result setContractConfig(@RequestParam("status") Integer status, @RequestParam(value = "contractDay", required = false, defaultValue = "0") Integer contractDay) {
@@ -293,10 +293,10 @@ public class CrmContractController {
     }
 
     @PostMapping("/contractDiscard")
-    @ApiOperation("合同作废")
+    /** 合同作废 **/
     @SysLogHandler
     public Result contractDiscard(@RequestParam("contractId") Integer contractId) {
-        boolean auth = AuthUtil.isRwAuth(contractId, CrmTypeEnum.CONTRACT,CrmAuthEnum.EDIT);
+        boolean auth = AuthUtil.isRwAuth(contractId, CrmTypeEnum.CONTRACT, CrmAuthEnum.EDIT);
         if (auth) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
         }
@@ -305,24 +305,24 @@ public class CrmContractController {
     }
 
     @PostMapping("/queryFileList")
-    @ApiOperation("查询附件列表")
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 查询附件列表 **/
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
         List<FileEntity> fileEntities = crmContractService.queryFileList(id);
         return R.ok(fileEntities);
     }
 
     @PostMapping("/num")
-    @ApiOperation("详情页数量展示")
-    public Result<CrmInfoNumVO> num(@RequestParam("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 详情页数量展示 **/
+    public Result<CrmInfoNumVO> num(@RequestParam("id")  Integer id) {
         CrmInfoNumVO infoNumVO = crmContractService.num(id);
         return R.ok(infoNumVO);
     }
 
 
     @PostMapping("/batchExportExcel")
-    @ApiOperation("选中导出")
+    /** 选中导出 **/
     @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "合同导出", detail = "选中导出")
-    public void batchExportExcel(@RequestBody @ApiParam(name = "ids", value = "id列表") List<Integer> ids, HttpServletResponse response) {
+    public void batchExportExcel(@RequestBody  List<Integer> ids, HttpServletResponse response) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.CONTRACT.getType());
@@ -336,7 +336,7 @@ public class CrmContractController {
     }
 
     @PostMapping("/allExportExcel")
-    @ApiOperation("全部导出")
+    /** 全部导出 **/
     @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "合同导出", detail = "全部导出")
     public void allExportExcel(@RequestBody CrmSearchBO search, HttpServletResponse response) {
         search.setPageType(0);
@@ -344,8 +344,8 @@ public class CrmContractController {
     }
 
     @PostMapping("/information/{id}")
-    @ApiOperation("查询详情页信息")
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") @ApiParam(name = "id", value = "id") Integer id) {
+    /** 查询详情页信息 **/
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer id) {
         List<CrmModelFiledVO> information = crmContractService.information(id);
         return R.ok(information);
     }
@@ -358,7 +358,7 @@ public class CrmContractController {
     }
 
     @PostMapping("/updateInformation")
-    @ApiOperation("基本信息保存修改")
+    /** 基本信息保存修改 **/
     @SysLogHandler(behavior = BehaviorEnum.UPDATE)
     public Result updateInformation(@RequestBody CrmUpdateInformationBO updateInformationBO) {
         crmContractService.updateInformation(updateInformationBO);
@@ -366,7 +366,7 @@ public class CrmContractController {
     }
 
     @PostMapping("/queryListByProductId")
-    @ApiOperation("查询列表页数据")
+    /** 查询列表页数据 **/
     public Result<BasePage<Map<String, Object>>> queryListByProductId(@RequestBody BiParams biParams) {
         BasePage<Map<String, Object>> mapBasePage = crmContractService.queryListByProductId(biParams);
         return R.ok(mapBasePage);

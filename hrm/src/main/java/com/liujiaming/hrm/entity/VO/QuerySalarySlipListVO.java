@@ -1,7 +1,6 @@
 package com.liujiaming.hrm.entity.VO;
 
 import com.liujiaming.hrm.entity.PO.HrmSalarySlipOption;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -19,6 +18,8 @@ public class QuerySalarySlipListVO {
 
     private Integer readStatus;
 
-    @ApiModelProperty("薪资项")
+    /**
+     * 薪资项
+     **/
     private List<HrmSalarySlipOption> salarySlipOptionList;
 }

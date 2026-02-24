@@ -45,7 +45,7 @@ public class CrmProductLog {
         List<Content> contentList = new ArrayList<>();
         for (Integer id : ids) {
             CrmProduct product = crmProductService.getById(id);
-            contentList.add(sysLogUtil.addDeleteActionRecord(CrmTypeEnum.PRODUCT,product.getName()));
+            contentList.add(sysLogUtil.addDeleteActionRecord(CrmTypeEnum.PRODUCT, product.getName()));
         }
         return contentList;
     }
@@ -69,14 +69,14 @@ public class CrmProductLog {
     public List<Content> updateStatus(CrmProductStatusBO productStatusBO) {
         List<Content> contentList = new ArrayList<>();
         String detail = "将产品";
-        if (productStatusBO.getStatus() == 0){
+        if (productStatusBO.getStatus() == 0) {
             detail += "下架";
-        }else {
+        } else {
             detail += "上架";
         }
         for (Integer id : productStatusBO.getIds()) {
             CrmProduct product = crmProductService.getById(id);
-            contentList.add(new Content(product.getName(),detail, BehaviorEnum.UPDATE));
+            contentList.add(new Content(product.getName(), detail, BehaviorEnum.UPDATE));
         }
         return contentList;
     }
@@ -97,7 +97,7 @@ public class CrmProductLog {
                 String oldFieldValue = crmProductDataService.lambdaQuery().select(CrmProductData::getValue).eq(CrmProductData::getFieldId, record.getInteger("fieldId"))
                         .eq(CrmProductData::getBatchId, batchId).one().getValue();
                 String formType = record.getString("formType");
-                if(formType == null){
+                if (formType == null) {
                     return;
                 }
                 String newValue = record.getString("value");
@@ -113,7 +113,7 @@ public class CrmProductLog {
                 }
                 String oldValue = StrUtil.isEmpty(oldFieldValue) ? "空" : oldFieldValue;
                 String detail = "将" + record.getString("name") + " 由" + oldValue + "修改为" + newValue + "。";
-                contentList.add(new Content(oldProduct.getName(),detail));
+                contentList.add(new Content(oldProduct.getName(), detail));
             }
         });
         return contentList;

@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmAchievementEmployeeSegItem;
  * 员工考核项选项 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmAchievementEmployeeSegItemMapper extends BaseMapper<HrmAchievementEmployeeSegItem> {

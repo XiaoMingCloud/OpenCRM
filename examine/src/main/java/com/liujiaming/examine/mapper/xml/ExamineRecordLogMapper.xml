@@ -3,39 +3,39 @@
 <mapper namespace="com.liujiaming.examine.mapper.ExamineRecordLogMapper">
 
     <select id="selectRecordLogListByUser" resultType="com.liujiaming.examine.entity.PO.ExamineRecord">
-        SELECT r.type_id, MAX(r.create_time) as create_time FROM  `xiaomingcloud_examine_record` r WHERE r.record_id IN (
-            SELECT
-                t.record_id
-            FROM
-                `xiaomingcloud_examine_record_log` t
-                JOIN xiaomingcloud_examine_record a ON t.record_id = a.record_id
-            WHERE
-                a.label = #{data.label}
-                AND t.examine_status != 8
-                <if test="data.status == null">
-                    AND t.examine_status != 4
-                </if>
-                <if test="data.status == 1">
-                    AND a.examine_status IN ( 0, 3 )
-                    AND t.examine_status IN ( 0, 3 )
-                </if>
-                <if test="data.status == 2">
-                    AND t.examine_status NOT IN ( 0, 3, 4 )
-                </if>
-                AND (
-                    t.examine_user_id = #{userId} OR t.examine_role_id IN
-                    <foreach collection="roleIds" item="item"  open="(" close=")" separator=",">
-                        #{item}
-                    </foreach>
-                )
-            GROUP BY
-                t.record_id
+        SELECT r.type_id, MAX(r.create_time) as create_time FROM `xiaomingcloud_examine_record` r WHERE r.record_id IN (
+        SELECT
+        t.record_id
+        FROM
+        `xiaomingcloud_examine_record_log` t
+        JOIN xiaomingcloud_examine_record a ON t.record_id = a.record_id
+        WHERE
+        a.label = #{data.label}
+        AND t.examine_status != 8
+        <if test="data.status == null">
+            AND t.examine_status != 4
+        </if>
+        <if test="data.status == 1">
+            AND a.examine_status IN ( 0, 3 )
+            AND t.examine_status IN ( 0, 3 )
+        </if>
+        <if test="data.status == 2">
+            AND t.examine_status NOT IN ( 0, 3, 4 )
+        </if>
+        AND (
+        t.examine_user_id = #{userId} OR t.examine_role_id IN
+        <foreach collection="roleIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        )
+        GROUP BY
+        t.record_id
         )
         <if test="data.categoryId != null">
             AND r.examine_id in (SELECT examine_id FROM xiaomingcloud_examine WHERE examine_init_id=#{data.categoryId})
         </if>
         GROUP BY
-            r.type_id
+        r.type_id
         <choose>
             <when test="data.status == 1">
                 ORDER BY r.create_time DESC
@@ -50,33 +50,34 @@
     </select>
 
     <select id="selectRecordTypeIdListByUser" resultType="java.lang.Integer">
-        SELECT DISTINCT r.type_id , r.create_time, r.update_time  FROM  `xiaomingcloud_examine_record` r WHERE r.record_id IN (
-            SELECT
-                t.record_id
-            FROM
-                `xiaomingcloud_examine_record_log` t
-            JOIN xiaomingcloud_examine_record a ON t.record_id = a.record_id
-            WHERE
-            a.label = #{data.label}
-            AND t.examine_status != 8
-            <if test="data.status == null">
-                AND t.examine_status != 4
-            </if>
-            <if test="data.status == 1">
-                AND a.examine_status IN ( 0, 3 )
-                AND t.examine_status IN ( 0, 3 )
-            </if>
-            <if test="data.status == 2">
-                AND t.examine_status NOT IN ( 0, 3, 4 )
-            </if>
-            AND (
-            t.examine_user_id = #{userId} OR t.examine_role_id IN
-                <foreach collection="roleIds" item="item"  open="(" close=")" separator=",">
-                    #{item}
-                </foreach>
-            )
-            GROUP BY
-                t.record_id
+        SELECT DISTINCT r.type_id , r.create_time, r.update_time FROM `xiaomingcloud_examine_record` r WHERE r.record_id
+        IN (
+        SELECT
+        t.record_id
+        FROM
+        `xiaomingcloud_examine_record_log` t
+        JOIN xiaomingcloud_examine_record a ON t.record_id = a.record_id
+        WHERE
+        a.label = #{data.label}
+        AND t.examine_status != 8
+        <if test="data.status == null">
+            AND t.examine_status != 4
+        </if>
+        <if test="data.status == 1">
+            AND a.examine_status IN ( 0, 3 )
+            AND t.examine_status IN ( 0, 3 )
+        </if>
+        <if test="data.status == 2">
+            AND t.examine_status NOT IN ( 0, 3, 4 )
+        </if>
+        AND (
+        t.examine_user_id = #{userId} OR t.examine_role_id IN
+        <foreach collection="roleIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        )
+        GROUP BY
+        t.record_id
         )
         <if test="data.categoryId != null">
             AND r.examine_id in (SELECT examine_id FROM xiaomingcloud_examine WHERE examine_init_id=#{data.categoryId})

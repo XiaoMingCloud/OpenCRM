@@ -33,7 +33,7 @@ public class HrmSalaryOptionServiceImpl extends BaseServiceImpl<HrmSalaryOptionM
 
     @Override
     public List<SalaryOptionVO> querySalaryOptionList() {
-        List<HrmSalaryOption> list = lambdaQuery().eq(HrmSalaryOption::getIsOpen,1).orderByAsc(HrmSalaryOption::getCode).list();
+        List<HrmSalaryOption> list = lambdaQuery().eq(HrmSalaryOption::getIsOpen, 1).orderByAsc(HrmSalaryOption::getCode).list();
         return RecursionUtil.getChildListTree(list, "parentCode", 0, "code", "children", SalaryOptionVO.class);
     }
 
@@ -41,7 +41,7 @@ public class HrmSalaryOptionServiceImpl extends BaseServiceImpl<HrmSalaryOptionM
     public SalaryOptionDetailVO querySalaryOptionDetail() {
         List<SalaryOptionVO> templateOption = salaryOptionTemplateService.querySalaryOptionTemplateList();
         List<SalaryOptionVO> useOption = querySalaryOptionList();
-        useOption.removeIf(salaryOptionVO->CollUtil.isEmpty(salaryOptionVO.getChildren()));
+        useOption.removeIf(salaryOptionVO -> CollUtil.isEmpty(salaryOptionVO.getChildren()));
         return new SalaryOptionDetailVO(templateOption, useOption);
     }
 
@@ -53,9 +53,9 @@ public class HrmSalaryOptionServiceImpl extends BaseServiceImpl<HrmSalaryOptionM
 //            lambdaUpdate().in(HrmSalaryOption::getCode,hideList).remove();
 ////            lambdaUpdate().set(HrmSalaryOption::getIsOpen,1).notIn(HrmSalaryOption::getCode,hideList).or().notIn(HrmSalaryOption::getParentCode,hideList).update();
 //        }
-        lambdaUpdate().ne(HrmSalaryOption::getParentCode,0).eq(HrmSalaryOption::getIsOpen,1).remove();
+        lambdaUpdate().ne(HrmSalaryOption::getParentCode, 0).eq(HrmSalaryOption::getIsOpen, 1).remove();
         List<HrmSalaryOption> optionList = setSalaryOptionBO.getOptionList();
-        optionList.forEach(option->{
+        optionList.forEach(option -> {
             option.setOptionId(null);
             option.setIsOpen(1);
         });

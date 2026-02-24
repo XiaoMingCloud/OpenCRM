@@ -46,11 +46,13 @@ public class ParamAspect implements Ordered {
     @Autowired
     private AdminService adminService;
 
-    /**所有访问controller层的方法都会被在这里拦截校验token
-     * @Aspect：该注解表明这是一个切面类，用于拦截特定的方法调用并在方法前后执行一些逻
+    /**
+     * 所有访问controller层的方法都会被在这里拦截校验token
+     *
      * @param point
      * @return
      * @throws Throwable
+     * @Aspect：该注解表明这是一个切面类，用于拦截特定的方法调用并在方法前后执行一些逻
      */
     @Around("(execution(* com.liujiaming.*.controller..*(..))||execution(* com.liujiaming.*.*.controller..*(..))) && execution(@(org.springframework.web.bind.annotation.*Mapping) * *(..))  && !execution(@(com.liujiaming.core.common.ParamAspect) * *(..))")
     public Object around(ProceedingJoinPoint point) throws Throwable {

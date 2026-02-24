@@ -25,15 +25,15 @@ public class CrmMarketingFormServiceImpl extends BaseServiceImpl<CrmMarketingFor
 
     @Override
     public CrmMarketingForm saveOrUpdateCrmMarketingForm(CrmMarketingForm crmMarketingForm) {
-        Integer id  = crmMarketingForm.getId();
-        if (Objects.isNull(id)){
+        Integer id = crmMarketingForm.getId();
+        if (Objects.isNull(id)) {
             crmMarketingForm.setUpdateUserId(UserUtil.getUserId());
             crmMarketingForm.setUpdateTime(new Date());
             this.save(crmMarketingForm);
             return crmMarketingForm;
-        }else {
+        } else {
             CrmMarketingForm oldCrmMarketingForm = this.getById(id);
-            if (Objects.isNull(oldCrmMarketingForm)){
+            if (Objects.isNull(oldCrmMarketingForm)) {
                 throw new CrmException(CrmCodeEnum.CRM_ACTIVITY_FORM_NONENTITY_ERROR);
             }
             oldCrmMarketingForm.setTitle(crmMarketingForm.getTitle());
@@ -46,13 +46,13 @@ public class CrmMarketingFormServiceImpl extends BaseServiceImpl<CrmMarketingFor
 
     @Override
     public BasePage<CrmMarketingForm> queryCrmMarketingFormList(PageEntity pageEntity) {
-        return lambdaQuery().eq(CrmMarketingForm::getIsDeleted,0).orderByAsc(CrmMarketingForm::getCreateTime)
+        return lambdaQuery().eq(CrmMarketingForm::getIsDeleted, 0).orderByAsc(CrmMarketingForm::getCreateTime)
                 .page(pageEntity.parse());
     }
 
     @Override
     public List<CrmMarketingForm> queryAllCrmMarketingFormList() {
-        return lambdaQuery().eq(CrmMarketingForm::getIsDeleted,0).eq(CrmMarketingForm::getStatus,1).orderByAsc(CrmMarketingForm::getCreateTime).list();
+        return lambdaQuery().eq(CrmMarketingForm::getIsDeleted, 0).eq(CrmMarketingForm::getStatus, 1).orderByAsc(CrmMarketingForm::getCreateTime).list();
     }
 
     @Override
@@ -63,7 +63,7 @@ public class CrmMarketingFormServiceImpl extends BaseServiceImpl<CrmMarketingFor
 
     @Override
     public void updateStatus(CrmMarketingForm crmMarketingForm) {
-        lambdaUpdate().set(CrmMarketingForm::getStatus,crmMarketingForm.getStatus()).eq(CrmMarketingForm::getId,crmMarketingForm.getId()).update();
+        lambdaUpdate().set(CrmMarketingForm::getStatus, crmMarketingForm.getStatus()).eq(CrmMarketingForm::getId, crmMarketingForm.getId()).update();
     }
 
 }

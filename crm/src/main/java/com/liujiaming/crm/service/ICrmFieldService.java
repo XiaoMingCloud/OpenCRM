@@ -6,7 +6,6 @@ import com.liujiaming.core.feign.crm.entity.ExamineField;
 import com.liujiaming.core.servlet.BaseService;
 import com.liujiaming.crm.common.CrmModel;
 import com.liujiaming.crm.entity.BO.*;
-import com.liujiaming.crm.entity.BO.*;
 import com.liujiaming.crm.entity.PO.CrmField;
 import com.liujiaming.crm.entity.VO.CrmFieldSortVO;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
@@ -25,6 +24,7 @@ public interface ICrmFieldService extends BaseService<CrmField> {
 
     /**
      * 查询自定义字段列表
+     *
      * @return data
      */
     public List<CrmFieldsBO> queryFields();
@@ -38,7 +38,8 @@ public interface ICrmFieldService extends BaseService<CrmField> {
 
     /**
      * 保存自定义字段列表
-     * @param label label
+     *
+     * @param label       label
      * @param isQueryHide 是否查询隐藏字段
      * @return data
      */
@@ -56,24 +57,28 @@ public interface ICrmFieldService extends BaseService<CrmField> {
 
     /**
      * 修改字段宽度
+     *
      * @param fieldStyle data
      */
     public void setFieldStyle(CrmFieldStyleBO fieldStyle);
 
     /**
      * 修改字段配置
+     *
      * @param fieldSort data
      */
     public void setFieldConfig(CrmFieldSortBO fieldSort);
 
     /**
      * 查询字段配置
+     *
      * @param label 类型
      */
     public JSONObject queryFieldConfig(Integer label);
 
     /**
      * 查询字段配置
+     *
      * @param crmModel data
      * @return data
      */
@@ -82,6 +87,7 @@ public interface ICrmFieldService extends BaseService<CrmField> {
 
     /**
      * 查寻字段配置返回给前端
+     *
      * @param crmModel
      * @return
      */
@@ -89,6 +95,7 @@ public interface ICrmFieldService extends BaseService<CrmField> {
 
     /**
      * 查询字段配置
+     *
      * @param type 类型
      * @return data
      */
@@ -97,6 +104,7 @@ public interface ICrmFieldService extends BaseService<CrmField> {
 
     /**
      * 验证数据是否已经存在
+     *
      * @param verifyBO verify
      * @return data
      */
@@ -104,19 +112,22 @@ public interface ICrmFieldService extends BaseService<CrmField> {
 
     /**
      * 查询类型是文件的自定义字段
+     *
      * @return data
      */
     public List<CrmField> queryFileField();
 
     /**
      * 格式化数据
-     * @param record data
+     *
+     * @param record   data
      * @param typeEnum type
      */
     public void recordToFormType(CrmModelFiledVO record, FieldEnum typeEnum);
 
     /**
      * 查询客户自定义字段是否重复
+     *
      * @param name
      * @param value
      * @return
@@ -125,6 +136,7 @@ public interface ICrmFieldService extends BaseService<CrmField> {
 
     /**
      * 查询客户固定字段是否重复
+     *
      * @param name
      * @param value
      * @return

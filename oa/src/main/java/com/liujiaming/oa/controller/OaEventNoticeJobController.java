@@ -23,11 +23,12 @@ public class OaEventNoticeJobController {
 
     @Autowired
     private OaEventMapper eventMapper;
+
     /**
      * 定时器日程提醒 供远程job服务调用的
      */
     @PostMapping("/eventNoticeCron")
-    public Result eventNoticeCron(){
+    public Result eventNoticeCron() {
         //当前日期的开始和结束时间
         DateTime nowDate = DateUtil.date();
         long startTime = DateUtil.beginOfDay(nowDate).getTime();

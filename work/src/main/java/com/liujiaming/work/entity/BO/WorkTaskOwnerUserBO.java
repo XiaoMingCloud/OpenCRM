@@ -1,19 +1,24 @@
 package com.liujiaming.work.entity.BO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
  * @author liujiaming
  */
+
+/**
+ * 任务参与人参数
+ **/
 @Data
-@ApiModel("任务参与人参数")
 public class WorkTaskOwnerUserBO {
 
-    @ApiModelProperty("任务id")
+    /**
+     * 任务id
+     **/
     private Integer taskId;
 
-    @ApiModelProperty("参与人id")
+    /**
+     * 参与人id
+     **/
     private String ownerUserId;
 }

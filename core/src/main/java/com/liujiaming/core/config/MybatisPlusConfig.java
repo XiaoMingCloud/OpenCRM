@@ -24,6 +24,7 @@ public class MybatisPlusConfig {
 
     /**
      * 设置自定义的ObjectWrapperFactory，这里使用MybatisMapWrapperFactory，使得MyBatis能够更好地处理Map类型的结果
+     *
      * @return
      */
     @Bean
@@ -39,6 +40,7 @@ public class MybatisPlusConfig {
 
     /**
      * 该方法返回一个自定义的IdentifierGenerator实例，用于生成实体的ID
+     *
      * @return
      */
 

@@ -1,7 +1,5 @@
 package com.liujiaming.admin.entity.BO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.ToString;
 
@@ -14,14 +12,18 @@ import javax.validation.constraints.Size;
  */
 @ToString
 @Data
-@ApiModel("日志欢迎语对象")
+/** 日志欢迎语对象 **/
 public class LogWelcomeSpeechBO {
 
-    @ApiModelProperty(value = "设置ID", required = true)
+    /**
+     * 设置ID
+     **/
     @NotNull
     private Integer settingId;
 
-    @ApiModelProperty(value = "日志欢迎语", required = true)
+    /**
+     * 日志欢迎语
+     **/
     @NotNull
     @Size(max = 100)
     private String value;

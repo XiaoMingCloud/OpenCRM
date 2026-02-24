@@ -2,9 +2,10 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.liujiaming.crm.mapper.CrmActionRecordMapper">
     <select id="queryRecordList" resultType="com.liujiaming.crm.entity.VO.CrmActionRecordVO">
-      select a.*,b.realname,b.img
-      from xiaomingcloud_crm_action_record a join xiaomingcloud_admin_user b on a.create_user_id = b.user_id
-      where action_id = #{actionId} and types = #{types} and content is not null and content != '' order by create_time desc
+        select a.*,b.realname,b.img
+        from xiaomingcloud_crm_action_record a join xiaomingcloud_admin_user b on a.create_user_id = b.user_id
+        where action_id = #{actionId} and types = #{types} and content is not null and content != '' order by
+        create_time desc
     </select>
 
     <select id="queryFieldValue" resultType="com.liujiaming.crm.entity.VO.CrmModelFiledVO">

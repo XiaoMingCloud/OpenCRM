@@ -15,8 +15,6 @@ import com.liujiaming.work.entity.PO.WorkTaskComment;
 import com.liujiaming.work.service.IWorkService;
 import com.liujiaming.work.service.IWorkTaskCommentService;
 import com.liujiaming.work.service.IWorkTaskService;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -49,14 +47,15 @@ public class WorkTaskCommentController {
 
 
     /**
-     *
      * @param typeId typeId是任务i
      * @param type   1：任务评论  2：日志评论
      * @return
      */
-    @ApiOperation("查询评论列表")
+    /**
+     * 查询评论列表
+     **/
     @PostMapping("/queryCommentList")
-    public Result<List<WorkTaskComment>> queryCommentList(@ApiParam("类型ID") @RequestParam("typeId") Integer typeId, @ApiParam("类型") @RequestParam("type") Integer type) {
+    public Result<List<WorkTaskComment>> queryCommentList( @RequestParam("typeId") Integer typeId,  @RequestParam("type") Integer type) {
         if (!UserUtil.isAdmin() && !UserUtil.getUser().getRoles().contains(workAuthUtil.getWorkAdminRole())) {
             if (Objects.equals(1, type)) {
                 WorkTask task = workTaskService.getById(typeId);
@@ -80,11 +79,11 @@ public class WorkTaskCommentController {
 
     /**
      * @param comment 评论对象
-     * @author hmb
+     * @author liujiaming
      * 添加评论或者修改
      */
     @PostMapping("/setComment")
-    @ApiOperation("添加评论或者修改")
+    /** 添加评论或者修改 **/
     public Result setComment(@RequestBody WorkTaskComment comment) {
         if (comment.getType() == 1) {
             if (!workAuthUtil.isTaskAuth(comment.getTypeId())) {
@@ -96,7 +95,7 @@ public class WorkTaskCommentController {
     }
 
     @PostMapping("/deleteComment")
-    @ApiOperation("删除评论")
+    /** 删除评论 **/
     public Result deleteComment(@RequestParam("commentId") Integer commentId) {
         WorkTaskComment comment = workTaskCommentService.getById(commentId);
         if (comment != null) {
@@ -106,7 +105,7 @@ public class WorkTaskCommentController {
                 }
             }
             workTaskCommentService.removeById(commentId);
-            workTaskCommentService.lambdaUpdate().eq(WorkTaskComment::getMainId,commentId).remove();
+            workTaskCommentService.lambdaUpdate().eq(WorkTaskComment::getMainId, commentId).remove();
         }
         return R.ok();
     }

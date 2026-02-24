@@ -23,5 +23,5 @@ public interface CrmFieldSortMapper extends BaseMapper<CrmFieldSort> {
      * @param label label
      * @return data
      */
-    public List<CrmFieldSortVO> queryListHead(@Param("label") Integer label,@Param("userId") Long userId);
+    public List<CrmFieldSortVO> queryListHead(@Param("label") Integer label, @Param("userId") Long userId);
 }

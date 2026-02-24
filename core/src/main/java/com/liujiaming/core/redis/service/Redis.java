@@ -82,9 +82,9 @@ public interface Redis {
     /**
      * 当key不存在时 设置key value
      *
-     * @param key   key
+     * @param key     key
      * @param timeout 过期时间，秒为单位
-     * @param value value
+     * @param value   value
      * @return boolean true为成功，可能为空
      */
     public Boolean setNx(String key, Long timeout, Object value);

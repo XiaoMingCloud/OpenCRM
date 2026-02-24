@@ -1,6 +1,5 @@
 package com.liujiaming.hrm.entity.BO;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -8,9 +7,13 @@ import lombok.Setter;
 @Setter
 public class ComputeSalaryDataBO {
 
-    @ApiModelProperty("是否同步社保数据")
+    /**
+     * 是否同步社保数据
+     **/
     private Boolean isSyncInsuranceData;
 
-    @ApiModelProperty("薪资记录id")
+    /**
+     * 薪资记录id
+     **/
     private Integer sRecordId;
 }

@@ -11,9 +11,9 @@
         </if>
     </select>
     <select id="queryFiledListByEmployeeId" resultType="com.alibaba.fastjson.JSONObject">
-        select a.*,b.field_name,b.type
+        select a.*, b.field_name, b.type
         from xiaomingcloud_hrm_employee_data as a
-        left join xiaomingcloud_hrm_employee_field as b on a.field_id = b.field_id
+                 left join xiaomingcloud_hrm_employee_field as b on a.field_id = b.field_id
         where a.employee_id = #{employeeId}
     </select>
 </mapper>

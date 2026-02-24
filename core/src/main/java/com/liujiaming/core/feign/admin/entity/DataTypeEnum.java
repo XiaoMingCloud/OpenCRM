@@ -15,17 +15,9 @@ public enum DataTypeEnum {
     DEPT_AND_CHILD(4),
     ALL(5);
 
-    DataTypeEnum(Integer type) {
-        this.type = type;
-    }
-
     private Integer type;
 
-    public Integer getType() {
-        return type;
-    }
-
-    public void setType(Integer type) {
+    DataTypeEnum(Integer type) {
         this.type = type;
     }
 
@@ -36,5 +28,13 @@ public enum DataTypeEnum {
             }
         }
         return null;
+    }
+
+    public Integer getType() {
+        return type;
+    }
+
+    public void setType(Integer type) {
+        this.type = type;
     }
 }

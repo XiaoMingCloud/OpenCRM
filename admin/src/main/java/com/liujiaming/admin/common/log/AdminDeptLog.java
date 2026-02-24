@@ -10,6 +10,6 @@ public class AdminDeptLog {
 
     public Content deleteDept(Integer deptId) {
         String deptName = adminDeptService.getNameByDeptId(deptId);
-        return new Content(deptName,"删除了部门:"+deptName, BehaviorEnum.DELETE);
+        return new Content(deptName, "删除了部门:" + deptName, BehaviorEnum.DELETE);
     }
 }

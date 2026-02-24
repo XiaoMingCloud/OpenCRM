@@ -28,11 +28,7 @@ import com.liujiaming.hrm.constant.achievement.EmployeeAppraisalStatus;
 import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.*;
-import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.VO.*;
 import com.liujiaming.hrm.mapper.HrmAchievementAppraisalMapper;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.actionrecord.impl.EmployeeAppraisalActionRecordServiceImpl;
 import com.liujiaming.hrm.utils.AchievementUtil;
@@ -52,7 +48,7 @@ import java.util.stream.Collectors;
  * 绩效考核 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -170,12 +166,12 @@ public class HrmAchievementAppraisalServiceImpl extends BaseServiceImpl<HrmAchie
                     .eq(HrmAchievementEmployeeResultConfirmors::getAppraisalId, appraisalId)
                     .eq(HrmAchievementEmployeeResultConfirmors::getStatus, 1)
                     .count();
-            if (count == intersection.size()){
+            if (count == intersection.size()) {
                 employeeAppraisalService.lambdaUpdate()
                         .set(HrmAchievementEmployeeAppraisal::getStatus, EmployeeAppraisalStatus.COMPLETE.getValue())
                         .eq(HrmAchievementEmployeeAppraisal::getAppraisalId, appraisalId).update();
             }
-            if (CollUtil.isNotEmpty(deleteList)){
+            if (CollUtil.isNotEmpty(deleteList)) {
                 employeeResultConfirmorsService.lambdaUpdate()
                         .eq(HrmAchievementEmployeeResultConfirmors::getAppraisalId, appraisalId)
                         .eq(HrmAchievementEmployeeResultConfirmors::getStatus, 0)
@@ -303,7 +299,7 @@ public class HrmAchievementAppraisalServiceImpl extends BaseServiceImpl<HrmAchie
         employeeEvaluatoService.lambdaUpdate().eq(HrmAchievementEmployeeEvaluato::getAppraisalId, appraisalId).remove();
         employeeEvaluatoSegService.lambdaUpdate().in(HrmAchievementEmployeeEvaluatoSeg::getEmployeeAppraisalId, employeeAppraisalIds).remove();
         HrmAchievementAppraisal appraisal1 = getById(appraisalId);
-        employeeAppraisalActionRecordService.stopAppraisal(appraisal1.getAppraisalName(),employeeAppraisalIds);
+        employeeAppraisalActionRecordService.stopAppraisal(appraisal1.getAppraisalName(), employeeAppraisalIds);
     }
 
     @Override
@@ -341,7 +337,7 @@ public class HrmAchievementAppraisalServiceImpl extends BaseServiceImpl<HrmAchie
                 if (!completeCount.equals(allCount)) {
                     throw new CrmException(HrmCodeEnum.CAN_T_ARCHIVE);
                 }
-                lambdaUpdate().set(HrmAchievementAppraisal::getActivateSteps,oldAppraisalStatus).eq(HrmAchievementAppraisal::getAppraisalId, updateAppraisalStatusBO.getAppraisalId()).update();
+                lambdaUpdate().set(HrmAchievementAppraisal::getActivateSteps, oldAppraisalStatus).eq(HrmAchievementAppraisal::getAppraisalId, updateAppraisalStatusBO.getAppraisalId()).update();
                 break;
             default:
                 break;
@@ -384,13 +380,13 @@ public class HrmAchievementAppraisalServiceImpl extends BaseServiceImpl<HrmAchie
         List<Integer> employeeAppraisalIds = employeeAppraisalService.lambdaQuery().select(HrmAchievementEmployeeAppraisal::getEmployeeAppraisalId)
                 .eq(HrmAchievementEmployeeAppraisal::getAppraisalId, appraisal.getAppraisalId()).list()
                 .stream().map(HrmAchievementEmployeeAppraisal::getEmployeeAppraisalId).collect(Collectors.toList());
-        employeeAppraisalActionRecordService.startAppraisalRecord(appraisal.getAppraisalName(),employeeAppraisalIds);
+        employeeAppraisalActionRecordService.startAppraisalRecord(appraisal.getAppraisalName(), employeeAppraisalIds);
         //发送考核待填写通知
         List<HrmAchievementEmployeeAppraisal> employeeAppraisals = employeeAppraisalService.lambdaQuery()
                 .eq(HrmAchievementEmployeeAppraisal::getAppraisalId, appraisal.getAppraisalId()).list()
                 .stream().collect(Collectors.toList());
         employeeAppraisals.forEach(employeeAppraisal -> {
-            sendMessage(UserUtil.getUserId(),employeeAppraisal.getEmployeeId(),employeeAppraisal.getEmployeeAppraisalId(), AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_WRITE.getType(),appraisal.getAppraisalName());
+            sendMessage(UserUtil.getUserId(), employeeAppraisal.getEmployeeId(), employeeAppraisal.getEmployeeAppraisalId(), AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_WRITE.getType(), appraisal.getAppraisalName());
         });
     }
 
@@ -420,7 +416,7 @@ public class HrmAchievementAppraisalServiceImpl extends BaseServiceImpl<HrmAchie
             employeeAppraisal.setFollowUpEmployeeId(evaluatoEmployeeId);
             employeeAppraisal.setFollowSort(1);
             //确认目标且开启评定后，结果评定人收到通知
-            sendMessage(EmployeeCacheUtil.getUserId(employeeAppraisal.getEmployeeId()),evaluatoEmployeeId,employeeAppraisal.getEmployeeAppraisalId(),AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_ASSESSED.getType(),appraisal.getAppraisalName());
+            sendMessage(EmployeeCacheUtil.getUserId(employeeAppraisal.getEmployeeId()), evaluatoEmployeeId, employeeAppraisal.getEmployeeAppraisalId(), AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_ASSESSED.getType(), appraisal.getAppraisalName());
         });
         if (CollUtil.isNotEmpty(employeeAppraisalList)) {
             employeeAppraisalService.updateBatchById(employeeAppraisalList);
@@ -438,8 +434,8 @@ public class HrmAchievementAppraisalServiceImpl extends BaseServiceImpl<HrmAchie
                 .eq(HrmAchievementEmployeeAppraisal::getStatus, EmployeeAppraisalStatus.TO_BE_CONFIRMED.getValue())
                 .list();
         List<Integer> resultConfirmorsList = Lists.newArrayList(TagUtil.toSet(appraisal.getResultConfirmors()));
-        Integer unConfirmedCount = employeeAppraisalService.lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getStatus,EmployeeAppraisalStatus.TO_BE_CONFIRMED.getValue()).eq(HrmAchievementEmployeeAppraisal::getAppraisalId,appraisal.getAppraisalId()).count();
-        Integer count=employeeAppraisalService.lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getAppraisalId,appraisal.getAppraisalId()).count();
+        Integer unConfirmedCount = employeeAppraisalService.lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getStatus, EmployeeAppraisalStatus.TO_BE_CONFIRMED.getValue()).eq(HrmAchievementEmployeeAppraisal::getAppraisalId, appraisal.getAppraisalId()).count();
+        Integer count = employeeAppraisalService.lambdaQuery().eq(HrmAchievementEmployeeAppraisal::getAppraisalId, appraisal.getAppraisalId()).count();
         //生成考评结果确认
         resultConfirmorsList.forEach(employeeId -> {
             HrmAchievementEmployeeResultConfirmors employeeResultConfirmors = new HrmAchievementEmployeeResultConfirmors();
@@ -452,7 +448,7 @@ public class HrmAchievementAppraisalServiceImpl extends BaseServiceImpl<HrmAchie
             employeeResultConfirmors.setAppraisalId(appraisal.getAppraisalId());
             employeeResultConfirmorsService.save(employeeResultConfirmors);
             if (unConfirmedCount.equals(count)) {
-                sendMessage(UserUtil.getUserId(),employeeId,appraisal.getAppraisalId(),AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_CONFIRMED.getType(),appraisal.getAppraisalName());
+                sendMessage(UserUtil.getUserId(), employeeId, appraisal.getAppraisalId(), AdminMessageEnum.HRM_EMPLOYEE_APPRAISAL_CONFIRMED.getType(), appraisal.getAppraisalName());
             }
         });
         //计算每个员工的绩效结果,并保存
@@ -487,11 +483,11 @@ public class HrmAchievementAppraisalServiceImpl extends BaseServiceImpl<HrmAchie
         averageScore = averageScore.divide(new BigDecimal(100), 2, BigDecimal.ROUND_HALF_UP);
         Integer levelId = 0;
         employeeAppraisal.setScore(averageScore);
-        if (allEmployeeEvaluatoList.size()==1){ //评定人为1人时，以评定时的等级为准
+        if (allEmployeeEvaluatoList.size() == 1) { //评定人为1人时，以评定时的等级为准
             HrmAchievementEmployeeEvaluato evaluato = allEmployeeEvaluatoList.get(0);
-            levelId= evaluato.getLevelId();
-        }else{//评定人大于1人时，以综合得分自动计算的等级为准
-            levelId=  scoreRangeMap.get(averageScore);
+            levelId = evaluato.getLevelId();
+        } else {//评定人大于1人时，以综合得分自动计算的等级为准
+            levelId = scoreRangeMap.get(averageScore);
         }
         employeeAppraisal.setLevelId(levelId);
         employeeAppraisalService.updateById(employeeAppraisal);
@@ -625,7 +621,7 @@ public class HrmAchievementAppraisalServiceImpl extends BaseServiceImpl<HrmAchie
     @Override
     public BasePage<AppraisalEmployeeListVO> queryAppraisalEmployeeList(QueryAppraisalEmployeeListBO employeeListBO) {
         Collection<Integer> dataAuthEmployeeIds = employeeUtil.queryDataAuthEmpIdByMenuId(MenuIdConstant.ACHIEVEMENT_MENU_ID);
-        BasePage<AppraisalEmployeeListVO> page = appraisalMapper.queryEmployeePageList(employeeListBO.parse(), employeeListBO,dataAuthEmployeeIds);
+        BasePage<AppraisalEmployeeListVO> page = appraisalMapper.queryEmployeePageList(employeeListBO.parse(), employeeListBO, dataAuthEmployeeIds);
         List<AppraisalEmployeeListVO> appraisalEmployeeListVOList = new ArrayList<>();
         page.getList().forEach(appraisalEmployeeListVO -> {
             Map<String, Object> map = appraisalMapper.queryEmployeeLastAppraisal(appraisalEmployeeListVO.getEmployeeId());
@@ -732,7 +728,8 @@ public class HrmAchievementAppraisalServiceImpl extends BaseServiceImpl<HrmAchie
     public Map<String, Object> queryEmployeeAppraisalCount(Integer employeeId) {
         return appraisalMapper.queryEmployeeLastAppraisal(employeeId);
     }
-    public void sendMessage(Long userId,Integer employeeId,Integer typeId,Integer type,String title) {
+
+    public void sendMessage(Long userId, Integer employeeId, Integer typeId, Integer type, String title) {
         AdminMessage adminMessage = new AdminMessage();
         adminMessage.setCreateUser(userId);
         adminMessage.setCreateTime(DateUtil.formatDateTime(new Date()));

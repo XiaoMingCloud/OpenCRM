@@ -3,7 +3,6 @@ package com.liujiaming.authorization.common;
 import cn.hutool.crypto.SecureUtil;
 
 /**
- * @author z
  * 密码加密工具
  */
 public class AuthPasswordUtil {
@@ -17,11 +16,13 @@ public class AuthPasswordUtil {
      * @return 是否正确 true为正确
      */
     public static boolean verify(String key, String salt, String sign) {
-        return sign.equals(sign(key, salt))||sign.equals(signP(key,salt))||sign.equals(signP2(key,salt));
+        return sign.equals(sign(key, salt)) || sign.equals(signP(key, salt)) || sign.equals(signP2(key, salt));
     }
 
-    /** 签名算法1
+    /**
+     * 签名算法1
      * 把key拼接上"erp"和sale再进行md5
+     *
      * @param key
      * @param salt
      * @return
@@ -33,20 +34,19 @@ public class AuthPasswordUtil {
     /**
      * 签名算法2
      *
-     *
      * @param key  key
      * @param salt 盐
      * @return 加密后的字符串
      */
     private static String signP(String key, String salt) {
-        String username=key.substring(0,11);
-        String password=key.substring(11);
-        return SecureUtil.md5(SecureUtil.md5(SecureUtil.sha1(username.concat(password)))+SecureUtil.md5(password.concat(salt)));
+        String username = key.substring(0, 11);
+        String password = key.substring(11);
+        return SecureUtil.md5(SecureUtil.md5(SecureUtil.sha1(username.concat(password))) + SecureUtil.md5(password.concat(salt)));
     }
 
     private static String signP2(String key, String salt) {
-        String username=key.substring(0,11);
-        String password=key.substring(11);
-        return SecureUtil.md5(SecureUtil.sha1(password)+SecureUtil.md5(password.concat(salt)));
+        String username = key.substring(0, 11);
+        String password = key.substring(11);
+        return SecureUtil.md5(SecureUtil.sha1(password) + SecureUtil.md5(password.concat(salt)));
     }
 }

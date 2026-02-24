@@ -1,8 +1,6 @@
 package com.liujiaming.hrm.entity.PO;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -15,25 +13,29 @@ import java.util.Date;
  * 调薪模板
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-05
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_hrm_salary_change_template")
-@ApiModel(value="HrmSalaryChangeTemplate对象", description="调薪模板")
+/** HrmSalaryChangeTemplate对象 **/
 public class HrmSalaryChangeTemplate implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    @ApiModelProperty(value = "模板名称")
+    /**
+     * 模板名称
+     **/
     private String templateName;
 
-    @ApiModelProperty(value = "是否默认 0 否 1 是")
+    /**
+     * 是否默认 0 否 1 是
+     **/
     private Integer isDefault;
 
     private String value;

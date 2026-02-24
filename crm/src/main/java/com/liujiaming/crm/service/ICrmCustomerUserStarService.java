@@ -16,8 +16,9 @@ import java.util.List;
 public interface ICrmCustomerUserStarService extends BaseService<CrmCustomerUserStar> {
     /**
      * 判断用户是否关注
+     *
      * @param customerId id
-     * @param userId 用户ID
+     * @param userId     用户ID
      * @return int
      */
     public Integer isStar(Object customerId, Long userId);

@@ -47,11 +47,9 @@ import com.liujiaming.oa.entity.BO.ExamineExportBO;
 import com.liujiaming.oa.entity.BO.ExaminePageBO;
 import com.liujiaming.oa.entity.BO.GetExamineFieldBO;
 import com.liujiaming.oa.entity.PO.*;
-import com.liujiaming.oa.entity.PO.*;
 import com.liujiaming.oa.entity.VO.ExamineVO;
 import com.liujiaming.oa.mapper.OaExamineLogMapper;
 import com.liujiaming.oa.mapper.OaExamineMapper;
-import com.liujiaming.oa.service.*;
 import com.liujiaming.oa.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -121,7 +119,7 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
 
     @Override
     public BasePage<ExamineVO> myInitiate(ExaminePageBO examinePageBO) {
-        if(examinePageBO.getCategoryId() != null){
+        if (examinePageBO.getCategoryId() != null) {
             ExamineInfoVo infoVo = examineService.queryExamineById(examinePageBO.getCategoryId().longValue()).getData();
             examinePageBO.setCategoryId(infoVo != null ? infoVo.getExamineInitId().intValue() : null);
         }
@@ -148,14 +146,14 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
             ExamineRecordReturnVO recordReturnVO;
             if (record.getExamineRecordId() != null) {
                 recordReturnVO = examineService.queryExamineRecordInfo(record.getExamineRecordId()).getData();
-            }else {
+            } else {
                 recordReturnVO = new ExamineRecordReturnVO();
                 recordReturnVO.setExamineStatus(1);
                 recordReturnVO.setExamineUserIds(new ArrayList<>());
             }
 
             Integer examineStatus = recordReturnVO.getExamineStatus();
-            if (examineStatus == null){
+            if (examineStatus == null) {
                 examineStatus = -1;
             }
             record.setExamineStatus(examineStatus);
@@ -165,14 +163,14 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
                 List<SimpleUser> userList = UserCacheUtil.getSimpleUsers(userIds);
                 examineName = userList.stream().map(SimpleUser::getRealname).collect(Collectors.joining(","));
             }
-            if (examineStatus == 4){
+            if (examineStatus == 4) {
                 examineName = record.getCreateUser().getRealname();
             }
 
             record.setExamineName(examineName);
             ExamineInfoVo examineInfoVo = examineService.queryExamineById(Long.valueOf(record.getCategoryId())).getData();
             String title = "";
-            if(examineInfoVo != null){
+            if (examineInfoVo != null) {
                 title = examineInfoVo.getExamineName();
                 record.setExamineIcon(examineInfoVo.getExamineIcon());
                 record.setType(examineInfoVo.getOaType());
@@ -318,40 +316,40 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
         Integer oaType = Optional.ofNullable(examineInfoVo.getOaType()).orElse(0);
         switch (oaType) {
             case 1:
-                fieldUtil.oaFieldAdd("content", "审批内容", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1,"0,0")
-                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1,"1,0");
+                fieldUtil.oaFieldAdd("content", "审批内容", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1, "0,0")
+                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1, "1,0");
                 break;
             case 2:
-                fieldUtil.oaFieldAdd("type_id", "请假类型", "select", Lists.newArrayList("年假", "事假", "病假", "产假", "调休", "婚假", "丧假", "其他"), 1, 0, oaExamineInfo.getTypeId(), "", 3, 1,"0,0")
-                        .oaFieldAdd("content", "请假事由", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1,"1,0")
-                        .oaFieldAdd("start_time", "开始时间", "datetime", arr, 1, 0, oaExamineInfo.getStartTime(), "", 3, 1,"2,0")
-                        .oaFieldAdd("end_time", "结束时间", "datetime", arr, 1, 0, oaExamineInfo.getEndTime(), "", 3, 1,"2,1")
-                        .oaFieldAdd("duration", "时长(天)", "floatnumber", arr, 1, 0, String.valueOf(oaExamineInfo.getDuration()), "", 3, 1,"3,0")
-                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1,"4,0");
+                fieldUtil.oaFieldAdd("type_id", "请假类型", "select", Lists.newArrayList("年假", "事假", "病假", "产假", "调休", "婚假", "丧假", "其他"), 1, 0, oaExamineInfo.getTypeId(), "", 3, 1, "0,0")
+                        .oaFieldAdd("content", "请假事由", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1, "1,0")
+                        .oaFieldAdd("start_time", "开始时间", "datetime", arr, 1, 0, oaExamineInfo.getStartTime(), "", 3, 1, "2,0")
+                        .oaFieldAdd("end_time", "结束时间", "datetime", arr, 1, 0, oaExamineInfo.getEndTime(), "", 3, 1, "2,1")
+                        .oaFieldAdd("duration", "时长(天)", "floatnumber", arr, 1, 0, String.valueOf(oaExamineInfo.getDuration()), "", 3, 1, "3,0")
+                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1, "4,0");
                 break;
             case 3:
-                fieldUtil.oaFieldAdd("content", "出差事由", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1,"0,0")
-                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1,"1,0")
-                        .oaFieldAdd("cause", "行程明细", "business_cause", arr, 1, 0, examineTravelList, "", 3, 1,"2,0")
-                        .oaFieldAdd("duration", "出差总天数", "floatnumber", arr, 1, 0, String.valueOf(oaExamineInfo.getDuration()), "", 3, 1,"3,0");
+                fieldUtil.oaFieldAdd("content", "出差事由", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1, "0,0")
+                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1, "1,0")
+                        .oaFieldAdd("cause", "行程明细", "business_cause", arr, 1, 0, examineTravelList, "", 3, 1, "2,0")
+                        .oaFieldAdd("duration", "出差总天数", "floatnumber", arr, 1, 0, String.valueOf(oaExamineInfo.getDuration()), "", 3, 1, "3,0");
                 break;
             case 4:
-                fieldUtil.oaFieldAdd("content", "加班原因", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1,"0,0")
-                        .oaFieldAdd("start_time", "开始时间", "datetime", arr, 1, 0, oaExamineInfo.getStartTime(), "", 3, 1,"1,0")
-                        .oaFieldAdd("end_time", "结束时间", "datetime", arr, 1, 0, oaExamineInfo.getEndTime(), "", 3, 1,"1,1")
-                        .oaFieldAdd("duration", "加班总天数", "floatnumber", arr, 1, 0, oaExamineInfo.getDuration(), "", 3, 1,"2,0")
-                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1,"3,0");
+                fieldUtil.oaFieldAdd("content", "加班原因", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1, "0,0")
+                        .oaFieldAdd("start_time", "开始时间", "datetime", arr, 1, 0, oaExamineInfo.getStartTime(), "", 3, 1, "1,0")
+                        .oaFieldAdd("end_time", "结束时间", "datetime", arr, 1, 0, oaExamineInfo.getEndTime(), "", 3, 1, "1,1")
+                        .oaFieldAdd("duration", "加班总天数", "floatnumber", arr, 1, 0, oaExamineInfo.getDuration(), "", 3, 1, "2,0")
+                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1, "3,0");
                 break;
             case 5:
-                fieldUtil.oaFieldAdd("content", "差旅事由", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1,"0,0")
-                        .oaFieldAdd("cause", "费用明细", "examine_cause", arr, 1, 0, examineTravelList, "", 3, 1,"1,0")
-                        .oaFieldAdd("money", "报销总金额", "floatnumber", arr, 1, 0, String.valueOf(oaExamineInfo.getMoney()), "", 3, 1,"2,0")
-                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1,"3,0");
+                fieldUtil.oaFieldAdd("content", "差旅事由", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1, "0,0")
+                        .oaFieldAdd("cause", "费用明细", "examine_cause", arr, 1, 0, examineTravelList, "", 3, 1, "1,0")
+                        .oaFieldAdd("money", "报销总金额", "floatnumber", arr, 1, 0, String.valueOf(oaExamineInfo.getMoney()), "", 3, 1, "2,0")
+                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1, "3,0");
                 break;
             case 6:
-                fieldUtil.oaFieldAdd("content", "借款事由", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1,"0,0")
-                        .oaFieldAdd("money", "借款金额（元）", "floatnumber", arr, 1, 0, String.valueOf(oaExamineInfo.getMoney()), "", 3, 1,"1,0")
-                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1,"2,0");
+                fieldUtil.oaFieldAdd("content", "借款事由", "text", arr, 1, 0, oaExamineInfo.getContent(), "", 3, 1, "0,0")
+                        .oaFieldAdd("money", "借款金额（元）", "floatnumber", arr, 1, 0, String.valueOf(oaExamineInfo.getMoney()), "", 3, 1, "1,0")
+                        .oaFieldAdd("remark", "备注", "textarea", arr, 0, 0, oaExamineInfo.getRemark(), "", 3, 1, "2,0");
                 break;
             default:
                 List<OaExamineField> examineFields = examineFieldService.queryField(categoryId);
@@ -374,11 +372,10 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
     }
 
     @Override
-    public List<List<OaExamineField>> getFormPositionField(GetExamineFieldBO getExamineFieldBO){
+    public List<List<OaExamineField>> getFormPositionField(GetExamineFieldBO getExamineFieldBO) {
         List<OaExamineField> oaExamineFields = this.getField(getExamineFieldBO);
-        return fieldService.convertFormPositionFieldList(oaExamineFields,OaExamineField::getXAxis,OaExamineField::getYAxis,OaExamineField::getSorting);
+        return fieldService.convertFormPositionFieldList(oaExamineFields, OaExamineField::getXAxis, OaExamineField::getYAxis, OaExamineField::getSorting);
     }
-
 
 
     @Override
@@ -387,7 +384,7 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
         OaExamine oaExamine = jsonObject.getObject("oaExamine", OaExamine.class);
         JSONArray oaExamineTravelList = jsonObject.getJSONArray("oaExamineTravelList");
         //报销总金额或者借款申请，钱不能为负数
-        if(oaExamine.getMoney() != null && oaExamine.getMoney().doubleValue() <= 0){
+        if (oaExamine.getMoney() != null && oaExamine.getMoney().doubleValue() <= 0) {
             throw new CrmException(OaCodeEnum.TOTAL_REIMBURSEMENT_ERROR);
         }
         if (oaExamine.getStartTime() != null && oaExamine.getEndTime() != null) {
@@ -401,7 +398,7 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
                 OaExamineTravel oaExamineTravel = TypeUtils.castToJavaBean(json, OaExamineTravel.class);
                 //费用明细金额
                 if (oaExamineTravel.getMoney() != null && oaExamineTravel.getMoney().doubleValue() <= 0) {
-                    throw new CrmException(OaCodeEnum.TOTAL_AMOUNT_OF_EXPENSE_DETAILS_ERROR,i);
+                    throw new CrmException(OaCodeEnum.TOTAL_AMOUNT_OF_EXPENSE_DETAILS_ERROR, i);
                 }
                 if (oaExamineTravel.getStartTime() != null && oaExamineTravel.getEndTime() != null) {
                     if ((oaExamineTravel.getStartTime().compareTo(oaExamineTravel.getEndTime())) >= 0) {
@@ -425,7 +422,7 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
             updateById(oaExamine);
         } else {
             OaExamine oldOaExamine = this.getById(oaExamine.getExamineId());
-            this.supplementFieldInfo(0,oaExamine.getExamineId(),oldOaExamine.getExamineRecordId(),examineRecordSaveBO);
+            this.supplementFieldInfo(0, oaExamine.getExamineId(), oldOaExamine.getExamineRecordId(), examineRecordSaveBO);
             examineRecordSaveBO.setCategoryId(oaExamine.getCategoryId());
             ExamineRecordReturnVO examineData = examineService.addExamineRecord(examineRecordSaveBO).getData();
             oaExamine.setExamineStatus(examineData.getExamineStatus());
@@ -548,7 +545,7 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
         List<OaExamineData> Fieldvs = new ArrayList<>();
         oaExamineFields.forEach(oaExamineField -> {
             OaExamineData fieldv = BeanUtil.copyProperties(oaExamineField, OaExamineData.class);
-            fieldv.setValue(fieldService.convertObjectValueToString(oaExamineField.getType(),oaExamineField.getValue(),fieldv.getValue()));
+            fieldv.setValue(fieldService.convertObjectValueToString(oaExamineField.getType(), oaExamineField.getValue(), fieldv.getValue()));
             fieldv.setId(null);
             fieldv.setCreateTime(DateUtil.date());
             fieldv.setBatchId(batchId);
@@ -758,14 +755,14 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
             throw new CrmException(OaCodeEnum.EXAMINE_ALREADY_DELETE);
         }
         ExamineVO examineVO = new ExamineVO();
-        BeanUtil.copyProperties(oaExamine,examineVO);
+        BeanUtil.copyProperties(oaExamine, examineVO);
         SimpleUser simpleUser = UserCacheUtil.getSimpleUsers(Collections.singletonList(examineVO.getCreateUserId())).get(0);
         examineVO.setCreateUser(simpleUser);
         String batchId = oaExamine.getBatchId();
         setRelation(examineVO);
         ExamineInfoVo examineInfoVo = examineService.queryExamineById(Long.valueOf(oaExamine.getCategoryId())).getData();
         String title = "";
-        if(examineInfoVo != null){
+        if (examineInfoVo != null) {
             title = examineInfoVo.getExamineName();
             examineVO.setExamineIcon(examineInfoVo.getExamineIcon());
             examineVO.setType(examineInfoVo.getOaType());
@@ -1056,7 +1053,7 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
     }
 
     @Override
-    public List<Map<String, Object>> export(ExamineExportBO examineExportBO, ExamineInfoVo examineInfoVo , List<OaExamineField> fieldList) {
+    public List<Map<String, Object>> export(ExamineExportBO examineExportBO, ExamineInfoVo examineInfoVo, List<OaExamineField> fieldList) {
         Integer type = examineInfoVo.getOaType();
         Integer queryType = examineExportBO.getQueryType();
         List<JSONObject> examineList = new ArrayList<>();
@@ -1067,8 +1064,8 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
             //待我审批的
         } else if (queryType == 2) {
             List<Integer> ids = examineService.queryOaExamineIdList(examineExportBO.getStatus(), examineExportBO.getCategoryId()).getData();
-            if (CollUtil.isNotEmpty(ids)){
-                List<OaExamine> oaExamineList = oaExamineService.lambdaQuery().select(OaExamine::getExamineId, OaExamine::getBatchId,OaExamine::getStartTime,OaExamine::getEndTime).in(OaExamine::getExamineId, ids).list();
+            if (CollUtil.isNotEmpty(ids)) {
+                List<OaExamine> oaExamineList = oaExamineService.lambdaQuery().select(OaExamine::getExamineId, OaExamine::getBatchId, OaExamine::getStartTime, OaExamine::getEndTime).in(OaExamine::getExamineId, ids).list();
                 for (OaExamine oaExamine : oaExamineList) {
                     examineList.add((JSONObject) JSON.toJSON(oaExamine));
                 }
@@ -1167,9 +1164,9 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
     }
 
 
-    private void supplementExamineInfoForExport(Map<String, Object> map){
+    private void supplementExamineInfoForExport(Map<String, Object> map) {
         Object examineRecordId = map.get("examineRecordId");
-        if (examineRecordId == null){
+        if (examineRecordId == null) {
             map.put("examineUserName", "");
             return;
         }
@@ -1184,7 +1181,7 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
             List<SimpleUser> userList = UserCacheUtil.getSimpleUsers(userIds);
             examineName = userList.stream().map(SimpleUser::getRealname).collect(Collectors.joining(","));
         }
-        if ((Integer)examineStatus == 4){
+        if ((Integer) examineStatus == 4) {
             Object createUserName = map.get("createUserName");
             examineName = createUserName != null ? createUserName.toString() : "";
         }
@@ -1247,7 +1244,7 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
     public Boolean updateCheckStatusByNewExamine(ExamineConditionDataBO examineConditionDataBO) {
         Integer typeId = examineConditionDataBO.getTypeId();
         OaExamine oaExamine = oaExamineService.getById(typeId);
-        if(oaExamine != null){
+        if (oaExamine != null) {
             oaExamine.setExamineStatus(examineConditionDataBO.getCheckStatus());
             return oaExamineService.updateById(oaExamine);
         }
@@ -1259,10 +1256,10 @@ public class OaExamineServiceImpl extends BaseServiceImpl<OaExamineMapper, OaExa
     public ExamineVO getOaExamineById(Integer oaExamineId) {
         OaExamine oaExamine = examineMapper.selectById(oaExamineId);
         ExamineVO examineVO = new ExamineVO();
-        if (oaExamine == null){
+        if (oaExamine == null) {
             return examineVO;
         }
-        BeanUtil.copyProperties(oaExamine,examineVO);
+        BeanUtil.copyProperties(oaExamine, examineVO);
         List<ExamineVO> examineVoList = transfer(ListUtil.toList(examineVO));
         return examineVoList.get(0);
     }

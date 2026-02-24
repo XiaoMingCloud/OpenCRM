@@ -37,12 +37,13 @@ public class SwaggerProvider implements SwaggerResourcesProvider, WebFluxConfigu
         gatewayRouteService.getRouteDefinitions()
                 .forEach(routeDefinition -> {
                     if (!Objects.equals(GatewayConst.ROUTER_INTERCEPT_OK, routeDefinition.getMetadata().get(GatewayConst.ROUTER_INTERCEPT))) {
-                        resources.add(swaggerResource(routeDefinition.getId(),"/"+routeDefinition.getId()+API_URI));
+                        resources.add(swaggerResource(routeDefinition.getId(), "/" + routeDefinition.getId() + API_URI));
                     }
                 });
         log.debug("resources:{}", resources);
         return resources;
     }
+
     private SwaggerResource swaggerResource(String name, String location) {
         SwaggerResource swaggerResource = new SwaggerResource();
         swaggerResource.setName(name);

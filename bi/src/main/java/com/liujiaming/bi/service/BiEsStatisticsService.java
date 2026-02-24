@@ -13,20 +13,22 @@ public interface BiEsStatisticsService {
 
     /**
      * 获取统计客户信息
-     * @date 2024/12/1 10:58
+     *
      * @param timeEntity
      * @param isNeedDealNum 是否交易成功
      * @return java.util.List<com.alibaba.fastjson.JSONObject>
+     * @date 2024/12/1 10:58
      **/
-    List<JSONObject> getStatisticsCustomerInfo(BiTimeUtil.BiTimeEntity timeEntity,boolean isNeedDealNum);
+    List<JSONObject> getStatisticsCustomerInfo(BiTimeUtil.BiTimeEntity timeEntity, boolean isNeedDealNum);
 
 
     /**
      * 统计结果合并
-     * @date 2024/12/1 10:58
+     *
      * @param customerNumList
      * @param dealNumList
      * @return java.util.List<com.alibaba.fastjson.JSONObject>
+     * @date 2024/12/1 10:58
      **/
-    public List<JSONObject> mergeJsonObjectList(List<JSONObject> customerNumList,List<JSONObject> dealNumList);
+    public List<JSONObject> mergeJsonObjectList(List<JSONObject> customerNumList, List<JSONObject> dealNumList);
 }

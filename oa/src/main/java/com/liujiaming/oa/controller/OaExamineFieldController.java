@@ -7,7 +7,6 @@ import com.liujiaming.core.common.R;
 import com.liujiaming.core.common.Result;
 import com.liujiaming.oa.entity.BO.ExamineFieldBO;
 import com.liujiaming.oa.service.IOaExamineFieldService;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,34 +31,44 @@ public class OaExamineFieldController {
      * @author liujiaming
      * 根据categoryId查询新增或编辑字段
      */
-    @ApiOperation("查询新增或编辑字段")
+    /**
+     * 查询新增或编辑字段
+     **/
     @PostMapping("/queryField/{categoryId}")
     public Result<List> queryField(@PathVariable Integer categoryId,
-                                                   @RequestParam(value = "type",required = false) String type){
+                                   @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(examineFieldService.queryField(categoryId));
         }
         return R.ok(examineFieldService.queryFormPositionField(categoryId));
     }
 
-    @ApiOperation("保存自定义字段")
+    /**
+     * 保存自定义字段
+     **/
     @PostMapping("/saveField")
-    public Result saveField(@RequestBody ExamineFieldBO examineFieldBO){
+    public Result saveField(@RequestBody ExamineFieldBO examineFieldBO) {
         examineFieldService.saveField(examineFieldBO);
         return Result.ok();
     }
 
-    @ApiExplain("保存默认字段")
+    /**
+     * 保存默认字段
+     * @param categoryId
+     * @return
+     */
     @PostMapping("/saveDefaultField")
-    public Result saveDefaultField(@RequestParam("categoryId") Long categoryId){
+    public Result saveDefaultField(@RequestParam("categoryId") Long categoryId) {
         examineFieldService.saveDefaultField(categoryId);
         return Result.ok();
     }
 
-    @ApiOperation("修改自定义字段")
+    /**
+     * 修改自定义字段
+     **/
     @PostMapping("/updateFieldCategoryId")
-    public Result<Boolean> updateFieldCategoryId(@RequestParam("newCategoryId") Long newCategoryId,@RequestParam("oldCategoryId") Long oldCategoryId){
-        return Result.ok(examineFieldService.updateFieldCategoryId(newCategoryId,oldCategoryId));
+    public Result<Boolean> updateFieldCategoryId(@RequestParam("newCategoryId") Long newCategoryId, @RequestParam("oldCategoryId") Long oldCategoryId) {
+        return Result.ok(examineFieldService.updateFieldCategoryId(newCategoryId, oldCategoryId));
     }
 
 

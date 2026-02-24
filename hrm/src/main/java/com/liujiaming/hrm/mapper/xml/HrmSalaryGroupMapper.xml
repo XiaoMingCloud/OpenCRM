@@ -3,23 +3,26 @@
 <mapper namespace="com.liujiaming.hrm.mapper.HrmSalaryGroupMapper">
 
     <select id="querySalaryGroupPageList" resultType="com.liujiaming.hrm.entity.VO.SalaryGroupPageListVO">
-        select a.*,b.rule_name
+        select a.*, b.rule_name
         from xiaomingcloud_hrm_salary_group as a
-        left join xiaomingcloud_hrm_salary_tax_rule b on a.rule_id = b.rule_id
+                 left join xiaomingcloud_hrm_salary_tax_rule b on a.rule_id = b.rule_id
         order by a.create_time desc
     </select>
     <select id="queryEmployeeSalaryGroupByEmpId" resultType="com.liujiaming.hrm.entity.PO.HrmSalaryGroup">
-        select * from xiaomingcloud_hrm_salary_group where   find_in_set(#{employeeId},employee_ids)
+        select *
+        from xiaomingcloud_hrm_salary_group
+        where find_in_set(#{employeeId}, employee_ids)
     </select>
     <select id="queryEmployeeSalaryGroupByDId" resultType="com.liujiaming.hrm.entity.PO.HrmSalaryGroup">
         select * from xiaomingcloud_hrm_salary_group where
-        <foreach collection="deptIds" item="deptId" separator="or" index="index" >
+        <foreach collection="deptIds" item="deptId" separator="or" index="index">
             find_in_set(#{deptId},dept_ids)
         </foreach>
     </select>
     <select id="querySalaryGroupByTaxType" resultType="com.liujiaming.hrm.entity.PO.HrmSalaryGroup">
-        select a.* from xiaomingcloud_hrm_salary_group a
-        left join xiaomingcloud_hrm_salary_tax_rule b on a.rule_id = b.rule_id
+        select a.*
+        from xiaomingcloud_hrm_salary_group a
+                 left join xiaomingcloud_hrm_salary_tax_rule b on a.rule_id = b.rule_id
         where b.tax_type = #{taxType}
     </select>
 </mapper>

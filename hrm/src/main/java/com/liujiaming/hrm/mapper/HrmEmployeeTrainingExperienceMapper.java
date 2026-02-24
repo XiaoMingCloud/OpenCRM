@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmEmployeeTrainingExperience;
  * 培训经历 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmEmployeeTrainingExperienceMapper extends BaseMapper<HrmEmployeeTrainingExperience> {

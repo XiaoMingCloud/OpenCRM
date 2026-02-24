@@ -1,6 +1,5 @@
 package com.liujiaming.hrm.entity.VO;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -12,16 +11,24 @@ import lombok.Setter;
 @NoArgsConstructor
 public class SalaryOptionHeadVO {
 
-    @ApiModelProperty("薪资项code")
+    /**
+     * 薪资项code
+     **/
     private Integer code;
 
-    @ApiModelProperty("薪资项名称")
+    /**
+     * 薪资项名称
+     **/
     private String name;
 
-    @ApiModelProperty("薪资项名称")
+    /**
+     * 薪资项名称
+     **/
     private Integer isFixed;
 
-    @ApiModelProperty("值")
+    /**
+     * 值
+     **/
     private String value;
 
     public SalaryOptionHeadVO(Integer code, String name, Integer isFixed) {

@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmEmployeeCandidate;
  * 员工候选人关联表 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmEmployeeCandidateService extends BaseService<HrmEmployeeCandidate> {

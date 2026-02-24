@@ -1,6 +1,6 @@
 package com.liujiaming.hrm.entity.VO;
+
 import com.baomidou.mybatisplus.annotation.TableId;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,6 +18,8 @@ public class AchievementAppraisalVO {
     @TableId(value = "考核id")
     private Integer appraisalId;
 
-    @ApiModelProperty(value = "考核名称")
+    /**
+     * 考核名称
+     **/
     private String appraisalName;
 }

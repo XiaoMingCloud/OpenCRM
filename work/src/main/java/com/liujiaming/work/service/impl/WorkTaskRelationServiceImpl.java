@@ -21,12 +21,13 @@ import org.springframework.stereotype.Service;
 public class WorkTaskRelationServiceImpl extends BaseServiceImpl<WorkTaskRelationMapper, WorkTaskRelation> implements IWorkTaskRelationService {
     @Autowired
     private CrmService crmService;
+
     @Override
     public void saveWorkTaskRelation(WorkTaskRelation workTaskRelation) {
         if (workTaskRelation.getBusinessIds() != null || workTaskRelation.getContactsIds() != null || workTaskRelation.getContractIds() != null || workTaskRelation.getCustomerIds() != null) {
             crmService.addActivity(2, 11, workTaskRelation.getTaskId());
         }
-        remove(new QueryWrapper<WorkTaskRelation>().eq("task_id",workTaskRelation.getTaskId()));
+        remove(new QueryWrapper<WorkTaskRelation>().eq("task_id", workTaskRelation.getTaskId()));
         save(workTaskRelation);
     }
 }

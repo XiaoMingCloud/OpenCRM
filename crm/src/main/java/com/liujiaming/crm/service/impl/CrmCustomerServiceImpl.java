@@ -45,12 +45,6 @@ import com.liujiaming.crm.entity.PO.*;
 import com.liujiaming.crm.entity.VO.*;
 import com.liujiaming.crm.mapper.CrmCustomerMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.common.*;
-import com.liujiaming.crm.constant.*;
-import com.liujiaming.crm.entity.BO.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.entity.VO.*;
-import com.liujiaming.crm.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.ss.util.CellRangeAddressList;
@@ -131,6 +125,39 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
 
     @Autowired
     private FieldService fieldService;
+    @Autowired
+    private ICrmBusinessTypeService businessTypeService;
+
+    /**
+     * 计算客户的距进入公海时间
+     *
+     * @param startTime
+     * @param date
+     * @param limitDay
+     * @param levelSetting
+     * @param map
+     * @return void
+     * @date 2024/10/26 10:02
+     **/
+    private static void setPoolDayForCustomer(Date startTime, Date date, Integer limitDay, Integer levelSetting, Map<String, Object> map) {
+        if (startTime == null) {
+            return;
+        }
+        long betweenDay = DateUtil.betweenDay(startTime, date, true);
+        Integer poolDay = limitDay - (int) betweenDay;
+        Integer customerPoolDay = (Integer) map.get("poolDay");
+        if (customerPoolDay != null) {
+            poolDay = poolDay < customerPoolDay ? poolDay : customerPoolDay;
+        }
+        poolDay = poolDay > 0 ? poolDay : 0;
+        if (Objects.equals(levelSetting, 1)) {
+            //所有客户
+            map.put("poolDay", poolDay);
+        } else if (Objects.equals(levelSetting, 2)) {
+            //客户级别
+            map.put("poolDay", poolDay);
+        }
+    }
 
     /**
      * 查询字段配置
@@ -140,10 +167,10 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
      */
     @Override
     public List<CrmModelFiledVO> queryField(Integer id) {
-        return queryField(id,false);
+        return queryField(id, false);
     }
 
-    private List<CrmModelFiledVO> queryField(Integer id,boolean appendInformation) {
+    private List<CrmModelFiledVO> queryField(Integer id, boolean appendInformation) {
         CrmModel crmModel = queryById(id, null);
         List<CrmModelFiledVO> vos = crmFieldService.queryField(crmModel);
         JSONObject value = new JSONObject();
@@ -153,7 +180,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
         value.put("lng", crmModel.get("lng"));
         value.put("lat", crmModel.get("lat"));
         vos.add(new CrmModelFiledVO("map_address", FieldEnum.MAP_ADDRESS, "地区定位", 1).setIsNull(0).setValue(value));
-        if(appendInformation){
+        if (appendInformation) {
             List<CrmModelFiledVO> modelFiledVOS = appendInformation(crmModel);
             if (crmModel.get("preOwnerUserId") != null) {
                 CrmModelFiledVO filedVO = new CrmModelFiledVO("preOwnerUserName", FieldEnum.SINGLE_USER, "前负责人", 1);
@@ -161,7 +188,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
                 filedVO.setValue(data.get(0));
                 modelFiledVOS.add(filedVO.setSysInformation(1));
             }
-            String ownerDeptName =UserCacheUtil.getDeptName(UserCacheUtil.getUserInfo((Long) crmModel.get("createUserId")).getDeptId());
+            String ownerDeptName = UserCacheUtil.getDeptName(UserCacheUtil.getUserInfo((Long) crmModel.get("createUserId")).getDeptId());
             modelFiledVOS.add(new CrmModelFiledVO("receive_time", FieldEnum.DATETIME, "负责人获取客户时间", 1).setValue(crmModel.get("receiveTime")).setSysInformation(1));
             modelFiledVOS.add(new CrmModelFiledVO("ownerDeptName", FieldEnum.TEXT, "所属部门", 1).setValue(ownerDeptName).setSysInformation(1));
             vos.addAll(modelFiledVOS);
@@ -193,7 +220,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
      */
     @Override
     public BasePage<Map<String, Object>> queryPageList(CrmSearchBO search) {
-        BasePage<Map<String, Object>> basePage = queryList(search,false);
+        BasePage<Map<String, Object>> basePage = queryList(search, false);
         Long userId = UserUtil.getUserId();
         List<Integer> starIds = crmCustomerUserStarService.starList(userId);
         basePage.getList().forEach(map -> {
@@ -216,7 +243,6 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
         setPoolDay(basePage.getList());
         return basePage;
     }
-
 
     /**
      * 为客户设置距进入公海时间
@@ -293,38 +319,6 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
         });
     }
 
-
-    /**
-     * 计算客户的距进入公海时间
-     *
-     * @param startTime
-     * @param date
-     * @param limitDay
-     * @param levelSetting
-     * @param map
-     * @return void
-     * @date 2024/10/26 10:02
-     **/
-    private static void setPoolDayForCustomer(Date startTime, Date date, Integer limitDay, Integer levelSetting, Map<String, Object> map) {
-        if (startTime == null) {
-            return;
-        }
-        long betweenDay = DateUtil.betweenDay(startTime, date, true);
-        Integer poolDay = limitDay - (int) betweenDay;
-        Integer customerPoolDay = (Integer) map.get("poolDay");
-        if (customerPoolDay != null) {
-            poolDay = poolDay < customerPoolDay ? poolDay : customerPoolDay;
-        }
-        poolDay = poolDay > 0 ? poolDay : 0;
-        if (Objects.equals(levelSetting, 1)) {
-            //所有客户
-            map.put("poolDay", poolDay);
-        } else if (Objects.equals(levelSetting, 2)) {
-            //客户级别
-            map.put("poolDay", poolDay);
-        }
-    }
-
     /**
      * 查询字段配置
      *
@@ -349,11 +343,11 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
                 nameList.forEach(crmModel::remove);
                 JSONObject poolAuthList = crmCustomerPoolService.queryAuthByPoolId(poolId);
                 crmModel.put("poolAuthList", poolAuthList);
-            }else{
+            } else {
                 Long isPool = (Long) crmModel.get("isPool");
-                if (Objects.equals(isPool,1L)){
+                if (Objects.equals(isPool, 1L)) {
                     String poolIdStr = baseMapper.queryPoolIdsByCustomer(id);
-                    if (StrUtil.isNotEmpty(poolIdStr)){
+                    if (StrUtil.isNotEmpty(poolIdStr)) {
                         List<String> poolIds = StrUtil.splitTrim(poolIdStr, Const.SEPARATOR);
                         List<Integer> poolIdList = poolIds.stream().map(Integer::valueOf).collect(Collectors.toList());
                         JSONObject poolAuthList = crmCustomerPoolService.getOnePoolAuthByPoolIds(poolIdList);
@@ -482,13 +476,12 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
 
     }
 
-
     @Override
     public JSONObject detectionDataCanBeDelete(List<Integer> ids) {
         Integer contactsNum = crmContactsService.lambdaQuery().in(CrmContacts::getCustomerId, ids).count();
         Integer businessNum = crmBusinessService.lambdaQuery().in(CrmBusiness::getCustomerId, ids).eq(CrmBusiness::getStatus, 1).count();
         JSONObject record = new JSONObject();
-        record.fluentPut("contactsNum",contactsNum).fluentPut("businessNum",businessNum).fluentPut("isMore",ids.size() > 1);
+        record.fluentPut("contactsNum", contactsNum).fluentPut("businessNum", businessNum).fluentPut("isMore", ids.size() > 1);
         return record;
     }
 
@@ -505,9 +498,9 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
         }
         String ownerUserName = UserCacheUtil.getUserName(changOwnerUserBO.getOwnerUserId());
         List<Long> userList = new ArrayList<>();
-        if (UserUtil.isAdmin()){
+        if (UserUtil.isAdmin()) {
             userList = adminService.queryUserList(1).getData();
-        }else {
+        } else {
             userList.add(UserUtil.getUserId());
             userList.addAll(adminService.queryChildUserId(UserUtil.getUserId()).getData());
         }
@@ -519,9 +512,9 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
             }
             CrmCustomer customer = getById(id);
             if (2 == changOwnerUserBO.getTransferType() && !changOwnerUserBO.getOwnerUserId().equals(customer.getOwnerUserId())) {
-                ApplicationContextHolder.getBean(ICrmTeamMembersService.class).addSingleMember(getLabel(),customer.getCustomerId(),customer.getOwnerUserId(),changOwnerUserBO.getPower(),changOwnerUserBO.getExpiresTime(),customer.getCustomerName());
+                ApplicationContextHolder.getBean(ICrmTeamMembersService.class).addSingleMember(getLabel(), customer.getCustomerId(), customer.getOwnerUserId(), changOwnerUserBO.getPower(), changOwnerUserBO.getExpiresTime(), customer.getCustomerName());
             }
-            ApplicationContextHolder.getBean(ICrmTeamMembersService.class).deleteMember(getLabel(),new CrmMemberSaveBO(id,changOwnerUserBO.getOwnerUserId()));
+            ApplicationContextHolder.getBean(ICrmTeamMembersService.class).deleteMember(getLabel(), new CrmMemberSaveBO(id, changOwnerUserBO.getOwnerUserId()));
             customer.setOwnerUserId(changOwnerUserBO.getOwnerUserId());
             customer.setFollowup(0);
             customer.setIsReceive(1);
@@ -545,7 +538,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
                         List<Integer> ids = crmBusinessService.lambdaQuery()
                                 .select(CrmBusiness::getBusinessId)
                                 .eq(CrmBusiness::getCustomerId, id)
-                                .in(CrmBusiness::getOwnerUserId,finalUserList)
+                                .in(CrmBusiness::getOwnerUserId, finalUserList)
                                 .list().stream().map(CrmBusiness::getBusinessId).collect(Collectors.toList());
                         CrmChangeOwnerUserBO changOwnerUser = new CrmChangeOwnerUserBO();
                         changOwnerUser.setPower(changOwnerUserBO.getPower());
@@ -559,7 +552,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
                         List<Integer> ids = crmContractService.lambdaQuery()
                                 .select(CrmContract::getContractId)
                                 .eq(CrmContract::getCustomerId, id)
-                                .in(CrmContract::getOwnerUserId,finalUserList)
+                                .in(CrmContract::getOwnerUserId, finalUserList)
                                 .list().stream().map(CrmContract::getContractId).collect(Collectors.toList());
                         CrmChangeOwnerUserBO changOwnerUser = new CrmChangeOwnerUserBO();
                         changOwnerUser.setTransferType(changOwnerUserBO.getTransferType());
@@ -592,13 +585,13 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
      */
     @Override
     public void exportExcel(HttpServletResponse response, CrmSearchBO search) {
-        List<Map<String, Object>> dataList = queryList(search,true).getList();
+        List<Map<String, Object>> dataList = queryList(search, true).getList();
         List<CrmFieldSortVO> headList = crmFieldService.queryListHead(getLabel().getType());
         ExcelParseUtil.exportExcel(dataList, new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
                 for (String fieldName : headMap.keySet()) {
-                    record.put(fieldName,ActionRecordUtil.parseValue(record.get(fieldName),headMap.get(fieldName),false));
+                    record.put(fieldName, ActionRecordUtil.parseValue(record.get(fieldName), headMap.get(fieldName), false));
                 }
                 record.put("dealStatus", Objects.equals(1, record.get("dealStatus")) ? "已成交" : "未成交");
                 record.put("status", Objects.equals(1, record.get("status")) ? "未锁定" : "已锁定");
@@ -608,7 +601,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
             public String getExcelName() {
                 return "客户";
             }
-        },headList,response);
+        }, headList, response);
     }
 
     /**
@@ -631,7 +624,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
                 continue;
             }
             /* 放入公海和修改负责人所需的权限相同 */
-            if (AuthUtil.isChangeOwnerUserAuth(id,getLabel(),CrmAuthEnum.EDIT)) {
+            if (AuthUtil.isChangeOwnerUserAuth(id, getLabel(), CrmAuthEnum.EDIT)) {
                 throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
             }
             CrmOwnerRecord crmOwnerRecord = new CrmOwnerRecord();
@@ -779,20 +772,22 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
      * @throws IOException ex
      */
     @Override
-    public void downloadExcel(boolean isPool,HttpServletResponse response) throws IOException {
+    public void downloadExcel(boolean isPool, HttpServletResponse response) throws IOException {
         List<CrmModelFiledVO> crmModelFiledList = queryField(null);
         int k = 0;
         for (int i = 0; i < crmModelFiledList.size(); i++) {
-            if(crmModelFiledList.get(i).getFieldName().equals("customerName")){
-                k=i;break;
+            if (crmModelFiledList.get(i).getFieldName().equals("customerName")) {
+                k = i;
+                break;
             }
         }
-        crmModelFiledList.add(k+1,new CrmModelFiledVO("ownerUserId",FieldEnum.TEXT,"负责人",1).setIsNull(isPool ? 0 : 1));
+        crmModelFiledList.add(k + 1, new CrmModelFiledVO("ownerUserId", FieldEnum.TEXT, "负责人", 1).setIsNull(isPool ? 0 : 1));
         ExcelParseUtil.importExcel(new ExcelParseUtil.ExcelParseService() {
             @Override
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "客户";
@@ -800,7 +795,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
 
             @Override
             public int addCell(ExcelWriter writer, Integer x, Integer y, String fieldName) {
-                if(writer == null) {
+                if (writer == null) {
                     if ("mapAddress".equals(fieldName)) {
                         return 3;
                     }
@@ -812,13 +807,13 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
                     for (int i = 0; i < 4; i++) {
                         writer.setColumnWidth(x + i, 20);
                     }
-                    Cell cell1 = writer.getOrCreateCell(x,y);
+                    Cell cell1 = writer.getOrCreateCell(x, y);
                     cell1.setCellValue("省");
-                    Cell cell2 = writer.getOrCreateCell(x + 1,y);
+                    Cell cell2 = writer.getOrCreateCell(x + 1, y);
                     cell2.setCellValue("市");
-                    Cell cell3 = writer.getOrCreateCell(x + 2,y);
+                    Cell cell3 = writer.getOrCreateCell(x + 2, y);
                     cell3.setCellValue("区");
-                    Cell cell4 = writer.getOrCreateCell(x + 3,y);
+                    Cell cell4 = writer.getOrCreateCell(x + 3, y);
                     cell4.setCellValue("详细地址");
                     Sheet hideSheet = wb.createSheet(fieldName);
                     wb.setSheetHidden(wb.getSheetIndex(hideSheet), true);
@@ -866,7 +861,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
                 }
                 return 0;
             }
-        }, crmModelFiledList, response,"crm");
+        }, crmModelFiledList, response, "crm");
     }
 
     /**
@@ -1035,28 +1030,25 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
     @Override
     public BasePage<CrmContacts> queryContacts(CrmContactsPageBO pageEntity) {
         BasePage<CrmContacts> contactsBasePage = pageEntity.parse();
-        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.CONTACTS, 1,CrmAuthEnum.READ);
+        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.CONTACTS, 1, CrmAuthEnum.READ);
         return getBaseMapper().queryContacts(contactsBasePage, pageEntity.getCustomerId(), pageEntity.getSearch(), conditions);
     }
-
-    @Autowired
-    private ICrmBusinessTypeService businessTypeService;
 
     @Override
     public BasePage<Map<String, Object>> queryBusiness(CrmContactsPageBO pageEntity) {
         BasePage<Map<String, Object>> basePage = pageEntity.parse();
-        String condition = AuthUtil.getCrmAuthSql(CrmTypeEnum.BUSINESS, "a", 1,CrmAuthEnum.READ);
+        String condition = AuthUtil.getCrmAuthSql(CrmTypeEnum.BUSINESS, "a", 1, CrmAuthEnum.READ);
         BasePage<Map<String, Object>> page = getBaseMapper().queryBusiness(basePage, pageEntity.getCustomerId(), pageEntity.getSearch(), condition);
         for (Map<String, Object> map : page.getList()) {
             Integer isEnd = TypeUtils.castToInt(map.get("isEnd"));
             CrmListBusinessStatusVO crmListBusinessStatusVO = businessTypeService.queryListBusinessStatus((Integer) map.get("typeId"), (Integer) map.get("statusId"), isEnd);
             map.put("businessStatusCount", crmListBusinessStatusVO);
-            if(Objects.equals(1,isEnd)) {
-                map.put("statusName","赢单");
-            } else if(Objects.equals(2,isEnd)) {
-                map.put("statusName","输单");
-            } else if(Objects.equals(3,isEnd)) {
-                map.put("statusName","无效");
+            if (Objects.equals(1, isEnd)) {
+                map.put("statusName", "赢单");
+            } else if (Objects.equals(2, isEnd)) {
+                map.put("statusName", "输单");
+            } else if (Objects.equals(3, isEnd)) {
+                map.put("statusName", "无效");
             }
         }
         return page;
@@ -1065,7 +1057,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
     @Override
     public BasePage<Map<String, Object>> queryContract(CrmContactsPageBO pageEntity) {
         BasePage<Map<String, Object>> basePage = pageEntity.parse();
-        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.CONTRACT, "a", 1,CrmAuthEnum.READ);
+        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.CONTRACT, "a", 1, CrmAuthEnum.READ);
         BasePage<Map<String, Object>> page = getBaseMapper().queryContract(basePage, pageEntity.getCustomerId(), pageEntity.getSearch(), pageEntity.getCheckStatus(), conditions);
         for (Map<String, Object> map : page.getList()) {
             Double contractMoney = map.get("money") != null ? Double.parseDouble(map.get("money").toString()) : 0D;
@@ -1113,7 +1105,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
         if (ids.size() == 0) {
             return new ArrayList<>();
         }
-        List<CrmCustomer> list = lambdaQuery().select(CrmCustomer::getCustomerId,CrmCustomer::getCustomerName).in(CrmCustomer::getCustomerId, ids).list();
+        List<CrmCustomer> list = lambdaQuery().select(CrmCustomer::getCustomerId, CrmCustomer::getCustomerName).in(CrmCustomer::getCustomerId, ids).list();
         return list.stream().map(crmCustomer -> {
             SimpleCrmEntity simpleCrmEntity = new SimpleCrmEntity();
             simpleCrmEntity.setId(crmCustomer.getCustomerId());
@@ -1124,7 +1116,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
 
     @Override
     public List<SimpleCrmEntity> queryByNameCustomerInfo(String name) {
-        List<CrmCustomer> list = lambdaQuery().select(CrmCustomer::getCustomerId,CrmCustomer::getCustomerName).like(CrmCustomer::getCustomerName, name).list();
+        List<CrmCustomer> list = lambdaQuery().select(CrmCustomer::getCustomerId, CrmCustomer::getCustomerName).like(CrmCustomer::getCustomerName, name).list();
         return list.stream().map(crmCustomer -> {
             SimpleCrmEntity simpleCrmEntity = new SimpleCrmEntity();
             simpleCrmEntity.setId(crmCustomer.getCustomerId());
@@ -1184,12 +1176,12 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
         }
         batchIdList.add(customer.getBatchId());
         batchIdList.addAll(crmActivityService.queryFileBatchId(customer.getCustomerId(), getLabel().getType()));
-        String businessCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.BUSINESS, 1,CrmAuthEnum.READ);
-        String contractCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.CONTRACT, 1,CrmAuthEnum.READ);
-        String receivablesCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.RECEIVABLES, 1,CrmAuthEnum.READ);
-        String contactsCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.CONTACTS, 1,CrmAuthEnum.READ);
-        String returnVisitCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.RETURN_VISIT, 1,CrmAuthEnum.READ);
-        String invoiceCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.INVOICE, 1,CrmAuthEnum.READ);
+        String businessCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.BUSINESS, 1, CrmAuthEnum.READ);
+        String contractCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.CONTRACT, 1, CrmAuthEnum.READ);
+        String receivablesCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.RECEIVABLES, 1, CrmAuthEnum.READ);
+        String contactsCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.CONTACTS, 1, CrmAuthEnum.READ);
+        String returnVisitCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.RETURN_VISIT, 1, CrmAuthEnum.READ);
+        String invoiceCon = AuthUtil.getCrmAuthSql(CrmTypeEnum.INVOICE, 1, CrmAuthEnum.READ);
         Map<String, Object> map = new HashMap<>();
         map.put("businessCon", businessCon);
         map.put("contractCon", contractCon);
@@ -1200,7 +1192,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
         map.put("customerId", customerId);
         CrmInfoNumVO infoNumVO = getBaseMapper().queryNum(map);
         infoNumVO.setFileCount(fileService.queryNum(batchIdList).getData());
-        infoNumVO.setMemberCount(ApplicationContextHolder.getBean(ICrmTeamMembersService.class).queryMemberCount(getLabel(),customer.getCustomerId(),customer.getOwnerUserId()));
+        infoNumVO.setMemberCount(ApplicationContextHolder.getBean(ICrmTeamMembersService.class).queryMemberCount(getLabel(), customer.getCustomerId(), customer.getOwnerUserId()));
         return infoNumVO;
     }
 
@@ -1214,7 +1206,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
     public List<FileEntity> queryFileList(Integer customerId) {
         List<FileEntity> fileEntityList = new ArrayList<>();
         CrmCustomer crmCustomer = getById(customerId);
-        boolean auth = AuthUtil.isRwAuth(customerId, CrmTypeEnum.CUSTOMER,CrmAuthEnum.READ);
+        boolean auth = AuthUtil.isRwAuth(customerId, CrmTypeEnum.CUSTOMER, CrmAuthEnum.READ);
 
         AdminFileService fileService = ApplicationContextHolder.getBean(AdminFileService.class);
         fileService.queryFileList(crmCustomer.getBatchId()).getData().forEach(fileEntity -> {
@@ -1327,7 +1319,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
         }
         updateInformationBO.getList().forEach(record -> {
             CrmCustomer oldCustomer = getById(customerId);
-            uniqueFieldIsAbnormal(record.getString("name"),record.getInteger("fieldId"),record.getString("value"),batchId);
+            uniqueFieldIsAbnormal(record.getString("name"), record.getInteger("fieldId"), record.getString("value"), batchId);
             Map<String, Object> oldCustomerMap = BeanUtil.beanToMap(oldCustomer);
             if (record.getInteger("fieldType") == 1) {
                 Map<String, Object> crmCustomerMap = new HashMap<>(oldCustomerMap);
@@ -1339,11 +1331,11 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
                     ElasticUtil.batchUpdateEsData(elasticsearchRestTemplate.getClient(), "customer", crmCustomer.getCustomerId().toString(), crmCustomer.getCustomerName());
                 }
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
-                CrmCustomerData customerData = crmCustomerDataService.lambdaQuery().select(CrmCustomerData::getValue,CrmCustomerData::getId).eq(CrmCustomerData::getFieldId, record.getInteger("fieldId"))
+                CrmCustomerData customerData = crmCustomerDataService.lambdaQuery().select(CrmCustomerData::getValue, CrmCustomerData::getId).eq(CrmCustomerData::getFieldId, record.getInteger("fieldId"))
                         .eq(CrmCustomerData::getBatchId, batchId).last("limit 1").one();
                 String value = customerData != null ? customerData.getValue() : null;
-                actionRecordUtil.publicContentRecord(CrmTypeEnum.CUSTOMER, BehaviorEnum.UPDATE, customerId, oldCustomer.getCustomerName(), record,value);
-                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"),record.get("value"),record.getString("value"));
+                actionRecordUtil.publicContentRecord(CrmTypeEnum.CUSTOMER, BehaviorEnum.UPDATE, customerId, oldCustomer.getCustomerName(), record, value);
+                String newValue = fieldService.convertObjectValueToString(record.getInteger("type"), record.get("value"), record.getString("value"));
                 CrmCustomerData crmCustomerData = new CrmCustomerData();
                 crmCustomerData.setId(customerData != null ? customerData.getId() : null);
                 crmCustomerData.setFieldId(record.getInteger("fieldId"));
@@ -1356,14 +1348,14 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
             }
             updateField(record, customerId);
         });
-        this.lambdaUpdate().set(CrmCustomer::getUpdateTime,new Date()).eq(CrmCustomer::getCustomerId,customerId).update();
+        this.lambdaUpdate().set(CrmCustomer::getUpdateTime, new Date()).eq(CrmCustomer::getCustomerId, customerId).update();
     }
 
     @Override
     public List<CrmDataCheckVO> dataCheck(CrmDataCheckBO dataCheckBO) {
         List<CrmDataCheckVO> list = getBaseMapper().dataCheck(dataCheckBO);
         for (CrmDataCheckVO crmDataCheckVO : list) {
-            if (StrUtil.isNotEmpty(crmDataCheckVO.getPoolIds())){
+            if (StrUtil.isNotEmpty(crmDataCheckVO.getPoolIds())) {
                 List<String> poolIds = StrUtil.splitTrim(crmDataCheckVO.getPoolIds(), Const.SEPARATOR);
                 List<Integer> poolIdList = poolIds.stream().map(Integer::valueOf).collect(Collectors.toList());
                 crmDataCheckVO.setPoolAuthList(crmCustomerPoolService.getOnePoolAuthByPoolIds(poolIdList));
@@ -1380,13 +1372,13 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
 
     @Override
     public BasePage<JSONObject> queryReceivablesPlan(CrmRelationPageBO crmRelationPageBO) {
-        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.CONTRACT, "c", 1,CrmAuthEnum.READ);
+        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.CONTRACT, "c", 1, CrmAuthEnum.READ);
         return getBaseMapper().queryReceivablesPlan(crmRelationPageBO.parse(), crmRelationPageBO.getCustomerId(), conditions);
     }
 
     @Override
     public BasePage<JSONObject> queryReceivables(CrmRelationPageBO crmRelationPageBO) {
-        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.RECEIVABLES, "a", 1,CrmAuthEnum.READ);
+        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.RECEIVABLES, "a", 1, CrmAuthEnum.READ);
         BasePage<JSONObject> jsonObjects = getBaseMapper().queryReceivables(crmRelationPageBO.parse(), crmRelationPageBO.getCustomerId(), conditions);
         for (JSONObject jsonObject : jsonObjects.getList()) {
             String ownerUserName = UserCacheUtil.getUserName(jsonObject.getLong("ownerUserId"));
@@ -1399,7 +1391,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
     public BasePage<JSONObject> queryReturnVisit(CrmRelationPageBO crmRelationPageBO) {
         List<CrmField> nameList = crmFieldService.lambdaQuery().select(CrmField::getFieldId, CrmField::getFieldName).eq(CrmField::getLabel, CrmTypeEnum.RETURN_VISIT.getType())
                 .eq(CrmField::getIsHidden, 0).ne(CrmField::getFieldType, 1).list();
-        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.RETURN_VISIT, "a", 1,CrmAuthEnum.READ);
+        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.RETURN_VISIT, "a", 1, CrmAuthEnum.READ);
         BasePage<JSONObject> jsonObjects = getBaseMapper().queryReturnVisit(crmRelationPageBO.parse(), crmRelationPageBO.getCustomerId(), conditions, nameList);
         for (JSONObject jsonObject : jsonObjects.getList()) {
             String ownerUserName = UserCacheUtil.getUserName(jsonObject.getLong("ownerUserId"));
@@ -1410,7 +1402,7 @@ public class CrmCustomerServiceImpl extends BaseServiceImpl<CrmCustomerMapper, C
 
     @Override
     public BasePage<JSONObject> queryInvoice(CrmRelationPageBO crmRelationPageBO) {
-        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.INVOICE, "a", 0,CrmAuthEnum.READ);
+        String conditions = AuthUtil.getCrmAuthSql(CrmTypeEnum.INVOICE, "a", 0, CrmAuthEnum.READ);
         BasePage<JSONObject> jsonObjects = getBaseMapper().queryInvoice(crmRelationPageBO.parse(), crmRelationPageBO.getCustomerId(), conditions);
         for (JSONObject jsonObject : jsonObjects.getList()) {
             String ownerUserName = UserCacheUtil.getUserName(jsonObject.getLong("ownerUserId"));

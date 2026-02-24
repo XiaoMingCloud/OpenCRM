@@ -1,6 +1,5 @@
 package com.liujiaming.admin;
 
-import com.alibaba.cloud.sentinel.annotation.SentinelRestTemplate;
 import com.alicp.jetcache.anno.config.EnableCreateCacheAnnotation;
 import com.alicp.jetcache.anno.config.EnableMethodCache;
 import com.liujiaming.core.CoreApplication;
@@ -21,7 +20,7 @@ import org.springframework.context.annotation.ComponentScan;
 @EnableFeignClients(basePackageClasses = {CoreApplication.class, AdminApplication.class})
 @ComponentScan(basePackageClasses = {CoreApplication.class, AdminApplication.class})
 @MapperScan(basePackages = "com.liujiaming.admin.mapper")
-@EnableMethodCache(basePackages = "com.liujiaming.admin",order = -9999)
+@EnableMethodCache(basePackages = "com.liujiaming.admin", order = -9999)
 @EnableCreateCacheAnnotation
 public class AdminApplication {
     public static void main(String[] args) {

@@ -11,13 +11,14 @@ import java.util.List;
  * 客户扩展字段数据表 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmEmployeeDataService extends BaseService<HrmEmployeeData> {
 
     /**
      * 查询员工自定义字段值
+     *
      * @param employeeId
      * @return
      */
@@ -26,6 +27,7 @@ public interface IHrmEmployeeDataService extends BaseService<HrmEmployeeData> {
 
     /**
      * 查询员工自定义字段值
+     *
      * @param employeeId
      * @return
      */
@@ -33,6 +35,7 @@ public interface IHrmEmployeeDataService extends BaseService<HrmEmployeeData> {
 
     /**
      * 验证字段唯一
+     *
      * @param fieldId
      * @param value
      * @param id

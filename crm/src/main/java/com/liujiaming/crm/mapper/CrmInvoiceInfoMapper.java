@@ -5,7 +5,7 @@ import com.liujiaming.crm.entity.PO.CrmInvoiceInfo;
 
 /**
  * <p>
- *  Mapper 接口
+ * Mapper 接口
  * </p>
  *
  * @author liujiaming

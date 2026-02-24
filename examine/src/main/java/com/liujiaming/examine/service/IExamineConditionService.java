@@ -21,7 +21,8 @@ public interface IExamineConditionService extends BaseService<ExamineCondition> 
 
     /**
      * 查询条件审批下的审批流程
-     * @param examineFlow 当前流程
+     *
+     * @param examineFlow  当前流程
      * @param conditionMap 条件entity
      * @return data
      */
@@ -29,11 +30,12 @@ public interface IExamineConditionService extends BaseService<ExamineCondition> 
 
     /**
      * 判断条件是否通过
-     * @date 2024/12/16 13:18
+     *
      * @param conditionDataList
      * @param conditionMap
      * @param userInfo
      * @return boolean
+     * @date 2024/12/16 13:18
      **/
     public boolean handleExamineConditionData(List<ExamineConditionData> conditionDataList, Map<String, Object> conditionMap, UserInfo userInfo);
 

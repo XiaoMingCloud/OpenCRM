@@ -17,16 +17,16 @@ import org.springframework.context.annotation.ComponentScan;
 @SpringBootApplication
 @EnableAutoDataSourceProxy
 @EnableDiscoveryClient
-@EnableFeignClients(basePackageClasses = {CoreApplication.class,OaApplication.class})
+@EnableFeignClients(basePackageClasses = {CoreApplication.class, OaApplication.class})
 @ComponentScan(basePackageClasses = {CoreApplication.class, OaApplication.class})
 @MapperScan(basePackages = "com.liujiaming.oa.mapper")
-@EnableMethodCache(basePackages = "com.liujiaming.oa",order = -9999)
+@EnableMethodCache(basePackages = "com.liujiaming.oa", order = -9999)
 @EnableCreateCacheAnnotation
 public class OaApplication {
 
-	public static void main(String[] args) {
-		System.setProperty("javax.xml.accessExternalSchema","all");
-		System.setProperty("javax.xml.accessExternalDTD","all");
-		SpringApplication.run(OaApplication.class, args);
-	}
+    public static void main(String[] args) {
+        System.setProperty("javax.xml.accessExternalSchema", "all");
+        System.setProperty("javax.xml.accessExternalDTD", "all");
+        SpringApplication.run(OaApplication.class, args);
+    }
 }

@@ -19,7 +19,6 @@ import com.liujiaming.core.utils.UserCacheUtil;
 import com.liujiaming.core.utils.UserUtil;
 import com.liujiaming.crm.constant.CrmTypeEnum;
 import com.liujiaming.crm.entity.BO.*;
-import com.liujiaming.crm.entity.BO.*;
 import com.liujiaming.crm.entity.PO.CrmCustomer;
 import com.liujiaming.crm.entity.PO.CrmCustomerData;
 import com.liujiaming.crm.service.ICrmCustomerDataService;
@@ -66,7 +65,7 @@ public class CrmCustomerLog {
         return sysLogUtil.addIsLockRecord(StrUtil.splitTrim(id, Const.SEPARATOR), status);
     }
 
-    public List<Content> setDealStatus(Integer dealStatus,String id) {
+    public List<Content> setDealStatus(Integer dealStatus, String id) {
         String detail = "修改客户:%s成交状态:";
         if (dealStatus == 0) {
             detail += "未成交。";
@@ -133,7 +132,7 @@ public class CrmCustomerLog {
         List<Content> contentList = new ArrayList<>();
         for (Integer id : poolBO.getIds()) {
             String customerName = crmCustomerService.getCustomerName(id);
-            contentList.add(new Content(customerName,"将客户：" + customerName + "放入公海"));
+            contentList.add(new Content(customerName, "将客户：" + customerName + "放入公海"));
         }
         return contentList;
     }
@@ -143,7 +142,7 @@ public class CrmCustomerLog {
         for (Integer id : poolBO.getIds()) {
             String customerName = crmCustomerService.getCustomerName(id);
             String userName = UserCacheUtil.getUserName(poolBO.getUserId());
-            contentList.add(new Content(customerName,"将客户：" + customerName + "分配给：" + userName));
+            contentList.add(new Content(customerName, "将客户：" + customerName + "分配给：" + userName));
         }
         return contentList;
     }
@@ -152,7 +151,7 @@ public class CrmCustomerLog {
         List<Content> contentList = new ArrayList<>();
         for (Integer id : poolBO.getIds()) {
             String customerName = crmCustomerService.getCustomerName(id);
-            contentList.add(new Content(customerName,"领取了客户：" + customerName));
+            contentList.add(new Content(customerName, "领取了客户：" + customerName));
         }
         return contentList;
     }
@@ -171,7 +170,7 @@ public class CrmCustomerLog {
                 contentList.add(sysLogUtil.updateRecord(oldCustomerMap, crmCustomerMap, CrmTypeEnum.CUSTOMER, crmCustomer.getCustomerName()));
             } else if (record.getInteger("fieldType") == 0 || record.getInteger("fieldType") == 2) {
                 String formType = record.getString("formType");
-                if(formType == null){
+                if (formType == null) {
                     return;
                 }
                 String oldFieldValue = crmCustomerDataService.lambdaQuery().select(CrmCustomerData::getValue).eq(CrmCustomerData::getFieldId, record.getInteger("fieldId"))

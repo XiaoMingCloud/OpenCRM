@@ -17,25 +17,20 @@ import java.util.Optional;
 @Service
 @Slf4j
 public class PermissionServiceImpl implements PermissionService {
-    @Autowired
-    private AuthService authService;
-
-    @Autowired
-    private GatewayConfiguration configuration;
-
-    @Autowired
-    private Redis redis;
-
-
     /**
      * 需要cookies
      */
     private static final String[] AUTH_SPECIAL_URLS = {"/adminFile/down/*", "/crmPrint/down", "/crmPrint/preview.pdf"};
-
     /**
      * 不需要cookies
      */
-    private static final List<String> NOT_AUTH_URLS = Lists.newArrayList("/crmMarketing/queryMarketingId", "/crmMarketing/queryAddField", "/crmMarketing/saveMarketingInfo", "/adminUser/queryLoginUser", "/crmCall/upload","/adminUser/querySystemStatus","/adminUser/initUser");
+    private static final List<String> NOT_AUTH_URLS = Lists.newArrayList("/crmMarketing/queryMarketingId", "/crmMarketing/queryAddField", "/crmMarketing/saveMarketingInfo", "/adminUser/queryLoginUser", "/crmCall/upload", "/adminUser/querySystemStatus", "/adminUser/initUser");
+    @Autowired
+    private AuthService authService;
+    @Autowired
+    private GatewayConfiguration configuration;
+    @Autowired
+    private Redis redis;
 
 
     /**

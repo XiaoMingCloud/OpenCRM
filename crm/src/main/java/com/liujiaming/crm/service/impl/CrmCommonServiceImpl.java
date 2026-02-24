@@ -15,8 +15,6 @@ import com.liujiaming.core.utils.UserUtil;
 import com.liujiaming.crm.constant.CrmTypeEnum;
 import com.liujiaming.crm.entity.PO.*;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.elasticsearch.client.RequestOptions;
 import org.elasticsearch.client.RestHighLevelClient;
@@ -42,63 +40,49 @@ import java.util.stream.Collectors;
 @Service
 public class CrmCommonServiceImpl implements ICrmCommonService {
 
+    private static final String INIT_AUTH_URL = "/adminConfig/moduleInitData";
     @Autowired
     private ICrmBusinessService crmBusinessService;
-
     @Autowired
     private ICrmContactsService crmContactsService;
-
     @Autowired
     private ICrmContractService crmContractService;
-   
     @Autowired
     private ICrmCustomerService crmCustomerService;
-
     @Autowired
     private ICrmFieldSortService crmFieldSortService;
-
     @Autowired
     private ICrmInvoiceService crmInvoiceService;
-
     @Autowired
     private ICrmLeadsService crmLeadsService;
-
     @Autowired
     private ICrmOwnerRecordService crmOwnerRecordService;
-
     @Autowired
     private ICrmPrintRecordService crmPrintRecordService;
-
     @Autowired
     private ICrmProductService crmProductService;
-
     @Autowired
     private ICrmReceivablesService crmReceivablesService;
-
     @Autowired
     private ICrmReturnVisitService crmReturnVisitService;
-
     @Autowired
     private ElasticsearchRestTemplate elasticsearchRestTemplate;
-
     @Autowired
     private AdminFileService adminFileService;
-
     @Autowired
     private AdminMessageService adminMessageService;
-
     @Autowired
     private ExamineService examineService;
 
-
     /**
      * 初始化crm数据
+     *
      * @return
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean initCrmData(){
-        if (!UserUtil.isAdmin()){
+    public boolean initCrmData() {
+        if (!UserUtil.isAdmin()) {
             if (this.verifyInitAuth()) {
                 throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
             }
@@ -109,7 +93,7 @@ public class CrmCommonServiceImpl implements ICrmCommonService {
         //清空活动关联商机联系人表
         ApplicationContextHolder.getBean(ICrmActivityRelationService.class).lambdaUpdate().remove();
         //删除附件
-        this.deleteFile(crmBusinessService, CrmBusiness::getBatchId,CrmBusiness::getBatchId);
+        this.deleteFile(crmBusinessService, CrmBusiness::getBatchId, CrmBusiness::getBatchId);
         //删除商机表
         crmBusinessService.lambdaUpdate().remove();
         //删除商机阶段变化表
@@ -118,31 +102,31 @@ public class CrmCommonServiceImpl implements ICrmCommonService {
         ApplicationContextHolder.getBean(ICrmBusinessProductService.class).lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmBusinessUserStarService.class).lambdaUpdate().remove();
 
-        this.deleteFile(crmContactsService, CrmContacts::getBatchId,CrmContacts::getBatchId);
+        this.deleteFile(crmContactsService, CrmContacts::getBatchId, CrmContacts::getBatchId);
         crmContactsService.lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmContactsDataService.class).lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmContactsBusinessService.class).lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmContactsUserStarService.class).lambdaUpdate().remove();
 
-        this.deleteFile(crmContractService, CrmContract::getBatchId,CrmContract::getBatchId);
+        this.deleteFile(crmContractService, CrmContract::getBatchId, CrmContract::getBatchId);
         crmContractService.lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmContractDataService.class).lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmContractProductService.class).lambdaUpdate().remove();
 
-        this.deleteFile(crmCustomerService, CrmCustomer::getBatchId,CrmCustomer::getBatchId);
+        this.deleteFile(crmCustomerService, CrmCustomer::getBatchId, CrmCustomer::getBatchId);
         crmCustomerService.lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmCustomerDataService.class).lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmCustomerSettingService.class).lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmCustomerSettingUserService.class).lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmCustomerUserStarService.class).lambdaUpdate().remove();
-        
+
         crmFieldSortService.lambdaUpdate().remove();
 
         crmInvoiceService.lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmInvoiceDataService.class).lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmInvoiceInfoService.class).lambdaUpdate().remove();
 
-        this.deleteFile(crmLeadsService, CrmLeads::getBatchId,CrmLeads::getBatchId);
+        this.deleteFile(crmLeadsService, CrmLeads::getBatchId, CrmLeads::getBatchId);
         crmLeadsService.lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmLeadsDataService.class).lambdaUpdate().remove();
         ApplicationContextHolder.getBean(ICrmLeadsUserStarService.class).lambdaUpdate().remove();
@@ -151,7 +135,7 @@ public class CrmCommonServiceImpl implements ICrmCommonService {
         crmOwnerRecordService.lambdaUpdate().remove();
         crmPrintRecordService.lambdaUpdate().remove();
 
-        this.deleteFile(crmProductService,CrmProduct::getBatchId,CrmProduct::getBatchId);
+        this.deleteFile(crmProductService, CrmProduct::getBatchId, CrmProduct::getBatchId);
         crmProductService.lambdaUpdate().remove();
 
         ApplicationContextHolder.getBean(ICrmProductDataService.class).lambdaUpdate().remove();
@@ -188,18 +172,17 @@ public class CrmCommonServiceImpl implements ICrmCommonService {
         return this.deleteByQuery(elasticsearchRestTemplate.getClient()) >= 0;
     }
 
-
-
     /**
      * 删除附件
-     * @date 2024/11/20 15:41
+     *
      * @param baseService
      * @param resultColumn
      * @param queryColumn
      * @param mapper
      * @return void
+     * @date 2024/11/20 15:41
      **/
-    private <T> void deleteFile(BaseService<T> baseService, SFunction<T,String> resultColumn, Function<T,String> mapper){
+    private <T> void deleteFile(BaseService<T> baseService, SFunction<T, String> resultColumn, Function<T, String> mapper) {
         LambdaQueryWrapper<T> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         lambdaQueryWrapper.select(resultColumn);
         List<T> list = baseService.list(lambdaQueryWrapper);
@@ -210,17 +193,17 @@ public class CrmCommonServiceImpl implements ICrmCommonService {
         }
     }
 
-
     /**
      * 清除es数据
-     * @date 2024/11/13 13:35
+     *
      * @param client
      * @return long
+     * @date 2024/11/13 13:35
      **/
     private long deleteByQuery(RestHighLevelClient client) {
         List<String> indexList = new ArrayList<>();
         for (CrmTypeEnum value : CrmTypeEnum.values()) {
-            if (!value.equals(CrmTypeEnum.NULL) && !value.equals(CrmTypeEnum.CUSTOMER_POOL) && !value.equals(CrmTypeEnum.MARKETING)){
+            if (!value.equals(CrmTypeEnum.NULL) && !value.equals(CrmTypeEnum.CUSTOMER_POOL) && !value.equals(CrmTypeEnum.MARKETING)) {
                 indexList.add(value.getIndex());
             }
         }
@@ -234,7 +217,7 @@ public class CrmCommonServiceImpl implements ICrmCommonService {
         // 刷新索引
         request.setRefresh(true);
         try {
-            long size = 1000,updateNum = 0;
+            long size = 1000, updateNum = 0;
             while (size > 0) {
                 BulkByScrollResponse response = client.deleteByQuery(request, RequestOptions.DEFAULT);
                 size = response.getStatus().getUpdated();
@@ -248,17 +231,14 @@ public class CrmCommonServiceImpl implements ICrmCommonService {
         return -1;
     }
 
-
-    private static final String INIT_AUTH_URL = "/adminConfig/moduleInitData";
-
-
     /**
      * 验证非管理员有无权限
-     * @date 2024/11/23 10:35
+     *
      * @param
      * @return boolean
+     * @date 2024/11/23 10:35
      **/
-    private boolean verifyInitAuth(){
+    private boolean verifyInitAuth() {
         boolean isNoAuth = false;
         Long userId = UserUtil.getUserId();
         String key = userId.toString();
@@ -268,7 +248,6 @@ public class CrmCommonServiceImpl implements ICrmCommonService {
         }
         return isNoAuth;
     }
-
 
 
 }

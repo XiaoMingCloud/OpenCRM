@@ -14,6 +14,7 @@ import java.util.List;
  * 审核日志表 Mapper 接口
  * </p>
  * TODO 目前为了兼容以前代码，先临时使用JSONObject,待更新
+ *
  * @author liujiaming
  * @since 2024-05-28
  */
@@ -29,9 +30,9 @@ public interface CrmExamineLogMapper extends BaseMapper<CrmExamineLog> {
 
     public JSONObject queryExamineLogAndUserByLogId(@Param("id") Integer id);
 
-    public JSONObject queryExamineLog(@Param("id") Long userId,@Param("recordId") Integer recordId,@Param("stepId") Long stepId);
+    public JSONObject queryExamineLog(@Param("id") Long userId, @Param("recordId") Integer recordId, @Param("stepId") Long stepId);
 
-    public List<JSONObject> queryUserByRecordIdAndStepIdAndStatus(@Param("recordId") Integer recordId,@Param("stepId") Long stepId);
+    public List<JSONObject> queryUserByRecordIdAndStepIdAndStatus(@Param("recordId") Integer recordId, @Param("stepId") Long stepId);
 
     public List<JSONObject> queryUserByUserId(@Param("id") Long userId);
 
@@ -39,13 +40,13 @@ public interface CrmExamineLogMapper extends BaseMapper<CrmExamineLog> {
 
     public List<JSONObject> queryExamineLogByRecordIdByStep(@Param("recordId") Integer recordId);
 
-    public CrmExamineLog queryNowadayExamineLogByRecordIdAndStepId(@Param("recordId") Integer recordId,@Param("stepId") Long stepId,@Param("userId") Long userId);
+    public CrmExamineLog queryNowadayExamineLogByRecordIdAndStepId(@Param("recordId") Integer recordId, @Param("stepId") Long stepId, @Param("userId") Long userId);
 
-    public CrmExamineLog queryNowadayExamineLogByRecordIdAndStatus(@Param("recordId") Integer recordId,@Param("userId") Long userId);
+    public CrmExamineLog queryNowadayExamineLogByRecordIdAndStatus(@Param("recordId") Integer recordId, @Param("userId") Long userId);
 
-    public Integer queryCountByStepId(@Param("recordId") Integer recordId,@Param("stepId") Long stepId);
+    public Integer queryCountByStepId(@Param("recordId") Integer recordId, @Param("stepId") Long stepId);
 
     public CrmExamineStep queryExamineStepByNextExamineIdOrderByStepId(@Param("examineId") Integer examineId, @Param("stepId") Long stepId);
 
-    List<JSONObject> queryByRecordIdAndStatus(@Param("recordId")Integer recordId);
+    List<JSONObject> queryByRecordIdAndStatus(@Param("recordId") Integer recordId);
 }

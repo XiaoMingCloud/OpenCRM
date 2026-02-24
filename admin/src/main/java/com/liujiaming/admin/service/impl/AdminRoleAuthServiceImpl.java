@@ -33,12 +33,12 @@ public class AdminRoleAuthServiceImpl extends BaseServiceImpl<AdminRoleAuthMappe
     /**
      * 保存角色权限设置
      *
-     * @param roleId 角色ID
+     * @param roleId      角色ID
      * @param authRoleIds 可查看角色ID
      */
     @Override
     public void saveRoleAuth(Integer roleId, List<Integer> authRoleIds) {
-        removeByMap(Collections.singletonMap("role_id",roleId));
+        removeByMap(Collections.singletonMap("role_id", roleId));
         List<AdminRoleAuth> authList = authRoleIds.stream().map(id -> {
             AdminRoleAuth adminRoleAuth = new AdminRoleAuth();
             adminRoleAuth.setRoleId(roleId);
@@ -60,8 +60,8 @@ public class AdminRoleAuthServiceImpl extends BaseServiceImpl<AdminRoleAuthMappe
     public List<Integer> queryByRoleId(Integer roleId) {
         LambdaQueryWrapper<AdminRoleAuth> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(AdminRoleAuth::getAuthRoleId);
-        wrapper.eq(AdminRoleAuth::getRoleId,roleId);
-        return listObjs(wrapper,TypeUtils::castToInt);
+        wrapper.eq(AdminRoleAuth::getRoleId, roleId);
+        return listObjs(wrapper, TypeUtils::castToInt);
     }
 
     /**
@@ -74,8 +74,8 @@ public class AdminRoleAuthServiceImpl extends BaseServiceImpl<AdminRoleAuthMappe
         List<Integer> roles = UserUtil.getUser().getRoles();
         LambdaQueryWrapper<AdminRoleAuth> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(AdminRoleAuth::getAuthRoleId);
-        wrapper.in(AdminRoleAuth::getRoleId,roles);
-        return new HashSet<>(listObjs(wrapper,TypeUtils::castToInt));
+        wrapper.in(AdminRoleAuth::getRoleId, roles);
+        return new HashSet<>(listObjs(wrapper, TypeUtils::castToInt));
     }
 
     /**
@@ -88,7 +88,7 @@ public class AdminRoleAuthServiceImpl extends BaseServiceImpl<AdminRoleAuthMappe
         //175 角色权限设置权限
         IAdminRoleMenuService roleMenuService = ApplicationContextHolder.getBean(IAdminRoleMenuService.class);
         LambdaQueryWrapper<AdminRoleMenu> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(AdminRoleMenu::getMenuId,175).in(AdminRoleMenu::getRoleId,UserUtil.getUser().getRoles());
+        wrapper.eq(AdminRoleMenu::getMenuId, 175).in(AdminRoleMenu::getRoleId, UserUtil.getUser().getRoles());
         return UserUtil.isAdmin() || roleMenuService.count(wrapper) > 0;
     }
 }

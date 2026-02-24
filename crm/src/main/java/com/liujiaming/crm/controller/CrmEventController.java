@@ -9,7 +9,6 @@ import com.liujiaming.crm.service.ICrmBusinessService;
 import com.liujiaming.crm.service.ICrmContractService;
 import com.liujiaming.crm.service.ICrmCustomerService;
 import com.liujiaming.crm.service.ICrmLeadsService;
-import io.swagger.annotations.Api;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,7 +20,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/crmEvent")
-@Api(value = "供oa日程模块远程调用接口")
+/** 供oa日程模块远程调用接口 **/
 public class CrmEventController {
 
 
@@ -39,70 +38,70 @@ public class CrmEventController {
 
     @PostMapping("/endContract")
     @ApiExplain("到期的合同日期")
-    public Result<List<String>> endContract(@RequestBody CrmEventBO crmEventBO){
+    public Result<List<String>> endContract(@RequestBody CrmEventBO crmEventBO) {
         List<String> list = crmContractService.endContract(crmEventBO);
         return Result.ok(list);
     }
 
     @PostMapping("/eventCustomer")
     @ApiExplain("需要联系的客户日期")
-    public Result<List<String>> eventCustomer(@RequestBody CrmEventBO crmEventBO){
+    public Result<List<String>> eventCustomer(@RequestBody CrmEventBO crmEventBO) {
         List<String> list = crmCustomerService.eventCustomer(crmEventBO);
         return Result.ok(list);
     }
 
     @PostMapping("/eventLeads")
     @ApiExplain("需要联系的线索日期")
-    public Result<List<String>> eventLeads(@RequestBody CrmEventBO crmEventBO){
+    public Result<List<String>> eventLeads(@RequestBody CrmEventBO crmEventBO) {
         List<String> list = leadsService.eventLeads(crmEventBO);
         return Result.ok(list);
     }
 
     @PostMapping("/eventBusiness")
     @ApiExplain("需要联系的商机日期")
-    public Result<List<String>> eventBusiness(@RequestBody CrmEventBO crmEventBO){
+    public Result<List<String>> eventBusiness(@RequestBody CrmEventBO crmEventBO) {
         List<String> list = crmBusinessService.eventBusiness(crmEventBO);
         return Result.ok(list);
     }
 
     @PostMapping("/eventDealBusiness")
     @ApiExplain("预计成交的商机日期")
-    public Result<List<String>> eventDealBusiness(@RequestBody CrmEventBO crmEventBO){
+    public Result<List<String>> eventDealBusiness(@RequestBody CrmEventBO crmEventBO) {
         List<String> list = crmBusinessService.eventDealBusiness(crmEventBO);
         return Result.ok(list);
     }
 
     @PostMapping("/receiveContract")
     @ApiExplain("计划回款日期")
-    public Result<List<String>> receiveContract(@RequestBody CrmEventBO crmEventBO){
+    public Result<List<String>> receiveContract(@RequestBody CrmEventBO crmEventBO) {
         List<String> list = crmContractService.receiveContract(crmEventBO);
         return Result.ok(list);
     }
 
     @PostMapping("/eventCustomerPageList")
     @ApiExplain("日程客户列表")
-    public Result<BasePage<Map<String, Object>>> eventCustomerPageList(@RequestBody QueryEventCrmPageBO eventCrmPageBO){
+    public Result<BasePage<Map<String, Object>>> eventCustomerPageList(@RequestBody QueryEventCrmPageBO eventCrmPageBO) {
         BasePage<Map<String, Object>> page = crmCustomerService.eventCustomerPageList(eventCrmPageBO);
         return Result.ok(page);
     }
 
     @PostMapping("/eventLeadsPageList")
     @ApiExplain("日程线索列表")
-    public Result<BasePage<Map<String, Object>>> eventLeadsPageList(@RequestBody QueryEventCrmPageBO eventCrmPageBO){
+    public Result<BasePage<Map<String, Object>>> eventLeadsPageList(@RequestBody QueryEventCrmPageBO eventCrmPageBO) {
         BasePage<Map<String, Object>> page = leadsService.eventLeadsPageList(eventCrmPageBO);
         return Result.ok(page);
     }
 
     @PostMapping("/eventBusinessPageList")
     @ApiExplain("日程商机列表")
-    public Result<BasePage<Map<String, Object>>> eventBusinessPageList(@RequestBody QueryEventCrmPageBO eventCrmPageBO){
+    public Result<BasePage<Map<String, Object>>> eventBusinessPageList(@RequestBody QueryEventCrmPageBO eventCrmPageBO) {
         BasePage<Map<String, Object>> page = crmBusinessService.eventBusinessPageList(eventCrmPageBO);
         return Result.ok(page);
     }
 
     @PostMapping("/eventDealBusinessPageList")
     @ApiExplain("预计成交商机列表")
-    public Result<BasePage<Map<String, Object>>> eventDealBusinessPageList(@RequestBody QueryEventCrmPageBO eventCrmPageBO){
+    public Result<BasePage<Map<String, Object>>> eventDealBusinessPageList(@RequestBody QueryEventCrmPageBO eventCrmPageBO) {
         BasePage<Map<String, Object>> page = crmBusinessService.eventDealBusinessPageList(eventCrmPageBO);
         return Result.ok(page);
     }
@@ -113,12 +112,10 @@ public class CrmEventController {
      */
     @PostMapping("/eventContractPageList")
     @ApiExplain("日程合同列表")
-    public Result<BasePage<Map<String, Object>>> eventContractPageList(@RequestBody QueryEventCrmPageBO eventCrmPageBO){
+    public Result<BasePage<Map<String, Object>>> eventContractPageList(@RequestBody QueryEventCrmPageBO eventCrmPageBO) {
         BasePage<Map<String, Object>> page = crmContractService.eventContractPageList(eventCrmPageBO);
         return Result.ok(page);
     }
-
-
 
 
 }

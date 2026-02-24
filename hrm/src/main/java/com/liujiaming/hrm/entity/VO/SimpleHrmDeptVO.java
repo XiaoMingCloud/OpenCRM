@@ -1,6 +1,5 @@
 package com.liujiaming.hrm.entity.VO;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -10,18 +9,22 @@ import java.io.Serializable;
  * 员工表
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Data
 public class SimpleHrmDeptVO implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty(value = "部门id")
+    /**
+     * 部门id
+     **/
     private Integer deptId;
 
-    @ApiModelProperty(value = "部门姓名")
+    /**
+     * 部门姓名
+     **/
     private String deptName;
 
 

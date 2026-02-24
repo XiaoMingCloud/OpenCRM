@@ -17,6 +17,7 @@ public interface IHrmInsuranceMonthEmpProjectRecordService extends BaseService<H
 
     /**
      * 查询社保项统计
+     *
      * @param iEmpRecordId
      * @return
      */

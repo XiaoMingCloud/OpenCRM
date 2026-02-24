@@ -4,7 +4,6 @@ import com.liujiaming.core.common.ResultCode;
 import org.springframework.security.access.AccessDeniedException;
 
 /**
- * @author z
  * security权限认证异常处理
  */
 public class AuthException extends AccessDeniedException {

@@ -3,10 +3,8 @@ package com.liujiaming.admin.controller;
 import cn.hutool.core.bean.BeanUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.liujiaming.admin.common.AdminCodeEnum;
-import com.liujiaming.admin.common.AdminConst;
 import com.liujiaming.admin.common.AdminModuleEnum;
 import com.liujiaming.admin.common.log.AdminConfigLog;
 import com.liujiaming.admin.entity.BO.AdminCompanyBO;
@@ -25,9 +23,6 @@ import com.liujiaming.core.common.log.BehaviorEnum;
 import com.liujiaming.core.common.log.SysLog;
 import com.liujiaming.core.common.log.SysLogHandler;
 import com.liujiaming.core.utils.UserUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -39,13 +34,14 @@ import java.util.stream.Collectors;
 
 
 /**
- *企业配置
+ * 企业配置
+ *
  * @author liujiaming
  * @since 2024-04-27
  */
 @RestController
 @RequestMapping("/adminConfig")
-@Api(tags = "系统配置接口")
+/** 系统配置接口 **/
 @SysLog(logClass = AdminConfigLog.class)
 public class AdminConfigController {
 
@@ -65,22 +61,24 @@ public class AdminConfigController {
      * @return Result
      * @author liujiaming
      */
-    @ApiOperation(value = "查询企业配置")
+    /**
+     * 查询企业配置
+     **/
     @PostMapping("/queryAdminConfig")
     public Result<AdminCompanyBO> queryAdminConfig() {
         return R.ok(adminConfigService.queryAdminConfig());
     }
 
 
-
-
     /**
      * 设置企业基本信息
      * (企业后台-->企业首页)
      */
-    @ApiOperation(value = "基本企业信息设置")
+    /**
+     * 基本企业信息设置
+     **/
     @PostMapping("/setAdminConfig")
-    @SysLogHandler(subModel = SubModelType.ADMIN_COMPANY_HOME,behavior = BehaviorEnum.UPDATE,object = "企业首页配置",detail = "'企业首页配置:'+#adminCompanyBO.companyName")
+    @SysLogHandler(subModel = SubModelType.ADMIN_COMPANY_HOME, behavior = BehaviorEnum.UPDATE, object = "企业首页配置", detail = "'企业首页配置:'+#adminCompanyBO.companyName")
     public Result setAdminConfig(@RequestBody AdminCompanyBO adminCompanyBO) {
         adminConfigService.setAdminConfig(adminCompanyBO);
         return Result.ok();
@@ -89,9 +87,12 @@ public class AdminConfigController {
 
     /**
      * 首页那里查询头部的一排
+     *
      * @return
      */
-    @ApiOperation(value = "查询头部设置")
+    /**
+     * 查询头部设置
+     **/
     @PostMapping("/queryHeaderModelSort")
     public Result<List<String>> queryHeaderModelSort() {
         List<AdminModelSort> list = adminModelSortService.lambdaQuery().select(AdminModelSort::getModel)
@@ -101,7 +102,9 @@ public class AdminConfigController {
         return Result.ok(list.stream().map(AdminModelSort::getModel).collect(Collectors.toList()));
     }
 
-    @ApiOperation(value = "设置头部")
+    /**
+     * 设置头部
+     **/
     @PostMapping("/setHeaderModelSort")
     public Result setHeaderModelSort(@RequestBody List<String> list) {
         List<AdminModelSort> modelSortList = new ArrayList<>();
@@ -117,16 +120,20 @@ public class AdminConfigController {
         return R.ok();
     }
 
-    @ApiOperation(value = "设置活动咨询状态")
+    /**
+     * 设置活动咨询状态
+     **/
     @PostMapping("/setMarketing")
-    @SysLogHandler(applicationName = "admin",subModel = SubModelType.ADMIN_OTHER_SETTINGS,behavior = BehaviorEnum.UPDATE,object = "活动咨询设置",detail = "活动咨询设置")
+    @SysLogHandler(applicationName = "admin", subModel = SubModelType.ADMIN_OTHER_SETTINGS, behavior = BehaviorEnum.UPDATE, object = "活动咨询设置", detail = "活动咨询设置")
     public Result setMarketing(@RequestParam("status") Integer status) {
-       adminConfigService.setMarketing(status);
-       return R.ok();
+        adminConfigService.setMarketing(status);
+        return R.ok();
     }
 
 
-    @ApiOperation(value = "查询活动咨询状态")
+    /**
+     * 查询活动咨询状态
+     **/
     @PostMapping("/queryMarketing")
     public Result queryMarketing() {
         return R.ok(adminConfigService.queryMarketing());
@@ -134,10 +141,13 @@ public class AdminConfigController {
 
     /**
      * 查询应用模块配置(应用列表)
-     *应用管理，首页那里都用
+     * 应用管理，首页那里都用
+     *
      * @author liujiaming
      */
-    @ApiOperation(value = "查询应用模块配置(应用列表)")
+    /**
+     * 查询应用模块配置(应用列表)
+     **/
     @PostMapping("/queryModuleSetting")
     public Result<List<ModuleSettingVO>> queryModuleSetting() {
         return R.ok(adminConfigService.queryModuleSetting());
@@ -148,9 +158,11 @@ public class AdminConfigController {
      *
      * @param moduleSetting data
      */
-    @ApiOperation(value = "设置企业模块 停用或者启用")
+    /**
+     * 设置企业模块 停用或者启用
+     **/
     @PostMapping("/setModuleSetting")
-    @SysLogHandler(subModel = SubModelType.ADMIN_OTHER_SETTINGS,behavior = BehaviorEnum.UPDATE)
+    @SysLogHandler(subModel = SubModelType.ADMIN_OTHER_SETTINGS, behavior = BehaviorEnum.UPDATE)
     public Result setModuleSetting(@Valid @RequestBody ModuleSettingBO moduleSetting) {
 
         AdminConfig adminConfig = adminConfigService.getById(moduleSetting.getSettingId());
@@ -162,9 +174,11 @@ public class AdminConfigController {
         return Result.ok();
     }
 
-    @ApiOperation(value = "设置日志欢迎语")
+    /**
+     * 设置日志欢迎语
+     **/
     @PostMapping("/setLogWelcomeSpeech")
-    @SysLogHandler(subModel = SubModelType.ADMIN_OTHER_SETTINGS,behavior = BehaviorEnum.UPDATE,object = "设置日志欢迎语",detail = "设置日志欢迎语")
+    @SysLogHandler(subModel = SubModelType.ADMIN_OTHER_SETTINGS, behavior = BehaviorEnum.UPDATE, object = "设置日志欢迎语", detail = "设置日志欢迎语")
     public Result setLogWelcomeSpeech(@Valid @RequestBody List<String> stringList) {
         adminConfigService.setLogWelcomeSpeech(stringList);
         return Result.ok();
@@ -172,9 +186,10 @@ public class AdminConfigController {
 
     /**
      * 查询获取日志欢迎语列表
-     *
      */
-    @ApiOperation(value = "查询日志欢迎语列表")
+    /**
+     * 查询日志欢迎语列表
+     **/
     @PostMapping("/getLogWelcomeSpeechList")
     public Result<List<LogWelcomeSpeechBO>> getLogWelcomeSpeechList() {
         List<LogWelcomeSpeechBO> adminConfigs = adminConfigService.getLogWelcomeSpeechList();
@@ -185,9 +200,11 @@ public class AdminConfigController {
      * 删除配置数据
      * （前端尚未开发）
      */
-    @ApiOperation(value = "删除配置数据")
+    /**
+     * 删除配置数据
+     **/
     @PostMapping("/deleteConfigById")
-    public Result deleteConfigById(@RequestBody @ApiParam(name = "settingId", value = "主键ID", required = true) Integer settingId) {
+    public Result deleteConfigById(@RequestBody  Integer settingId) {
         if (settingId == null) {
             return R.error(AdminCodeEnum.ADMIN_DATA_EXIST_ERROR);
         }
@@ -198,14 +215,18 @@ public class AdminConfigController {
     /**
      * 查询呼叫中心设置
      */
-    @ApiOperation(value = "查询手机端模块设置")
+    /**
+     * 查询手机端模块设置
+     **/
     @PostMapping("/queryCallModuleSetting")
     public Result<ModuleSettingVO> queryCallModuleSetting() {
         ModuleSettingVO moduleSettingVO = adminConfigService.queryCallModuleSetting();
         return R.ok(moduleSettingVO);
     }
 
-    @ApiOperation(value = "查询自定义配置")
+    /**
+     * 查询自定义配置
+     **/
     @PostMapping("/queryCustomSetting/{customKey}")
     public Result<JSONArray> queryCustomSetting(@PathVariable("customKey") String customKey) {
         AdminUserConfig userConfig = adminUserConfigService.queryUserConfigByName(customKey);
@@ -219,9 +240,11 @@ public class AdminConfigController {
      * 修改手机端模块设置
      */
 
-    @ApiOperation(value = "修改自定义配置")
+    /**
+     * 修改自定义配置
+     **/
     @PostMapping("/setCustomSetting/{customKey}")
-    public Result queryCustomSetting(@RequestBody JSONArray json,@PathVariable("customKey") String customKey) {
+    public Result queryCustomSetting(@RequestBody JSONArray json, @PathVariable("customKey") String customKey) {
         AdminUserConfig userConfig = adminUserConfigService.queryUserConfigByName(customKey);
         if (userConfig != null) {
             userConfig.setValue(json.toJSONString());
@@ -238,7 +261,9 @@ public class AdminConfigController {
         return R.ok();
     }
 
-    @ApiOperation(value = "设置跟进记录常用语")
+    /**
+     * 设置跟进记录常用语
+     **/
     @PostMapping("/setActivityPhrase")
     public Result setActivityPhrase(@RequestBody List<String> stringList) {
         adminUserConfigService.setActivityPhrase(stringList);
@@ -248,12 +273,15 @@ public class AdminConfigController {
 
     /**
      * 企业后台-->客户管理-->业务参数->设置跟进记录类型
+     *
      * @param stringList
      * @return
      */
-    @ApiOperation(value = "设置跟进记录类型")
+    /**
+     * 设置跟进记录类型
+     **/
     @PostMapping("/setRecordOptions")
-    @SysLogHandler(subModel = SubModelType.ADMIN_OTHER_SETTINGS,behavior = BehaviorEnum.UPDATE,object = "设置跟进记录类型",detail = "设置跟进记录类型")
+    @SysLogHandler(subModel = SubModelType.ADMIN_OTHER_SETTINGS, behavior = BehaviorEnum.UPDATE, object = "设置跟进记录类型", detail = "设置跟进记录类型")
     public Result setRecordOptions(@RequestBody List<String> stringList) {
         adminConfigService.setRecordOptions(stringList);
         return R.ok();
@@ -263,7 +291,9 @@ public class AdminConfigController {
     /**
      * 企业后台-->客户管理-->业务参数->查询跟进记录常用语
      */
-    @ApiOperation(value = "查询跟进记录常用语")
+    /**
+     * 查询跟进记录常用语
+     **/
     @PostMapping("/queryActivityPhrase")
     public Result<List<String>> queryActivityPhrase() {
         String name = "ActivityPhrase";
@@ -302,15 +332,18 @@ public class AdminConfigController {
     /**
      * 验证密码，初始化模块前需要验证密码
      */
-    @ApiOperation(value = "验证密码")
+    /**
+     * 验证密码
+     **/
     @PostMapping("/verifyPassword")
     public Result<String> verifyPassword(@RequestBody AdminInitDataBO adminInitDataBO) {
         return Result.ok(adminConfigService.verifyPassword(adminInitDataBO));
     }
 
 
-
-    @ApiOperation(value = "模块初始化")
+    /**
+     * 模块初始化
+     **/
     @PostMapping("/moduleInitData")
     public Result<Boolean> moduleInitData(@RequestBody AdminInitDataBO adminInitDataBO) {
         return Result.ok(adminConfigService.moduleInitData(adminInitDataBO));

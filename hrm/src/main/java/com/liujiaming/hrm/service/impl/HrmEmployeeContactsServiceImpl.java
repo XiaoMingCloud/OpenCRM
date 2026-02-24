@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
  * 员工联系人 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -19,6 +19,6 @@ public class HrmEmployeeContactsServiceImpl extends BaseServiceImpl<HrmEmployeeC
 
     @Override
     public Integer verifyUnique(String fieldName, String value, Integer contactsId) {
-        return getBaseMapper().verifyUnique(fieldName,value,contactsId);
+        return getBaseMapper().verifyUnique(fieldName, value, contactsId);
     }
 }

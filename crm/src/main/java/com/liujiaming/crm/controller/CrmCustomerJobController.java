@@ -24,8 +24,6 @@ import com.liujiaming.crm.entity.BO.CrmCustomerPoolBO;
 import com.liujiaming.crm.entity.PO.*;
 import com.liujiaming.crm.mapper.CrmCustomerPoolMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,7 +37,7 @@ import java.util.*;
 /**
  * 客户定时放入公海接口
  *
- * @author hmb
+ * @author liujiaming
  */
 @RestController
 @RequestMapping("/crmCustomerJob")
@@ -83,7 +81,7 @@ public class CrmCustomerJobController {
     @ApiExplain("放入公海")
     @PostMapping("/putInInternational")
     @Transactional(rollbackFor = Exception.class)
-    public Result putInInternational(){
+    public Result putInInternational() {
         //删除过期的团队成员数据
         ApplicationContextHolder.getBean(ICrmTeamMembersService.class).removeOverdueTeamMembers();
         try {
@@ -98,7 +96,7 @@ public class CrmCustomerJobController {
                 if (StrUtil.isNotEmpty(pool.getMemberUserId())) {
                     userIdsList.addAll(TagUtil.toLongSet(pool.getMemberUserId()));
                 }
-                List<CrmCustomerPoolRule> ruleList = crmCustomerPoolRuleService.lambdaQuery().eq(CrmCustomerPoolRule::getPoolId,pool.getPoolId()).list();
+                List<CrmCustomerPoolRule> ruleList = crmCustomerPoolRuleService.lambdaQuery().eq(CrmCustomerPoolRule::getPoolId, pool.getPoolId()).list();
                 Set<Integer> customerIdSet = new HashSet<>();
                 Date date = DateUtil.beginOfDay(new Date());
                 List<CrmActionRecord> crmActionRecordList = new ArrayList<>();
@@ -118,7 +116,7 @@ public class CrmCustomerJobController {
                         continue;
                     }
                     for (Integer id : ids) {
-                        crmActionRecordList.add(addPutPoolRecord(CrmTypeEnum.CUSTOMER.getType(),id,rule.getType(),rule.getLimitDay(),date));
+                        crmActionRecordList.add(addPutPoolRecord(CrmTypeEnum.CUSTOMER.getType(), id, rule.getType(), rule.getLimitDay(), date));
                     }
                     customerIdSet.addAll(ids);
                 }
@@ -131,11 +129,11 @@ public class CrmCustomerJobController {
                         crmOwnerRecord.setPreOwnerUserId(crmCustomer.getOwnerUserId());
                         crmOwnerRecordService.save(crmOwnerRecord);
                         crmCustomerService.lambdaUpdate()
-                                .set(CrmCustomer::getPreOwnerUserId,crmOwnerRecord.getPreOwnerUserId())
-                                .set(CrmCustomer::getOwnerUserId,null)
-                                .set(CrmCustomer::getPoolTime,new Date())
+                                .set(CrmCustomer::getPreOwnerUserId, crmOwnerRecord.getPreOwnerUserId())
+                                .set(CrmCustomer::getOwnerUserId, null)
+                                .set(CrmCustomer::getPoolTime, new Date())
                                 .set(CrmCustomer::getIsReceive, null)
-                                .eq(CrmCustomer::getCustomerId,customerId)
+                                .eq(CrmCustomer::getCustomerId, customerId)
                                 .update();
                     }
                     CrmCustomerPoolRelation customerPoolRelation = new CrmCustomerPoolRelation();
@@ -143,36 +141,37 @@ public class CrmCustomerJobController {
                     customerPoolRelation.setPoolId(pool.getPoolId());
                     crmCustomerPoolRelationService.save(customerPoolRelation);
                 });
-                if (CollUtil.isNotEmpty(customerIdSet)){
+                if (CollUtil.isNotEmpty(customerIdSet)) {
                     ApplicationContextHolder.getBean(ICrmContactsService.class).lambdaUpdate()
-                            .set(CrmContacts::getOwnerUserId,null)
-                            .in(CrmContacts::getCustomerId,customerIdSet).update();
+                            .set(CrmContacts::getOwnerUserId, null)
+                            .in(CrmContacts::getCustomerId, customerIdSet).update();
                     CrmCustomerPoolBO crmCustomerPoolBO = new CrmCustomerPoolBO();
                     crmCustomerPoolBO.setIds(Lists.newArrayList(customerIdSet));
                     crmCustomerPoolBO.setPoolId(pool.getPoolId());
                     customerPoolService.putInPool(crmCustomerPoolBO);
                 }
                 //保存进入公海信息
-                if(!crmActionRecordList.isEmpty()){
+                if (!crmActionRecordList.isEmpty()) {
                     actionRecordService.saveBatch(crmActionRecordList);
                 }
             });
             return Result.ok();
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
-            return Result.error(500,e.getMessage());
+            return Result.error(500, e.getMessage());
         }
     }
+
     @ApiExplain("修改回款计划")
     @PostMapping("/updateReceivablesPlan")
     @Transactional(rollbackFor = Exception.class)
-    public Result updateReceivablesPlan(){
+    public Result updateReceivablesPlan() {
         try {
             crmReceivablesPlanService.updateReceivedStatus();
             return Result.ok();
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
-            return Result.error(500,e.getMessage());
+            return Result.error(500, e.getMessage());
         }
     }
 
@@ -180,7 +179,7 @@ public class CrmCustomerJobController {
     /**
      * 组装公海放入操作记录对象
      */
-    private CrmActionRecord addPutPoolRecord(Integer type,Integer actionId,Integer putType,Integer day,Date date) {
+    private CrmActionRecord addPutPoolRecord(Integer type, Integer actionId, Integer putType, Integer day, Date date) {
         CrmActionRecord actionRecord = new CrmActionRecord();
         actionRecord.setCreateUserId(0L);
         actionRecord.setCreateTime(date);
@@ -188,20 +187,21 @@ public class CrmCustomerJobController {
         actionRecord.setTypes(type);
         actionRecord.setBehavior(BehaviorEnum.PUT_IN_POOL.getType());
         actionRecord.setActionId(actionId);
-        switch (putType){
+        switch (putType) {
             case 1: {
-                actionRecord.setDetail("超过"+day+"天无新建跟进记录自动进入公海");
+                actionRecord.setDetail("超过" + day + "天无新建跟进记录自动进入公海");
                 break;
             }
             case 2: {
-                actionRecord.setDetail("超过"+day+"天无新建商机自动进入公海");
+                actionRecord.setDetail("超过" + day + "天无新建商机自动进入公海");
                 break;
             }
             case 3: {
-                actionRecord.setDetail("超过"+day+"天未成交自动进入公海");
+                actionRecord.setDetail("超过" + day + "天未成交自动进入公海");
                 break;
             }
-            default:throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
+            default:
+                throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
         }
         actionRecord.setObject("");
         return actionRecord;

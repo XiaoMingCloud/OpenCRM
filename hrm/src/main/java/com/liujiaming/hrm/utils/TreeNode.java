@@ -55,86 +55,6 @@ public class TreeNode<T> {
      */
     private List<TreeNode<T>> children = new ArrayList<TreeNode<T>>();
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getParentId() {
-        return parentId;
-    }
-
-    public void setParentId(String parentId) {
-        this.parentId = parentId;
-    }
-
-    public String getText() {
-        return text;
-    }
-
-    public void setText(String text) {
-        this.name = text;
-        this.text = text;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-        this.text = name;
-    }
-
-    public Boolean getExpanded() {
-        return expanded;
-    }
-
-    public void setExpanded(Boolean expanded) {
-        this.expanded = expanded;
-    }
-
-    public List<TreeNode<T>> getChildren() {
-        return children;
-    }
-
-    public void setLeaf(Boolean leaf) {
-        this.leaf = leaf;
-        this.isParent = !leaf;
-    }
-
-    public Boolean getLeaf() {
-        return this.leaf;
-    }
-
-    public Boolean getIsParent() {
-        return isParent;
-    }
-
-    public void setIsParent(Boolean isParent) {
-        this.isParent = isParent;
-        this.leaf = !isParent;
-    }
-
-    public T getNodeData() {
-        return nodeData;
-    }
-
-    public void setNodeData(T nodeData) {
-        this.nodeData = nodeData;
-    }
-
-    public Integer getLevel() {
-        return level;
-    }
-
-    public void setLevel(Integer level) {
-        this.level = level;
-    }
-
     /**
      * 把树节点列表构造成树，最后返回树的根节点，如果传入的列表有多个根节点，会动态创建一个根节点。
      *
@@ -219,6 +139,86 @@ public class TreeNode<T> {
         }
 
         return root;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getParentId() {
+        return parentId;
+    }
+
+    public void setParentId(String parentId) {
+        this.parentId = parentId;
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.name = text;
+        this.text = text;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+        this.text = name;
+    }
+
+    public Boolean getExpanded() {
+        return expanded;
+    }
+
+    public void setExpanded(Boolean expanded) {
+        this.expanded = expanded;
+    }
+
+    public List<TreeNode<T>> getChildren() {
+        return children;
+    }
+
+    public Boolean getLeaf() {
+        return this.leaf;
+    }
+
+    public void setLeaf(Boolean leaf) {
+        this.leaf = leaf;
+        this.isParent = !leaf;
+    }
+
+    public Boolean getIsParent() {
+        return isParent;
+    }
+
+    public void setIsParent(Boolean isParent) {
+        this.isParent = isParent;
+        this.leaf = !isParent;
+    }
+
+    public T getNodeData() {
+        return nodeData;
+    }
+
+    public void setNodeData(T nodeData) {
+        this.nodeData = nodeData;
+    }
+
+    public Integer getLevel() {
+        return level;
+    }
+
+    public void setLevel(Integer level) {
+        this.level = level;
     }
 
     public String getCode() {

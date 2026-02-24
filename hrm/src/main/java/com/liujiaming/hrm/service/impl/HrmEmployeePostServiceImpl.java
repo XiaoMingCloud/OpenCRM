@@ -13,17 +13,14 @@ import com.liujiaming.hrm.constant.*;
 import com.liujiaming.hrm.entity.BO.DeleteLeaveInformationBO;
 import com.liujiaming.hrm.entity.BO.UpdateInformationBO;
 import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.HrmModelFiledVO;
 import com.liujiaming.hrm.entity.VO.InformationFieldVO;
 import com.liujiaming.hrm.entity.VO.PostInformationVO;
 import com.liujiaming.hrm.mapper.HrmEmployeePostMapper;
 import com.liujiaming.hrm.service.*;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.actionrecord.impl.EmployeeActionRecordServiceImpl;
 import com.liujiaming.hrm.utils.EmployeeUtil;
 import com.liujiaming.hrm.utils.FieldUtil;
-import com.liujiaming.hrm.constant.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,7 +37,7 @@ import java.util.stream.Collectors;
  * 员工证书 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -68,15 +65,15 @@ public class HrmEmployeePostServiceImpl extends BaseServiceImpl<HrmEmployeePostM
 
     @Override
     public PostInformationVO postInformation(Integer employeeId) {
-        HrmEmployeeQuitInfo employeeQuitInfo = quitInfoService.lambdaQuery().eq(HrmEmployeeQuitInfo::getEmployeeId,employeeId).last("limit 1").one();
+        HrmEmployeeQuitInfo employeeQuitInfo = quitInfoService.lambdaQuery().eq(HrmEmployeeQuitInfo::getEmployeeId, employeeId).last("limit 1").one();
         HrmEmployee employee = employeeService.getById(employeeId);
-        if (employee.getCompanyAgeStartTime() != null){
+        if (employee.getCompanyAgeStartTime() != null) {
             Date companyAgeStartTime = employee.getCompanyAgeStartTime();
-            long nowCompanyAge = DateUtil.betweenDay(companyAgeStartTime, new Date(), true)+1;
-            if(employee.getCompanyAgeStartTime().getTime()>System.currentTimeMillis()){
-                nowCompanyAge=0;
+            long nowCompanyAge = DateUtil.betweenDay(companyAgeStartTime, new Date(), true) + 1;
+            if (employee.getCompanyAgeStartTime().getTime() > System.currentTimeMillis()) {
+                nowCompanyAge = 0;
             }
-            if (nowCompanyAge != employee.getCompanyAge()){
+            if (nowCompanyAge != employee.getCompanyAge()) {
                 employee.setCompanyAge((int) nowCompanyAge);
                 employeeService.updateById(employee);
             }
@@ -86,37 +83,37 @@ public class HrmEmployeePostServiceImpl extends BaseServiceImpl<HrmEmployeePostM
         List<InformationFieldVO> informationFieldVOList = employeeService.transferInformation(employeeModel, LabelGroupEnum.POST, fieldValueList);
         //计算司龄,修改描述
         String companyAgeDesc = EmployeeUtil.computeCompanyAge(employee.getCompanyAge());
-        informationFieldVOList.forEach(fieldValue->{
-            if ("company_age".equals(fieldValue.getFieldName())){
+        informationFieldVOList.forEach(fieldValue -> {
+            if ("company_age".equals(fieldValue.getFieldName())) {
                 fieldValue.setFieldValueDesc(companyAgeDesc);
             }
         });
-        if (employee.getEmploymentForms().equals(EmploymentFormsEnum.NO_OFFICIAL.getValue())){
-            informationFieldVOList.removeIf(fieldValue-> "probation".equals(fieldValue.getFieldName()));
+        if (employee.getEmploymentForms().equals(EmploymentFormsEnum.NO_OFFICIAL.getValue())) {
+            informationFieldVOList.removeIf(fieldValue -> "probation".equals(fieldValue.getFieldName()));
         }
 
-        return new PostInformationVO(informationFieldVOList,employeeQuitInfo);
+        return new PostInformationVO(informationFieldVOList, employeeQuitInfo);
     }
 
     @Override
     public void updatePostInformation(UpdateInformationBO updateInformationBO) {
         Integer employeeId = updateInformationBO.getEmployeeId();
-        HrmEmployee oldHrmEmployee=employeeService.getById(employeeId);
+        HrmEmployee oldHrmEmployee = employeeService.getById(employeeId);
         List<UpdateInformationBO.InformationFieldBO> dataList = updateInformationBO.getDataList();
         Map<FiledIsFixedEnum, List<UpdateInformationBO.InformationFieldBO>> isFixedMap = dataList.stream().collect(Collectors.groupingBy(employeeData -> FiledIsFixedEnum.parse(employeeData.getIsFixed())));
         List<UpdateInformationBO.InformationFieldBO> fixedEmployeeData = isFixedMap.get(FiledIsFixedEnum.FIXED);
         JSONObject jsonObject = new JSONObject();
-        fixedEmployeeData.forEach(employeeData-> jsonObject.put(employeeData.getFieldName(), FieldUtil.convertFieldValue(employeeData.getType(),employeeData.getFieldValue(), IsEnum.YES.getValue())));
+        fixedEmployeeData.forEach(employeeData -> jsonObject.put(employeeData.getFieldName(), FieldUtil.convertFieldValue(employeeData.getType(), employeeData.getFieldValue(), IsEnum.YES.getValue())));
         HrmEmployee employee = jsonObject.toJavaObject(HrmEmployee.class);
-        if (employee.getDeptId() == null){
-            employeeService.lambdaUpdate().set(HrmEmployee::getDeptId,null).eq(HrmEmployee::getEmployeeId,employeeId).update();
+        if (employee.getDeptId() == null) {
+            employeeService.lambdaUpdate().set(HrmEmployee::getDeptId, null).eq(HrmEmployee::getEmployeeId, employeeId).update();
         }
-        if (employee.getParentId() == null){
-            employeeService.lambdaUpdate().set(HrmEmployee::getParentId,null).eq(HrmEmployee::getEmployeeId,employeeId).update();
+        if (employee.getParentId() == null) {
+            employeeService.lambdaUpdate().set(HrmEmployee::getParentId, null).eq(HrmEmployee::getEmployeeId, employeeId).update();
         }
         employee.setEmployeeId(employeeId);
         Integer probation = employee.getProbation();
-        if (probation != null){
+        if (probation != null) {
             if (probation == 0) {
                 employee.setStatus(EmployeeStatusEnum.OFFICIAL.getValue());
                 employee.setBecomeTime(employee.getEntryTime());
@@ -126,58 +123,58 @@ public class HrmEmployeePostServiceImpl extends BaseServiceImpl<HrmEmployeePostM
             }
         }
         List<UpdateInformationBO.InformationFieldBO> informationFieldBOS = isFixedMap.get(FiledIsFixedEnum.NO_FIXED);
-        if(informationFieldBOS == null) {
+        if (informationFieldBOS == null) {
             informationFieldBOS = new ArrayList<>();
         }
         List<HrmEmployeeData> hrmEmployeeData = informationFieldBOS.stream()
-                .map(field->{
+                .map(field -> {
                     Object value = field.getFieldValue();
-                    if (value == null){
+                    if (value == null) {
                         value = "";
                     }
-                    field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(),field.getFieldValue(),value.toString()));
-                    return BeanUtil.copyProperties(field,HrmEmployeeData.class);
+                    field.setFieldValue(employeeFieldService.convertObjectValueToString(field.getType(), field.getFieldValue(), value.toString()));
+                    return BeanUtil.copyProperties(field, HrmEmployeeData.class);
                 }).collect(Collectors.toList());
-        Dict kv = Dict.create().set("key","employee_id").set("param","label_group").set("labelGroup",LabelGroupEnum.POST.getValue()).set("value", employeeId).set("dataTableName", "xiaomingcloud_hrm_employee_data");
+        Dict kv = Dict.create().set("key", "employee_id").set("param", "label_group").set("labelGroup", LabelGroupEnum.POST.getValue()).set("value", employeeId).set("dataTableName", "xiaomingcloud_hrm_employee_data");
         List<HrmModelFiledVO> oldFieldList = ApplicationContextHolder.getBean(IHrmActionRecordService.class).queryFieldValue(kv);
-        employeeFieldService.saveEmployeeField(hrmEmployeeData,LabelGroupEnum.POST,employeeId);
-        if(null!=oldHrmEmployee.getEntryTime()&&!oldHrmEmployee.getEntryTime().equals(employee.getEntryTime())){
-            if(null==employee.getCompanyAgeStartTime()&&null==oldHrmEmployee.getCompanyAgeStartTime()){
+        employeeFieldService.saveEmployeeField(hrmEmployeeData, LabelGroupEnum.POST, employeeId);
+        if (null != oldHrmEmployee.getEntryTime() && !oldHrmEmployee.getEntryTime().equals(employee.getEntryTime())) {
+            if (null == employee.getCompanyAgeStartTime() && null == oldHrmEmployee.getCompanyAgeStartTime()) {
                 employee.setCompanyAgeStartTime(employee.getEntryTime());
             }
         }
         employeeService.saveOrUpdate(employee);
         //固定字段操作记录保存
-        employeeActionRecordService.employeeFixedFieldRecord(BeanUtil.beanToMap(oldHrmEmployee),BeanUtil.beanToMap(employee),LabelGroupEnum.POST, employeeId);
+        employeeActionRecordService.employeeFixedFieldRecord(BeanUtil.beanToMap(oldHrmEmployee), BeanUtil.beanToMap(employee), LabelGroupEnum.POST, employeeId);
         //非固定字段操作记录保存
-        employeeActionRecordService.employeeNOFixedFieldRecord(informationFieldBOS, oldFieldList,employeeId);
+        employeeActionRecordService.employeeNOFixedFieldRecord(informationFieldBOS, oldFieldList, employeeId);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void addOrUpdateLeaveInformation(HrmEmployeeQuitInfo quitInfo) {
         HrmEmployee employee;
-        if (quitInfo.getQuitInfoId() == null){
+        if (quitInfo.getQuitInfoId() == null) {
             Integer count = quitInfoService.lambdaQuery().eq(HrmEmployeeQuitInfo::getEmployeeId, quitInfo.getEmployeeId()).count();
-            if (count>0){
+            if (count > 0) {
                 throw new CrmException(HrmCodeEnum.THE_EMPLOYEE_HAS_ALREADY_HANDLED_THE_RESIGNATION);
             }
             employeeActionRecordService.quitRecord(quitInfo);
             employee = employeeService.getById(quitInfo.getEmployeeId());
             quitInfo.setOldStatus(employee.getStatus());
-        }else {
+        } else {
             employee = new HrmEmployee();
             employee.setEmployeeId(quitInfo.getEmployeeId());
             HrmEmployeeQuitInfo old = quitInfoService.getById(quitInfo.getQuitInfoId());
-            employeeActionRecordService.entityUpdateRecord(LabelGroupEnum.QUIT,BeanUtil.beanToMap(old),BeanUtil.beanToMap(quitInfo),quitInfo.getEmployeeId());
+            employeeActionRecordService.entityUpdateRecord(LabelGroupEnum.QUIT, BeanUtil.beanToMap(old), BeanUtil.beanToMap(quitInfo), quitInfo.getEmployeeId());
         }
         Date planQuitTime = quitInfo.getPlanQuitTime();
         EmployeeEntryStatus entryStatus;
-        if (planQuitTime.getTime() > System.currentTimeMillis()){
+        if (planQuitTime.getTime() > System.currentTimeMillis()) {
             entryStatus = EmployeeEntryStatus.TO_LEAVE;
-        }else {
+        } else {
             entryStatus = EmployeeEntryStatus.ALREADY_LEAVE;
-            abnormalChangeRecordService.addAbnormalChangeRecord(quitInfo.getEmployeeId(),AbnormalChangeType.RESIGNATION,quitInfo.getPlanQuitTime());
+            abnormalChangeRecordService.addAbnormalChangeRecord(quitInfo.getEmployeeId(), AbnormalChangeType.RESIGNATION, quitInfo.getPlanQuitTime());
         }
         employee.setEntryStatus(entryStatus.getValue());
         employeeService.updateById(employee);
@@ -187,7 +184,7 @@ public class HrmEmployeePostServiceImpl extends BaseServiceImpl<HrmEmployeePostM
     @Override
     public void deleteLeaveInformation(DeleteLeaveInformationBO deleteLeaveInformationBO) {
         Integer employeeId = deleteLeaveInformationBO.getEmployeeId();
-        HrmEmployeeQuitInfo quitInfo = quitInfoService.lambdaQuery().eq(HrmEmployeeQuitInfo::getEmployeeId,employeeId).last("limit 1").one();
+        HrmEmployeeQuitInfo quitInfo = quitInfoService.lambdaQuery().eq(HrmEmployeeQuitInfo::getEmployeeId, employeeId).last("limit 1").one();
         HrmEmployee employee = new HrmEmployee();
         employee.setEmployeeId(quitInfo.getEmployeeId());
         employee.setEntryStatus(EmployeeEntryStatus.IN.getValue());
@@ -199,7 +196,7 @@ public class HrmEmployeePostServiceImpl extends BaseServiceImpl<HrmEmployeePostM
     @Override
     public PostInformationVO postArchives() {
         Integer employeeId = EmployeeHolder.getEmployeeId();
-        HrmEmployeeQuitInfo employeeQuitInfo = quitInfoService.lambdaQuery().eq(HrmEmployeeQuitInfo::getEmployeeId,employeeId).last("limit 1").one();
+        HrmEmployeeQuitInfo employeeQuitInfo = quitInfoService.lambdaQuery().eq(HrmEmployeeQuitInfo::getEmployeeId, employeeId).last("limit 1").one();
         HrmEmployee employee = employeeService.getById(employeeId);
         List<HrmEmployeeData> fieldValueList = employeeDataService.queryListByEmployeeId(employeeId);
         JSONObject employeeModel = BeanUtil.copyProperties(employee, JSONObject.class);
@@ -210,15 +207,15 @@ public class HrmEmployeePostServiceImpl extends BaseServiceImpl<HrmEmployeePostM
         List<InformationFieldVO> informationFieldVOList = employeeService.transferInformation(employeeModel, list, fieldValueList);
         //计算司龄,修改描述
         String companyAgeDesc = EmployeeUtil.computeCompanyAge(employee.getCompanyAge());
-        informationFieldVOList.forEach(fieldValue->{
-            if ("company_age".equals(fieldValue.getFieldName())){
+        informationFieldVOList.forEach(fieldValue -> {
+            if ("company_age".equals(fieldValue.getFieldName())) {
                 fieldValue.setFieldValueDesc(companyAgeDesc);
             }
         });
-        if (employee.getEmploymentForms().equals(EmploymentFormsEnum.NO_OFFICIAL.getValue())){
-            informationFieldVOList.removeIf(fieldValue-> "probation".equals(fieldValue.getFieldName()));
+        if (employee.getEmploymentForms().equals(EmploymentFormsEnum.NO_OFFICIAL.getValue())) {
+            informationFieldVOList.removeIf(fieldValue -> "probation".equals(fieldValue.getFieldName()));
         }
 
-        return new PostInformationVO(informationFieldVOList,employeeQuitInfo);
+        return new PostInformationVO(informationFieldVOList, employeeQuitInfo);
     }
 }

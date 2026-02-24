@@ -45,7 +45,7 @@ import java.util.Map;
  * 系统日志 服务实现类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-25
  */
 @Service
@@ -54,31 +54,8 @@ import java.util.Map;
 public class EsSysLogServiceImpl implements ISysLogService {
 
 
-    //es的客户端
-    @Autowired
-    private RestHighLevelClient restHighLevelClient;
-
-    @Autowired
-    private IAdminUserService adminUserService;
-
     private static final Integer SYS_LOG_TYPE = 1;
-
-
-    @Autowired
-    private LoginLogMapper loginLogMapper;
-
     private static final Integer LOGIN_LOG_TYPE = 2;
-
-    private static String getIndexAliases(Integer logType){
-        String indexAliases;
-        if (logType.equals(SYS_LOG_TYPE)){
-            indexAliases = "wk-sys-log";
-        }else {
-            indexAliases = "wk-login-log";
-        }
-        return indexAliases;
-    }
-
     private static final String SYS_LOG_INDEX_SOURCE =
             "{\n" +
                     "  \"mappings\": {\n" +
@@ -167,13 +144,29 @@ public class EsSysLogServiceImpl implements ISysLogService {
                     "    \"wk-login-log\": {}\n" +
                     "  }\n" +
                     "}";
-
+    //es的客户端
+    @Autowired
+    private RestHighLevelClient restHighLevelClient;
+    @Autowired
+    private IAdminUserService adminUserService;
+    @Autowired
+    private LoginLogMapper loginLogMapper;
     @Resource
     private ThreadPoolTaskExecutor adminThreadPoolExecutor;
 
+    private static String getIndexAliases(Integer logType) {
+        String indexAliases;
+        if (logType.equals(SYS_LOG_TYPE)) {
+            indexAliases = "wk-sys-log";
+        } else {
+            indexAliases = "wk-login-log";
+        }
+        return indexAliases;
+    }
 
     /**
      * 保存登陆日志到es
+     *
      * @param sysLog
      */
     @Override
@@ -202,12 +195,12 @@ public class EsSysLogServiceImpl implements ISysLogService {
         //保存到es
         String index = getLoginLogIndex();
         adminThreadPoolExecutor.execute(() -> {
-            if (loginLog.getAuthResult() == 1){
+            if (loginLog.getAuthResult() == 1) {
                 adminUserService.lambdaUpdate()
-                        .set(AdminUser::getLastLoginTime,loginLog.getLoginTime())
-                        .set(AdminUser::getLastLoginIp,loginLog.getIpAddress())
-                        .eq(AdminUser::getUserId,loginLog.getUserId())
-                        .eq(AdminUser::getIsDel,0)
+                        .set(AdminUser::getLastLoginTime, loginLog.getLoginTime())
+                        .set(AdminUser::getLastLoginIp, loginLog.getIpAddress())
+                        .eq(AdminUser::getUserId, loginLog.getUserId())
+                        .eq(AdminUser::getIsDel, 0)
                         .update();
             }
             IndexRequest indexRequest = new IndexRequest(index, "_doc");
@@ -249,7 +242,7 @@ public class EsSysLogServiceImpl implements ISysLogService {
             if (!exists) {
                 CreateIndexRequest createIndexRequest = new CreateIndexRequest(index);
                 createIndexRequest.source(LOGIN_LOG_INDEX_SOURCE, XContentType.JSON);
-                    restHighLevelClient.indices().create(createIndexRequest, RequestOptions.DEFAULT);
+                restHighLevelClient.indices().create(createIndexRequest, RequestOptions.DEFAULT);
             }
         } catch (IOException e) {
             log.error("创建登录日志索引异常,msg:{}", e.getMessage());
@@ -264,7 +257,7 @@ public class EsSysLogServiceImpl implements ISysLogService {
         List<SysLog> logList = new ArrayList<>();
         SearchSourceBuilder searchSourceBuilder = createSearchSourceBuilder(querySysLogBO);
         searchSourceBuilder.sort("createTime", SortOrder.DESC);
-        searchSourceBuilder.fetchSource(null, new String[]{"args","className","methodName"});
+        searchSourceBuilder.fetchSource(null, new String[]{"args", "className", "methodName"});
         try {
             SearchRequest searchRequest = new SearchRequest(getIndexAliases(SYS_LOG_TYPE));
             searchRequest.source(searchSourceBuilder);
@@ -285,6 +278,7 @@ public class EsSysLogServiceImpl implements ISysLogService {
 
     /**
      * 查询登录日志列表 到es里面去查询
+     *
      * @param querySysLogBO
      * @return
      */
@@ -317,11 +311,11 @@ public class EsSysLogServiceImpl implements ISysLogService {
         SearchSourceBuilder searchSourceBuilder = SearchSourceBuilder.searchSource();
         //query
         BoolQueryBuilder boolQueryBuilder = QueryBuilders.boolQuery();
-        if (querySysLogBO.getType() != null){
-            if (querySysLogBO.getType() == 1){
-                boolQueryBuilder.mustNot(QueryBuilders.termQuery("model","admin"));
-            }else if (querySysLogBO.getType() == 2){
-                boolQueryBuilder.must(QueryBuilders.termQuery("model","admin"));
+        if (querySysLogBO.getType() != null) {
+            if (querySysLogBO.getType() == 1) {
+                boolQueryBuilder.mustNot(QueryBuilders.termQuery("model", "admin"));
+            } else if (querySysLogBO.getType() == 2) {
+                boolQueryBuilder.must(QueryBuilders.termQuery("model", "admin"));
             }
         }
         if (querySysLogBO.getStartTime() != null && querySysLogBO.getEndTime() != null) {

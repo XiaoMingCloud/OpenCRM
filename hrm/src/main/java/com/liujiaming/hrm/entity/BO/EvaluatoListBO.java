@@ -1,7 +1,6 @@
 package com.liujiaming.hrm.entity.BO;
 
 import com.liujiaming.core.entity.PageEntity;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,9 +8,13 @@ import lombok.Setter;
 @Setter
 public class EvaluatoListBO extends PageEntity {
 
-    @ApiModelProperty("0 待评定 1 已评定")
+    /**
+     * 0 待评定 1 已评定
+     **/
     private Integer status;
-    @ApiModelProperty("绩效id")
+    /**
+     * 绩效id
+     **/
     private Integer appraisalId;
     private String search;
 }

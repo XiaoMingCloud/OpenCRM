@@ -5,10 +5,10 @@ import com.liujiaming.hrm.entity.PO.HrmSalaryArchivesOption;
 
 /**
  * <p>
- *  Mapper 接口
+ * Mapper 接口
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-06
  */
 public interface HrmSalaryArchivesOptionMapper extends BaseMapper<HrmSalaryArchivesOption> {

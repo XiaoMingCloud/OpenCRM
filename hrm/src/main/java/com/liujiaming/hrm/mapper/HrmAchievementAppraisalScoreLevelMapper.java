@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmAchievementAppraisalScoreLevel;
  * 考评规则等级 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmAchievementAppraisalScoreLevelMapper extends BaseMapper<HrmAchievementAppraisalScoreLevel> {

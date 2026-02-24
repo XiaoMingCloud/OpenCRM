@@ -14,19 +14,22 @@ import com.liujiaming.crm.entity.PO.CrmContactsBusiness;
 public interface ICrmContactsBusinessService extends BaseService<CrmContactsBusiness> {
     /**
      * 保存
-     * @param business 商机ID
+     *
+     * @param business   商机ID
      * @param contactsId 联系人ID
      */
-    public void save(Integer business,Integer contactsId);
+    public void save(Integer business, Integer contactsId);
 
     /**
      * 根据联系人ID删除联系人商机关联
+     *
      * @param contactsId 联系人ID
      */
     public void removeByContactsId(Integer contactsId);
 
     /**
      * 根据商机ID删除联系人商机关联
+     *
      * @param businessId 商机ID
      */
     public void removeByBusinessId(Integer... businessId);

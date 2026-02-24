@@ -15,8 +15,8 @@ import com.liujiaming.core.exception.CrmException;
 import com.liujiaming.core.servlet.ApplicationContextHolder;
 import com.liujiaming.core.servlet.BaseServiceImpl;
 import com.liujiaming.core.utils.UserUtil;
-import com.liujiaming.crm.constant.CrmTypeEnum;
 import com.liujiaming.crm.constant.CrmSceneEnum;
+import com.liujiaming.crm.constant.CrmTypeEnum;
 import com.liujiaming.crm.entity.BO.CrmSceneConfigBO;
 import com.liujiaming.crm.entity.PO.*;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
@@ -25,7 +25,6 @@ import com.liujiaming.crm.service.ICrmBusinessTypeService;
 import com.liujiaming.crm.service.ICrmFieldService;
 import com.liujiaming.crm.service.ICrmSceneDefaultService;
 import com.liujiaming.crm.service.ICrmSceneService;
-import com.liujiaming.crm.entity.PO.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -105,7 +104,7 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
                 sceneList.add(new CrmScene(crmTypeEnum.getType(), "全部回款", userId, 0, "", 0, 1, CrmSceneEnum.ALL.getName()));
                 sceneList.add(new CrmScene(crmTypeEnum.getType(), "我负责的回款", userId, 0, "", 0, 1, CrmSceneEnum.SELF.getName()));
                 sceneList.add(new CrmScene(crmTypeEnum.getType(), "下属负责的回款", userId, 0, "", 0, 1, CrmSceneEnum.CHILD.getName()));
-            } else if(CrmTypeEnum.RECEIVABLES_PLAN == crmTypeEnum){
+            } else if (CrmTypeEnum.RECEIVABLES_PLAN == crmTypeEnum) {
                 sceneList.add(new CrmScene(crmTypeEnum.getType(), "全部回款计划", userId, 0, "", 0, 1, CrmSceneEnum.ALL.getName()));
                 sceneList.add(new CrmScene(crmTypeEnum.getType(), "我负责的回款计划", userId, 1, "", 0, 1, CrmSceneEnum.SELF.getName()));
                 sceneList.add(new CrmScene(crmTypeEnum.getType(), "下属负责的回款计划", userId, 2, "", 0, 1, CrmSceneEnum.CHILD.getName()));
@@ -127,7 +126,7 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
             }
             saveBatch(sceneList, Const.BATCH_SAVE_SIZE);
         } else {
-            sceneList.addAll(lambdaQuery().eq(CrmScene::getType, crmTypeEnum.getType()).eq(CrmScene::getUserId, UserUtil.getUserId()).eq(CrmScene::getIsHide,0).list());
+            sceneList.addAll(lambdaQuery().eq(CrmScene::getType, crmTypeEnum.getType()).eq(CrmScene::getUserId, UserUtil.getUserId()).eq(CrmScene::getIsHide, 0).list());
         }
         List<CrmSceneDefault> defaults = crmSceneDefaultService.lambdaQuery().eq(CrmSceneDefault::getType, crmTypeEnum.getType()).eq(CrmSceneDefault::getUserId, userId).list();
         for (CrmSceneDefault sceneDefault : defaults) {
@@ -140,17 +139,18 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
         }
         return sceneList;
     }
+
     @Override
     public List<CrmModelFiledVO> queryField(Integer label) {
         LambdaQueryWrapper<CrmField> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(CrmField::getLabel, label);
         wrapper.eq(CrmField::getFieldType, 1);
         wrapper.eq(CrmField::getIsHidden, 0);
-        wrapper.select(CrmField::getOptions, CrmField::getType, CrmField::getName, CrmField::getFieldName,CrmField::getPrecisions);
+        wrapper.select(CrmField::getOptions, CrmField::getType, CrmField::getName, CrmField::getFieldName, CrmField::getPrecisions);
         List<CrmModelFiledVO> fieldList = crmFieldService.list(wrapper).stream()
                 .map(field -> {
                     CrmModelFiledVO filedVO = BeanUtil.copyProperties(field, CrmModelFiledVO.class);
-                    if (ListUtil.toList(14,15,16,17,20).contains(filedVO.getType())){
+                    if (ListUtil.toList(14, 15, 16, 17, 20).contains(filedVO.getType())) {
                         filedVO.setType(1);
                     }
                     crmFieldService.recordToFormType(filedVO, FieldEnum.parse(filedVO.getType()));
@@ -160,7 +160,7 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
         if (crmTypeEnum == CrmTypeEnum.NULL) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_VALID);
         }
-        if(CrmTypeEnum.RETURN_VISIT != crmTypeEnum){
+        if (CrmTypeEnum.RETURN_VISIT != crmTypeEnum) {
             fieldList.add(new CrmModelFiledVO("owner_user_id", FieldEnum.USER, "负责人", 1));
             fieldList.add(new CrmModelFiledVO("owner_dept_id", FieldEnum.STRUCTURE, "所属部门", 1));
         }
@@ -177,10 +177,10 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
             fieldList.add(new CrmModelFiledVO("last_time", FieldEnum.DATETIME, "最后跟进时间", 1));
             fieldList.add(new CrmModelFiledVO("detail_address", FieldEnum.TEXT, "详细地址", 1));
             fieldList.add(new CrmModelFiledVO("address", FieldEnum.MAP_ADDRESS, "地区定位", 1));
-            fieldList.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.USER, "相关团队",1));
+            fieldList.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.USER, "相关团队", 1));
         } else if (CrmTypeEnum.CONTACTS == crmTypeEnum) {
             fieldList.add(new CrmModelFiledVO("last_time", FieldEnum.DATETIME, "最后跟进时间", 1));
-            fieldList.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.USER, "相关团队",1));
+            fieldList.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.USER, "相关团队", 1));
         } else if (CrmTypeEnum.PRODUCT == crmTypeEnum) {
             List<Object> statusList = new ArrayList<>();
             statusList.add(new JSONObject().fluentPut("name", "上架").fluentPut("value", 1));
@@ -195,7 +195,7 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
             });
             fieldList.add(new CrmModelFiledVO("type_id", FieldEnum.BUSINESS, "商机状态组", 1).setFormType("business_type").setSetting(new ArrayList<>(crmBusinessTypes)));
             fieldList.add(new CrmModelFiledVO("last_time", FieldEnum.DATETIME, "最后跟进时间", 1));
-            fieldList.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.USER, "相关团队",1));
+            fieldList.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.USER, "相关团队", 1));
         } else if (CrmTypeEnum.CONTRACT == crmTypeEnum) {
             List<Object> checkList = new ArrayList<>();
             checkList.add(new JSONObject().fluentPut("name", "待审核").fluentPut("value", 0));
@@ -207,7 +207,7 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
             checkList.add(new JSONObject().fluentPut("name", "已作废").fluentPut("value", 8));
             fieldList.add(new CrmModelFiledVO("check_status", FieldEnum.CHECKBOX, "审核状态", 1).setFormType("checkStatus").setType(null).setSetting(checkList));
             fieldList.add(new CrmModelFiledVO("last_time", FieldEnum.DATETIME, "最后跟进时间", 1));
-            fieldList.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.USER, "相关团队",1));
+            fieldList.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.USER, "相关团队", 1));
         } else if (CrmTypeEnum.RECEIVABLES == crmTypeEnum) {
             List<Object> checkList = new ArrayList<>();
             checkList.add(new JSONObject().fluentPut("name", "待审核").fluentPut("value", 0));
@@ -216,10 +216,10 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
             checkList.add(new JSONObject().fluentPut("name", "审核中").fluentPut("value", 3));
             checkList.add(new JSONObject().fluentPut("name", "未提交").fluentPut("value", 5));
             fieldList.add(new CrmModelFiledVO("check_status", FieldEnum.CHECKBOX, "审核状态", 1).setFormType("checkStatus").setType(null).setSetting(checkList));
-            fieldList.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.USER, "相关团队",1));
+            fieldList.add(new CrmModelFiledVO("teamMemberIds", FieldEnum.USER, "相关团队", 1));
         } else if (CrmTypeEnum.RECEIVABLES_PLAN == crmTypeEnum) {
-            fieldList.add(new CrmModelFiledVO("realReceivedMoney", FieldEnum.FLOATNUMBER, "实际回款金额",1));
-            fieldList.add(new CrmModelFiledVO("realReturnDate", FieldEnum.DATE, "实际回款日期",1));
+            fieldList.add(new CrmModelFiledVO("realReceivedMoney", FieldEnum.FLOATNUMBER, "实际回款金额", 1));
+            fieldList.add(new CrmModelFiledVO("realReturnDate", FieldEnum.DATE, "实际回款日期", 1));
             List<Object> checkList = new ArrayList<>();
             checkList.add(new JSONObject().fluentPut("name", "待回款").fluentPut("value", 0));
             checkList.add(new JSONObject().fluentPut("name", "回款完成").fluentPut("value", 1));
@@ -227,10 +227,10 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
             checkList.add(new JSONObject().fluentPut("name", "作废").fluentPut("value", 3));
             checkList.add(new JSONObject().fluentPut("name", "逾期").fluentPut("value", 4));
             checkList.add(new JSONObject().fluentPut("name", "待生效").fluentPut("value", 5));
-            fieldList.add(new CrmModelFiledVO("receivedStatus", FieldEnum.CHECKBOX, "回款状态",1).setSetting(checkList));
-        } else if (CrmTypeEnum.INVOICE == crmTypeEnum){
+            fieldList.add(new CrmModelFiledVO("receivedStatus", FieldEnum.CHECKBOX, "回款状态", 1).setSetting(checkList));
+        } else if (CrmTypeEnum.INVOICE == crmTypeEnum) {
             for (CrmModelFiledVO crmModelFiledVO : fieldList) {
-                if("invoiceType".equals(crmModelFiledVO.getFieldName())){
+                if ("invoiceType".equals(crmModelFiledVO.getFieldName())) {
                     List<Object> checkList = new ArrayList<>();
                     checkList.add(new JSONObject().fluentPut("name", "增值税专用发票").fluentPut("value", 1));
                     checkList.add(new JSONObject().fluentPut("name", "增值税普通发票").fluentPut("value", 2));
@@ -244,16 +244,16 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
             List<Object> settingList = new ArrayList<>(2);
             settingList.add(new JSONObject().fluentPut("name", "未开票").fluentPut("value", 0));
             settingList.add(new JSONObject().fluentPut("name", "已开票").fluentPut("value", 1));
-            fieldList.add(new CrmModelFiledVO("invoiceStatus", FieldEnum.SELECT, "开票状态",1).setSetting(settingList));
-            fieldList.add(new CrmModelFiledVO("invoiceNumber", FieldEnum.TEXT, "发票号码",1));
-            fieldList.add(new CrmModelFiledVO("realInvoiceDate", FieldEnum.DATE, "实际开票日期",1));
-            fieldList.add(new CrmModelFiledVO("logisticsNumber", FieldEnum.TEXT, "物流单号",1));
+            fieldList.add(new CrmModelFiledVO("invoiceStatus", FieldEnum.SELECT, "开票状态", 1).setSetting(settingList));
+            fieldList.add(new CrmModelFiledVO("invoiceNumber", FieldEnum.TEXT, "发票号码", 1));
+            fieldList.add(new CrmModelFiledVO("realInvoiceDate", FieldEnum.DATE, "实际开票日期", 1));
+            fieldList.add(new CrmModelFiledVO("logisticsNumber", FieldEnum.TEXT, "物流单号", 1));
         }
         LambdaQueryWrapper<CrmField> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(CrmField::getLabel, label);
         queryWrapper.ne(CrmField::getFieldType, 1);
         queryWrapper.eq(CrmField::getIsHidden, 0);
-        queryWrapper.select(CrmField::getFieldName, CrmField::getName, CrmField::getType, CrmField::getOptions,CrmField::getRemark,CrmField::getPrecisions);
+        queryWrapper.select(CrmField::getFieldName, CrmField::getName, CrmField::getType, CrmField::getOptions, CrmField::getRemark, CrmField::getPrecisions);
         List<CrmField> crmFields = crmFieldService.list(queryWrapper);
         List<CrmModelFiledVO> records = crmFields.stream()
                 .map(field -> {
@@ -261,8 +261,8 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
                     crmFieldService.recordToFormType(filedVO, FieldEnum.parse(filedVO.getType()));
                     return filedVO;
                 }).collect(Collectors.toList());
-        List<FieldEnum> fieldEnums = Arrays.asList(FieldEnum.FILE,FieldEnum.DATE_INTERVAL,
-                FieldEnum.HANDWRITING_SIGN,FieldEnum.DESC_TEXT,FieldEnum.DETAIL_TABLE,FieldEnum.CALCULATION_FUNCTION);
+        List<FieldEnum> fieldEnums = Arrays.asList(FieldEnum.FILE, FieldEnum.DATE_INTERVAL,
+                FieldEnum.HANDWRITING_SIGN, FieldEnum.DESC_TEXT, FieldEnum.DETAIL_TABLE, FieldEnum.CALCULATION_FUNCTION);
         records.removeIf(record -> fieldEnums.contains(FieldEnum.parse(record.getType())));
         fieldList.addAll(records);
         return fieldList;
@@ -284,7 +284,7 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
         crmScene.setIsHide(0).setSort(99999).setIsSystem(0).setCreateTime(DateUtil.date()).setUserId(userId);
         save(crmScene);
         if (Objects.equals(1, crmScene.getIsDefault())) {
-            crmSceneDefaultService.lambdaUpdate().eq(CrmSceneDefault::getType,crmScene.getType()).eq(CrmSceneDefault::getUserId,userId).remove();
+            crmSceneDefaultService.lambdaUpdate().eq(CrmSceneDefault::getType, crmScene.getType()).eq(CrmSceneDefault::getUserId, userId).remove();
             CrmSceneDefault adminSceneDefault = new CrmSceneDefault();
             adminSceneDefault.setSceneId(crmScene.getSceneId()).setType(crmScene.getType()).setUserId(userId);
             crmSceneDefaultService.save(adminSceneDefault);
@@ -314,7 +314,7 @@ public class CrmSceneServiceImpl extends BaseServiceImpl<CrmSceneMapper, CrmScen
             wrapper.eq(CrmSceneDefault::getUserId, userId);
             wrapper.eq(CrmSceneDefault::getType, oldAdminScene.getType());
             crmSceneDefaultService.update(wrapper);
-        }else {
+        } else {
             LambdaQueryWrapper<CrmSceneDefault> wrapper = new LambdaQueryWrapper<>();
             wrapper.eq(CrmSceneDefault::getSceneId, crmScene.getSceneId())
                     .eq(CrmSceneDefault::getUserId, userId)

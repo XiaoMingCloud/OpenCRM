@@ -3,8 +3,6 @@ package com.liujiaming.core.feign.crm.entity;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.liujiaming.core.entity.PageEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -20,55 +18,44 @@ import java.util.List;
 @Data
 @Accessors(chain = true)
 @EqualsAndHashCode(callSuper = false)
-@ApiModel(value = "高级筛选BO", description = "高级筛选表")
+/** 高级筛选BO **/
 @ToString
 public class CrmSearchBO extends PageEntity {
 
-    @ApiModelProperty(value = "搜索条件")
+    /**
+     * 搜索条件
+     **/
     private String search;
 
-    @ApiModelProperty(value = "公海ID")
+    /**
+     * 公海ID
+     **/
     private Integer poolId;
 
-    @ApiModelProperty(value = "场景ID")
+    /**
+     * 场景ID
+     **/
     private Integer sceneId;
-    @ApiModelProperty(value = "type")
+    /**
+     * type
+     **/
     private Integer label;
-    @ApiModelProperty(value = "排序字段")
+    /**
+     * 排序字段
+     **/
     private String sortField;
-    @ApiModelProperty(value = "排序字段 1 倒序 2 正序")
+    /**
+     * 排序字段 1 倒序 2 正序
+     **/
     private Integer order;
-    @ApiModelProperty(value = "高级筛选列表")
+    /**
+     * 高级筛选列表
+     **/
     private List<Search> searchList = new ArrayList<>();
 
-    @Data
-    @ApiModel(value = "高级筛选子查询")
-    @Accessors(chain = true)
-    public static class Search {
-        @ApiModelProperty(value = "名字")
-        private String name;
-        @ApiModelProperty(value = "格式")
-        private String formType;
-
-        @ApiModelProperty(value = "高级筛选列表")
-        @JsonProperty("type")
-        private FieldSearchEnum searchEnum;
-
-        @ApiModelProperty(value = "值列表")
-        private List<String> values = new ArrayList<>();
-
-        public Search(String name, String formType, FieldSearchEnum searchEnum, List<String> values) {
-            this.name = name;
-            this.formType = formType;
-            this.searchEnum = searchEnum;
-            this.values = values;
-        }
-
-        public Search() {
-        }
-    }
-
-    @ApiModel(value = "字段搜索枚举")
+    /**
+     * 字段搜索枚举
+     **/
     public enum FieldSearchEnum {
         /**
          * 为空
@@ -130,6 +117,8 @@ public class CrmSearchBO extends PageEntity {
 
         SCRIPT(-1);
 
+        private Integer type;
+
         FieldSearchEnum(Integer type) {
             this.type = type;
         }
@@ -144,8 +133,6 @@ public class CrmSearchBO extends PageEntity {
             return NULL;
         }
 
-        private Integer type;
-
         public Integer getType() {
             return type;
         }
@@ -157,6 +144,41 @@ public class CrmSearchBO extends PageEntity {
 
         public String valueOf(Integer type) {
             return type.toString() + ":" + name();
+        }
+    }
+
+    @Data
+    /** 高级筛选子查询 **/
+    @Accessors(chain = true)
+    public static class Search {
+        /**
+         * 名字
+         **/
+        private String name;
+        /**
+         * 格式
+         **/
+        private String formType;
+
+        /**
+         * 高级筛选列表
+         **/
+        @JsonProperty("type")
+        private FieldSearchEnum searchEnum;
+
+        /**
+         * 值列表
+         **/
+        private List<String> values = new ArrayList<>();
+
+        public Search(String name, String formType, FieldSearchEnum searchEnum, List<String> values) {
+            this.name = name;
+            this.formType = formType;
+            this.searchEnum = searchEnum;
+            this.values = values;
+        }
+
+        public Search() {
         }
     }
 }

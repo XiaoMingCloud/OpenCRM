@@ -52,7 +52,7 @@ public class CrmBusinessDataServiceImpl extends BaseServiceImpl<CrmBusinessDataM
         Date date = new Date();
         for (CrmModelFiledVO obj : array) {
             CrmBusinessData businessData = BeanUtil.copyProperties(obj, CrmBusinessData.class);
-            businessData.setValue(fieldService.convertObjectValueToString(obj.getType(),obj.getValue(),businessData.getValue()));
+            businessData.setValue(fieldService.convertObjectValueToString(obj.getType(), obj.getValue(), businessData.getValue()));
             businessData.setName(obj.getFieldName());
             businessData.setCreateTime(date);
             businessData.setBatchId(batchId);
@@ -69,7 +69,7 @@ public class CrmBusinessDataServiceImpl extends BaseServiceImpl<CrmBusinessDataM
     @Override
     public void deleteByBatchId(List<String> batchId) {
         LambdaQueryWrapper<CrmBusinessData> wrapper = new LambdaQueryWrapper<>();
-        wrapper.in(CrmBusinessData::getBatchId,batchId);
+        wrapper.in(CrmBusinessData::getBatchId, batchId);
         remove(wrapper);
     }
 }

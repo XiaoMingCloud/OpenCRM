@@ -10,6 +10,7 @@ import java.util.Map;
 
 /**
  * 待办事项 服务类
+ *
  * @author liujiaming
  * @since 2024-05-23
  */
@@ -17,30 +18,35 @@ public interface ICrmBackLogService {
 
     /**
      * 查询待办事项数量
+     *
      * @return num
      */
     public JSONObject num();
 
     /**
      * 今日需联系线索（今日需联系，已逾期 已联系）
+     *
      * @return data
      */
     BasePage<Map<String, Object>> todayLeads(CrmBackLogBO crmBackLogBO);
 
     /**
      * 今日需联系客户
+     *
      * @return data
      */
     public BasePage<Map<String, Object>> todayCustomer(CrmBackLogBO crmBackLogBO);
 
     /**
      * 今日需联系商机
+     *
      * @return data
      */
     BasePage<Map<String, Object>> todayBusiness(CrmBackLogBO crmBackLogBO);
 
     /**
      * 待回访合同
+     *
      * @param crmBackLogBO bo
      * @return data
      */
@@ -48,18 +54,21 @@ public interface ICrmBackLogService {
 
     /**
      * 分配给我的线索
+     *
      * @return data
      */
     public BasePage<Map<String, Object>> followLeads(CrmBackLogBO crmBackLogBO);
 
     /**
      * 分配给我的客户
+     *
      * @return data
      */
     public BasePage<Map<String, Object>> followCustomer(CrmBackLogBO crmBackLogBO);
 
     /**
      * 标记线索为已跟进
+     *
      * @param ids data
      */
     public void setLeadsFollowup(List<Integer> ids);
@@ -97,19 +106,22 @@ public interface ICrmBackLogService {
     /**
      * 全部标记为已处理
      * modelID
+     *
      * @param model model
      */
     public void allDeal(Integer model);
 
     /**
      * 部分标记为已处理
+     *
      * @param model model模块  jsonObjectList标记列表
      */
     public void dealById(Integer model, List<JSONObject> jsonObjectList);
 
 
     /**
-     *查询待进入客户池提醒
+     * 查询待进入客户池提醒
+     *
      * @param crmBackLogBO
      * @return
      */

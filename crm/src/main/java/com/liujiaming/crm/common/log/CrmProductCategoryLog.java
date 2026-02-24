@@ -11,6 +11,6 @@ public class CrmProductCategoryLog {
 
     public Content deleteById(Integer id) {
         String productCategoryName = crmProductCategoryService.getProductCategoryName(id);
-        return new Content(productCategoryName,"删除了产品类型:"+productCategoryName, BehaviorEnum.DELETE);
+        return new Content(productCategoryName, "删除了产品类型:" + productCategoryName, BehaviorEnum.DELETE);
     }
 }

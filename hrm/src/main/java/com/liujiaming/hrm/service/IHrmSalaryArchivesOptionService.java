@@ -5,10 +5,10 @@ import com.liujiaming.hrm.entity.PO.HrmSalaryArchivesOption;
 
 /**
  * <p>
- *  服务类
+ * 服务类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-06
  */
 public interface IHrmSalaryArchivesOptionService extends BaseService<HrmSalaryArchivesOption> {

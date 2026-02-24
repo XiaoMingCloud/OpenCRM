@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
  * 工资条工资项 服务实现类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-03
  */
 @Service

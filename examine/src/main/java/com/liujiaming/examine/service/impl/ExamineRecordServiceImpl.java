@@ -32,11 +32,7 @@ import com.liujiaming.examine.entity.BO.ExaminePreviewBO;
 import com.liujiaming.examine.entity.BO.ExamineUserBO;
 import com.liujiaming.examine.entity.PO.*;
 import com.liujiaming.examine.entity.VO.*;
-import com.liujiaming.examine.entity.PO.*;
 import com.liujiaming.examine.mapper.ExamineRecordMapper;
-import com.liujiaming.examine.service.*;
-import com.liujiaming.examine.constant.*;
-import com.liujiaming.examine.entity.VO.*;
 import com.liujiaming.examine.service.*;
 import io.seata.spring.annotation.GlobalTransactional;
 import lombok.extern.slf4j.Slf4j;
@@ -94,7 +90,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
         Examine examine;
         if (examineRecordSaveBO.getCategoryId() == null) {
             examine = examineService.queryExamineByLabel(examineRecordSaveBO.getLabel());
-        }else {
+        } else {
             examine = examineService.getById(examineRecordSaveBO.getCategoryId());
         }
         /*
@@ -108,47 +104,47 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
         if (recordId != null) {
             Integer recheckType = examine.getRecheckType();
             //1 从第一层开始 2 从拒绝的层级开始
-            if (Objects.equals(recheckType,2)) {
+            if (Objects.equals(recheckType, 2)) {
                 List<ExamineRecordLog> recordLogList = examineRecordLogService.lambdaQuery().eq(ExamineRecordLog::getRecordId, recordId)
                         .eq(ExamineRecordLog::getExamineStatus, ExamineStatusEnum.INVALID.getStatus()).list();
-                if(CollUtil.isEmpty(recordLogList)){
+                if (CollUtil.isEmpty(recordLogList)) {
                     List<ExamineRecordLog> recordLogs = examineRecordLogService.lambdaQuery().eq(ExamineRecordLog::getRecordId, recordId)
                             .eq(ExamineRecordLog::getExamineStatus, ExamineStatusEnum.REJECT.getStatus()).list();
-                    if (recordLogs != null && recordLogs.size() == 1){
+                    if (recordLogs != null && recordLogs.size() == 1) {
                         recordLogList = recordLogs;
                     }
                 }
-                if (CollUtil.isNotEmpty(recordLogList)){
+                if (CollUtil.isNotEmpty(recordLogList)) {
                     ExamineRecordLog recordLog = recordLogList.get(0);
-                    recordLogList = examineRecordLogService.lambdaQuery().eq(ExamineRecordLog::getBatchId,recordLog.getBatchId()).list();
+                    recordLogList = examineRecordLogService.lambdaQuery().eq(ExamineRecordLog::getBatchId, recordLog.getBatchId()).list();
                     //1 依次审批 2 会签 3 或签
                     Integer type = recordLog.getType();
                     List<Integer> examineLogIds = recordLogList.stream().map(ExamineRecordLog::getRecordId).collect(Collectors.toList());
-                    if (type == 1){
+                    if (type == 1) {
                         ExamineRecordLog recordLogOne = examineRecordLogService.lambdaQuery().eq(ExamineRecordLog::getRecordId, recordId)
                                 .eq(ExamineRecordLog::getBatchId, recordLog.getBatchId())
                                 .orderByAsc(ExamineRecordLog::getSort).last(" limit 1 ").one();
                         recordLogOne.setExamineStatus(ExamineStatusEnum.UNDERWAY.getStatus());
                         examineRecordLogService.updateById(recordLogOne);
-                        if (recordLogList.size() > 1){
+                        if (recordLogList.size() > 1) {
                             examineRecordLogService.lambdaUpdate().eq(ExamineRecordLog::getRecordId, recordId)
-                                    .eq(ExamineRecordLog::getBatchId,recordLog.getBatchId())
-                                    .gt(ExamineRecordLog::getSort,recordLogOne.getSort()).remove();
+                                    .eq(ExamineRecordLog::getBatchId, recordLog.getBatchId())
+                                    .gt(ExamineRecordLog::getSort, recordLogOne.getSort()).remove();
                         }
                         //重新发送通知
                         this.addMessage(examine, 1, examineRecordSaveBO.getTitle(), examineRecordSaveBO.getTypeId(), recordLog, UserUtil.getUserId(), false);
                         examineLogIds = ListUtil.toList(recordLog.getLogId());
-                    }else {
-                        examineRecordLogService.lambdaUpdate().set(ExamineRecordLog::getExamineStatus,ExamineStatusEnum.UNDERWAY.getStatus())
+                    } else {
+                        examineRecordLogService.lambdaUpdate().set(ExamineRecordLog::getExamineStatus, ExamineStatusEnum.UNDERWAY.getStatus())
                                 .eq(ExamineRecordLog::getRecordId, recordId)
-                                .eq(ExamineRecordLog::getBatchId,recordLog.getBatchId()).update();
+                                .eq(ExamineRecordLog::getBatchId, recordLog.getBatchId()).update();
                         //重新发送通知
                         for (ExamineRecordLog examineRecordLog : recordLogList) {
                             this.addMessage(examine, 1, examineRecordSaveBO.getTitle(), examineRecordSaveBO.getTypeId(), examineRecordLog, UserUtil.getUserId(), false);
                         }
                     }
 
-                    this.lambdaUpdate().set(ExamineRecord::getExamineStatus,ExamineStatusEnum.UNDERWAY.getStatus())
+                    this.lambdaUpdate().set(ExamineRecord::getExamineStatus, ExamineStatusEnum.UNDERWAY.getStatus())
                             .eq(ExamineRecord::getRecordId, recordId).update();
                     return new ExamineRecordReturnVO(recordId, ExamineStatusEnum.UNDERWAY.getStatus(), examineLogIds);
                 }
@@ -216,7 +212,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
         /*
          保存审批记录
          */
-        List<Integer> examineLogIds = saveExamineRecordLog(examine, examineUserBO, examineFlow, examineRecord.getRecordId(), userInfo.getUserId(),examineRecordSaveBO);
+        List<Integer> examineLogIds = saveExamineRecordLog(examine, examineUserBO, examineFlow, examineRecord.getRecordId(), userInfo.getUserId(), examineRecordSaveBO);
         return new ExamineRecordReturnVO(examineRecord.getRecordId(), ExamineStatusEnum.UNDERWAY.getStatus(), examineLogIds);
     }
 
@@ -242,7 +238,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
                     .eq(ExamineRecordLog::getRecordId, examineBO.getRecordId())
                     .eq(ExamineRecordLog::getCreateUserId, examineBO.getExamineUserId())
                     .orderByAsc(ExamineRecordLog::getCreateTime).last(" limit 1 ").one();
-        }else {
+        } else {
             recordLog = examineRecordLogService.lambdaQuery()
                     .eq(ExamineRecordLog::getExamineStatus, ExamineStatusEnum.UNDERWAY.getStatus())
                     .eq(ExamineRecordLog::getRecordId, examineBO.getRecordId())
@@ -279,7 +275,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
 
             //判断当前审批层同级是不是还有没走完的，会签，依次审批需要 1 依次审批 2 会签 3 或签
             if (recordLog.getType() == 1) {
-                ExamineRecordLog examineRecordLog = examineRecordLogService.queryNextExamineRecordLog(recordLog.getBatchId(), recordLog.getSort(),recordLog.getLogId());
+                ExamineRecordLog examineRecordLog = examineRecordLogService.queryNextExamineRecordLog(recordLog.getBatchId(), recordLog.getSort(), recordLog.getLogId());
                 /*
                   说明当前层级还有人需要审核，本条通过即可，将下层审批设为审核中,无需其他操作
                  */
@@ -292,7 +288,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
                     return;
                 }
             } else if (recordLog.getType() == 2) {
-                ExamineRecordLog examineRecordLog = examineRecordLogService.queryNextExamineRecordLog(recordLog.getBatchId(), null,recordLog.getLogId());
+                ExamineRecordLog examineRecordLog = examineRecordLogService.queryNextExamineRecordLog(recordLog.getBatchId(), null, recordLog.getLogId());
                 /*
                  说明当前层级还有人未审核通过，本条通过即可,无需其他操作
                  */
@@ -303,11 +299,11 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
                 }
             } else {
                 examineRecordLogService.lambdaUpdate().set(ExamineRecordLog::getExamineStatus, examineBO.getStatus())
-                        .eq(ExamineRecordLog::getBatchId, recordLog.getBatchId()).eq(ExamineRecordLog::getExamineUserId,userInfo.getUserId()).update();
+                        .eq(ExamineRecordLog::getBatchId, recordLog.getBatchId()).eq(ExamineRecordLog::getExamineUserId, userInfo.getUserId()).update();
                 examineRecordLogService.lambdaUpdate()
                         .set(ExamineRecordLog::getExamineStatus, ExamineStatusEnum.INVALID.getStatus())
                         .eq(ExamineRecordLog::getBatchId, recordLog.getBatchId())
-                        .ne(ExamineRecordLog::getExamineUserId,userInfo.getUserId())
+                        .ne(ExamineRecordLog::getExamineUserId, userInfo.getUserId())
                         .in(ExamineRecordLog::getExamineStatus, ExamineStatusEnum.UNDERWAY.getStatus(), ExamineStatusEnum.AWAIT.getStatus())
                         .update();
             }
@@ -380,12 +376,12 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
     }
 
 
-    private List<Integer> saveExamineRecordLog(ExamineUserBO examineUserBO, ExamineFlow examineFlow, Integer recordId, Long currentUserId){
+    private List<Integer> saveExamineRecordLog(ExamineUserBO examineUserBO, ExamineFlow examineFlow, Integer recordId, Long currentUserId) {
         Examine examine = examineService.getById(examineFlow.getExamineId());
-        return saveExamineRecordLog(examine,examineUserBO,examineFlow,recordId,currentUserId,null);
+        return saveExamineRecordLog(examine, examineUserBO, examineFlow, recordId, currentUserId, null);
     }
 
-    private List<Integer> saveExamineRecordLog(Examine examine,ExamineUserBO examineUserBO, ExamineFlow examineFlow, Integer recordId, Long currentUserId,ExamineRecordSaveBO examineRecordSaveBO) {
+    private List<Integer> saveExamineRecordLog(Examine examine, ExamineUserBO examineUserBO, ExamineFlow examineFlow, Integer recordId, Long currentUserId, ExamineRecordSaveBO examineRecordSaveBO) {
         Date date = new Date();
         /*
           通过角色审批
@@ -429,13 +425,13 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
                    在这块判断审核人状态，是否有效等
                  */
                 examineRecordLog.setExamineUserId(userId);
-                if (examineUserBO.getType() == 1){
-                    if (i == 0){
+                if (examineUserBO.getType() == 1) {
+                    if (i == 0) {
                         examineRecordLog.setExamineStatus(ExamineStatusEnum.UNDERWAY.getStatus());
-                    }else {
+                    } else {
                         examineRecordLog.setExamineStatus(ExamineStatusEnum.AWAIT.getStatus());
                     }
-                }else {
+                } else {
                     examineRecordLog.setExamineStatus(ExamineStatusEnum.UNDERWAY.getStatus());
                 }
                 BaseUtil.getRedis().del(CrmCacheKey.CRM_BACKLOG_NUM_CACHE_KEY + userId.toString());
@@ -449,10 +445,10 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
             String title = null;
             Integer typeId = null;
             boolean isUnusual = false;
-            if (examineRecordSaveBO != null){
+            if (examineRecordSaveBO != null) {
                 title = examineRecordSaveBO.getTitle();
                 typeId = examineRecordSaveBO.getTypeId();
-            }else {
+            } else {
                 isUnusual = true;
             }
             for (ExamineRecordLog examineRecordLog : examineRecordLogList) {
@@ -475,24 +471,24 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
      * @return void
      * @date 2024/12/21 17:18
      **/
-    private void addMessage(Examine examine, Integer examineType, ExamineRecordLog examineLog, Long userId){
-        this.addMessage(examine,examineType,null,null,examineLog,userId,false);
+    private void addMessage(Examine examine, Integer examineType, ExamineRecordLog examineLog, Long userId) {
+        this.addMessage(examine, examineType, null, null, examineLog, userId, false);
     }
 
     /**
-    * 依次审批专用
-    * */
-    private void addMessage(Examine examine, ExamineRecordLog examineLog, Long userId){
-        this.addMessage(examine,1,null,null,examineLog,userId,true);
+     * 依次审批专用
+     */
+    private void addMessage(Examine examine, ExamineRecordLog examineLog, Long userId) {
+        this.addMessage(examine, 1, null, null, examineLog, userId, true);
     }
 
-    private void addMessage(Examine examine, Integer examineType,String title,Integer typeId, ExamineRecordLog examineLog, Long userId ,boolean isUnusual) {
+    private void addMessage(Examine examine, Integer examineType, String title, Integer typeId, ExamineRecordLog examineLog, Long userId, boolean isUnusual) {
         if (examine != null) {
             if (ListUtil.toList(1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12).contains(examine.getLabel())) {
-                if (examineType == 1 && !isUnusual){
+                if (examineType == 1 && !isUnusual) {
                     //正常通过
-                    this.addMessageForNewExamine(examine.getLabel(),examineType,title,typeId,examineLog,userId);
-                }else if (examineType == 2 || examineType ==3 || isUnusual) {
+                    this.addMessageForNewExamine(examine.getLabel(), examineType, title, typeId, examineLog, userId);
+                } else if (examineType == 2 || examineType == 3 || isUnusual) {
                     ExamineMessageBO examineMessageBO = new ExamineMessageBO();
                     examineMessageBO.setCategoryType(examine.getLabel());
                     examineMessageBO.setExamineType(examineType);
@@ -503,9 +499,9 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
                     examineMessageBO.setOwnerUserId(userId);
                     crmExamineService.addMessageForNewExamine(examineMessageBO);
                 }
-            }else if (Objects.equals(4,examine.getLabel())){
-                this.addHrmMessageForNewExamine(examineType,examineLog,userId);
-            }else if (Objects.equals(0,examine.getLabel())){
+            } else if (Objects.equals(4, examine.getLabel())) {
+                this.addHrmMessageForNewExamine(examineType, examineLog, userId);
+            } else if (Objects.equals(0, examine.getLabel())) {
                 ExamineRecord examineRecord = this.getById(examineLog.getRecordId());
                 if (examineRecord == null) {
                     return;
@@ -536,28 +532,28 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
 
     /**
      * 人资审核发送通知
-     * */
-    private void addHrmMessageForNewExamine(Integer examineType,ExamineRecordLog examineLog,Long userId){
+     */
+    private void addHrmMessageForNewExamine(Integer examineType, ExamineRecordLog examineLog, Long userId) {
         ExamineRecord examineRecord = this.getById(examineLog.getRecordId());
         if (examineRecord == null) {
             return;
         }
         HrmSalaryMonthRecord salaryMonthRecord = salaryRecordService.querySalaryRecordById(examineRecord.getTypeId()).getData();
-        if (salaryMonthRecord == null){
+        if (salaryMonthRecord == null) {
             return;
         }
         AdminMessageBO adminMessageBO = new AdminMessageBO();
-        if(examineType == 1){
+        if (examineType == 1) {
 
             adminMessageBO.setUserId(userId);
-            adminMessageBO.setTitle(salaryMonthRecord.getYear() + "年" + salaryMonthRecord.getMonth()+"月");
+            adminMessageBO.setTitle(salaryMonthRecord.getYear() + "年" + salaryMonthRecord.getMonth() + "月");
             adminMessageBO.setTypeId(examineRecord.getTypeId());
             adminMessageBO.setMessageType(AdminMessageEnum.HRM_EMPLOYEE_SALARY_EXAMINE.getType());
             adminMessageBO.setIds(Collections.singletonList(examineLog.getExamineUserId()));
-        }else if (examineType == 2 || examineType ==3) {
+        } else if (examineType == 2 || examineType == 3) {
             adminMessageBO.setTypeId(examineRecord.getTypeId());
             adminMessageBO.setUserId(examineLog.getExamineUserId());
-            adminMessageBO.setTitle(salaryMonthRecord.getYear() + "年" + salaryMonthRecord.getMonth()+"月");
+            adminMessageBO.setTitle(salaryMonthRecord.getYear() + "年" + salaryMonthRecord.getMonth() + "月");
             adminMessageBO.setContent(examineLog.getRemarks());
             adminMessageBO.setMessageType(examineType == 2 ? AdminMessageEnum.HRM_EMPLOYEE_SALARY_PASS.getType() : AdminMessageEnum.HRM_EMPLOYEE_SALARY_REJECT.getType());
             adminMessageBO.setIds(Collections.singletonList(examineRecord.getCreateUserId()));
@@ -570,8 +566,8 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
 
     /**
      * 发送待审核通知 客户与进销存模块
-     * */
-    private void addMessageForNewExamine(Integer categoryType, Integer examineType,String title,Integer typeId, ExamineRecordLog examineLog, Long ownerUserId) {
+     */
+    private void addMessageForNewExamine(Integer categoryType, Integer examineType, String title, Integer typeId, ExamineRecordLog examineLog, Long ownerUserId) {
         AdminMessageBO adminMessageBO = new AdminMessageBO();
         adminMessageBO.setUserId(ownerUserId);
         if (examineType == 1) {
@@ -587,8 +583,8 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
                 adminMessageBO.setTitle(title);
                 adminMessageBO.setTypeId(typeId);
                 adminMessageBO.setMessageType(AdminMessageEnum.CRM_INVOICE_EXAMINE.getType());
-            }else {
-                this.addMessageByExamine(categoryType,title,typeId,adminMessageBO);
+            } else {
+                this.addMessageByExamine(categoryType, title, typeId, adminMessageBO);
             }
             adminMessageBO.setIds(Collections.singletonList(examineLog.getExamineUserId()));
         }
@@ -601,12 +597,13 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
 
     /**
      * 补充消息详情
-     * @date 2024/9/7 15:22
+     *
      * @param categoryType
      * @param adminMessageBO
      * @return void
+     * @date 2024/9/7 15:22
      **/
-    private void addMessageByExamine(Integer categoryType, String title,Integer typeId,AdminMessageBO adminMessageBO){
+    private void addMessageByExamine(Integer categoryType, String title, Integer typeId, AdminMessageBO adminMessageBO) {
         switch (categoryType) {
             case 5: {
                 //采购订单
@@ -670,7 +667,6 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
     }
 
 
-
     /**
      * @param examineRecordSaveBO data
      * @return 审核人或者审核角色
@@ -703,7 +699,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
                     break;
                 }
             }
-            userList = examineService.handleUserList(userList,examineFlow.getExamineId());
+            userList = examineService.handleUserList(userList, examineFlow.getExamineId());
             examineUserBO.setUserList(userList);
         }
         return examineUserBO;
@@ -728,7 +724,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
     public ExamineRecordVO queryExamineRecordList(Integer recordId, Long ownerUserId) {
         ExamineRecordVO examineRecordVO = new ExamineRecordVO();
         ExamineRecord examineRecord = getById(recordId);
-        if (examineRecord == null){
+        if (examineRecord == null) {
             return examineRecordVO;
         }
         Integer label = examineRecord.getLabel();
@@ -755,7 +751,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
             if (CollUtil.isNotEmpty(fieldList)) {
                 ExamineModuleService moduleService = ApplicationContextHolder.getBean(ExamineEnum.parseModule(examineRecord.getLabel()).getServerName());
                 dataMap = moduleService.getConditionMap(label, examineRecord.getTypeId(), recordId);
-            }else {
+            } else {
                 dataMap.put(ExamineConst.CREATE_USER_ID, examineRecord.getCreateUserId());
             }
         }
@@ -793,7 +789,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
             }
             List<SimpleUser> userList = examineFlowVO.getUserList();
             List<Map<String, Object>> mapList = new ArrayList<>();
-            Integer isEnd = null,breakStatus = null;
+            Integer isEnd = null, breakStatus = null;
             if (CollUtil.isNotEmpty(userList)) {
                 for (SimpleUser simpleUser : userList) {
                     Map<String, Object> map = new HashMap<>(6);
@@ -810,16 +806,16 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
                         map.put("examineStatus", examineStatus);
                         map.put("examineTime", examineRecordLogList.get(0).getUpdateTime());
                         //跳过作废的
-                        if (examineStatus == 8){
+                        if (examineStatus == 8) {
                             continue;
                         }
                         //审核进行中或已结束 记录状态
-                        if ((examineStatus != 0 && examineStatus != 1) || examineFlowVO.getType() == 3 ) {
+                        if ((examineStatus != 0 && examineStatus != 1) || examineFlowVO.getType() == 3) {
                             isEnd = examineStatus;
                         }
                         //审核结束  记录状态
                         if (ListUtil.toList(2, 4, 5, 7).contains(examineStatus)) {
-                            if (examineStatus == 4){
+                            if (examineStatus == 4) {
                                 //使用发起人信息填充
                                 map.put("userId", createUser.getUserId());
                                 map.put("img", createUser.getImg());
@@ -836,7 +832,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
                     }
                     mapList.add(map);
                     //审核结束 终止循环人员信息(对于或签拒绝时会产生无用审核人记录，终止循环可以去除多余信息)
-                    if (breakStatus != null){
+                    if (breakStatus != null) {
                         map.put("examineStatus", breakStatus);
                         break;
                     }
@@ -856,7 +852,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
             }
             examineFlowDataVoS.add(examineFlowDataVO);
             //审核结束 终止循环剩下的流程
-            if (breakStatus != null){
+            if (breakStatus != null) {
                 break;
             }
         }
@@ -864,7 +860,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
 
         examineRecordVO.setCreateUser(createUser);
         //补充创建人节点
-        ExamineFlowDataVO examineFlowDataVO = this.supplementExamineFlowDataVO(createUser,examineRecord.getCreateTime());
+        ExamineFlowDataVO examineFlowDataVO = this.supplementExamineFlowDataVO(createUser, examineRecord.getCreateTime());
         examineFlowDataVoS.add(0, examineFlowDataVO);
         examineRecordVO.setExamineFlowList(examineFlowDataVoS);
         List<ExamineRecordLog> recordLogs = examineRecordLogService.lambdaQuery()
@@ -891,7 +887,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
      * @return com.liujiaming.examine.entity.VO.ExamineFlowDataVO
      * @date 2024/12/22 10:33
      **/
-    private ExamineFlowDataVO supplementExamineFlowDataVO(SimpleUser simpleUser,Date examineTime) {
+    private ExamineFlowDataVO supplementExamineFlowDataVO(SimpleUser simpleUser, Date examineTime) {
         ExamineFlowDataVO examineFlowDataVO = new ExamineFlowDataVO();
         examineFlowDataVO.setFlowId(0);
         examineFlowDataVO.setExamineStatus(ExamineStatusEnum.CREATE.getStatus());
@@ -926,7 +922,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
                 List<Long> userIds = recordLogs.stream().map(ExamineRecordLog::getExamineUserId).collect(Collectors.toList());
                 examineRecordReturnVO.setExamineUserIds(userIds);
             }
-        }else {
+        } else {
             examineRecordReturnVO.setExamineUserIds(new ArrayList<>());
         }
         return examineRecordReturnVO;
@@ -943,7 +939,7 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
     public Boolean updateExamineRecord(Integer recordId, Integer examineStatus) {
         ExamineStatusEnum.valueOf(examineStatus);
         ExamineRecord examineRecord = this.getById(recordId);
-        if (examineRecord == null){
+        if (examineRecord == null) {
             return false;
         }
         examineRecordLogService.lambdaUpdate()
@@ -961,9 +957,9 @@ public class ExamineRecordServiceImpl extends BaseServiceImpl<ExamineRecordMappe
     @Override
     public Boolean deleteExamineRecordAndLog(Integer label) {
         List<ExamineRecord> examineRecords = this.lambdaQuery().eq(ExamineRecord::getLabel, label).list();
-        if(CollUtil.isNotEmpty(examineRecords)){
+        if (CollUtil.isNotEmpty(examineRecords)) {
             List<Integer> recordIds = examineRecords.stream().map(ExamineRecord::getRecordId).collect(Collectors.toList());
-            examineRecordLogService.lambdaUpdate().in(ExamineRecordLog::getRecordId,recordIds).remove();
+            examineRecordLogService.lambdaUpdate().in(ExamineRecordLog::getRecordId, recordIds).remove();
             this.removeByIds(recordIds);
         }
         return true;

@@ -194,8 +194,8 @@ public class BiRankServiceImpl implements BiRankService {
         return biRankMapper.contractCountRanKing(record.toMap());
     }
 
-    private List<Map<String,String>> getMonthMap(Date beginDate, Date endDate){
-        List<Map<String,String>> monthMap = new ArrayList<>();
+    private List<Map<String, String>> getMonthMap(Date beginDate, Date endDate) {
+        List<Map<String, String>> monthMap = new ArrayList<>();
         Integer beginYear = DateUtil.year(beginDate);
         Integer endYear = DateUtil.year(endDate);
         Integer beginMonth = DateUtil.month(beginDate);
@@ -203,17 +203,17 @@ public class BiRankServiceImpl implements BiRankService {
         for (int i = 0; i <= endYear - beginYear; i++) {
             int year = beginYear + i;
             StringBuilder stringBuilder = new StringBuilder("(");
-            Map<String,String> map = new HashMap<>();
+            Map<String, String> map = new HashMap<>();
             int startNum = i == 0 ? beginMonth : 0;
             for (int j = startNum; j < 12; j++) {
-                stringBuilder.append("ifnull(").append(MonthEnum.valueOf(j+1)).append(",0) +");
-                if (endYear.equals(year) && endMonth.equals(j)){
+                stringBuilder.append("ifnull(").append(MonthEnum.valueOf(j + 1)).append(",0) +");
+                if (endYear.equals(year) && endMonth.equals(j)) {
                     break;
                 }
             }
             String month = stringBuilder.toString();
             map.put("year", Integer.toString(year));
-            map.put("month",month.substring(0,month.length() - 1) + ")");
+            map.put("month", month.substring(0, month.length() - 1) + ")");
             monthMap.add(map);
         }
         return monthMap;
@@ -354,7 +354,7 @@ public class BiRankServiceImpl implements BiRankService {
             return new ArrayList<>();
         }
         List<Map<String, String>> monthMap = getMonthMap(record.getBeginDate(), record.getEndDate());
-        return biRankMapper.receivablesRanKing1(record.toMap(),monthMap);
+        return biRankMapper.receivablesRanKing1(record.toMap(), monthMap);
     }
 
     private List<JSONObject> contractRanKing1(BiParams biParams) {
@@ -367,7 +367,7 @@ public class BiRankServiceImpl implements BiRankService {
             return new ArrayList<>();
         }
         List<Map<String, String>> monthMap = getMonthMap(record.getBeginDate(), record.getEndDate());
-        return biRankMapper.contractRanKing1(record.toMap(),monthMap);
+        return biRankMapper.contractRanKing1(record.toMap(), monthMap);
     }
 
     /**

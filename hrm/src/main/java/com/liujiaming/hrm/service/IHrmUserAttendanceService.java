@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmUserAttendance;
  * 用户和考勤组关联表 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmUserAttendanceService extends BaseService<HrmUserAttendance> {

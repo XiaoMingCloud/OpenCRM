@@ -15,7 +15,7 @@ import java.util.List;
  * 客户扩展字段数据表 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -33,6 +33,6 @@ public class HrmEmployeeDataServiceImpl extends BaseServiceImpl<HrmEmployeeDataM
 
     @Override
     public Integer verifyUnique(Integer fieldId, String value, Integer id) {
-        return getBaseMapper().verifyUnique(fieldId,value,id);
+        return getBaseMapper().verifyUnique(fieldId, value, id);
     }
 }

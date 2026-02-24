@@ -9,7 +9,6 @@ import com.liujiaming.crm.entity.BO.*;
 import com.liujiaming.crm.entity.PO.CrmContacts;
 import com.liujiaming.crm.entity.VO.CrmInfoNumVO;
 import com.liujiaming.crm.entity.VO.CrmModelFiledVO;
-import com.liujiaming.crm.entity.BO.*;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.servlet.http.HttpServletResponse;
@@ -33,7 +32,9 @@ public interface ICrmContactsService extends BaseService<CrmContacts> {
      * @return data
      */
     public List<CrmModelFiledVO> queryField(Integer id);
+
     public List<List<CrmModelFiledVO>> queryFormPositionField(Integer id);
+
     /**
      * 查询所有数据
      *
@@ -68,7 +69,7 @@ public interface ICrmContactsService extends BaseService<CrmContacts> {
     /**
      * 修改联系人负责人
      *
-     * @param crmChangeOwnerUserBO  负责人变更BO
+     * @param crmChangeOwnerUserBO 负责人变更BO
      */
     public void changeOwnerUser(CrmChangeOwnerUserBO crmChangeOwnerUserBO);
 
@@ -91,12 +92,14 @@ public interface ICrmContactsService extends BaseService<CrmContacts> {
 
     /**
      * 标星
+     *
      * @param contactsId 联系人id
      */
     public void star(Integer contactsId);
 
     /**
      * 查询详情信息
+     *
      * @param contactsId 联系人id
      * @return data
      */
@@ -112,6 +115,7 @@ public interface ICrmContactsService extends BaseService<CrmContacts> {
 
     /**
      * 查询文件列表
+     *
      * @param contactsId id
      * @return file
      */
@@ -123,7 +127,7 @@ public interface ICrmContactsService extends BaseService<CrmContacts> {
 
     void updateInformation(CrmUpdateInformationBO updateInformationBO);
 
-    BasePage<Map<String,Object>> queryBusiness(CrmBusinessPageBO businessPageBO);
+    BasePage<Map<String, Object>> queryBusiness(CrmBusinessPageBO businessPageBO);
 
     void relateBusiness(CrmRelateBusinessBO relateBusinessBO);
 

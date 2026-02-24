@@ -5,8 +5,6 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.liujiaming.core.servlet.upload.FileEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -29,57 +27,87 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("xiaomingcloud_oa_examine_travel")
-@ApiModel(value="OaExamineTravel对象", description="差旅行程表")
+/** OaExamineTravel对象 **/
 public class OaExamineTravel implements Serializable {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "travel_id", type = IdType.AUTO)
     private Integer travelId;
 
-    @ApiModelProperty(value = "审批ID")
+    /**
+     * 审批ID
+     **/
     private Integer examineId;
 
-    @ApiModelProperty(value = "出发地")
+    /**
+     * 出发地
+     **/
     private String startAddress;
 
-    @ApiModelProperty(value = "出发时间")
+    /**
+     * 出发时间
+     **/
     private Date startTime;
 
-    @ApiModelProperty(value = "目的地")
+    /**
+     * 目的地
+     **/
     private String endAddress;
 
-    @ApiModelProperty(value = "到达时间")
+    /**
+     * 到达时间
+     **/
     private Date endTime;
 
-    @ApiModelProperty(value = "交通费")
+    /**
+     * 交通费
+     **/
     private BigDecimal traffic;
 
-    @ApiModelProperty(value = "住宿费")
+    /**
+     * 住宿费
+     **/
     private BigDecimal stay;
 
-    @ApiModelProperty(value = "餐饮费")
+    /**
+     * 餐饮费
+     **/
     private BigDecimal diet;
 
-    @ApiModelProperty(value = "其他费用")
+    /**
+     * 其他费用
+     **/
     private BigDecimal other;
 
-    @ApiModelProperty(value = "金额")
+    /**
+     * 金额
+     **/
     private BigDecimal money;
 
-    @ApiModelProperty(value = "交通工具")
+    /**
+     * 交通工具
+     **/
     private String vehicle;
 
-    @ApiModelProperty(value = "单程往返（单程、往返）")
+    /**
+     * 单程往返（单程、往返）
+     **/
     private String trip;
 
-    @ApiModelProperty(value = "时长")
+    /**
+     * 时长
+     **/
     private BigDecimal duration;
 
-    @ApiModelProperty(value = "备注")
+    /**
+     * 备注
+     **/
     private String description;
 
-    @ApiModelProperty(value = "批次id")
+    /**
+     * 批次id
+     **/
     private String batchId;
 
 

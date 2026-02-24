@@ -28,6 +28,7 @@ public interface IOaCalendarTypeService extends BaseService<OaCalendarType> {
 
     /**
      * 根据id删除日常类型
+     *
      * @param typeId
      */
     void deleteType(Integer typeId);
@@ -35,6 +36,7 @@ public interface IOaCalendarTypeService extends BaseService<OaCalendarType> {
 
     /**
      * 查询日程类型列表
+     *
      * @return
      */
     List<OaCalendarType> queryTypeList();
@@ -43,13 +45,13 @@ public interface IOaCalendarTypeService extends BaseService<OaCalendarType> {
 
     void updateTypeUser(UpdateTypeUserBO updateTypeUserBO);
 
-    List<EventTaskVO>  eventTask(QueryEventTaskBO eventTaskBO);
+    List<EventTaskVO> eventTask(QueryEventTaskBO eventTaskBO);
 
     JSONObject eventCrm(QueryEventCrmBO queryEventCrmBO);
 
     List<String> queryFixedTypeByUserId(Long userId);
 
-    BasePage<Map<String,Object>> eventCustomer(QueryEventCrmPageBO eventCrmPageBO);
+    BasePage<Map<String, Object>> eventCustomer(QueryEventCrmPageBO eventCrmPageBO);
 
     BasePage<Map<String, Object>> eventContract(QueryEventCrmPageBO eventCrmPageBO);
 

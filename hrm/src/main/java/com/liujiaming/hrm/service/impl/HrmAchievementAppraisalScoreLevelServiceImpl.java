@@ -16,7 +16,7 @@ import java.util.List;
  * 考评规则等级 服务实现类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 @Service
@@ -28,11 +28,11 @@ public class HrmAchievementAppraisalScoreLevelServiceImpl extends BaseServiceImp
     @Override
     public List<HrmAchievementAppraisalScoreLevel> queryScoreLevelList(Integer employeeAppraisalId) {
         HrmAchievementEmployeeAppraisal employeeAppraisal = employeeAppraisalService.getById(employeeAppraisalId);
-        return lambdaQuery().eq(HrmAchievementAppraisalScoreLevel::getAppraisalId,employeeAppraisal.getAppraisalId()).list();
+        return lambdaQuery().eq(HrmAchievementAppraisalScoreLevel::getAppraisalId, employeeAppraisal.getAppraisalId()).list();
     }
 
     @Override
     public List<HrmAchievementAppraisalScoreLevel> queryScoreLevelListByAppraisalId(Integer appraisalId) {
-        return lambdaQuery().eq(HrmAchievementAppraisalScoreLevel::getAppraisalId,appraisalId).list();
+        return lambdaQuery().eq(HrmAchievementAppraisalScoreLevel::getAppraisalId, appraisalId).list();
     }
 }

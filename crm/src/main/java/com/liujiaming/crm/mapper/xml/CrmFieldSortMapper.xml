@@ -3,14 +3,14 @@
 <mapper namespace="com.liujiaming.crm.mapper.CrmFieldSortMapper">
     <select id="queryListHead" resultType="com.liujiaming.crm.entity.VO.CrmFieldSortVO">
         SELECT
-               a.id,
-               a.field_id,
-               a.field_name,
-               a.name,
-               a.type,
-               a.style AS width
+        a.id,
+        a.field_id,
+        a.field_name,
+        a.name,
+        a.type,
+        a.style AS width
         FROM
-             xiaomingcloud_crm_field_sort AS a
+        xiaomingcloud_crm_field_sort AS a
         WHERE label = #{label} and user_id=#{userId} and is_hide = '0' and type not in (8,50)
         ORDER BY sort asc
     </select>

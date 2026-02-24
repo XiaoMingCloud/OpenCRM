@@ -7,8 +7,6 @@ import com.liujiaming.core.common.Result;
 import com.liujiaming.core.entity.BasePage;
 import com.liujiaming.core.feign.crm.entity.BiParams;
 import com.liujiaming.core.utils.ExcelParseUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -19,10 +17,10 @@ import java.util.Map;
 
 /**
  * 产品分析
+ * 商业智能接口
  */
 @RestController
 @RequestMapping("/bi")
-@Api(tags = "商业智能接口")
 @Slf4j
 public class BiController {
 
@@ -31,14 +29,14 @@ public class BiController {
 
 
     @PostMapping("/productStatistics")
-    @ApiOperation("产品销售情况统计")
+    /** 产品销售情况统计 **/
     public Result<BasePage<ProductStatisticsVO>> productStatistics(@RequestBody BiParams biParams) {
         BasePage<ProductStatisticsVO> objectList = biService.queryProductSell(biParams);
         return Result.ok(objectList);
     }
 
     @PostMapping("/productStatisticsExport")
-    @ApiOperation("产品销售情况统计导出")
+    /** 产品销售情况统计导出 **/
     public void productStatisticsExport(@RequestBody BiParams biParams) {
         List<Map<String, Object>> objectList = biService.productSellExport(biParams);
         List<ExcelParseUtil.ExcelDataEntity> dataList = new ArrayList<>();
@@ -52,6 +50,7 @@ public class BiController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "产品销售情况";
@@ -60,14 +59,14 @@ public class BiController {
     }
 
     @PostMapping("/taskCompleteStatistics")
-    @ApiOperation("获取商业智能业绩目标完成情况")
+    /** 获取商业智能业绩目标完成情况 **/
     public Result<List<JSONObject>> taskCompleteStatistics(@RequestParam("year") String year, @RequestParam("type") Integer type, Integer deptId, Long userId, Integer isUser) {
         List<JSONObject> objectList = biService.taskCompleteStatistics(year, type, deptId, userId, isUser);
         return Result.ok(objectList);
     }
 
     @PostMapping("/taskCompleteStatisticsExport")
-    @ApiOperation("获取商业智能业绩目标完成情况导出")
+    /** 获取商业智能业绩目标完成情况导出 **/
     public void taskCompleteStatisticsExport(@RequestParam("year") String year, @RequestParam("type") Integer type, Integer deptId, Long userId, Integer isUser) {
         List<Map<String, Object>> list = biService.taskCompleteStatisticsExport(year, type, deptId, userId, isUser);
         List<ExcelParseUtil.ExcelDataEntity> dataList = new ArrayList<>();
@@ -81,6 +80,7 @@ public class BiController {
             public void castData(Map<String, Object> record, Map<String, Integer> headMap) {
 
             }
+
             @Override
             public String getExcelName() {
                 return "业绩目标完成情况";

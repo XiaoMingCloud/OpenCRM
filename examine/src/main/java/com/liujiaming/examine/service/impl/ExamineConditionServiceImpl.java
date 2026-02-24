@@ -83,7 +83,7 @@ public class ExamineConditionServiceImpl extends BaseServiceImpl<ExamineConditio
             /*
               保存条件扩展字段数据
              */
-            saveConditionData(conditionSaveBO.getConditionDataList(), examineCondition.getConditionId(), flowId,batchId);
+            saveConditionData(conditionSaveBO.getConditionDataList(), examineCondition.getConditionId(), flowId, batchId);
             /*
               保存条件下审批数据
              */
@@ -163,11 +163,11 @@ public class ExamineConditionServiceImpl extends BaseServiceImpl<ExamineConditio
                 examineFlowConditionDataVO.setType(collectData.getType());
                 examineFlowConditionDataVO.setFieldName(collectData.getFieldName());
                 examineFlowConditionDataVO.setBackupValue(collectData.getValue());
-                if (Objects.equals(collectData.getConditionType(), ConditionTypeEnum.PERSONNEL.getType())){
+                if (Objects.equals(collectData.getConditionType(), ConditionTypeEnum.PERSONNEL.getType())) {
                     ExamineGeneralBO examineGeneralBO = JSON.parseObject(collectData.getValue(), ExamineGeneralBO.class);
                     Map<String, Object> dataMap = this.convertDataMapByExamineGeneralBO(examineGeneralBO);
                     examineFlowConditionDataVO.setValues(dataMap);
-                }else {
+                } else {
                     examineFlowConditionDataVO.setValues(JSON.parseArray(collectData.getValue(), String.class));
                 }
                 return examineFlowConditionDataVO;
@@ -178,7 +178,7 @@ public class ExamineConditionServiceImpl extends BaseServiceImpl<ExamineConditio
             List<ExamineFlowVO> examineFlowVOList = new ArrayList<>();
             for (ExamineFlow flow : examineFlows) {
                 ExamineTypeService examineTypeService = ApplicationContextHolder.getBean(ExamineTypeEnum.valueOf(flow.getExamineType()).getServerName());
-                examineFlowVOList.add(examineTypeService.createFlowInfo(flow, map, allUserList,ownerUserId));
+                examineFlowVOList.add(examineTypeService.createFlowInfo(flow, map, allUserList, ownerUserId));
             }
             examineFlowConditionVO.setExamineDataList(examineFlowVOList);
             conditionList.add(examineFlowConditionVO);
@@ -190,25 +190,26 @@ public class ExamineConditionServiceImpl extends BaseServiceImpl<ExamineConditio
 
     /**
      * 补充用户部门信息
-     * @date 2024/12/17 13:50
+     *
      * @param examineGeneralBO
-     * @return java.util.Map<java.lang.String,java.lang.Object>
+     * @return java.util.Map<java.lang.String, java.lang.Object>
+     * @date 2024/12/17 13:50
      **/
-    private Map<String, Object> convertDataMapByExamineGeneralBO(ExamineGeneralBO examineGeneralBO){
+    private Map<String, Object> convertDataMapByExamineGeneralBO(ExamineGeneralBO examineGeneralBO) {
         Map<String, Object> dataMap = new HashMap<>(3);
-        dataMap.put(ExamineConst.USER_LIST,UserCacheUtil.getSimpleUsers(examineGeneralBO.getUserList()));
+        dataMap.put(ExamineConst.USER_LIST, UserCacheUtil.getSimpleUsers(examineGeneralBO.getUserList()));
         List<Map<String, Object>> deptMapList = new ArrayList<>();
         List<Integer> deptList = examineGeneralBO.getDeptList();
-        if (CollUtil.isNotEmpty(deptList)){
-            deptList.forEach(deptId ->{
+        if (CollUtil.isNotEmpty(deptList)) {
+            deptList.forEach(deptId -> {
                 Map<String, Object> deptMap = new HashMap<>(2);
-                deptMap.put(ExamineConst.DEPT_ID,deptId);
-                deptMap.put(ExamineConst.DEPT_NAME,adminService.queryDeptName(deptId).getData());
+                deptMap.put(ExamineConst.DEPT_ID, deptId);
+                deptMap.put(ExamineConst.DEPT_NAME, adminService.queryDeptName(deptId).getData());
                 deptMapList.add(deptMap);
             });
         }
-        dataMap.put(ExamineConst.DEPT_LIST,deptMapList);
-        dataMap.put(ExamineConst.ROLE_LIST,examineGeneralBO.getRoleList());
+        dataMap.put(ExamineConst.DEPT_LIST, deptMapList);
+        dataMap.put(ExamineConst.ROLE_LIST, examineGeneralBO.getRoleList());
         return dataMap;
     }
 
@@ -257,7 +258,7 @@ public class ExamineConditionServiceImpl extends BaseServiceImpl<ExamineConditio
             conditionData.setValue(JSON.toJSONString(dataSaveBO.getValues()));
             conditionDataList.add(conditionData);
         }
-        examineConditionDataService.saveBatch(conditionDataList,Const.BATCH_SAVE_SIZE);
+        examineConditionDataService.saveBatch(conditionDataList, Const.BATCH_SAVE_SIZE);
     }
 
     /**
@@ -283,7 +284,7 @@ public class ExamineConditionServiceImpl extends BaseServiceImpl<ExamineConditio
                 conditionId = examineCondition.getConditionId();
                 break;
             }
-            boolean isPass = handleExamineConditionData(conditionDataList,conditionMap,userInfo);
+            boolean isPass = handleExamineConditionData(conditionDataList, conditionMap, userInfo);
             if (isPass) {
                 conditionId = examineCondition.getConditionId();
                 break;
@@ -303,7 +304,7 @@ public class ExamineConditionServiceImpl extends BaseServiceImpl<ExamineConditio
             return examineFlow.setExamineType(6);
         }
         ExamineFlow nextExamineFlow = queryExamineFlow(conditionId, conditionMap);
-        if (nextExamineFlow == null){
+        if (nextExamineFlow == null) {
             /*
                当前流程自动通过，去查询下层审批
             */
@@ -313,35 +314,35 @@ public class ExamineConditionServiceImpl extends BaseServiceImpl<ExamineConditio
     }
 
     @Override
-    public boolean handleExamineConditionData(List<ExamineConditionData> conditionDataList, Map<String, Object> conditionMap, UserInfo userInfo){
+    public boolean handleExamineConditionData(List<ExamineConditionData> conditionDataList, Map<String, Object> conditionMap, UserInfo userInfo) {
         boolean isPass = true;
         for (ExamineConditionData conditionData : conditionDataList) {
             ConditionTypeEnum conditionTypeEnum = ConditionTypeEnum.valueOf(conditionData.getConditionType());
             List<String> valueList = new ArrayList<>();
             ExamineGeneralBO examineGeneralBO = null;
-            if (ConditionTypeEnum.PERSONNEL.equals(conditionTypeEnum)){
+            if (ConditionTypeEnum.PERSONNEL.equals(conditionTypeEnum)) {
                 String value = "{}";
                 if (conditionData.getBackupValue() != null) {
                     value = conditionData.getBackupValue();
-                }else {
+                } else {
                     value = conditionData.getValue();
                 }
                 examineGeneralBO = JSON.parseObject(JSON.parse(value).toString(), ExamineGeneralBO.class);
                 if (examineGeneralBO == null) {
                     continue;
                 }
-            }else {
+            } else {
                 valueList = JSON.parseArray(conditionData.getValue(), String.class);
                 if (valueList.size() == 0) {
                     continue;
                 }
             }
-            if (!conditionMap.containsKey(conditionData.getFieldName()) && !ConditionTypeEnum.PERSONNEL.equals(conditionTypeEnum)){
+            if (!conditionMap.containsKey(conditionData.getFieldName()) && !ConditionTypeEnum.PERSONNEL.equals(conditionTypeEnum)) {
                 isPass = false;
                 break;
             }
             String fieldValue = Optional.ofNullable(conditionMap.get(conditionData.getFieldName())).orElse("").toString();
-            if (StrUtil.isEmpty(fieldValue)){
+            if (StrUtil.isEmpty(fieldValue)) {
                 fieldValue = "0";
             }
             switch (conditionTypeEnum) {
@@ -437,7 +438,7 @@ public class ExamineConditionServiceImpl extends BaseServiceImpl<ExamineConditio
                 }
                 case CONTAIN: {
                     String data = conditionMap.get(conditionData.getFieldName()).toString();
-                    data = data.replaceAll("\\[","").replaceAll("\\]","");
+                    data = data.replaceAll("\\[", "").replaceAll("\\]", "");
                     List<String> dataList = StrUtil.splitTrim(data, Const.SEPARATOR);
                     //Collections.disjoint(list1,list2) false: 有交集 true: 没有交集
                     if (Collections.disjoint(valueList, dataList)) {
@@ -447,7 +448,7 @@ public class ExamineConditionServiceImpl extends BaseServiceImpl<ExamineConditio
                 }
                 case EQUALS: {
                     String data = conditionMap.get(conditionData.getFieldName()).toString();
-                    data = data.replaceAll("\\[","").replaceAll("\\]","");
+                    data = data.replaceAll("\\[", "").replaceAll("\\]", "");
                     List<String> dataList = StrUtil.splitTrim(data, Const.SEPARATOR);
                     //Collections.disjoint(list1,list2) false: 有交集 true: 没有交集\
                     boolean isSameSize = valueList.size() == dataList.size();
@@ -471,7 +472,7 @@ public class ExamineConditionServiceImpl extends BaseServiceImpl<ExamineConditio
      */
     private ExamineFlow queryExamineFlow(Integer conditionId, Map<String, Object> conditionMap) {
         ExamineFlow examineFlow = examineFlowService.lambdaQuery().eq(ExamineFlow::getConditionId, conditionId).gt(ExamineFlow::getSort, 0).orderByAsc(ExamineFlow::getSort).last(" limit 1").one();
-        if (examineFlow == null){
+        if (examineFlow == null) {
             return null;
         }
         if (examineFlow.getExamineType().equals(ExamineTypeEnum.CONDITION.getType())) {

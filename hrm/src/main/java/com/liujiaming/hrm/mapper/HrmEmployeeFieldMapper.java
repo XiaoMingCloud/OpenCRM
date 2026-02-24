@@ -14,13 +14,14 @@ import java.util.List;
  * 自定义字段表 Mapper 接口
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface HrmEmployeeFieldMapper extends BaseMapper<HrmEmployeeField> {
 
     /**
      * 查询表头展示id
+     *
      * @return
      */
     @Select("select field_id from `xiaomingcloud_hrm_employee_field` where is_head_field = 1 order by label_group,sorting")

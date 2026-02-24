@@ -11,11 +11,11 @@ public enum BaseStatusEnum {
     //关闭
     CLOSE(0);
 
+    private Integer status;
+
     BaseStatusEnum(Integer status) {
         this.status = status;
     }
-
-    private Integer status;
 
     public Integer getStatus() {
         return status;

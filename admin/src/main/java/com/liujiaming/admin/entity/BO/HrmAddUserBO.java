@@ -1,6 +1,5 @@
 package com.liujiaming.admin.entity.BO;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,19 +9,29 @@ import java.util.List;
 @Setter
 public class HrmAddUserBO {
 
-    @ApiModelProperty(value = "密码")
+    /**
+     * 密码
+     **/
     private String password;
 
-    @ApiModelProperty(value = "部门ID")
+    /**
+     * 部门ID
+     **/
     private Integer deptId;
 
-    @ApiModelProperty("角色id")
+    /**
+     * 角色id
+     **/
     private String roleId;
 
-    @ApiModelProperty(value = "上级ID")
+    /**
+     * 上级ID
+     **/
     private Long parentId;
 
-    @ApiModelProperty("员工id")
+    /**
+     * 员工id
+     **/
     private List<Integer> employeeIds;
 
 

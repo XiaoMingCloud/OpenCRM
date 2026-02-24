@@ -22,19 +22,20 @@ public class WorkCollectServiceImpl extends BaseServiceImpl<WorkCollectMapper, W
 
     /**
      * 收藏和取消收藏
+     *
      * @param workId
      */
     @Override
     public void collect(Integer workId) {
         Long userId = UserUtil.getUserId();
-        Integer count = count(new QueryWrapper<WorkCollect>().eq("user_id",userId).eq("work_id",workId));
+        Integer count = count(new QueryWrapper<WorkCollect>().eq("user_id", userId).eq("work_id", workId));
         if (count == 0) {
             WorkCollect workCollect = new WorkCollect();
             workCollect.setWorkId(workId);
             workCollect.setUserId(userId);
             save(workCollect);
         } else {
-            remove(new QueryWrapper<WorkCollect>().eq("user_id",userId).eq("work_id",workId));
+            remove(new QueryWrapper<WorkCollect>().eq("user_id", userId).eq("work_id", workId));
         }
     }
 }

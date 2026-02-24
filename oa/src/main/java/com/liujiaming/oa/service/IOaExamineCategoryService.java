@@ -22,7 +22,7 @@ import java.util.Map;
  */
 public interface IOaExamineCategoryService extends BaseService<OaExamineCategory> {
 
-    Map<String,Integer> setExamineCategory(SetExamineCategoryBO setExamineCategoryBO);
+    Map<String, Integer> setExamineCategory(SetExamineCategoryBO setExamineCategoryBO);
 
     BasePage<OaExamineCategoryVO> queryExamineCategoryList(PageEntity pageEntity);
 

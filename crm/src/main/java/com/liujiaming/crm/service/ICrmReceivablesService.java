@@ -46,6 +46,7 @@ public interface ICrmReceivablesService extends BaseService<CrmReceivables> {
     public BasePage<Map<String, Object>> queryPageList(CrmSearchBO search);
 
     public List<SimpleCrmEntity> querySimpleEntity(List<Integer> ids);
+
     /**
      * 查询字段配置
      *
@@ -71,7 +72,7 @@ public interface ICrmReceivablesService extends BaseService<CrmReceivables> {
     /**
      * 修改回款负责人
      *
-     * @param changeOwnerUserBO   负责人变更BO
+     * @param changeOwnerUserBO 负责人变更BO
      */
     public void changeOwnerUser(CrmChangeOwnerUserBO changeOwnerUserBO);
 
@@ -93,6 +94,7 @@ public interface ICrmReceivablesService extends BaseService<CrmReceivables> {
 
     /**
      * 查询文件列表
+     *
      * @param id id
      * @return file
      */
@@ -100,6 +102,7 @@ public interface ICrmReceivablesService extends BaseService<CrmReceivables> {
 
     /**
      * 查询详情信息
+     *
      * @param receivablesId 回款ID
      * @return data
      */

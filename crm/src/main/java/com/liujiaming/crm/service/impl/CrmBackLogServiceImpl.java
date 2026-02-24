@@ -21,7 +21,10 @@ import com.liujiaming.core.servlet.ApplicationContextHolder;
 import com.liujiaming.core.utils.UserUtil;
 import com.liujiaming.crm.common.AuthUtil;
 import com.liujiaming.crm.common.ElasticUtil;
-import com.liujiaming.crm.constant.*;
+import com.liujiaming.crm.constant.CrmBackLogModelEnum;
+import com.liujiaming.crm.constant.CrmCodeEnum;
+import com.liujiaming.crm.constant.CrmModelEnum;
+import com.liujiaming.crm.constant.CrmTypeEnum;
 import com.liujiaming.crm.entity.BO.CrmBackLogBO;
 import com.liujiaming.crm.entity.BO.CrmSearchBO;
 import com.liujiaming.crm.entity.PO.*;
@@ -112,7 +115,7 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
         //客户
         if (authList.contains("crm:customer:index")) {
             Integer todayLeads = crmBackLogMapper.todayLeadsNum(paras);
-            Integer todayCustomer =crmBackLogMapper.todayCustomerNum(paras);
+            Integer todayCustomer = crmBackLogMapper.todayCustomerNum(paras);
             Integer todayBusiness = crmBackLogMapper.todayBusinessNum(paras);
             Integer followCustomer = crmBackLogMapper.followCustomerNum(paras);
             kv.put("todayLeads", todayLeads);
@@ -177,7 +180,7 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
                 wrapper.select(CrmBackLogDeal::getTypeId);
                 List<Integer> dealIdList = backLogDealService.listObjs(wrapper, TypeUtils::castToInt);
                 ids.removeAll(dealIdList);
-                if (ids.size()>0) {
+                if (ids.size() > 0) {
                     checkContract = crmContractService.lambdaQuery().in(CrmContract::getContractId, ids).in(CrmContract::getCheckStatus, 0, 3).count();
                 }
             }
@@ -227,7 +230,7 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
                 wrapper.select(CrmBackLogDeal::getTypeId);
                 List<Integer> dealIdList = backLogDealService.listObjs(wrapper, TypeUtils::castToInt);
                 ids.removeAll(dealIdList);
-                if(ids.size() > 0){
+                if (ids.size() > 0) {
                     checkInvoice = crmInvoiceService.lambdaQuery().in(CrmInvoice::getInvoiceId, ids).in(CrmInvoice::getCheckStatus, 0, 3).count();
                 }
             }
@@ -249,7 +252,7 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
         searchBO.setSearchList(crmBackLogBO.getData());
         BasePage<Map<String, Object>> basePage = crmLeadsService.queryPageList(searchBO);
         Integer overtimeNum = crmBackLogMapper.todayOvertimeNum(getOvertimeQueryData(CrmTypeEnum.LEADS));
-        basePage.setExtraData(Collections.singletonMap("overtime",overtimeNum));
+        basePage.setExtraData(Collections.singletonMap("overtime", overtimeNum));
         return basePage;
     }
 
@@ -268,7 +271,7 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
         searchBO.setSearchList(crmBackLogBO.getData());
         BasePage<Map<String, Object>> basePage = crmCustomerService.queryPageList(searchBO);
         Integer overtimeNum = crmBackLogMapper.todayOvertimeNum(getOvertimeQueryData(CrmTypeEnum.CUSTOMER));
-        basePage.setExtraData(Collections.singletonMap("overtime",overtimeNum));
+        basePage.setExtraData(Collections.singletonMap("overtime", overtimeNum));
         return basePage;
     }
 
@@ -281,16 +284,17 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
         searchBO.setLimit(crmBackLogBO.getLimit());
         searchBO.setSearchList(crmBackLogBO.getData());
         BasePage<Map<String, Object>> basePage = crmBusinessService.queryPageList(searchBO);
-        if(basePage.getExtraData() != null && basePage.getExtraData() instanceof JSONObject){
+        if (basePage.getExtraData() != null && basePage.getExtraData() instanceof JSONObject) {
             Integer overtimeNum = crmBackLogMapper.todayOvertimeNum(getOvertimeQueryData(CrmTypeEnum.BUSINESS));
-            ((JSONObject) basePage.getExtraData()).put("overtime",overtimeNum);
+            ((JSONObject) basePage.getExtraData()).put("overtime", overtimeNum);
         }
         return basePage;
     }
 
     /**
      * 构建待办事项模块BO查询条件
-     *  type （1今日需联系，2已逾期 3已联系）
+     * type （1今日需联系，2已逾期 3已联系）
+     *
      * @param crmBackLogBO
      * @param crmTypeEnum
      */
@@ -338,7 +342,7 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
         map.put("table", crmTypeEnum.getTableName());
         map.put("type", crmTypeEnum.getType());
         map.put("userId", UserUtil.getUserId());
-        map.put("model", CrmBackLogModelEnum.valueOf("TODAY_"+crmTypeEnum.name()).getModelID());
+        map.put("model", CrmBackLogModelEnum.valueOf("TODAY_" + crmTypeEnum.name()).getModelID());
         return map;
     }
 
@@ -387,9 +391,9 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
     public BasePage<Map<String, Object>> followLeads(CrmBackLogBO crmBackLogBO) {
         ICrmLeadsService crmLeadsService = ApplicationContextHolder.getBean(ICrmLeadsService.class);
         Integer type = crmBackLogBO.getType();
-        crmBackLogBO.getData().add(new CrmSearchBO.Search("followup", "text", CrmSearchBO.FieldSearchEnum.IS, Collections.singletonList(Objects.equals(2,type)?"1":"0")));
+        crmBackLogBO.getData().add(new CrmSearchBO.Search("followup", "text", CrmSearchBO.FieldSearchEnum.IS, Collections.singletonList(Objects.equals(2, type) ? "1" : "0")));
         List<String> ids;
-        if(Objects.equals(2,crmBackLogBO.getIsSub())) {
+        if (Objects.equals(2, crmBackLogBO.getIsSub())) {
             List<Long> data = adminService.queryChildUserId(UserUtil.getUserId()).getData();
             ids = data.stream().map(Objects::toString).collect(Collectors.toList());
         } else {
@@ -418,9 +422,9 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
     @Override
     public BasePage<Map<String, Object>> followCustomer(CrmBackLogBO crmBackLogBO) {
         Integer type = crmBackLogBO.getType();
-        crmBackLogBO.getData().add(new CrmSearchBO.Search("followup", "text", CrmSearchBO.FieldSearchEnum.IS, Collections.singletonList(Objects.equals(2,type)?"1":"0")));
+        crmBackLogBO.getData().add(new CrmSearchBO.Search("followup", "text", CrmSearchBO.FieldSearchEnum.IS, Collections.singletonList(Objects.equals(2, type) ? "1" : "0")));
         List<String> ids;
-        if(Objects.equals(2,crmBackLogBO.getIsSub())) {
+        if (Objects.equals(2, crmBackLogBO.getIsSub())) {
             List<Long> data = adminService.queryChildUserId(UserUtil.getUserId()).getData();
             ids = data.stream().map(Objects::toString).collect(Collectors.toList());
         } else {
@@ -570,8 +574,8 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
         basePage.getList().forEach(record -> {
             record.setCustomerName(crmCustomerService.getCustomerName(record.getCustomerId()));
         });
-        Integer overtimeNum =crmBackLogMapper.remindReceivablesOvertimeNum(DateUtil.beginOfDay(new Date()), userId);
-        basePage.setExtraData(Collections.singletonMap("overtime",overtimeNum));
+        Integer overtimeNum = crmBackLogMapper.remindReceivablesOvertimeNum(DateUtil.beginOfDay(new Date()), userId);
+        basePage.setExtraData(Collections.singletonMap("overtime", overtimeNum));
         return basePage;
     }
 
@@ -674,7 +678,7 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
                             recordList.addAll(crmBackLogMapper.putInPoolByDealStatus(record));
                         }
                     }
-                    List<Integer> dealIdsInPool =crmBackLogMapper.queryDealIdByPoolId(userId, CrmTypeEnum.CUSTOMER_POOL.getType(), model, pool.getPoolId());
+                    List<Integer> dealIdsInPool = crmBackLogMapper.queryDealIdByPoolId(userId, CrmTypeEnum.CUSTOMER_POOL.getType(), model, pool.getPoolId());
                     customerIdSet = recordList.stream().map(record -> record.getInteger("customerId")).collect(Collectors.toSet());
                     customerIdSet.forEach(customerId -> {
                         if (!dealIdsInPool.contains(customerId)) {
@@ -701,7 +705,7 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
                 idList = examineService.queryCrmExamineIdList(3, 1).getData();
                 break;
             case REMIND_RECEIVABLES_PLAN:
-                crmType =CrmTypeEnum.RECEIVABLES_PLAN.getType();
+                crmType = CrmTypeEnum.RECEIVABLES_PLAN.getType();
                 dealIdList = backLogDealService.queryTypeId(model, crmType, userId);
                 idList = crmBackLogMapper.queryRemindReceivablesPlanId(userId);
                 break;
@@ -756,7 +760,7 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
      */
     @Override
     public void dealById(Integer model, List<JSONObject> jsonObjectList) {
-        if (jsonObjectList.size()==0){
+        if (jsonObjectList.size() == 0) {
             return;
         }
         Long userId = UserUtil.getUserId();
@@ -788,13 +792,13 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
                 crmType = CrmTypeEnum.CUSTOMER_POOL.getType();
                 break;
             case CHECK_INVOICE:
-                crmType =CrmTypeEnum.INVOICE.getType();
+                crmType = CrmTypeEnum.INVOICE.getType();
                 break;
             default:
                 break;
         }
         List<CrmBackLogDeal> backLogDealList = new ArrayList<>();
-        List<Integer> ids  =  new ArrayList<>();
+        List<Integer> ids = new ArrayList<>();
         for (JSONObject jsonObject : jsonObjectList) {
             if (crmType == CrmTypeEnum.CUSTOMER_POOL.getType()) {
                 for (String poolId : jsonObject.getString("poolIds").split(",")) {
@@ -811,7 +815,7 @@ public class CrmBackLogServiceImpl implements ICrmBackLogService {
         }
         backLogDealService.saveBatch(backLogDealList);
         redis.del(CrmCacheKey.CRM_BACKLOG_NUM_CACHE_KEY + UserUtil.getUserId().toString());
-        if (crmType == CrmTypeEnum.CUSTOMER.getType()){
+        if (crmType == CrmTypeEnum.CUSTOMER.getType()) {
             setCustomerFollowup(ids);
         }
     }

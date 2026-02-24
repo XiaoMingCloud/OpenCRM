@@ -19,8 +19,6 @@ import com.liujiaming.crm.entity.PO.*;
 import com.liujiaming.crm.entity.VO.CrmNumberSettingVO;
 import com.liujiaming.crm.mapper.CrmNumberSettingMapper;
 import com.liujiaming.crm.service.*;
-import com.liujiaming.crm.entity.PO.*;
-import com.liujiaming.crm.service.*;
 import io.seata.spring.annotation.GlobalTransactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -43,6 +41,45 @@ public class CrmNumberSettingServiceImpl extends BaseServiceImpl<CrmNumberSettin
 
     @Autowired
     private AdminService adminService;
+
+    private static String generateNumber(CrmNumberSetting setting, String num, Integer index) {
+        Integer maxNum;
+        if (StrUtil.isNotEmpty(num)) {
+            String[] split = num.split("-");
+            if (split.length > index) {
+                try {
+                    maxNum = Integer.valueOf(split[index]);
+                } catch (NumberFormatException e) {
+                    maxNum = 0;
+                }
+            } else {
+                maxNum = 0;
+            }
+        } else {
+            maxNum = 0;
+        }
+        String numberSb;
+        boolean b = setting.getLastNumber() != null && setting.getLastDate() != null;
+        if (setting.getLastNumber() != null && setting.getLastDate() != null) {
+            if (setting.getResetType() == 1 && !DateUtil.isSameDay(setting.getLastDate(), new Date())) {
+                b = false;
+            } else if (setting.getResetType() == 2 && !DateUtil.format(setting.getLastDate(), "yyyyMM").equals(DateUtil.format(new Date(), "yyyyMM"))) {
+                b = false;
+            } else if (setting.getResetType() == 3 && DateUtil.year(setting.getLastDate()) != DateUtil.year(new Date())) {
+                b = false;
+            }
+        }
+        if (b) {
+            Integer number = maxNum + setting.getIncreaseNumber();
+            //根据起始编号的位数不足补0
+            numberSb = String.format("%" + setting.getValue().length() + "s", number).replaceAll(" ", "0");
+            setting.setLastNumber(number).setLastDate(new Date());
+        } else {
+            numberSb = setting.getValue();
+            setting.setLastNumber(Integer.parseInt(setting.getValue())).setLastDate(new Date());
+        }
+        return numberSb;
+    }
 
     /**
      * 通过pid查询规则设置
@@ -151,47 +188,6 @@ public class CrmNumberSettingServiceImpl extends BaseServiceImpl<CrmNumberSettin
         updateBatchById(settingList, Const.BATCH_SAVE_SIZE);
         return result;
     }
-
-
-    private static String generateNumber(CrmNumberSetting setting, String num, Integer index) {
-        Integer maxNum;
-        if (StrUtil.isNotEmpty(num)) {
-            String[] split = num.split("-");
-            if (split.length > index) {
-                try {
-                    maxNum = Integer.valueOf(split[index]);
-                } catch (NumberFormatException e) {
-                    maxNum = 0;
-                }
-            } else {
-                maxNum = 0;
-            }
-        } else {
-            maxNum = 0;
-        }
-        String numberSb;
-        boolean b = setting.getLastNumber() != null && setting.getLastDate() != null;
-        if (setting.getLastNumber() != null && setting.getLastDate() != null) {
-            if (setting.getResetType() == 1 && !DateUtil.isSameDay(setting.getLastDate(), new Date())) {
-                b = false;
-            } else if (setting.getResetType() == 2 && !DateUtil.format(setting.getLastDate(), "yyyyMM").equals(DateUtil.format(new Date(), "yyyyMM"))) {
-                b = false;
-            } else if (setting.getResetType() == 3 && DateUtil.year(setting.getLastDate()) != DateUtil.year(new Date())) {
-                b = false;
-            }
-        }
-        if (b) {
-            Integer number = maxNum + setting.getIncreaseNumber();
-            //根据起始编号的位数不足补0
-            numberSb = String.format("%" + setting.getValue().length() + "s", number).replaceAll(" ", "0");
-            setting.setLastNumber(number).setLastDate(new Date());
-        } else {
-            numberSb = setting.getValue();
-            setting.setLastNumber(Integer.parseInt(setting.getValue())).setLastDate(new Date());
-        }
-        return numberSb;
-    }
-
 
     /**
      * 查询自动编号设置

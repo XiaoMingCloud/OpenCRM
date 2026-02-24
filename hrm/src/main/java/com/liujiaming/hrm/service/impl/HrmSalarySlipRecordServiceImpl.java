@@ -11,13 +11,10 @@ import com.liujiaming.core.utils.UserCacheUtil;
 import com.liujiaming.core.utils.UserUtil;
 import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.PO.*;
-import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.PO.*;
 import com.liujiaming.hrm.entity.VO.QuerySendDetailListVO;
 import com.liujiaming.hrm.entity.VO.QuerySendRecordListVO;
 import com.liujiaming.hrm.entity.VO.SlipEmployeeVO;
 import com.liujiaming.hrm.mapper.HrmSalarySlipRecordMapper;
-import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.service.*;
 import com.liujiaming.hrm.utils.EmployeeCacheUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,7 +32,7 @@ import java.util.stream.Collectors;
  * 发工资条记录 服务实现类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-03
  */
 @Service
@@ -69,7 +66,7 @@ public class HrmSalarySlipRecordServiceImpl extends BaseServiceImpl<HrmSalarySli
     @Override
     public BasePage<SlipEmployeeVO> querySlipEmployeePageList(QuerySlipEmployeePageListBO slipEmployeePageListBO) {
         HrmSalaryMonthRecord salaryMonthRecord = salaryMonthRecordService.queryLastSalaryMonthRecord();
-        BasePage<SlipEmployeeVO> page = slipRecordMapper.querySlipEmployeePageList(slipEmployeePageListBO.parse(),salaryMonthRecord.getSRecordId(),slipEmployeePageListBO);
+        BasePage<SlipEmployeeVO> page = slipRecordMapper.querySlipEmployeePageList(slipEmployeePageListBO.parse(), salaryMonthRecord.getSRecordId(), slipEmployeePageListBO);
         return page;
     }
 
@@ -78,15 +75,15 @@ public class HrmSalarySlipRecordServiceImpl extends BaseServiceImpl<HrmSalarySli
     public void sendSalarySlip(SendSalarySlipBO sendSalarySlipBO) {
         HrmSalaryMonthRecord salaryMonthRecord = salaryMonthRecordService.queryLastSalaryMonthRecord();
         List<Integer> sEmpRecordIds;
-        if (sendSalarySlipBO.getIsAll()){
-            sEmpRecordIds = slipRecordMapper.querySlipEmployeeIds(salaryMonthRecord.getSRecordId(),sendSalarySlipBO);
-        }else {
+        if (sendSalarySlipBO.getIsAll()) {
+            sEmpRecordIds = slipRecordMapper.querySlipEmployeeIds(salaryMonthRecord.getSRecordId(), sendSalarySlipBO);
+        } else {
             sEmpRecordIds = sendSalarySlipBO.getSEmpRecordIds();
         }
         List<HrmSalarySlipTemplateOption> slipTemplateOption = sendSalarySlipBO.getSlipTemplateOption();
         Set<Integer> optionCodeList = new TreeSet<>();
         optionCodeList.add(240101);
-        slipTemplateOption.forEach(option->
+        slipTemplateOption.forEach(option ->
                 optionCodeList.addAll(option.getOptionList().stream().map(HrmSalarySlipTemplateOption::getCode).collect(Collectors.toList())));
         List<HrmSalaryMonthOptionValue> valueList = salaryMonthOptionValueService.lambdaQuery().select(HrmSalaryMonthOptionValue::getSEmpRecordId, HrmSalaryMonthOptionValue::getCode, HrmSalaryMonthOptionValue::getValue)
                 .in(HrmSalaryMonthOptionValue::getCode, optionCodeList).in(HrmSalaryMonthOptionValue::getSEmpRecordId, sEmpRecordIds).list();
@@ -101,63 +98,63 @@ public class HrmSalarySlipRecordServiceImpl extends BaseServiceImpl<HrmSalarySli
         Long userId = UserUtil.getUserId();
         for (Integer sEmpRecordId : sEmpRecordIds) {
 //            hrmThreadPoolExecutor.execute(()->{
-                Map<Integer, String> codeValueMap = empValueMap.get(sEmpRecordId);
-                HrmSalarySlip hrmSalarySlip = new HrmSalarySlip();
-                hrmSalarySlip.setRecordId(salarySlipRecord.getId());
-                hrmSalarySlip.setSEmpRecordId(sEmpRecordId);
-                Integer employeeId = salaryMonthEmpRecordService.lambdaQuery().select(HrmSalaryMonthEmpRecord::getEmployeeId).eq(HrmSalaryMonthEmpRecord::getSEmpRecordId, sEmpRecordId).one().getEmployeeId();
-                hrmSalarySlip.setEmployeeId(employeeId);
-                hrmSalarySlip.setYear(salaryMonthRecord.getYear());
-                hrmSalarySlip.setMonth(salaryMonthRecord.getMonth());
-                hrmSalarySlip.setRealSalary(Objects.isNull(codeValueMap.get(240101))?new BigDecimal(0):new BigDecimal(codeValueMap.get(240101)));
-                hrmSalarySlip.setCreateUserId(userId);
-                salarySlipService.save(hrmSalarySlip);
-                List<HrmSalarySlipOption> batchSaveSlip = new ArrayList<>();
-                for (int i = 0; i < slipTemplateOption.size(); i++) {
-                    HrmSalarySlipTemplateOption categoryOptionTemplate = slipTemplateOption.get(i);
-                    HrmSalarySlipOption categoryOption = new HrmSalarySlipOption();
-                    categoryOption.setSlipId(hrmSalarySlip.getId());
-                    categoryOption.setName(categoryOptionTemplate.getName());
-                    categoryOption.setType(categoryOptionTemplate.getType());
-                    categoryOption.setCode(categoryOptionTemplate.getCode());
-                    categoryOption.setValue("");
-                    categoryOption.setRemark(categoryOptionTemplate.getRemark());
-                    categoryOption.setPid(0);
-                    categoryOption.setSort(i+1);
-                    categoryOption.setCreateUserId(userId);
-                    salarySlipOptionService.save(categoryOption);
-                    List<HrmSalarySlipTemplateOption> optionList = categoryOptionTemplate.getOptionList();
-                    for (int j = 0; j < optionList.size(); j++) {
-                        HrmSalarySlipTemplateOption optionTemplate = optionList.get(j);
-                        String value = Objects.isNull(codeValueMap.get(optionTemplate.getCode())) ? "0" : codeValueMap.get(optionTemplate.getCode());
-                        if (sendSalarySlipBO.getHideEmpty() == 1 && new BigDecimal(value).equals(BigDecimal.ZERO)){
-                            continue;
-                        }
-                        HrmSalarySlipOption option = new HrmSalarySlipOption();
-                        option.setSlipId(hrmSalarySlip.getId());
-                        option.setName(optionTemplate.getName());
-                        option.setType(optionTemplate.getType());
-                        option.setCode(optionTemplate.getCode());
-                        option.setValue(value);
-                        option.setPid(categoryOption.getId());
-                        option.setRemark(optionTemplate.getRemark());
-                        option.setSort(j+1);
-                        option.setCreateUserId(userId);
-                        batchSaveSlip.add(option);
+            Map<Integer, String> codeValueMap = empValueMap.get(sEmpRecordId);
+            HrmSalarySlip hrmSalarySlip = new HrmSalarySlip();
+            hrmSalarySlip.setRecordId(salarySlipRecord.getId());
+            hrmSalarySlip.setSEmpRecordId(sEmpRecordId);
+            Integer employeeId = salaryMonthEmpRecordService.lambdaQuery().select(HrmSalaryMonthEmpRecord::getEmployeeId).eq(HrmSalaryMonthEmpRecord::getSEmpRecordId, sEmpRecordId).one().getEmployeeId();
+            hrmSalarySlip.setEmployeeId(employeeId);
+            hrmSalarySlip.setYear(salaryMonthRecord.getYear());
+            hrmSalarySlip.setMonth(salaryMonthRecord.getMonth());
+            hrmSalarySlip.setRealSalary(Objects.isNull(codeValueMap.get(240101)) ? new BigDecimal(0) : new BigDecimal(codeValueMap.get(240101)));
+            hrmSalarySlip.setCreateUserId(userId);
+            salarySlipService.save(hrmSalarySlip);
+            List<HrmSalarySlipOption> batchSaveSlip = new ArrayList<>();
+            for (int i = 0; i < slipTemplateOption.size(); i++) {
+                HrmSalarySlipTemplateOption categoryOptionTemplate = slipTemplateOption.get(i);
+                HrmSalarySlipOption categoryOption = new HrmSalarySlipOption();
+                categoryOption.setSlipId(hrmSalarySlip.getId());
+                categoryOption.setName(categoryOptionTemplate.getName());
+                categoryOption.setType(categoryOptionTemplate.getType());
+                categoryOption.setCode(categoryOptionTemplate.getCode());
+                categoryOption.setValue("");
+                categoryOption.setRemark(categoryOptionTemplate.getRemark());
+                categoryOption.setPid(0);
+                categoryOption.setSort(i + 1);
+                categoryOption.setCreateUserId(userId);
+                salarySlipOptionService.save(categoryOption);
+                List<HrmSalarySlipTemplateOption> optionList = categoryOptionTemplate.getOptionList();
+                for (int j = 0; j < optionList.size(); j++) {
+                    HrmSalarySlipTemplateOption optionTemplate = optionList.get(j);
+                    String value = Objects.isNull(codeValueMap.get(optionTemplate.getCode())) ? "0" : codeValueMap.get(optionTemplate.getCode());
+                    if (sendSalarySlipBO.getHideEmpty() == 1 && new BigDecimal(value).equals(BigDecimal.ZERO)) {
+                        continue;
                     }
+                    HrmSalarySlipOption option = new HrmSalarySlipOption();
+                    option.setSlipId(hrmSalarySlip.getId());
+                    option.setName(optionTemplate.getName());
+                    option.setType(optionTemplate.getType());
+                    option.setCode(optionTemplate.getCode());
+                    option.setValue(value);
+                    option.setPid(categoryOption.getId());
+                    option.setRemark(optionTemplate.getRemark());
+                    option.setSort(j + 1);
+                    option.setCreateUserId(userId);
+                    batchSaveSlip.add(option);
                 }
-                salarySlipOptionService.saveBatch(batchSaveSlip,batchSaveSlip.size());
-                AdminMessage adminMessage = new AdminMessage();
-                AdminMessageEnum adminMessageEnum = AdminMessageEnum.HRM_SEND_SLIP;
-                adminMessage.setTitle(adminMessageEnum.getRemarks());
-                adminMessage.setContent(hrmSalarySlip.getYear()+","+hrmSalarySlip.getMonth());
-                adminMessage.setLabel(adminMessageEnum.getLabel());
-                adminMessage.setType(adminMessageEnum.getType());
-                adminMessage.setTypeId(hrmSalarySlip.getId());
-                adminMessage.setCreateUser(userId);
-                adminMessage.setRecipientUser(EmployeeCacheUtil.getUserId(employeeId));
-                adminMessage.setCreateTime(DateUtil.formatDateTime(new Date()));
-                adminMessageService.save(adminMessage);
+            }
+            salarySlipOptionService.saveBatch(batchSaveSlip, batchSaveSlip.size());
+            AdminMessage adminMessage = new AdminMessage();
+            AdminMessageEnum adminMessageEnum = AdminMessageEnum.HRM_SEND_SLIP;
+            adminMessage.setTitle(adminMessageEnum.getRemarks());
+            adminMessage.setContent(hrmSalarySlip.getYear() + "," + hrmSalarySlip.getMonth());
+            adminMessage.setLabel(adminMessageEnum.getLabel());
+            adminMessage.setType(adminMessageEnum.getType());
+            adminMessage.setTypeId(hrmSalarySlip.getId());
+            adminMessage.setCreateUser(userId);
+            adminMessage.setRecipientUser(EmployeeCacheUtil.getUserId(employeeId));
+            adminMessage.setCreateTime(DateUtil.formatDateTime(new Date()));
+            adminMessageService.save(adminMessage);
 //            });
         }
     }
@@ -165,7 +162,7 @@ public class HrmSalarySlipRecordServiceImpl extends BaseServiceImpl<HrmSalarySli
     @Override
     public BasePage<QuerySendRecordListVO> querySendRecordList(QuerySendRecordListBO querySendRecordListBO) {
         BasePage<QuerySendRecordListVO> page = slipRecordMapper.querySendRecordList(querySendRecordListBO.parse(), querySendRecordListBO);
-        page.getList().forEach(record->{
+        page.getList().forEach(record -> {
             record.setCreateUserName(UserCacheUtil.getUserName(record.getCreateUserId()));
         });
         return page;
@@ -173,13 +170,13 @@ public class HrmSalarySlipRecordServiceImpl extends BaseServiceImpl<HrmSalarySli
 
     @Override
     public BasePage<QuerySendDetailListVO> querySendDetailList(QuerySendDetailListBO querySendRecordListBO) {
-        return slipRecordMapper.querySendDetailList(querySendRecordListBO.parse(),querySendRecordListBO);
+        return slipRecordMapper.querySendDetailList(querySendRecordListBO.parse(), querySendRecordListBO);
     }
 
     @Override
     public void setSlipRemarks(SetSlipRemarksBO setSlipRemarksBO) {
-        salarySlipService.lambdaUpdate().set(HrmSalarySlip::getRemarks,setSlipRemarksBO.getRemarks())
-                .in(HrmSalarySlip::getId,setSlipRemarksBO.getIds()).update();
+        salarySlipService.lambdaUpdate().set(HrmSalarySlip::getRemarks, setSlipRemarksBO.getRemarks())
+                .in(HrmSalarySlip::getId, setSlipRemarksBO.getIds()).update();
     }
 
     @Override
@@ -195,7 +192,7 @@ public class HrmSalarySlipRecordServiceImpl extends BaseServiceImpl<HrmSalarySli
     public void deleteSendRecord(String id) {
         List<Integer> slipIds = salarySlipService.lambdaQuery().select(HrmSalarySlip::getId).eq(HrmSalarySlip::getRecordId, id).list()
                 .stream().map(HrmSalarySlip::getId).collect(Collectors.toList());
-        salarySlipOptionService.lambdaUpdate().in(HrmSalarySlipOption::getSlipId,slipIds).remove();
+        salarySlipOptionService.lambdaUpdate().in(HrmSalarySlipOption::getSlipId, slipIds).remove();
         salarySlipService.removeByIds(slipIds);
         removeById(id);
     }

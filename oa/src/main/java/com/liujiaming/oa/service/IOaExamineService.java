@@ -49,7 +49,7 @@ public interface IOaExamineService extends BaseService<OaExamine> {
 
     OaExamineCategory queryExaminStep(String categoryId);
 
-    List<Map<String, Object>> export(ExamineExportBO examineExportBO, ExamineInfoVo examineInfoVo , List<OaExamineField> fieldList);
+    List<Map<String, Object>> export(ExamineExportBO examineExportBO, ExamineInfoVo examineInfoVo, List<OaExamineField> fieldList);
 
     public List<ExamineVO> transfer(List<ExamineVO> recordList);
 

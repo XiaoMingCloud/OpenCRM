@@ -38,15 +38,15 @@ public class ExamineHrmServiceImpl implements ExamineModuleService {
     public List<ExamineField> queryExamineField(Integer label, Integer categoryId) {
         //年月 实发工资
         List<ExamineField> examineFields = new ArrayList<>();
-        examineFields.add(new ExamineField(-1,"计薪年","year",5,1));
-        examineFields.add(new ExamineField(-1,"计薪月","month",5,1));
-        examineFields.add(new ExamineField(-1,"实发工资","realPaySalary",6,1));
+        examineFields.add(new ExamineField(-1, "计薪年", "year", 5, 1));
+        examineFields.add(new ExamineField(-1, "计薪月", "month", 5, 1));
+        examineFields.add(new ExamineField(-1, "实发工资", "realPaySalary", 6, 1));
         return examineFields;
     }
 
     @Override
     public void updateCheckStatus(Integer label, Integer typeId, Integer checkStatus) {
-        salaryRecordService.updateCheckStatus(typeId,checkStatus);
+        salaryRecordService.updateCheckStatus(typeId, checkStatus);
     }
 
     @Override
@@ -63,18 +63,18 @@ public class ExamineHrmServiceImpl implements ExamineModuleService {
     public Map<String, Object> getConditionMap(Integer label, Integer typeId, Integer recordId) {
         Map<String, Object> map = new HashMap<>(4);
         List<String> fieldList = new ArrayList<>();
-        List<ExamineFlowConditionDataVO> conditionDataVoS = examineService.previewFiledName(label,recordId,null);
-        if (conditionDataVoS != null){
+        List<ExamineFlowConditionDataVO> conditionDataVoS = examineService.previewFiledName(label, recordId, null);
+        if (conditionDataVoS != null) {
             fieldList = conditionDataVoS.stream().map(ExamineFlowConditionDataVO::getFieldName).collect(Collectors.toList());
             fieldList.removeIf(StrUtil::isEmpty);
         }
-        if (CollUtil.isEmpty(fieldList)){
+        if (CollUtil.isEmpty(fieldList)) {
             return map;
         }
         HrmSalaryMonthRecord hrmSalaryMonthRecord = salaryRecordService.querySalaryRecordById(typeId).getData();
         Map<String, Object> beanMap = BeanUtil.beanToMap(hrmSalaryMonthRecord);
-        fieldList.forEach(field -> map.put(field,beanMap.get(field)));
-        map.put(ExamineConst.CREATE_USER_ID,hrmSalaryMonthRecord.getCreateUserId());
+        fieldList.forEach(field -> map.put(field, beanMap.get(field)));
+        map.put(ExamineConst.CREATE_USER_ID, hrmSalaryMonthRecord.getCreateUserId());
         return map;
     }
 }

@@ -8,7 +8,7 @@ import com.liujiaming.hrm.entity.PO.HrmEmployeeQuitInfo;
  * 离职信息 服务类
  * </p>
  *
- * @author huangmingbo
+ * @author liujiaming
  * @since 2024-05-12
  */
 public interface IHrmEmployeeQuitInfoService extends BaseService<HrmEmployeeQuitInfo> {

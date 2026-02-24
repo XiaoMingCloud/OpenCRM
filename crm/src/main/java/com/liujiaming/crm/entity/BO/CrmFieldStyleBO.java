@@ -1,7 +1,5 @@
 package com.liujiaming.crm.entity.BO;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.ToString;
 
@@ -11,15 +9,23 @@ import lombok.ToString;
  */
 @Data
 @ToString
-@ApiModel(value="CrmFieldStyle字段宽度对象", description="字段排序表")
+/** CrmFieldStyle字段宽度对象 **/
 public class CrmFieldStyleBO {
-    @ApiModelProperty(value = "主键ID")
+    /**
+     * 主键ID
+     **/
     private Integer id;
-    @ApiModelProperty(value = "宽度")
+    /**
+     * 宽度
+     **/
     private Integer width;
-    @ApiModelProperty(value = "label")
+    /**
+     * label
+     **/
     private Integer label;
-    @ApiModelProperty(value = "公海id")
+    /**
+     * 公海id
+     **/
     private Integer poolId;
     private String field;
 }

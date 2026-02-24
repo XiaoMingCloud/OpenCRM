@@ -3,7 +3,7 @@ package com.liujiaming.hrm.constant;
 import lombok.Getter;
 
 /**
- * @author hmb
+ * @author liujiaming
  */
 
 @Getter
@@ -12,22 +12,20 @@ public enum ClockType {
     /**
      * 打卡类型
      */
-    GO_TO(1,"上班"),
-    GET_OFF(2,"下班");
+    GO_TO(1, "上班"),
+    GET_OFF(2, "下班");
+
+    private int value;
+    private String name;
 
     ClockType(int value, String name) {
         this.value = value;
         this.name = name;
     }
 
-
-
-    private int value;
-    private String name;
-
-    public static String valueOfName(Integer value){
+    public static String valueOfName(Integer value) {
         for (ClockType clockType : values()) {
-            if (clockType.value == value){
+            if (clockType.value == value) {
                 return clockType.name;
             }
         }

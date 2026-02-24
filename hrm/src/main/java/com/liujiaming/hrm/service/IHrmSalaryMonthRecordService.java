@@ -4,7 +4,6 @@ import com.liujiaming.core.entity.BasePage;
 import com.liujiaming.core.servlet.BaseService;
 import com.liujiaming.hrm.constant.TaxType;
 import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.PO.HrmSalaryMonthRecord;
 import com.liujiaming.hrm.entity.VO.QueryHistorySalaryDetailVO;
 import com.liujiaming.hrm.entity.VO.QueryHistorySalaryListVO;
@@ -26,12 +25,14 @@ import java.util.Map;
 public interface IHrmSalaryMonthRecordService extends BaseService<HrmSalaryMonthRecord> {
     /**
      * 查询薪资项表头
+     *
      * @return
      */
     List<SalaryOptionHeadVO> querySalaryOptionHead();
 
     /**
      * 查询计薪人员数量
+     *
      * @param type
      * @param taxType
      * @return
@@ -40,6 +41,7 @@ public interface IHrmSalaryMonthRecordService extends BaseService<HrmSalaryMonth
 
     /**
      * 核算薪资数据
+     *
      * @param sRecordId
      * @param isSyncInsuranceData
      * @param attendanceFile
@@ -50,6 +52,7 @@ public interface IHrmSalaryMonthRecordService extends BaseService<HrmSalaryMonth
 
     /**
      * 查询薪资列表
+     *
      * @param querySalaryPageListBO
      * @return
      */
@@ -57,6 +60,7 @@ public interface IHrmSalaryMonthRecordService extends BaseService<HrmSalaryMonth
 
     /**
      * 在线修改薪资
+     *
      * @param updateSalaryBOList
      */
     void updateSalary(List<UpdateSalaryBO> updateSalaryBOList);
@@ -68,6 +72,7 @@ public interface IHrmSalaryMonthRecordService extends BaseService<HrmSalaryMonth
 
     /**
      * 查询历史薪资列表
+     *
      * @param queryHistorySalaryListBO
      * @return
      */
@@ -75,6 +80,7 @@ public interface IHrmSalaryMonthRecordService extends BaseService<HrmSalaryMonth
 
     /**
      * 查询历史薪资详情
+     *
      * @param queryHistorySalaryDetailBO
      * @return
      */
@@ -82,6 +88,7 @@ public interface IHrmSalaryMonthRecordService extends BaseService<HrmSalaryMonth
 
     /**
      * 提交审核
+     *
      * @param submitExamineBO
      */
     void submitExamine(SubmitExamineBO submitExamineBO);
@@ -94,18 +101,21 @@ public interface IHrmSalaryMonthRecordService extends BaseService<HrmSalaryMonth
 
     /**
      * 查询计薪列表员工异动数量
+     *
      * @return
      */
     Map<Integer, Long> queryEmployeeChangeNum();
 
     /**
      * 查询最新的薪资记录
+     *
      * @return
      */
     HrmSalaryMonthRecord queryLastSalaryMonthRecord();
 
     /**
      * 修改审核状态
+     *
      * @param sRecordId
      * @param checkStatus
      */
@@ -113,19 +123,22 @@ public interface IHrmSalaryMonthRecordService extends BaseService<HrmSalaryMonth
 
     /**
      * 查询未计薪人员列表
+     *
      * @return
      */
     List<Map<String, Object>> queryNoPaySalaryEmployee();
 
     /**
      * 查询薪资项合计
+     *
      * @param sRecordId
      * @return
      */
-    List<Map<String,Object>> querySalaryOptionCount(String sRecordId);
+    List<Map<String, Object>> querySalaryOptionCount(String sRecordId);
 
     /**
      * 删除薪资记录
+     *
      * @param sRecordId
      */
     void deleteSalary(Integer sRecordId);

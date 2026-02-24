@@ -4,8 +4,9 @@ import com.baomidou.mybatisplus.extension.service.IService;
 
 /**
  * 通用service
- * @author liujiaming
+ *
  * @param <T> model
+ * @author liujiaming
  */
 public interface BaseService<T> extends IService<T> {
 

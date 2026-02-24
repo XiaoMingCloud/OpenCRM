@@ -22,6 +22,7 @@ import java.util.Map;
 public interface IOaLogService extends BaseService<OaLog> {
     /**
      * 分页查询日志列表
+     *
      * @param bo bo
      * @return data
      */
@@ -29,12 +30,14 @@ public interface IOaLogService extends BaseService<OaLog> {
 
     /**
      * 随机获取一条日志欢迎语
+     *
      * @return data
      */
     public String getLogWelcomeSpeech();
 
     /**
      * 查询日志统计信息
+     *
      * @return data
      */
     public JSONObject queryLogBulletin();

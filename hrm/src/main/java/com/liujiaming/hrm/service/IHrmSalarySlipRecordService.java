@@ -3,7 +3,6 @@ package com.liujiaming.hrm.service;
 import com.liujiaming.core.entity.BasePage;
 import com.liujiaming.core.servlet.BaseService;
 import com.liujiaming.hrm.entity.BO.*;
-import com.liujiaming.hrm.entity.BO.*;
 import com.liujiaming.hrm.entity.PO.HrmSalarySlipOption;
 import com.liujiaming.hrm.entity.PO.HrmSalarySlipRecord;
 import com.liujiaming.hrm.entity.VO.QuerySendDetailListVO;
@@ -17,13 +16,14 @@ import java.util.List;
  * 发工资条记录 服务类
  * </p>
  *
- * @author hmb
+ * @author liujiaming
  * @since 2024-11-03
  */
 public interface IHrmSalarySlipRecordService extends BaseService<HrmSalarySlipRecord> {
 
     /**
      * 查询工资条选择发送员工列表
+     *
      * @param slipEmployeePageListBO
      * @return
      */
@@ -31,12 +31,14 @@ public interface IHrmSalarySlipRecordService extends BaseService<HrmSalarySlipRe
 
     /**
      * 发工资条
+     *
      * @param sendSalarySlipBO
      */
     void sendSalarySlip(SendSalarySlipBO sendSalarySlipBO);
 
     /**
      * 查询发放工资条记录列表
+     *
      * @param querySendRecordListBO
      * @return
      */
@@ -44,6 +46,7 @@ public interface IHrmSalarySlipRecordService extends BaseService<HrmSalarySlipRe
 
     /**
      * 查询发放工资条记录详情列表
+     *
      * @param querySendRecordListBO
      * @return
      */
@@ -51,12 +54,14 @@ public interface IHrmSalarySlipRecordService extends BaseService<HrmSalarySlipRe
 
     /**
      * 添加修改工资条备注
+     *
      * @param setSlipRemarksBO
      */
     void setSlipRemarks(SetSlipRemarksBO setSlipRemarksBO);
 
     /**
      * 查询工资条明细
+     *
      * @param id
      * @return
      */
@@ -64,6 +69,7 @@ public interface IHrmSalarySlipRecordService extends BaseService<HrmSalarySlipRe
 
     /**
      * 删除发放记录
+     *
      * @param id
      */
     void deleteSendRecord(String id);

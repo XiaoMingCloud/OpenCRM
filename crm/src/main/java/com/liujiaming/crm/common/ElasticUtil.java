@@ -40,10 +40,57 @@ import java.io.IOException;
 import java.util.*;
 
 /**
- * @author elastic的一些通用操作
+ * 一些通用操作
  */
 @Slf4j
 public class ElasticUtil {
+    /**
+     * 冗余字段map对应
+     * 这里是线程安全的 static方法只会在类初始化的时候加载一次，其他地方都是get()操作，因此updateMap是线程安全的
+     */
+    private static Map<String, List<EsUpdatePropertiesBO>> updateMap = new HashMap<>();
+
+    static {
+        List<EsUpdatePropertiesBO> userPropertiesList = new ArrayList<>();
+        userPropertiesList.add(new EsUpdatePropertiesBO("ownerUserId", "ownerUserName", Lists.newArrayList(CrmTypeEnum.LEADS.getIndex()
+                , CrmTypeEnum.CUSTOMER.getIndex(), CrmTypeEnum.CONTACTS.getIndex(), CrmTypeEnum.CONTRACT.getIndex(), CrmTypeEnum.BUSINESS.getIndex()
+                , CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.RETURN_VISIT.getIndex(), CrmTypeEnum.PRODUCT.getIndex(), CrmTypeEnum.INVOICE.getIndex())));
+        userPropertiesList.add(new EsUpdatePropertiesBO("ownerDeptId", "ownerDeptName", Lists.newArrayList(CrmTypeEnum.LEADS.getIndex()
+                , CrmTypeEnum.CUSTOMER.getIndex(), CrmTypeEnum.CONTACTS.getIndex(), CrmTypeEnum.CONTRACT.getIndex(), CrmTypeEnum.BUSINESS.getIndex()
+                , CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.RETURN_VISIT.getIndex(), CrmTypeEnum.PRODUCT.getIndex(), CrmTypeEnum.INVOICE.getIndex())));
+        userPropertiesList.add(new EsUpdatePropertiesBO("createUserId", "createUserName", Lists.newArrayList(CrmTypeEnum.LEADS.getIndex()
+                , CrmTypeEnum.CUSTOMER.getIndex(), CrmTypeEnum.CONTACTS.getIndex(), CrmTypeEnum.CONTRACT.getIndex(), CrmTypeEnum.BUSINESS.getIndex()
+                , CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.RETURN_VISIT.getIndex(), CrmTypeEnum.PRODUCT.getIndex(), CrmTypeEnum.INVOICE.getIndex())));
+        userPropertiesList.add(new EsUpdatePropertiesBO("companyUserId", "companyUserName", Lists.newArrayList(CrmTypeEnum.CONTRACT.getIndex())));
+        updateMap.put("user", userPropertiesList);
+        List<EsUpdatePropertiesBO> deptPropertiesList = new ArrayList<>(2);
+        deptPropertiesList.add(new EsUpdatePropertiesBO("ownerDeptId", "ownerDeptName", Lists.newArrayList(CrmTypeEnum.LEADS.getIndex()
+                , CrmTypeEnum.CUSTOMER.getIndex(), CrmTypeEnum.CONTACTS.getIndex(), CrmTypeEnum.CONTRACT.getIndex(), CrmTypeEnum.BUSINESS.getIndex()
+                , CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.PRODUCT.getIndex(), CrmTypeEnum.INVOICE.getIndex())));
+        updateMap.put("dept", deptPropertiesList);
+        List<EsUpdatePropertiesBO> customerPropertiesList = new ArrayList<>();
+
+        List<String> customerIndexList = Lists.newArrayList(CrmTypeEnum.CONTACTS.getIndex(),
+                CrmTypeEnum.BUSINESS.getIndex(), CrmTypeEnum.CONTRACT.getIndex(), CrmTypeEnum.RECEIVABLES.getIndex(),
+                CrmTypeEnum.RETURN_VISIT.getIndex(), CrmTypeEnum.INVOICE.getIndex());
+
+        customerPropertiesList.add(new EsUpdatePropertiesBO("customerId", "customerName", customerIndexList));
+        updateMap.put("customer", customerPropertiesList);
+        List<EsUpdatePropertiesBO> contactsPropertiesList = new ArrayList<>();
+        contactsPropertiesList.add(new EsUpdatePropertiesBO("contactsId", "contactsName", Lists.newArrayList(CrmTypeEnum.CONTRACT.getIndex(),
+                CrmTypeEnum.RETURN_VISIT.getIndex())));
+        updateMap.put("contacts", contactsPropertiesList);
+        List<EsUpdatePropertiesBO> businessPropertiesList = new ArrayList<>();
+        businessPropertiesList.add(new EsUpdatePropertiesBO("businessId", "businessName", Lists.newArrayList(CrmTypeEnum.CONTRACT.getIndex())));
+        updateMap.put("business", businessPropertiesList);
+        List<EsUpdatePropertiesBO> contractPropertiesList = new ArrayList<>();
+        contractPropertiesList.add(new EsUpdatePropertiesBO("contractId", "contractNum", Lists.newArrayList(CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.RETURN_VISIT.getIndex(), CrmTypeEnum.INVOICE.getIndex())));
+        updateMap.put("contract", contractPropertiesList);
+        List<EsUpdatePropertiesBO> productPropertiesList = new ArrayList<>();
+        productPropertiesList.add(new EsUpdatePropertiesBO("categoryId", "categoryName", Lists.newArrayList(CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.RETURN_VISIT.getIndex())));
+        updateMap.put("product", productPropertiesList);
+    }
+
     public static void addField(RestHighLevelClient client, CrmFieldConfig crmField, Integer fieldType) {
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.parse(crmField.getLabel());
         try {
@@ -137,15 +184,15 @@ public class ElasticUtil {
 
     public static void updateField(RestHighLevelClient client, EsUpdateFieldBO esUpdateFieldBO, List<String> indexs) {
         UpdateByQueryRequest request = new UpdateByQueryRequest(indexs.toArray(new String[0]));
-		BoolQueryBuilder queryBuilder = QueryBuilders.boolQuery();
-		queryBuilder.filter(QueryBuilders.termQuery(esUpdateFieldBO.getConditionField(),
-						esUpdateFieldBO.getConditionValue()));
-		if (MapUtil.isNotEmpty(esUpdateFieldBO.getConditions())) {
-			esUpdateFieldBO.getConditions().forEach((k, v) -> {
-				queryBuilder.filter(QueryBuilders.termQuery(k, v));
-			});
-		}
-		request.setQuery(queryBuilder);
+        BoolQueryBuilder queryBuilder = QueryBuilders.boolQuery();
+        queryBuilder.filter(QueryBuilders.termQuery(esUpdateFieldBO.getConditionField(),
+                esUpdateFieldBO.getConditionValue()));
+        if (MapUtil.isNotEmpty(esUpdateFieldBO.getConditions())) {
+            esUpdateFieldBO.getConditions().forEach((k, v) -> {
+                queryBuilder.filter(QueryBuilders.termQuery(k, v));
+            });
+        }
+        request.setQuery(queryBuilder);
 
         String script = "ctx._source.%s=params.value";
         request.setScript(new Script(ScriptType.INLINE, "painless", String.format(script, esUpdateFieldBO.getUpdateField()), Collections.singletonMap("value", esUpdateFieldBO.getUpdateValue())));
@@ -156,53 +203,6 @@ public class ElasticUtil {
         } catch (IOException e) {
             throw new CrmException(SystemCodeEnum.SYSTEM_ERROR);
         }
-    }
-
-    /**
-     * 冗余字段map对应
-     * 这里是线程安全的 static方法只会在类初始化的时候加载一次，其他地方都是get()操作，因此updateMap是线程安全的
-     */
-    private static Map<String, List<EsUpdatePropertiesBO>> updateMap = new HashMap<>();
-
-    static {
-        List<EsUpdatePropertiesBO> userPropertiesList = new ArrayList<>();
-        userPropertiesList.add(new EsUpdatePropertiesBO("ownerUserId", "ownerUserName", Lists.newArrayList(CrmTypeEnum.LEADS.getIndex()
-                , CrmTypeEnum.CUSTOMER.getIndex(), CrmTypeEnum.CONTACTS.getIndex(), CrmTypeEnum.CONTRACT.getIndex(), CrmTypeEnum.BUSINESS.getIndex()
-                , CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.RETURN_VISIT.getIndex(), CrmTypeEnum.PRODUCT.getIndex(), CrmTypeEnum.INVOICE.getIndex())));
-        userPropertiesList.add(new EsUpdatePropertiesBO("ownerDeptId", "ownerDeptName", Lists.newArrayList(CrmTypeEnum.LEADS.getIndex()
-                , CrmTypeEnum.CUSTOMER.getIndex(), CrmTypeEnum.CONTACTS.getIndex(), CrmTypeEnum.CONTRACT.getIndex(), CrmTypeEnum.BUSINESS.getIndex()
-                , CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.RETURN_VISIT.getIndex(), CrmTypeEnum.PRODUCT.getIndex(), CrmTypeEnum.INVOICE.getIndex())));
-        userPropertiesList.add(new EsUpdatePropertiesBO("createUserId", "createUserName", Lists.newArrayList(CrmTypeEnum.LEADS.getIndex()
-                , CrmTypeEnum.CUSTOMER.getIndex(), CrmTypeEnum.CONTACTS.getIndex(), CrmTypeEnum.CONTRACT.getIndex(), CrmTypeEnum.BUSINESS.getIndex()
-                , CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.RETURN_VISIT.getIndex(), CrmTypeEnum.PRODUCT.getIndex(), CrmTypeEnum.INVOICE.getIndex())));
-        userPropertiesList.add(new EsUpdatePropertiesBO("companyUserId", "companyUserName", Lists.newArrayList(CrmTypeEnum.CONTRACT.getIndex())));
-        updateMap.put("user", userPropertiesList);
-        List<EsUpdatePropertiesBO> deptPropertiesList = new ArrayList<>(2);
-        deptPropertiesList.add(new EsUpdatePropertiesBO("ownerDeptId", "ownerDeptName", Lists.newArrayList(CrmTypeEnum.LEADS.getIndex()
-                , CrmTypeEnum.CUSTOMER.getIndex(), CrmTypeEnum.CONTACTS.getIndex(), CrmTypeEnum.CONTRACT.getIndex(), CrmTypeEnum.BUSINESS.getIndex()
-                , CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.PRODUCT.getIndex(), CrmTypeEnum.INVOICE.getIndex())));
-        updateMap.put("dept", deptPropertiesList);
-        List<EsUpdatePropertiesBO> customerPropertiesList = new ArrayList<>();
-
-        List<String> customerIndexList = Lists.newArrayList(CrmTypeEnum.CONTACTS.getIndex(),
-                CrmTypeEnum.BUSINESS.getIndex(), CrmTypeEnum.CONTRACT.getIndex(), CrmTypeEnum.RECEIVABLES.getIndex(),
-                CrmTypeEnum.RETURN_VISIT.getIndex(), CrmTypeEnum.INVOICE.getIndex());
-
-        customerPropertiesList.add(new EsUpdatePropertiesBO("customerId", "customerName", customerIndexList));
-        updateMap.put("customer", customerPropertiesList);
-        List<EsUpdatePropertiesBO> contactsPropertiesList = new ArrayList<>();
-        contactsPropertiesList.add(new EsUpdatePropertiesBO("contactsId", "contactsName", Lists.newArrayList(CrmTypeEnum.CONTRACT.getIndex(),
-                CrmTypeEnum.RETURN_VISIT.getIndex())));
-        updateMap.put("contacts", contactsPropertiesList);
-        List<EsUpdatePropertiesBO> businessPropertiesList = new ArrayList<>();
-        businessPropertiesList.add(new EsUpdatePropertiesBO("businessId", "businessName", Lists.newArrayList(CrmTypeEnum.CONTRACT.getIndex())));
-        updateMap.put("business", businessPropertiesList);
-        List<EsUpdatePropertiesBO> contractPropertiesList = new ArrayList<>();
-        contractPropertiesList.add(new EsUpdatePropertiesBO("contractId", "contractNum", Lists.newArrayList(CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.RETURN_VISIT.getIndex(), CrmTypeEnum.INVOICE.getIndex())));
-        updateMap.put("contract", contractPropertiesList);
-        List<EsUpdatePropertiesBO> productPropertiesList = new ArrayList<>();
-        productPropertiesList.add(new EsUpdatePropertiesBO("categoryId", "categoryName", Lists.newArrayList(CrmTypeEnum.RECEIVABLES.getIndex(), CrmTypeEnum.RETURN_VISIT.getIndex())));
-        updateMap.put("product", productPropertiesList);
     }
 
     /**
@@ -236,15 +236,15 @@ public class ElasticUtil {
             propertiesList.add(new EsUpdatePropertiesBO("collectionObjectId", "collectionObject",
                     Lists.newArrayList(JxcEnum.PAYMENT.getIndex()), paymentSupplierMap));
         }
-		for (EsUpdatePropertiesBO properties : propertiesList) {
-			if (MapUtil.isEmpty(properties.getConditions())) {
-				updateField(client, new EsUpdateFieldBO(properties.getIdField(), id, properties.getNameField(), name), properties.getIndexs());
-			} else {
-				updateField(client, new EsUpdateFieldBO(properties.getIdField(), id, properties.getNameField(), name,
-								properties.getConditions()),
-						properties.getIndexs());
-			}
-		}
+        for (EsUpdatePropertiesBO properties : propertiesList) {
+            if (MapUtil.isEmpty(properties.getConditions())) {
+                updateField(client, new EsUpdateFieldBO(properties.getIdField(), id, properties.getNameField(), name), properties.getIndexs());
+            } else {
+                updateField(client, new EsUpdateFieldBO(properties.getIdField(), id, properties.getNameField(), name,
+                                properties.getConditions()),
+                        properties.getIndexs());
+            }
+        }
     }
 
     public static void updateField(ElasticsearchRestTemplate template, String fieldName, Object value, List<Integer> ids, String index) {
