@@ -45,7 +45,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * 语言包表 服务实现类
  * </p>
  *
- * @author zmj
+ * @author liujiaming
  * @since 2024-12-01
  */
 @Service

@@ -57,7 +57,6 @@ CRM/OA功能：<br/>
 | 名称                   | 版本                        | 说明            |
 |----------------------|---------------------------|---------------|
 | spring-cloud-alibaba | 2.2.1.RELEASE(Hoxton.SR3) | 核心框架          |
-| swagger              | 2.9.2                     | 接口文档          |
 | mybatis-plus         | 3.3.0                     | ORM框架         |
 | sentinel             | 2.2.1.RELEASE             | 断路器以及限流       |
 | nacos                | 1.2.1.RELEASE             | 注册中心以及分布式配置管理 |

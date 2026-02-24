@@ -1,9 +1,4 @@
 package com.liujiaming.admin.controller;
-
-/**
- * 没有找到相应的前端调用
- */
-
 import com.alibaba.fastjson.JSONObject;
 import com.liujiaming.admin.entity.BO.AdminLanguagePackBO;
 import com.liujiaming.admin.entity.VO.AdminLanguagePackVO;
@@ -19,16 +14,13 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.servlet.http.HttpServletResponse;
 
 /**
- * <p>
  * 语言包表 前端控制器
- * </p>
- *
- * @author zmj
+ * @author liujiaming
  * @since 2024-12-01
  */
+/** 语言包相关接口 **/
 @RestController
 @RequestMapping("/adminLanguagePack")
-/** 语言包相关接口 **/
 public class AdminLanguagePackController {
 
     @Autowired
@@ -59,9 +51,8 @@ public class AdminLanguagePackController {
         iAdminLanguagePackService.deleteLanguagePackById(id);
         return R.ok();
     }
-
-    @PostMapping("/exportLanguagePackById")
     /** 导出语言包 **/
+    @PostMapping("/exportLanguagePackById")
     public void exportLanguagePackById(@RequestParam("languagePackId")  Integer id, HttpServletResponse response) {
 
         iAdminLanguagePackService.exportLanguagePackById(id, response);
@@ -73,8 +64,8 @@ public class AdminLanguagePackController {
         return R.ok(iAdminLanguagePackService.queryLanguagePackContextById(id));
     }
 
-    @PostMapping("/downloadExcel")
     /** 导出模板 **/
+    @PostMapping("/downloadExcel")
     public void downloadExcel(HttpServletResponse response) {
         iAdminLanguagePackService.downloadExcel(response);
     }

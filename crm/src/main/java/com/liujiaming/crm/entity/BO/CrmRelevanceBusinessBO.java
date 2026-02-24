@@ -11,7 +11,6 @@ import java.util.List;
  */
 @Data
 @ToString
-/** 业务关联对象 **/
 public class CrmRelevanceBusinessBO {
 
     /**

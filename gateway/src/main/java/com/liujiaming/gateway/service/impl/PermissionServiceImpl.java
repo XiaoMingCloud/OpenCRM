@@ -4,7 +4,6 @@ import cn.hutool.core.collection.ListUtil;
 import com.google.common.collect.Lists;
 import com.liujiaming.core.redis.service.Redis;
 import com.liujiaming.gateway.config.GatewayConfiguration;
-import com.liujiaming.gateway.config.SwaggerProvider;
 import com.liujiaming.gateway.service.AuthService;
 import com.liujiaming.gateway.service.PermissionService;
 import lombok.extern.slf4j.Slf4j;
@@ -100,7 +99,7 @@ public class PermissionServiceImpl implements PermissionService {
     public boolean ignoreAuthentication(String url) {
         boolean isAuth = Optional.ofNullable(configuration.getIgnoreUrl()).orElse(ListUtil.empty()).stream().anyMatch(url::startsWith);
         if (!isAuth) {
-            if (url.endsWith(SwaggerProvider.API_URI) || NOT_AUTH_URLS.contains(url)) {
+            if (NOT_AUTH_URLS.contains(url)) {
                 isAuth = true;
             }
         }

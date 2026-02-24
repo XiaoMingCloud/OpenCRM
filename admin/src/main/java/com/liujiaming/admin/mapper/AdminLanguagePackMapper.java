@@ -10,7 +10,7 @@ import com.liujiaming.core.servlet.BaseMapper;
  * 语言包表 Mapper 接口
  * </p>
  *
- * @author zmj
+ * @author liujiaming
  * @since 2024-12-02
  */
 public interface AdminLanguagePackMapper extends BaseMapper<AdminLanguagePack> {

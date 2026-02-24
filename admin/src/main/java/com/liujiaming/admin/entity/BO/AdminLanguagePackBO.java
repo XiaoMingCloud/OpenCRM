@@ -6,7 +6,7 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 /**
- * @author zmj
+ * @author liujiaming
  * 语言包服务
  */
 @EqualsAndHashCode(callSuper = true)

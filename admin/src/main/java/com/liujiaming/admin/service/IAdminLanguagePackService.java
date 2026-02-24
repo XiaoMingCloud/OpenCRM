@@ -17,7 +17,7 @@ import javax.servlet.http.HttpServletResponse;
  * 语言包表 服务类
  * </p>
  *
- * @author zmj
+ * @author liujiaming
  * @since 2024-12-01
  */
 public interface IAdminLanguagePackService extends BaseService<AdminLanguagePack> {

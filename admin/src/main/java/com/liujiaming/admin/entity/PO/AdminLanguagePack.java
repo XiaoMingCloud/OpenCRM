@@ -13,7 +13,7 @@ import java.util.Date;
  * 语言包表
  * </p>
  *
- * @author zmj
+ * @author liujiaming
  * @since 2024-12-05
  */
 @Data
