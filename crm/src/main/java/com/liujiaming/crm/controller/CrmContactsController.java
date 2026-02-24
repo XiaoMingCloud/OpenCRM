@@ -58,7 +58,7 @@ public class CrmContactsController {
 
     @PostMapping("/queryById/{contactsId}")
     /** 根据ID查询 **/
-    public Result<CrmModel> queryById(@PathVariable("contactsId")  Integer contactsId) {
+    public Result<CrmModel> queryById(@PathVariable("contactsId") Integer contactsId) {
         Integer number = crmContactsService.lambdaQuery().eq(CrmContacts::getContactsId, contactsId).count();
         if (number == 0) {
             throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED, "联系人");
@@ -70,7 +70,7 @@ public class CrmContactsController {
     @PostMapping("/deleteByIds")
     /** 根据ID删除数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds( @RequestBody List<Integer> ids) {
+    public Result deleteByIds(@RequestBody List<Integer> ids) {
         crmContactsService.deleteByIds(ids);
         return R.ok();
     }
@@ -95,7 +95,7 @@ public class CrmContactsController {
 
     @PostMapping("/field/{id}")
     /** 查询修改数据所需信息 **/
-    public Result<List> queryField(@PathVariable("id")  Integer id,
+    public Result<List> queryField(@PathVariable("id") Integer id,
                                    @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmContactsService.queryField(id));
@@ -139,7 +139,7 @@ public class CrmContactsController {
     @PostMapping("/batchExportExcel")
     /** 选中导出 **/
     @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "选中导出", detail = "导出联系人")
-    public void batchExportExcel(@RequestBody  List<Integer> ids, HttpServletResponse response) {
+    public void batchExportExcel(@RequestBody List<Integer> ids, HttpServletResponse response) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.CONTACTS.getType());
@@ -170,7 +170,7 @@ public class CrmContactsController {
 
     @PostMapping("/information/{id}")
     /** 查询详情页信息 **/
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer id) {
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") Integer id) {
         List<CrmModelFiledVO> information = crmContactsService.information(id);
         return R.ok(information);
     }
@@ -191,21 +191,21 @@ public class CrmContactsController {
 
     @PostMapping("/queryFileList")
     /** 查询附件列表 **/
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id") Integer id) {
         List<FileEntity> fileEntities = crmContactsService.queryFileList(id);
         return R.ok(fileEntities);
     }
 
     @PostMapping("/num")
     /** 详情页数量展示 **/
-    public Result<CrmInfoNumVO> num(@RequestParam("id")  Integer id) {
+    public Result<CrmInfoNumVO> num(@RequestParam("id") Integer id) {
         CrmInfoNumVO infoNumVO = crmContactsService.num(id);
         return R.ok(infoNumVO);
     }
 
     @PostMapping("/star/{id}")
     /** 联系人标星 **/
-    public Result star(@PathVariable("id")  Integer id) {
+    public Result star(@PathVariable("id") Integer id) {
         crmContactsService.star(id);
         return R.ok();
     }
@@ -240,7 +240,7 @@ public class CrmContactsController {
 
     @PostMapping("/getMembers/{contactsId}")
     /** 获取团队成员 **/
-    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("contactsId")  Integer contractId) {
+    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("contactsId") Integer contractId) {
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.CONTACTS;
         CrmContacts contacts = crmContactsService.getById(contractId);
         if (contacts == null) {
@@ -277,7 +277,7 @@ public class CrmContactsController {
     @PostMapping("/exitTeam/{contactsId}")
     /** 退出团队 **/
     @SysLogHandler
-    public Result exitTeam(@PathVariable("contactsId")  Integer contactsId) {
+    public Result exitTeam(@PathVariable("contactsId") Integer contactsId) {
         teamMembersService.exitTeam(CrmTypeEnum.CONTACTS, contactsId);
         return R.ok();
     }

@@ -55,7 +55,7 @@ public class WorkTaskCommentController {
      * 查询评论列表
      **/
     @PostMapping("/queryCommentList")
-    public Result<List<WorkTaskComment>> queryCommentList( @RequestParam("typeId") Integer typeId,  @RequestParam("type") Integer type) {
+    public Result<List<WorkTaskComment>> queryCommentList(@RequestParam("typeId") Integer typeId, @RequestParam("type") Integer type) {
         if (!UserUtil.isAdmin() && !UserUtil.getUser().getRoles().contains(workAuthUtil.getWorkAdminRole())) {
             if (Objects.equals(1, type)) {
                 WorkTask task = workTaskService.getById(typeId);

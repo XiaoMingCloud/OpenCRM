@@ -204,7 +204,7 @@ public class AdminConfigController {
      * 删除配置数据
      **/
     @PostMapping("/deleteConfigById")
-    public Result deleteConfigById(@RequestBody  Integer settingId) {
+    public Result deleteConfigById(@RequestBody Integer settingId) {
         if (settingId == null) {
             return R.error(AdminCodeEnum.ADMIN_DATA_EXIST_ERROR);
         }

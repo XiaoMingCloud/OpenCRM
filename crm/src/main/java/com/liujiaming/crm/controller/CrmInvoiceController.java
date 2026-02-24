@@ -64,7 +64,7 @@ public class CrmInvoiceController {
 
     @PostMapping("/field/{id}")
     /** 查询修改数据所需信息 **/
-    public Result<List> queryField(@PathVariable("id")  Integer id,
+    public Result<List> queryField(@PathVariable("id") Integer id,
                                    @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmInvoiceService.queryField(id));
@@ -103,7 +103,7 @@ public class CrmInvoiceController {
 
     @PostMapping("/information/{id}")
     /** 查询详情页信息 **/
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer id) {
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") Integer id) {
         List<CrmModelFiledVO> information = crmInvoiceService.information(id);
         return R.ok(information);
     }
@@ -127,7 +127,7 @@ public class CrmInvoiceController {
     @PostMapping("/deleteByIds")
     /** 删除发票数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds( @RequestBody List<Integer> ids) {
+    public Result deleteByIds(@RequestBody List<Integer> ids) {
         crmInvoiceService.deleteByIds(ids);
         return R.ok();
     }
@@ -143,7 +143,7 @@ public class CrmInvoiceController {
 
     @PostMapping("/queryFileList")
     /** 查询附件列表 **/
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id") Integer id) {
         List<FileEntity> fileEntities = crmInvoiceService.queryFileList(id);
         return R.ok(fileEntities);
     }

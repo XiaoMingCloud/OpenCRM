@@ -18,6 +18,6 @@ public class QueryDeptListBO {
      **/
     private String type;
 
-    
+
     private Integer id;
 }

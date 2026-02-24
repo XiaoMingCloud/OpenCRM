@@ -32,7 +32,7 @@ public class CrmSceneController {
 
     @PostMapping("/queryScene")
     /** 查询场景列表 **/
-    public Result<List<CrmScene>> queryScene( @RequestParam("type") Integer type) {
+    public Result<List<CrmScene>> queryScene(@RequestParam("type") Integer type) {
         List<CrmScene> sceneList = crmSceneService.queryScene(CrmTypeEnum.parse(type));
         return Result.ok(sceneList);
     }

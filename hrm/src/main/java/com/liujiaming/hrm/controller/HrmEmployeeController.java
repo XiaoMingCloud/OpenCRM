@@ -509,7 +509,7 @@ public class HrmEmployeeController {
 
     @PostMapping("/field")
     /** 查询新增所需字段 **/
-    public Result<List> queryEmployeeField( @RequestParam(value = "entryStatus") Integer entryStatus) {
+    public Result<List> queryEmployeeField(@RequestParam(value = "entryStatus") Integer entryStatus) {
         return R.ok(employeeService.queryEmployeeField(entryStatus));
     }
 

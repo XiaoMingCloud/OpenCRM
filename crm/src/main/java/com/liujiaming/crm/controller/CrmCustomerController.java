@@ -94,7 +94,7 @@ public class CrmCustomerController {
 
     @PostMapping("/queryById/{customerId}")
     /** 根据ID查询 **/
-    public Result<CrmModel> queryById(@PathVariable("customerId")  Integer customerId, Integer poolId) {
+    public Result<CrmModel> queryById(@PathVariable("customerId") Integer customerId, Integer poolId) {
         Integer number = crmCustomerService.lambdaQuery().eq(CrmCustomer::getCustomerId, customerId).ne(CrmCustomer::getStatus, 3).count();
         if (number == 0) {
             throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED, "客户");
@@ -120,7 +120,7 @@ public class CrmCustomerController {
 
     @PostMapping("/field/{id}")
     /** 查询修改数据所需信息 **/
-    public Result<List> queryField(@PathVariable("id")  Integer id,
+    public Result<List> queryField(@PathVariable("id") Integer id,
                                    @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmCustomerService.queryField(id));
@@ -142,7 +142,7 @@ public class CrmCustomerController {
     @PostMapping("/deleteByIds")
     /** 根据ID删除数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds( @RequestBody List<Integer> ids) {
+    public Result deleteByIds(@RequestBody List<Integer> ids) {
         crmCustomerService.deleteByIds(ids);
         return R.ok();
     }
@@ -150,7 +150,7 @@ public class CrmCustomerController {
 
     @PostMapping("/detectionDataCanBeDelete")
     /** 根据ID删除数据 **/
-    public Result detectionDataCanBeDelete( @RequestBody List<Integer> ids) {
+    public Result detectionDataCanBeDelete(@RequestBody List<Integer> ids) {
         return R.ok(crmCustomerService.detectionDataCanBeDelete(ids));
     }
 
@@ -268,7 +268,7 @@ public class CrmCustomerController {
 
     @PostMapping("/getMembers/{customerId}")
     /** 获取团队成员 **/
-    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("customerId")  Integer customerId) {
+    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("customerId") Integer customerId) {
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.CUSTOMER;
         CrmCustomer customer = crmCustomerService.getById(customerId);
         if (customer == null) {
@@ -305,7 +305,7 @@ public class CrmCustomerController {
     @PostMapping("/exitTeam/{customerId}")
     /** 删除团队成员 **/
     @SysLogHandler
-    public Result exitTeam(@PathVariable("customerId")  Integer customerId) {
+    public Result exitTeam(@PathVariable("customerId") Integer customerId) {
         teamMembersService.exitTeam(CrmTypeEnum.CUSTOMER, customerId);
         return R.ok();
     }
@@ -367,7 +367,7 @@ public class CrmCustomerController {
     @PostMapping("/batchExportExcel")
     /** 选中导出 **/
     @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "选中导出", detail = "导出客户")
-    public void batchExportExcel(@RequestBody  List<Integer> ids, HttpServletResponse response) {
+    public void batchExportExcel(@RequestBody List<Integer> ids, HttpServletResponse response) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.CUSTOMER.getType());
@@ -468,14 +468,14 @@ public class CrmCustomerController {
 
     @PostMapping("/queryFileList")
     /** 查询附件列表 **/
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id") Integer id) {
         List<FileEntity> fileEntities = crmCustomerService.queryFileList(id);
         return R.ok(fileEntities);
     }
 
     @PostMapping("/num")
     /** 详情页数量展示 **/
-    public Result<CrmInfoNumVO> num(@RequestParam("id")  Integer id) {
+    public Result<CrmInfoNumVO> num(@RequestParam("id") Integer id) {
         CrmInfoNumVO num = crmCustomerService.num(id);
         return R.ok(num);
     }
@@ -491,7 +491,7 @@ public class CrmCustomerController {
 
     @PostMapping("/star/{id}")
     /** 客户标星 **/
-    public Result star(@PathVariable("id")  Integer id) {
+    public Result star(@PathVariable("id") Integer id) {
         crmCustomerService.star(id);
         return R.ok();
     }
@@ -505,7 +505,7 @@ public class CrmCustomerController {
      */
     @PostMapping("/information/{id}")
     /** 查询详情页信息 **/
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer customerId, @RequestParam(name = "poolId", required = false)  Integer poolId) {
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") Integer customerId, @RequestParam(name = "poolId", required = false) Integer poolId) {
         List<CrmModelFiledVO> information = crmCustomerService.information(customerId, poolId);
         return R.ok(information);
     }

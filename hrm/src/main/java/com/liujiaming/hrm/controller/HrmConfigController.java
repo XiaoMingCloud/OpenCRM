@@ -158,7 +158,7 @@ public class HrmConfigController {
 
     @PostMapping("/queryFieldByLabel/{labelGroup}")
     /** 查询后台配置自定义字段列表 **/
-    public Result<List<List<HrmEmployeeField>>> queryFieldByLabel( @PathVariable("labelGroup") Integer labelGroup) {
+    public Result<List<List<HrmEmployeeField>>> queryFieldByLabel(@PathVariable("labelGroup") Integer labelGroup) {
         List<List<HrmEmployeeField>> data = employeeFieldService.queryFieldByLabel(labelGroup);
         return Result.ok(data);
     }

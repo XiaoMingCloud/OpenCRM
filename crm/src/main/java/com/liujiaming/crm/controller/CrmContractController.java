@@ -77,7 +77,7 @@ public class CrmContractController {
 
     @PostMapping("/queryById/{contractId}")
     /** 根据ID查询 **/
-    public Result<CrmModel> queryById(@PathVariable("contractId")  Integer contractId) {
+    public Result<CrmModel> queryById(@PathVariable("contractId") Integer contractId) {
         Integer number = crmContractService.lambdaQuery().eq(CrmContract::getContractId, contractId).ne(CrmContract::getCheckStatus, 7).count();
         if (number == 0) {
             throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED, "合同");
@@ -90,7 +90,7 @@ public class CrmContractController {
     @PostMapping("/deleteByIds")
     /** 根据ID删除数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds( @RequestBody List<Integer> ids) {
+    public Result deleteByIds(@RequestBody List<Integer> ids) {
         crmContractService.deleteByIds(ids);
         return R.ok();
     }
@@ -106,7 +106,7 @@ public class CrmContractController {
 
     @PostMapping("/field/{id}")
     /** 查询修改数据所需信息 **/
-    public Result<List> queryField(@PathVariable("id")  Integer id,
+    public Result<List> queryField(@PathVariable("id") Integer id,
                                    @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmContractService.queryField(id));
@@ -141,7 +141,7 @@ public class CrmContractController {
 
     @PostMapping("/getMembers/{contractId}")
     /** 获取团队成员 **/
-    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("contractId")  Integer contractId) {
+    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("contractId") Integer contractId) {
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.CONTRACT;
         CrmContract contract = crmContractService.getById(contractId);
         if (contract == null) {
@@ -178,7 +178,7 @@ public class CrmContractController {
     @PostMapping("/exitTeam/{contractId}")
     /** 退出团队 **/
     @SysLogHandler
-    public Result exitTeam(@PathVariable("contractId")  Integer contractId) {
+    public Result exitTeam(@PathVariable("contractId") Integer contractId) {
         teamMembersService.exitTeam(CrmTypeEnum.CONTRACT, contractId);
         return R.ok();
     }
@@ -306,14 +306,14 @@ public class CrmContractController {
 
     @PostMapping("/queryFileList")
     /** 查询附件列表 **/
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id") Integer id) {
         List<FileEntity> fileEntities = crmContractService.queryFileList(id);
         return R.ok(fileEntities);
     }
 
     @PostMapping("/num")
     /** 详情页数量展示 **/
-    public Result<CrmInfoNumVO> num(@RequestParam("id")  Integer id) {
+    public Result<CrmInfoNumVO> num(@RequestParam("id") Integer id) {
         CrmInfoNumVO infoNumVO = crmContractService.num(id);
         return R.ok(infoNumVO);
     }
@@ -322,7 +322,7 @@ public class CrmContractController {
     @PostMapping("/batchExportExcel")
     /** 选中导出 **/
     @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "合同导出", detail = "选中导出")
-    public void batchExportExcel(@RequestBody  List<Integer> ids, HttpServletResponse response) {
+    public void batchExportExcel(@RequestBody List<Integer> ids, HttpServletResponse response) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.CONTRACT.getType());
@@ -345,7 +345,7 @@ public class CrmContractController {
 
     @PostMapping("/information/{id}")
     /** 查询详情页信息 **/
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer id) {
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") Integer id) {
         List<CrmModelFiledVO> information = crmContractService.information(id);
         return R.ok(information);
     }

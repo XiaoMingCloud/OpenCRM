@@ -14,6 +14,7 @@ import javax.validation.constraints.NotNull;
 
 /**
  * oa公告
+ *
  * @author liujiaming
  * @since 2024-05-15
  */

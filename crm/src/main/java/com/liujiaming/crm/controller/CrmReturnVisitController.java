@@ -77,7 +77,7 @@ public class CrmReturnVisitController {
 
     @PostMapping("/queryById/{visitId}")
     /** 根据ID查询 **/
-    public Result<CrmModel> queryById(@PathVariable("visitId")  Integer visitId) {
+    public Result<CrmModel> queryById(@PathVariable("visitId") Integer visitId) {
         CrmModel model = crmReturnVisitService.queryById(visitId);
         return R.ok(model);
     }
@@ -93,7 +93,7 @@ public class CrmReturnVisitController {
 
     @PostMapping("/field/{id}")
     /** 查询修改数据所需信息 **/
-    public Result<List> queryField(@PathVariable("id")  Integer id,
+    public Result<List> queryField(@PathVariable("id") Integer id,
                                    @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmReturnVisitService.queryField(id));
@@ -109,7 +109,7 @@ public class CrmReturnVisitController {
      */
     @PostMapping("/information/{id}")
     /** 查询详情页信息 **/
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer visitId) {
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") Integer visitId) {
         List<CrmModelFiledVO> information = crmReturnVisitService.information(visitId);
         return R.ok(information);
     }
@@ -117,7 +117,7 @@ public class CrmReturnVisitController {
 
     @PostMapping("/queryFileList")
     /** 查询附件列表 **/
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id") Integer id) {
         List<FileEntity> fileEntities = crmReturnVisitService.queryFileList(id);
         return R.ok(fileEntities);
     }
@@ -125,7 +125,7 @@ public class CrmReturnVisitController {
     @PostMapping("/deleteByIds")
     /** 删除回访数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds( @RequestBody List<Integer> ids) {
+    public Result deleteByIds(@RequestBody List<Integer> ids) {
         crmReturnVisitService.deleteByIds(ids);
         return R.ok();
     }

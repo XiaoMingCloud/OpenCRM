@@ -49,7 +49,7 @@ public class CrmLeadsController {
 
     @PostMapping("/queryById/{leadsId}")
     /** 根据ID查询 **/
-    public Result<CrmModel> queryById(@PathVariable("leadsId")  Integer leadsId) {
+    public Result<CrmModel> queryById(@PathVariable("leadsId") Integer leadsId) {
         Integer number = crmLeadsService.lambdaQuery().eq(CrmLeads::getLeadsId, leadsId).count();
         if (number == 0) {
             throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED, "线索");
@@ -68,7 +68,7 @@ public class CrmLeadsController {
     @PostMapping("/deleteByIds")
     /** 根据ID删除数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds( @RequestBody List<Integer> ids) {
+    public Result deleteByIds(@RequestBody List<Integer> ids) {
         crmLeadsService.deleteByIds(ids);
         return R.ok();
     }
@@ -76,7 +76,7 @@ public class CrmLeadsController {
     @PostMapping("/transfer")
     /** 线索转客户功能 **/
     @SysLogHandler(behavior = BehaviorEnum.TRANSFER)
-    public Result transfer( @RequestBody List<Integer> ids) {
+    public Result transfer(@RequestBody List<Integer> ids) {
         crmLeadsService.transfer(ids);
         return R.ok();
     }
@@ -98,7 +98,7 @@ public class CrmLeadsController {
     @PostMapping("/batchExportExcel")
     /** 选中导出 **/
     @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "线索导出", detail = "选中导出")
-    public void batchExportExcel(@RequestBody  List<Integer> ids, HttpServletResponse response) {
+    public void batchExportExcel(@RequestBody List<Integer> ids, HttpServletResponse response) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.LEADS.getType());
@@ -140,7 +140,7 @@ public class CrmLeadsController {
 
     @PostMapping("/field/{id}")
     /** 查询修改数据所需信息 **/
-    public Result<List> queryField(@PathVariable("id")  Integer id,
+    public Result<List> queryField(@PathVariable("id") Integer id,
                                    @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmLeadsService.queryField(id));
@@ -166,28 +166,28 @@ public class CrmLeadsController {
 
     @PostMapping("/queryFileList")
     /** 查询附件列表 **/
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id") Integer id) {
         List<FileEntity> fileEntities = crmLeadsService.queryFileList(id);
         return R.ok(fileEntities);
     }
 
     @PostMapping("/num")
     /** 详情页数量展示 **/
-    public Result<CrmInfoNumVO> num(@RequestParam("id")  Integer id) {
+    public Result<CrmInfoNumVO> num(@RequestParam("id") Integer id) {
         CrmInfoNumVO num = crmLeadsService.num(id);
         return R.ok(num);
     }
 
     @PostMapping("/star/{id}")
     /** 线索标星 **/
-    public Result star(@PathVariable("id")  Integer id) {
+    public Result star(@PathVariable("id") Integer id) {
         crmLeadsService.star(id);
         return R.ok();
     }
 
     @PostMapping("/information/{id}")
     /** 查询详情页信息 **/
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer id) {
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") Integer id) {
         List<CrmModelFiledVO> information = crmLeadsService.information(id);
         return R.ok(information);
     }

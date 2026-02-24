@@ -39,9 +39,9 @@ public class AdminFileController {
     @PostMapping("/upload")
     /** 上传文件 **/
     public Result<UploadEntity> upload(@RequestParam("file")
-                                        MultipartFile file,
-                                        String batchId,
-                                        String type,
+                                       MultipartFile file,
+                                       String batchId,
+                                       String type,
                                        @RequestParam(value = "isPublic", required = false) String isPublic) throws IOException {
         UploadEntity entity = adminFileService.upload(file, batchId, type, isPublic);
         return Result.ok(entity);
@@ -50,9 +50,9 @@ public class AdminFileController {
     @PostMapping("/uploadBySingle")
     /** 上传单个文件 **/
     public Result<UploadEntity> uploadBySingle(@RequestParam("file")
-                                                MultipartFile file,
-                                                String batchId,
-                                                String type,
+                                               MultipartFile file,
+                                               String batchId,
+                                               String type,
                                                @RequestParam(value = "isPublic", required = false) String isPublic) throws IOException {
 
         UploadEntity entity = adminFileService.uploadBySingle(file, batchId, type, isPublic);
@@ -68,7 +68,7 @@ public class AdminFileController {
 
     @RequestMapping(value = "/queryById/{fileId}", method = RequestMethod.POST)
     /** 通过ID查询文件 **/
-    public Result<FileEntity> queryById(@NotNull @PathVariable  Long fileId) {
+    public Result<FileEntity> queryById(@NotNull @PathVariable Long fileId) {
         FileEntity fileEntity = adminFileService.queryById(fileId);
         return Result.ok(fileEntity);
     }
@@ -82,14 +82,14 @@ public class AdminFileController {
 
     @RequestMapping(value = "/queryOneByBatchId/{batchId}", method = RequestMethod.POST)
     /** 通过批次ID查询单个文件 **/
-    public Result<FileEntity> queryOneByBatchId(@NotNull @PathVariable  String batchId) {
+    public Result<FileEntity> queryOneByBatchId(@NotNull @PathVariable String batchId) {
         FileEntity fileEntity = adminFileService.queryOneByBatchId(batchId);
         return Result.ok(fileEntity);
     }
 
     @RequestMapping(value = "/deleteById/{fileId}", method = RequestMethod.POST)
     /** 通过ID/批次ID删除文件 **/
-    public Result deleteById(@NotNull @PathVariable  String fileId) {
+    public Result deleteById(@NotNull @PathVariable String fileId) {
         if (NumberUtil.isLong(fileId)) {
             adminFileService.deleteById(Long.parseLong(fileId));
         } else {
@@ -109,7 +109,7 @@ public class AdminFileController {
 
     @RequestMapping(value = "/deleteByBatchIds", method = RequestMethod.POST)
     /** 通过批次ID删除文件 **/
-    public Result deleteByBatchId(@RequestBody  List<String> batchId) {
+    public Result deleteByBatchId(@RequestBody List<String> batchId) {
         adminFileService.deleteByBatchId(batchId);
         return Result.ok();
     }
@@ -117,7 +117,7 @@ public class AdminFileController {
     @RequestMapping(value = "/down/{fileId}")
     /** 下载文件接口 **/
     @LoginFromCookie
-    public void down(@PathVariable("fileId")  Long fileId, HttpServletResponse response) {
+    public void down(@PathVariable("fileId") Long fileId, HttpServletResponse response) {
         adminFileService.down(response, fileId);
     }
 

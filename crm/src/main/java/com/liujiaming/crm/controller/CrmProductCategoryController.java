@@ -35,14 +35,14 @@ public class CrmProductCategoryController {
 
     @PostMapping("/queryList")
     /** 查询产品分类列表 **/
-    public Result<List<CrmProductCategoryBO>> queryList( String type) {
+    public Result<List<CrmProductCategoryBO>> queryList(String type) {
         List<CrmProductCategoryBO> list = crmProductCategoryService.queryList(type);
         return R.ok(list);
     }
 
     @PostMapping("/queryById/{id}")
     /** 根据ID查询 **/
-    public Result<CrmProductCategory> queryById(@PathVariable("id")  Integer productId) {
+    public Result<CrmProductCategory> queryById(@PathVariable("id") Integer productId) {
         CrmProductCategory category = crmProductCategoryService.queryById(productId);
         return R.ok(category);
     }

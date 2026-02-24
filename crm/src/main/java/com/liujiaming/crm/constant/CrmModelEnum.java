@@ -1,7 +1,9 @@
 package com.liujiaming.crm.constant;
 
 
-/** CRM模块枚举类 **/
+/**
+ * CRM模块枚举类
+ **/
 
 public enum CrmModelEnum {
     TODAY_CONTACT(1, "今日需联系客户"),

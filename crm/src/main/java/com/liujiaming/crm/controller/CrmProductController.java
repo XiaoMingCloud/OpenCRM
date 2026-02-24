@@ -49,7 +49,7 @@ public class CrmProductController {
 
     @PostMapping("/queryById/{productId}")
     /** 根据ID查询 **/
-    public Result<CrmModel> queryById(@PathVariable("productId")  Integer productId) {
+    public Result<CrmModel> queryById(@PathVariable("productId") Integer productId) {
         CrmModel model = crmProductService.queryById(productId);
         return R.ok(model);
     }
@@ -64,7 +64,7 @@ public class CrmProductController {
     @PostMapping("/deleteByIds")
     /** 根据ID删除数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds( @RequestBody List<Integer> ids) {
+    public Result deleteByIds(@RequestBody List<Integer> ids) {
         crmProductService.deleteByIds(ids);
         return R.ok();
     }
@@ -110,7 +110,7 @@ public class CrmProductController {
     @PostMapping("/batchExportExcel")
     /** 选中导出 **/
     @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "导出产品", detail = "选中导出")
-    public void batchExportExcel(@RequestBody  List<Integer> ids, HttpServletResponse response) {
+    public void batchExportExcel(@RequestBody List<Integer> ids, HttpServletResponse response) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.PRODUCT.getType());
@@ -142,7 +142,7 @@ public class CrmProductController {
 
     @PostMapping("/field/{id}")
     /** 查询修改数据所需信息 **/
-    public Result<List> queryField(@PathVariable("id")  Integer id,
+    public Result<List> queryField(@PathVariable("id") Integer id,
                                    @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmProductService.queryField(id));
@@ -160,7 +160,7 @@ public class CrmProductController {
 
     @PostMapping("/information/{id}")
     /** 查询详情页信息 **/
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer id) {
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") Integer id) {
         List<CrmModelFiledVO> information = crmProductService.information(id);
         return R.ok(information);
     }
@@ -168,14 +168,14 @@ public class CrmProductController {
 
     @PostMapping("/queryFileList")
     /** 查询附件列表 **/
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id") Integer id) {
         List<FileEntity> fileEntities = crmProductService.queryFileList(id);
         return R.ok(fileEntities);
     }
 
     @PostMapping("/num")
     /** 详情页数量展示 **/
-    public Result<CrmInfoNumVO> num(@RequestParam("id")  Integer id) {
+    public Result<CrmInfoNumVO> num(@RequestParam("id") Integer id) {
         CrmInfoNumVO infoNumVO = crmProductService.num(id);
         return R.ok(infoNumVO);
     }

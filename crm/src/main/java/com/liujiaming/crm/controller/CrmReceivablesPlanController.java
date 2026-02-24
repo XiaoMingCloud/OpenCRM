@@ -58,7 +58,7 @@ public class CrmReceivablesPlanController {
 
     @PostMapping("/queryById/{receivablesPlanId}")
     /** 根据ID查询 **/
-    public Result<CrmModel> queryById(@PathVariable("receivablesPlanId")  Integer receivablesPlanId) {
+    public Result<CrmModel> queryById(@PathVariable("receivablesPlanId") Integer receivablesPlanId) {
         CrmModel model = crmReceivablesPlanService.queryById(receivablesPlanId);
         return R.ok(model);
     }
@@ -80,14 +80,14 @@ public class CrmReceivablesPlanController {
 
     @PostMapping("/information/{id}")
     /** 查询详情页信息 **/
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer id) {
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") Integer id) {
         List<CrmModelFiledVO> information = crmReceivablesPlanService.information(id);
         return R.ok(information);
     }
 
     @PostMapping("/queryFileList")
     /** 查询附件列表 **/
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id") Integer id) {
         List<FileEntity> fileEntities = crmReceivablesPlanService.queryFileList(id);
         return R.ok(fileEntities);
     }
@@ -101,7 +101,7 @@ public class CrmReceivablesPlanController {
 
     @PostMapping("/deleteByIds")
     /** 根据ID删除数据 **/
-    public Result deleteByIds( @RequestBody List<Integer> ids) {
+    public Result deleteByIds(@RequestBody List<Integer> ids) {
         crmReceivablesPlanService.deleteByIds(ids);
         return R.ok();
     }
@@ -118,7 +118,7 @@ public class CrmReceivablesPlanController {
     @PostMapping("/batchExportExcel")
     /** 选中导出 **/
     @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "回款计划导出", detail = "选中导出")
-    public void batchExportExcel(@RequestBody  List<Integer> ids, HttpServletResponse response) {
+    public void batchExportExcel(@RequestBody List<Integer> ids, HttpServletResponse response) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.RECEIVABLES.getType());
@@ -149,7 +149,7 @@ public class CrmReceivablesPlanController {
 
     @PostMapping("/field/{id}")
     /** 查询修改数据所需信息 **/
-    public Result<List> queryField(@PathVariable("id")  Integer id, @RequestParam(value = "type", required = false) String type) {
+    public Result<List> queryField(@PathVariable("id") Integer id, @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmReceivablesPlanService.queryField(id));
         }

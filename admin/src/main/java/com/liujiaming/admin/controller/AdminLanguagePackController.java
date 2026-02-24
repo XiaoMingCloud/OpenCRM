@@ -1,4 +1,5 @@
 package com.liujiaming.admin.controller;
+
 import com.alibaba.fastjson.JSONObject;
 import com.liujiaming.admin.entity.BO.AdminLanguagePackBO;
 import com.liujiaming.admin.entity.VO.AdminLanguagePackVO;
@@ -15,9 +16,11 @@ import javax.servlet.http.HttpServletResponse;
 
 /**
  * 语言包表 前端控制器
+ *
  * @author liujiaming
  * @since 2024-12-01
  */
+
 /** 语言包相关接口 **/
 @RestController
 @RequestMapping("/adminLanguagePack")
@@ -47,20 +50,21 @@ public class AdminLanguagePackController {
 
     @PostMapping("/deleteLanguagePackById")
     /** 删除语言包 **/
-    public Result deleteLanguagePackById(@RequestParam("languagePackId")  Integer id) {
+    public Result deleteLanguagePackById(@RequestParam("languagePackId") Integer id) {
         iAdminLanguagePackService.deleteLanguagePackById(id);
         return R.ok();
     }
+
     /** 导出语言包 **/
     @PostMapping("/exportLanguagePackById")
-    public void exportLanguagePackById(@RequestParam("languagePackId")  Integer id, HttpServletResponse response) {
+    public void exportLanguagePackById(@RequestParam("languagePackId") Integer id, HttpServletResponse response) {
 
         iAdminLanguagePackService.exportLanguagePackById(id, response);
     }
 
     @PostMapping("/queryLanguagePackContextById")
     /** 查询语言包字段信息 **/
-    public Result queryLanguagePackContextById(@RequestParam("languagePackId")  Integer id) {
+    public Result queryLanguagePackContextById(@RequestParam("languagePackId") Integer id) {
         return R.ok(iAdminLanguagePackService.queryLanguagePackContextById(id));
     }
 
@@ -83,7 +87,7 @@ public class AdminLanguagePackController {
      * 修改默认语言包配置
      **/
     @PostMapping("/setDeflautLanguagePackSetting")
-    public Result setDeflautLanguagePackSetting(@RequestParam("languagePackId")  Integer id) {
+    public Result setDeflautLanguagePackSetting(@RequestParam("languagePackId") Integer id) {
         iAdminLanguagePackService.setDeflautLanguagePackSetting(id, 0);
         return R.ok();
     }

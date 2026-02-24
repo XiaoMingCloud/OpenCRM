@@ -52,7 +52,7 @@ public class HrmSalaryMonthRecordController {
 
     @PostMapping("/queryPaySalaryNumByType/{type}")
     /** 查询计薪人员数量 **/
-    public Result<Integer> queryPaySalaryNumByType( @PathVariable("type") Integer type) {
+    public Result<Integer> queryPaySalaryNumByType(@PathVariable("type") Integer type) {
         List<Map<String, Object>> mapList = salaryMonthRecordService.queryPaySalaryEmployeeListByType(type, null);
         return Result.ok(mapList.size());
     }
@@ -211,11 +211,11 @@ public class HrmSalaryMonthRecordController {
 
     @PostMapping("/computeSalaryData")
     /** 核算薪资数据 **/
-    public Result computeSalaryData( @RequestParam("srecordId") Integer srecordId,
-                                     @RequestParam("isSyncInsuranceData") Boolean isSyncInsuranceData,
-                                     @RequestParam(name = "attendanceFile", required = false) MultipartFile attendanceFile,
-                                     @RequestParam(name = "additionalDeductionFile", required = false) MultipartFile additionalDeductionFile,
-                                     @RequestParam(name = "cumulativeTaxOfLastMonthFile", required = false) MultipartFile cumulativeTaxOfLastMonthFile
+    public Result computeSalaryData(@RequestParam("srecordId") Integer srecordId,
+                                    @RequestParam("isSyncInsuranceData") Boolean isSyncInsuranceData,
+                                    @RequestParam(name = "attendanceFile", required = false) MultipartFile attendanceFile,
+                                    @RequestParam(name = "additionalDeductionFile", required = false) MultipartFile additionalDeductionFile,
+                                    @RequestParam(name = "cumulativeTaxOfLastMonthFile", required = false) MultipartFile cumulativeTaxOfLastMonthFile
     ) {
         salaryMonthRecordService.computeSalaryData(srecordId, isSyncInsuranceData, attendanceFile, additionalDeductionFile, cumulativeTaxOfLastMonthFile);
         return Result.ok();

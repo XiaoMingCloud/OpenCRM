@@ -83,7 +83,7 @@ public class CrmBusinessController {
 
     @PostMapping("/information/{id}")
     /** 根据ID查询商机详情页信息 **/
-    public Result<List<CrmModelFiledVO>> information(@PathVariable("id")  Integer id) {
+    public Result<List<CrmModelFiledVO>> information(@PathVariable("id") Integer id) {
         List<CrmModelFiledVO> information = crmBusinessService.information(id);
         return R.ok(information);
     }
@@ -101,7 +101,7 @@ public class CrmBusinessController {
 
     @PostMapping("/queryById/{businessId}")
     /** 根据ID查询商机 **/
-    public Result<CrmModel> queryById(@PathVariable("businessId")  Integer businessId) {
+    public Result<CrmModel> queryById(@PathVariable("businessId") Integer businessId) {
         Integer number = crmBusinessService.lambdaQuery().eq(CrmBusiness::getBusinessId, businessId).count();
         if (number == 0) {
             throw new CrmException(CrmCodeEnum.CRM_DATA_DELETED, "商机");
@@ -161,7 +161,7 @@ public class CrmBusinessController {
     @PostMapping("/deleteByIds")
     /** 根据ID列表删除数据 **/
     @SysLogHandler(behavior = BehaviorEnum.DELETE)
-    public Result deleteByIds( @RequestBody List<Integer> ids) {
+    public Result deleteByIds(@RequestBody List<Integer> ids) {
         crmBusinessService.deleteByIds(ids);
         return R.ok();
     }
@@ -185,7 +185,7 @@ public class CrmBusinessController {
 
     @PostMapping("/field/{id}")
     /** 查询修改数据所需信息 **/
-    public Result<List> queryField(@PathVariable("id")  Integer id,
+    public Result<List> queryField(@PathVariable("id") Integer id,
                                    @RequestParam(value = "type", required = false) String type) {
         if (StrUtil.isNotEmpty(type)) {
             return R.ok(crmBusinessService.queryField(id));
@@ -195,7 +195,7 @@ public class CrmBusinessController {
 
     @PostMapping("/getMembers/{businessId}")
     /** 获取团队成员 **/
-    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("businessId")  Integer businessId) {
+    public Result<List<CrmMembersSelectVO>> getMembers(@PathVariable("businessId") Integer businessId) {
         CrmTypeEnum crmTypeEnum = CrmTypeEnum.BUSINESS;
         CrmBusiness business = crmBusinessService.getById(businessId);
         if (business == null) {
@@ -232,14 +232,14 @@ public class CrmBusinessController {
     @PostMapping("/exitTeam/{businessId}")
     /** 删除团队成员 **/
     @SysLogHandler
-    public Result exitTeam(@PathVariable("businessId")  Integer businessId) {
+    public Result exitTeam(@PathVariable("businessId") Integer businessId) {
         teamMembersService.exitTeam(CrmTypeEnum.BUSINESS, businessId);
         return R.ok();
     }
 
     @PostMapping("/queryBusinessStatus/{businessId}")
     /** 查询商机状态 **/
-    public Result<CrmBusinessStatusVO> queryBusinessStatus(@PathVariable("businessId")  Integer businessId) {
+    public Result<CrmBusinessStatusVO> queryBusinessStatus(@PathVariable("businessId") Integer businessId) {
         boolean auth = AuthUtil.isCrmAuth(CrmTypeEnum.BUSINESS, businessId, CrmAuthEnum.READ);
         if (auth) {
             throw new CrmException(SystemCodeEnum.SYSTEM_NO_AUTH);
@@ -276,7 +276,7 @@ public class CrmBusinessController {
     @PostMapping("/batchExportExcel")
     /** 选中导出 **/
     @SysLogHandler(behavior = BehaviorEnum.EXCEL_EXPORT, object = "选中导出", detail = "导出商机")
-    public void batchExportExcel(@RequestBody  List<Integer> ids, HttpServletResponse response) {
+    public void batchExportExcel(@RequestBody List<Integer> ids, HttpServletResponse response) {
         CrmSearchBO search = new CrmSearchBO();
         search.setPageType(0);
         search.setLabel(CrmTypeEnum.BUSINESS.getType());
@@ -299,21 +299,21 @@ public class CrmBusinessController {
 
     @PostMapping("/queryFileList")
     /** 查询附件列表 **/
-    public Result<List<FileEntity>> queryFileList(@RequestParam("id")  Integer id) {
+    public Result<List<FileEntity>> queryFileList(@RequestParam("id") Integer id) {
         List<FileEntity> fileEntities = crmBusinessService.queryFileList(id);
         return R.ok(fileEntities);
     }
 
     @PostMapping("/num")
     /** 详情页数量展示 **/
-    public Result<CrmInfoNumVO> num(@RequestParam("id")  Integer id) {
+    public Result<CrmInfoNumVO> num(@RequestParam("id") Integer id) {
         CrmInfoNumVO infoNumVO = crmBusinessService.num(id);
         return R.ok(infoNumVO);
     }
 
     @PostMapping("/star/{id}")
     /** 商机标星 **/
-    public Result star(@PathVariable("id")  Integer id) {
+    public Result star(@PathVariable("id") Integer id) {
         crmBusinessService.star(id);
         return R.ok();
     }

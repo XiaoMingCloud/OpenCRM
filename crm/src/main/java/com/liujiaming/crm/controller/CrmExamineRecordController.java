@@ -47,22 +47,22 @@ public class CrmExamineRecordController {
 
     @PostMapping("/queryByRecordId")
     /** /查询审批记录 **/
-    public Result<List<JSONObject>> queryByRecordId( @RequestParam("recordId") Integer recordId) {
+    public Result<List<JSONObject>> queryByRecordId(@RequestParam("recordId") Integer recordId) {
         return Result.ok(examineLogService.queryByRecordId(recordId));
     }
 
     @PostMapping("/queryExamineRecordList")
     /** 查询审批记录列表 **/
     public Result<JSONObject> queryExamineRecordList(
-             @RequestParam("recordId") Integer recordId,
-             @RequestParam("ownerUserId") Long ownerUserId) {
+            @RequestParam("recordId") Integer recordId,
+            @RequestParam("ownerUserId") Long ownerUserId) {
         JSONObject object = examineRecordService.queryExamineRecordList(recordId, ownerUserId);
         return Result.ok(object);
     }
 
     @PostMapping("/queryExamineLogList")
     /** 查询审批流程列表 **/
-    public Result<List<JSONObject>> queryExamineLogList( @RequestParam(value = "ownerUserId", required = false) String ownerUserId,  @RequestParam("recordId") Integer recordId) {
+    public Result<List<JSONObject>> queryExamineLogList(@RequestParam(value = "ownerUserId", required = false) String ownerUserId, @RequestParam("recordId") Integer recordId) {
         List<JSONObject> object = examineRecordService.queryExamineLogList(recordId, ownerUserId);
         return Result.ok(object);
     }
