@@ -9,12 +9,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
+ * crm分析
  * @author liujiaming
  * @date 2024/9/16
  */
 @RestController
 @RequestMapping("/crmAnalysis")
-/** crm分析 **/
 public class CrmAnalysisController {
 
     @Autowired
@@ -22,8 +22,7 @@ public class CrmAnalysisController {
 
 
     /**
-     * 初始化crm数据，就是把原来的数据全删了
-     *
+     * 初始化crm数据，把原来的数据全删了
      * @return
      */
     @PostMapping("/initCrmData")

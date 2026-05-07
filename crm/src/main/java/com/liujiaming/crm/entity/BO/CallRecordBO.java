@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * @author Ian
+ * @author liujiaming
  * @date 2024/8/27
  */
 @EqualsAndHashCode(callSuper = true)

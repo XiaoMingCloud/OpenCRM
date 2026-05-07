@@ -25,16 +25,12 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 
 /**
- * <p>
- * crm活动表 前端控制器
- * </p>
- *
+ * 活动模块
  * @author liujiaming
  * @since 2024-05-25
  */
 @RestController
 @RequestMapping("/crmActivity")
-/** 活动模块 **/
 @SysLog(logClass = CrmActivityLog.class)
 public class CrmActivityController {
 

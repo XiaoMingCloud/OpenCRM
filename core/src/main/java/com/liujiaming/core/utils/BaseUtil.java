@@ -82,7 +82,7 @@ public class BaseUtil {
     }
 
     public static String getIp() {
-        return "100.75.29.25";
+        return "localhost";
     }
 
     public static boolean isTime(String str) {

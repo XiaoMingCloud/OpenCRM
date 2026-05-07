@@ -90,7 +90,8 @@ public class InitEsIndexRunner implements ApplicationRunner {
         dataMap.put("label", crmTypeEnum.getType());
         List<Future<Boolean>> futureList = new LinkedList<>();
         while (true) {
-            List<Map<String, Object>> mapList = fieldMapper.initData(dataMap);
+//            List<Map<String, Object>> mapList = fieldMapper.initData(dataMap);
+            List<Map<String, Object>> mapList = new ArrayList<>();
             if (mapList.size() == 0) {
                 break;
             }

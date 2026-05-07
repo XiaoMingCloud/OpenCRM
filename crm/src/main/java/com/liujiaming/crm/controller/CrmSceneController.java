@@ -15,16 +15,13 @@ import javax.validation.Valid;
 import java.util.List;
 
 /**
- * <p>
- * 场景 前端控制器
- * </p>
+ * 场景模块
  *
  * @author liujiaming
  * @since 2024-06-06
  */
 @RestController
 @RequestMapping("/crmScene")
-/** 场景模块 **/
 public class CrmSceneController {
 
     @Autowired

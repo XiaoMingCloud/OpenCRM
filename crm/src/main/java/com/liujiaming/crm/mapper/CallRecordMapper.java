@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * 通话记录管理
  *
- * @author Ian
+ * @author liujiaming
  */
 public interface CallRecordMapper extends BaseMapper<CallRecord> {
 

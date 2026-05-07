@@ -27,16 +27,13 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * <p>
- * 回访
- * </p>
- *
+ *回访模块
  * @author liujiaming
  * @since 2024-07-06
  */
 @RestController
 @RequestMapping("/crmReturnVisit")
-/** 回访模块 **/
+/**  **/
 @SysLog(subModel = SubModelType.CRM_RETURN_VISIT, logClass = CrmReturnVisitLog.class)
 public class CrmReturnVisitController {
 

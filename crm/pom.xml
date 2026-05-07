@@ -11,7 +11,7 @@
 
     <artifactId>open_crm</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>open_crm</name>
+    <name>crm</name>
     <description>客户关系管理</description>
 
 

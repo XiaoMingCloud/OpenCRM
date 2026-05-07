@@ -169,7 +169,7 @@ public class ActionRecordUtil {
             crmActionRecord.setTypes(crmTypeEnum.getType());
             crmActionRecord.setActionId(actionId);
             crmActionRecord.setContent(JSON.toJSONString(textList));
-            crmActionRecord.setIpAddress("100.75.29.25");
+            crmActionRecord.setIpAddress("localhost");
             crmActionRecord.setDetail(StrUtil.join("", textList));
             crmActionRecord.setBehavior(BehaviorEnum.UPDATE.getType());
             crmActionRecord.setObject(name);
@@ -192,7 +192,7 @@ public class ActionRecordUtil {
         ArrayList<String> strings = new ArrayList<>();
         strings.add("新建了" + crmTypeEnum.getRemarks());
         crmActionRecord.setContent(JSON.toJSONString(strings));
-        crmActionRecord.setIpAddress("100.75.29.25");
+        crmActionRecord.setIpAddress("localhost");
         crmActionRecord.setDetail("新建了" + crmTypeEnum.getRemarks() + "：" + name);
         crmActionRecord.setBehavior(BehaviorEnum.SAVE.getType());
         crmActionRecord.setObject(name);

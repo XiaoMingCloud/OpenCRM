@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * 通话记录管理
  *
- * @author Ian
+ * @author liujiaming
  */
 public interface ICallRecordService extends BaseService<CallRecord> {
 
